@@ -1,0 +1,1285 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class ucTreatmentSuggest
+    Inherits System.Windows.Forms.UserControl
+
+    'UserControl overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ucTreatmentSuggest))
+        Dim Appearance1 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance28 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance37 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance29 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance30 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance13 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance2 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand1 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("", -1)
+        Dim UltraGridColumn54 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord020_items")
+        Dim UltraGridBand2 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("", 0)
+        Dim UltraGridColumn55 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("pkey")
+        Dim UltraGridColumn56 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("orderP_num")
+        Dim UltraGridColumn57 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_no")
+        Dim UltraGridColumn58 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_name")
+        Dim UltraGridColumn59 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_spec")
+        Dim UltraGridColumn60 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_unit")
+        Dim UltraGridColumn61 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("qty")
+        Dim UltraGridColumn62 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("unit_price")
+        Dim UltraGridColumn63 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("balance")
+        Dim UltraGridColumn64 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_type")
+        Dim UltraGridColumn65 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("defined_price")
+        Dim UltraGridColumn66 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_price")
+        Dim UltraGridColumn67 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("base_price")
+        Dim UltraGridColumn68 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("shared_payment")
+        Dim Appearance3 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance4 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance5 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance6 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance7 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraDataColumn1 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("pkey")
+        Dim UltraDataColumn2 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("orderP_num")
+        Dim UltraDataColumn3 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_no")
+        Dim UltraDataColumn4 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_name")
+        Dim UltraDataColumn5 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_spec")
+        Dim UltraDataColumn6 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_unit")
+        Dim UltraDataColumn7 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("qty")
+        Dim UltraDataColumn8 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("unit_price")
+        Dim UltraDataColumn9 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("balance")
+        Dim UltraDataColumn10 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("sale_type")
+        Dim UltraDataColumn11 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("defined_price")
+        Dim UltraDataColumn12 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("sale_price")
+        Dim UltraDataColumn13 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("base_price")
+        Dim UltraDataColumn14 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("shared_payment")
+        Dim Appearance59 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance60 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance61 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance35 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance49 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance123 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance124 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance26 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance27 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance8 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand3 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("", -1)
+        Dim UltraGridColumn69 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("healItems")
+        Dim UltraGridColumn70 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("healItems")
+        Dim UltraGridBand4 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("", 0)
+        Dim UltraGridColumn71 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("pkey")
+        Dim UltraGridColumn72 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord_pkey")
+        Dim UltraGridColumn73 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("heal_detail_no")
+        Dim UltraGridColumn74 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("method_code")
+        Dim UltraGridColumn75 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("qty")
+        Dim UltraGridColumn76 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_count")
+        Dim UltraGridColumn77 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_price")
+        Dim UltraGridColumn78 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("discount")
+        Dim UltraGridColumn79 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("create_id")
+        Dim UltraGridColumn80 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("create_date")
+        Dim UltraGridColumn81 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("detail_name")
+        Dim UltraGridColumn82 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_method")
+        Dim UltraGridColumn83 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("master_name")
+        Dim UltraGridColumn84 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("item_name")
+        Dim UltraGridColumn85 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sys_sale_method")
+        Dim UltraGridColumn86 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord010")
+        Dim UltraGridColumn87 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("RecordState")
+        Dim UltraGridColumn88 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("additional_items")
+        Dim UltraGridColumn89 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_type")
+        Dim UltraGridColumn90 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("photo_track")
+        Dim UltraGridColumn91 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("defined_price")
+        Dim UltraGridColumn92 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("base_price")
+        Dim UltraGridColumn93 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("shared_payment")
+        Dim UltraGridColumn94 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("citems")
+        Dim UltraGridBand5 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("citems", 1)
+        Dim UltraGridColumn95 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("pkey")
+        Dim UltraGridColumn96 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("parent_ckey")
+        Dim UltraGridColumn97 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord_pkey")
+        Dim UltraGridColumn98 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("heal_detail_no")
+        Dim UltraGridColumn99 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("detail_name")
+        Dim UltraGridColumn100 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("qty")
+        Dim UltraGridColumn101 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_count")
+        Dim UltraGridColumn102 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("original_sale_price")
+        Dim UltraGridColumn103 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("original_discount")
+        Dim UltraGridColumn104 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("create_name")
+        Dim UltraGridColumn105 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("create_date")
+        Dim UltraGridColumn106 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("therapy_status")
+        Dim UltraGridColumn107 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_method")
+        Dim UltraGridColumn108 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("defined_price")
+        Dim UltraGridBand6 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("", 0)
+        Dim UltraGridColumn109 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("pkey")
+        Dim UltraGridColumn110 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord_pkey")
+        Dim UltraGridColumn111 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("heal_detail_no")
+        Dim UltraGridColumn112 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("method_code")
+        Dim UltraGridColumn113 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("qty")
+        Dim UltraGridColumn114 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_count")
+        Dim UltraGridColumn115 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_price")
+        Dim UltraGridColumn116 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("discount")
+        Dim UltraGridColumn117 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("create_id")
+        Dim UltraGridColumn118 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("create_date")
+        Dim UltraGridColumn119 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("detail_name")
+        Dim UltraGridColumn120 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_method")
+        Dim UltraGridColumn121 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("master_name")
+        Dim UltraGridColumn122 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("item_name")
+        Dim UltraGridColumn123 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sys_sale_method")
+        Dim UltraGridColumn124 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord010")
+        Dim UltraGridColumn125 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("RecordState")
+        Dim UltraGridColumn126 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("additional_items")
+        Dim UltraGridColumn127 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_type")
+        Dim UltraGridColumn128 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("photo_track")
+        Dim UltraGridColumn129 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("defined_price")
+        Dim UltraGridColumn130 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("base_price")
+        Dim UltraGridColumn131 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("shared_payment")
+        Dim UltraGridColumn132 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("citems")
+        Dim UltraGridBand7 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("citems", 3)
+        Dim UltraGridColumn133 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("pkey")
+        Dim UltraGridColumn134 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("parent_ckey")
+        Dim UltraGridColumn135 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord_pkey")
+        Dim UltraGridColumn136 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("heal_detail_no")
+        Dim UltraGridColumn137 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("detail_name")
+        Dim UltraGridColumn138 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("qty")
+        Dim UltraGridColumn139 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_count")
+        Dim UltraGridColumn140 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("original_sale_price")
+        Dim UltraGridColumn141 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("original_discount")
+        Dim UltraGridColumn142 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("create_name")
+        Dim UltraGridColumn143 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("create_date")
+        Dim UltraGridColumn144 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("therapy_status")
+        Dim UltraGridColumn145 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_method")
+        Dim UltraGridColumn146 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("defined_price")
+        Dim Appearance9 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance10 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance11 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance12 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance16 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraDataBand1 As Infragistics.Win.UltraWinDataSource.UltraDataBand = New Infragistics.Win.UltraWinDataSource.UltraDataBand("citems")
+        Dim UltraDataColumn15 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("pkey")
+        Dim UltraDataColumn16 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("parent_ckey")
+        Dim UltraDataColumn17 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("ord_pkey")
+        Dim UltraDataColumn18 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("heal_detail_no")
+        Dim UltraDataColumn19 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("detail_name")
+        Dim UltraDataColumn20 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("qty")
+        Dim UltraDataColumn21 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("sale_count")
+        Dim UltraDataColumn22 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("original_sale_price")
+        Dim UltraDataColumn23 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("original_discount")
+        Dim UltraDataColumn24 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("create_name")
+        Dim UltraDataColumn25 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("create_date")
+        Dim UltraDataColumn26 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("therapy_status")
+        Dim UltraDataColumn27 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("sale_method")
+        Dim UltraDataColumn28 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("defined_price")
+        Dim UltraDataColumn29 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("pkey")
+        Dim UltraDataColumn30 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("ord_pkey")
+        Dim UltraDataColumn31 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("heal_detail_no")
+        Dim UltraDataColumn32 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("method_code")
+        Dim UltraDataColumn33 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("qty")
+        Dim UltraDataColumn34 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("sale_count")
+        Dim UltraDataColumn35 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("sale_price")
+        Dim UltraDataColumn36 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("discount")
+        Dim UltraDataColumn37 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("create_id")
+        Dim UltraDataColumn38 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("create_date")
+        Dim UltraDataColumn39 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("detail_name")
+        Dim UltraDataColumn40 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("sale_method")
+        Dim UltraDataColumn41 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("master_name")
+        Dim UltraDataColumn42 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("item_name")
+        Dim UltraDataColumn43 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("sys_sale_method")
+        Dim UltraDataColumn44 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("ord010")
+        Dim UltraDataColumn45 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("RecordState")
+        Dim UltraDataColumn46 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("additional_items")
+        Dim UltraDataColumn47 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("sale_type")
+        Dim UltraDataColumn48 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("photo_track")
+        Dim UltraDataColumn49 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("defined_price")
+        Dim UltraDataColumn50 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("base_price")
+        Dim UltraDataColumn51 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("shared_payment")
+        Dim Appearance31 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance32 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance33 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance34 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraToolTipInfo1 As Infragistics.Win.UltraWinToolTip.UltraToolTipInfo = New Infragistics.Win.UltraWinToolTip.UltraToolTipInfo("按此顯示該細項資訊", Infragistics.Win.ToolTipImage.[Default], Nothing, Infragistics.Win.DefaultableBoolean.[Default])
+        Dim Appearance14 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance36 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance15 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance38 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance39 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraToolTipInfo2 As Infragistics.Win.UltraWinToolTip.UltraToolTipInfo = New Infragistics.Win.UltraWinToolTip.UltraToolTipInfo("按此顯示該細項資訊", Infragistics.Win.ToolTipImage.[Default], Nothing, Infragistics.Win.DefaultableBoolean.[Default])
+        Dim Appearance40 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance41 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance42 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance43 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance44 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraToolTipInfo3 As Infragistics.Win.UltraWinToolTip.UltraToolTipInfo = New Infragistics.Win.UltraWinToolTip.UltraToolTipInfo("按此顯示該分類資訊", Infragistics.Win.ToolTipImage.[Default], Nothing, Infragistics.Win.DefaultableBoolean.[Default])
+        Dim Appearance45 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance106 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance46 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance47 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance48 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Me.UltraPanel1 = New Infragistics.Win.Misc.UltraPanel()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.btnCombination = New Infragistics.Win.Misc.UltraButton()
+        Me.UltraLabel3 = New Infragistics.Win.Misc.UltraLabel()
+        Me.btnCustSelect = New Infragistics.Win.Misc.UltraButton()
+        Me.lblCustName = New Infragistics.Win.Misc.UltraLabel()
+        Me.UltraLabel2 = New Infragistics.Win.Misc.UltraLabel()
+        Me.lblTitle = New Infragistics.Win.Misc.UltraLabel()
+        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.pnlCustomerSelect = New System.Windows.Forms.Panel()
+        Me.pnlBodyItems = New System.Windows.Forms.Panel()
+        Me.grdProdList = New Infragistics.Win.UltraWinGrid.UltraGrid()
+        Me.UltraCalcManager1 = New Infragistics.Win.UltraWinCalcManager.UltraCalcManager(Me.components)
+        Me.dsBodyItems = New Infragistics.Win.UltraWinDataSource.UltraDataSource(Me.components)
+        Me.Panel15 = New System.Windows.Forms.Panel()
+        Me.UltraLabel24 = New Infragistics.Win.Misc.UltraLabel()
+        Me.btnItemRemove = New Infragistics.Win.Misc.UltraButton()
+        Me.btnItemAdd = New Infragistics.Win.Misc.UltraButton()
+        Me.Panel7 = New System.Windows.Forms.Panel()
+        Me.UltraLabel4 = New Infragistics.Win.Misc.UltraLabel()
+        Me.lblTotalPrice = New Infragistics.Win.Misc.UltraLabel()
+        Me.UltraLabel5 = New Infragistics.Win.Misc.UltraLabel()
+        Me.lblTotalBasePrice = New Infragistics.Win.Misc.UltraLabel()
+        Me.UltraLabel6 = New Infragistics.Win.Misc.UltraLabel()
+        Me.lblPerc = New Infragistics.Win.Misc.UltraLabel()
+        Me.grdItems = New Infragistics.Win.UltraWinGrid.UltraGrid()
+        Me.dsHealItems = New Infragistics.Win.UltraWinDataSource.UltraDataSource(Me.components)
+        Me.UltraSplitter1 = New Infragistics.Win.Misc.UltraSplitter()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.pnlItemSelect = New System.Windows.Forms.Panel()
+        Me.pnlItemDetail = New System.Windows.Forms.Panel()
+        Me.UltraSplitter3 = New Infragistics.Win.Misc.UltraSplitter()
+        Me.pnlItemHeader = New System.Windows.Forms.Panel()
+        Me.pnlDetail = New System.Windows.Forms.Panel()
+        Me.txtDetailName = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.lblDetailName = New Infragistics.Win.Misc.UltraLabel()
+        Me.Panel6 = New System.Windows.Forms.Panel()
+        Me.txtDetailNo = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.btnDetailInfo = New Infragistics.Win.Misc.UltraButton()
+        Me.lblDetailNo = New Infragistics.Win.Misc.UltraLabel()
+        Me.pnlItem = New System.Windows.Forms.Panel()
+        Me.txtItemName = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.lblItemNme = New Infragistics.Win.Misc.UltraLabel()
+        Me.txtItemNo = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.Panel5 = New System.Windows.Forms.Panel()
+        Me.btnHealItemNoInfo = New Infragistics.Win.Misc.UltraButton()
+        Me.lblItemNo = New Infragistics.Win.Misc.UltraLabel()
+        Me.pnlMaster = New System.Windows.Forms.Panel()
+        Me.txtMasterName = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.lblMastName = New Infragistics.Win.Misc.UltraLabel()
+        Me.txtMasterNo = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.Panel4 = New System.Windows.Forms.Panel()
+        Me.btnHealNoInfo = New Infragistics.Win.Misc.UltraButton()
+        Me.lblMasterCode = New Infragistics.Win.Misc.UltraLabel()
+        Me.UltraSplitter2 = New Infragistics.Win.Misc.UltraSplitter()
+        Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.btnDelete = New Infragistics.Win.Misc.UltraButton()
+        Me.btnAdd = New Infragistics.Win.Misc.UltraButton()
+        Me.cbxHealDetailNo = New Infragistics.Win.UltraWinEditors.UltraComboEditor()
+        Me.UltraLabel1 = New Infragistics.Win.Misc.UltraLabel()
+        Me.cbxHealPart = New Infragistics.Win.UltraWinEditors.UltraComboEditor()
+        Me.UltraLabel7 = New Infragistics.Win.Misc.UltraLabel()
+        Me.cbxHealItemNo = New Infragistics.Win.UltraWinEditors.UltraComboEditor()
+        Me.Ultralbl1 = New Infragistics.Win.Misc.UltraLabel()
+        Me.cbxHealNo = New Infragistics.Win.UltraWinEditors.UltraComboEditor()
+        Me.lblHealNo = New Infragistics.Win.Misc.UltraLabel()
+        Me.UltraFormManager1 = New Infragistics.Win.UltraWinForm.UltraFormManager(Me.components)
+        Me.UltraToolTipManager1 = New Infragistics.Win.UltraWinToolTip.UltraToolTipManager(Me.components)
+        Me.bwInitLoad = New System.ComponentModel.BackgroundWorker()
+        Me.ucViewDetail = New Clinic13.ucViewHealDetail()
+        Me.UltraPanel1.ClientArea.SuspendLayout()
+        Me.UltraPanel1.SuspendLayout()
+        Me.Panel2.SuspendLayout()
+        Me.GroupBox1.SuspendLayout()
+        Me.pnlCustomerSelect.SuspendLayout()
+        Me.pnlBodyItems.SuspendLayout()
+        CType(Me.grdProdList, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.UltraCalcManager1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dsBodyItems, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel15.SuspendLayout()
+        Me.Panel7.SuspendLayout()
+        CType(Me.grdItems, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dsHealItems, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel1.SuspendLayout()
+        Me.pnlItemSelect.SuspendLayout()
+        Me.pnlItemDetail.SuspendLayout()
+        Me.pnlItemHeader.SuspendLayout()
+        Me.pnlDetail.SuspendLayout()
+        CType(Me.txtDetailName, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel6.SuspendLayout()
+        CType(Me.txtDetailNo, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlItem.SuspendLayout()
+        CType(Me.txtItemName, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtItemNo, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel5.SuspendLayout()
+        Me.pnlMaster.SuspendLayout()
+        CType(Me.txtMasterName, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtMasterNo, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel4.SuspendLayout()
+        Me.Panel3.SuspendLayout()
+        CType(Me.cbxHealDetailNo, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.cbxHealPart, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.cbxHealItemNo, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.cbxHealNo, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.UltraFormManager1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'UltraPanel1
+        '
+        '
+        'UltraPanel1.ClientArea
+        '
+        Me.UltraPanel1.ClientArea.Controls.Add(Me.Panel2)
+        Me.UltraPanel1.ClientArea.Controls.Add(Me.lblTitle)
+        resources.ApplyResources(Me.UltraPanel1, "UltraPanel1")
+        Me.UltraPanel1.Name = "UltraPanel1"
+        '
+        'Panel2
+        '
+        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(245, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Panel2.Controls.Add(Me.btnCombination)
+        Me.Panel2.Controls.Add(Me.UltraLabel3)
+        Me.Panel2.Controls.Add(Me.btnCustSelect)
+        Me.Panel2.Controls.Add(Me.lblCustName)
+        Me.Panel2.Controls.Add(Me.UltraLabel2)
+        resources.ApplyResources(Me.Panel2, "Panel2")
+        Me.Panel2.Name = "Panel2"
+        '
+        'btnCombination
+        '
+        Appearance1.Image = Global.Clinic13.My.Resources.Resources.Appointment
+        resources.ApplyResources(Appearance1.FontData, "Appearance1.FontData")
+        resources.ApplyResources(Appearance1, "Appearance1")
+        Appearance1.ForceApplyResources = "FontData|"
+        Me.btnCombination.Appearance = Appearance1
+        resources.ApplyResources(Me.btnCombination, "btnCombination")
+        Me.btnCombination.Name = "btnCombination"
+        '
+        'UltraLabel3
+        '
+        resources.ApplyResources(Appearance28, "Appearance28")
+        resources.ApplyResources(Appearance28.FontData, "Appearance28.FontData")
+        Appearance28.ForceApplyResources = "|FontData"
+        Me.UltraLabel3.Appearance = Appearance28
+        resources.ApplyResources(Me.UltraLabel3, "UltraLabel3")
+        Me.UltraLabel3.Name = "UltraLabel3"
+        '
+        'btnCustSelect
+        '
+        Appearance37.Image = CType(resources.GetObject("Appearance37.Image"), Object)
+        resources.ApplyResources(Appearance37.FontData, "Appearance37.FontData")
+        resources.ApplyResources(Appearance37, "Appearance37")
+        Appearance37.ForceApplyResources = "FontData|"
+        Me.btnCustSelect.Appearance = Appearance37
+        resources.ApplyResources(Me.btnCustSelect, "btnCustSelect")
+        Me.btnCustSelect.Name = "btnCustSelect"
+        '
+        'lblCustName
+        '
+        resources.ApplyResources(Appearance29, "Appearance29")
+        resources.ApplyResources(Appearance29.FontData, "Appearance29.FontData")
+        Appearance29.ForceApplyResources = "|FontData"
+        Me.lblCustName.Appearance = Appearance29
+        resources.ApplyResources(Me.lblCustName, "lblCustName")
+        Me.lblCustName.Name = "lblCustName"
+        '
+        'UltraLabel2
+        '
+        resources.ApplyResources(Appearance30, "Appearance30")
+        resources.ApplyResources(Appearance30.FontData, "Appearance30.FontData")
+        Appearance30.ForceApplyResources = "|FontData"
+        Me.UltraLabel2.Appearance = Appearance30
+        resources.ApplyResources(Me.UltraLabel2, "UltraLabel2")
+        Me.UltraLabel2.Name = "UltraLabel2"
+        '
+        'lblTitle
+        '
+        Appearance13.BackColor = System.Drawing.Color.Gray
+        Appearance13.ForeColor = System.Drawing.Color.White
+        resources.ApplyResources(Appearance13, "Appearance13")
+        resources.ApplyResources(Appearance13.FontData, "Appearance13.FontData")
+        Appearance13.ForceApplyResources = "|FontData"
+        Me.lblTitle.Appearance = Appearance13
+        resources.ApplyResources(Me.lblTitle, "lblTitle")
+        Me.lblTitle.Name = "lblTitle"
+        '
+        'GroupBox1
+        '
+        Me.GroupBox1.Controls.Add(Me.pnlCustomerSelect)
+        Me.GroupBox1.Controls.Add(Me.UltraSplitter1)
+        Me.GroupBox1.Controls.Add(Me.Panel1)
+        resources.ApplyResources(Me.GroupBox1, "GroupBox1")
+        Me.GroupBox1.Name = "GroupBox1"
+        Me.GroupBox1.TabStop = False
+        '
+        'pnlCustomerSelect
+        '
+        resources.ApplyResources(Me.pnlCustomerSelect, "pnlCustomerSelect")
+        Me.pnlCustomerSelect.Controls.Add(Me.pnlBodyItems)
+        Me.pnlCustomerSelect.Controls.Add(Me.Panel7)
+        Me.pnlCustomerSelect.Controls.Add(Me.grdItems)
+        Me.pnlCustomerSelect.Name = "pnlCustomerSelect"
+        '
+        'pnlBodyItems
+        '
+        Me.pnlBodyItems.Controls.Add(Me.grdProdList)
+        Me.pnlBodyItems.Controls.Add(Me.Panel15)
+        resources.ApplyResources(Me.pnlBodyItems, "pnlBodyItems")
+        Me.pnlBodyItems.Name = "pnlBodyItems"
+        '
+        'grdProdList
+        '
+        Me.grdProdList.CalcManager = Me.UltraCalcManager1
+        Me.grdProdList.DataSource = Me.dsBodyItems
+        Appearance2.BackColor = System.Drawing.Color.White
+        Appearance2.BackGradientStyle = Infragistics.Win.GradientStyle.ForwardDiagonal
+        resources.ApplyResources(Appearance2.FontData, "Appearance2.FontData")
+        resources.ApplyResources(Appearance2, "Appearance2")
+        Appearance2.ForceApplyResources = "FontData|"
+        Me.grdProdList.DisplayLayout.Appearance = Appearance2
+        UltraGridColumn54.Header.VisiblePosition = 0
+        UltraGridBand1.Columns.AddRange(New Object() {UltraGridColumn54})
+        UltraGridBand1.Override.CellClickAction = Infragistics.Win.UltraWinGrid.CellClickAction.RowSelect
+        UltraGridBand1.Override.RowSelectors = Infragistics.Win.DefaultableBoolean.[True]
+        UltraGridBand1.Override.SelectTypeRow = Infragistics.Win.UltraWinGrid.SelectType.[Single]
+        UltraGridColumn55.Header.VisiblePosition = 0
+        UltraGridColumn56.Header.VisiblePosition = 1
+        UltraGridColumn57.Header.VisiblePosition = 2
+        UltraGridColumn58.Header.VisiblePosition = 3
+        UltraGridColumn59.Header.VisiblePosition = 4
+        UltraGridColumn60.Header.VisiblePosition = 5
+        UltraGridColumn61.Header.VisiblePosition = 6
+        UltraGridColumn62.Header.VisiblePosition = 7
+        UltraGridColumn63.Header.VisiblePosition = 8
+        UltraGridColumn64.Header.VisiblePosition = 9
+        UltraGridColumn65.Header.VisiblePosition = 10
+        UltraGridColumn66.Header.VisiblePosition = 11
+        UltraGridColumn67.Header.VisiblePosition = 12
+        UltraGridColumn68.Header.VisiblePosition = 13
+        UltraGridBand2.Columns.AddRange(New Object() {UltraGridColumn55, UltraGridColumn56, UltraGridColumn57, UltraGridColumn58, UltraGridColumn59, UltraGridColumn60, UltraGridColumn61, UltraGridColumn62, UltraGridColumn63, UltraGridColumn64, UltraGridColumn65, UltraGridColumn66, UltraGridColumn67, UltraGridColumn68})
+        Me.grdProdList.DisplayLayout.BandsSerializer.Add(UltraGridBand1)
+        Me.grdProdList.DisplayLayout.BandsSerializer.Add(UltraGridBand2)
+        Me.grdProdList.DisplayLayout.InterBandSpacing = 10
+        Appearance3.BackColor = System.Drawing.Color.Transparent
+        resources.ApplyResources(Appearance3.FontData, "Appearance3.FontData")
+        resources.ApplyResources(Appearance3, "Appearance3")
+        Appearance3.ForceApplyResources = "FontData|"
+        Me.grdProdList.DisplayLayout.Override.CardAreaAppearance = Appearance3
+        Appearance4.BackColor = System.Drawing.Color.FromArgb(CType(CType(61, Byte), Integer), CType(CType(149, Byte), Integer), CType(CType(255, Byte), Integer))
+        Appearance4.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(1, Byte), Integer), CType(CType(68, Byte), Integer), CType(CType(208, Byte), Integer))
+        Appearance4.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Appearance4.ForeColor = System.Drawing.Color.White
+        resources.ApplyResources(Appearance4, "Appearance4")
+        Appearance4.ThemedElementAlpha = Infragistics.Win.Alpha.Transparent
+        resources.ApplyResources(Appearance4.FontData, "Appearance4.FontData")
+        Appearance4.ForceApplyResources = "|FontData"
+        Me.grdProdList.DisplayLayout.Override.HeaderAppearance = Appearance4
+        Appearance5.BackColor = System.Drawing.Color.White
+        Appearance5.BorderColor = System.Drawing.Color.FromArgb(CType(CType(1, Byte), Integer), CType(CType(68, Byte), Integer), CType(CType(208, Byte), Integer))
+        resources.ApplyResources(Appearance5.FontData, "Appearance5.FontData")
+        resources.ApplyResources(Appearance5, "Appearance5")
+        Appearance5.ForceApplyResources = "FontData|"
+        Me.grdProdList.DisplayLayout.Override.RowAppearance = Appearance5
+        Appearance6.BackColor = System.Drawing.Color.FromArgb(CType(CType(61, Byte), Integer), CType(CType(149, Byte), Integer), CType(CType(255, Byte), Integer))
+        Appearance6.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(1, Byte), Integer), CType(CType(68, Byte), Integer), CType(CType(208, Byte), Integer))
+        Appearance6.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        resources.ApplyResources(Appearance6.FontData, "Appearance6.FontData")
+        resources.ApplyResources(Appearance6, "Appearance6")
+        Appearance6.ForceApplyResources = "FontData|"
+        Me.grdProdList.DisplayLayout.Override.RowSelectorAppearance = Appearance6
+        Me.grdProdList.DisplayLayout.Override.RowSelectorWidth = 12
+        Me.grdProdList.DisplayLayout.Override.RowSpacingBefore = 2
+        Appearance7.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
+        Appearance7.BackColor2 = System.Drawing.Color.White
+        Appearance7.BackGradientStyle = Infragistics.Win.GradientStyle.VerticalBump
+        Appearance7.ForeColor = System.Drawing.Color.Black
+        resources.ApplyResources(Appearance7.FontData, "Appearance7.FontData")
+        resources.ApplyResources(Appearance7, "Appearance7")
+        Appearance7.ForceApplyResources = "FontData|"
+        Me.grdProdList.DisplayLayout.Override.SelectedRowAppearance = Appearance7
+        Me.grdProdList.DisplayLayout.RowConnectorColor = System.Drawing.Color.FromArgb(CType(CType(1, Byte), Integer), CType(CType(68, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.grdProdList.DisplayLayout.RowConnectorStyle = Infragistics.Win.UltraWinGrid.RowConnectorStyle.Solid
+        resources.ApplyResources(Me.grdProdList, "grdProdList")
+        Me.grdProdList.Name = "grdProdList"
+        '
+        'UltraCalcManager1
+        '
+        Me.UltraCalcManager1.ContainingControl = Me
+        '
+        'dsBodyItems
+        '
+        UltraDataColumn1.DataType = GetType(System.Guid)
+        UltraDataColumn7.DataType = GetType(Integer)
+        UltraDataColumn8.DataType = GetType(Double)
+        UltraDataColumn9.DataType = GetType(Double)
+        UltraDataColumn11.DataType = GetType(Integer)
+        UltraDataColumn12.DataType = GetType(Integer)
+        UltraDataColumn13.DataType = GetType(Integer)
+        UltraDataColumn14.DataType = GetType(Integer)
+        Me.dsBodyItems.Band.Columns.AddRange(New Object() {UltraDataColumn1, UltraDataColumn2, UltraDataColumn3, UltraDataColumn4, UltraDataColumn5, UltraDataColumn6, UltraDataColumn7, UltraDataColumn8, UltraDataColumn9, UltraDataColumn10, UltraDataColumn11, UltraDataColumn12, UltraDataColumn13, UltraDataColumn14})
+        Me.dsBodyItems.Band.Key = "ord020_items"
+        '
+        'Panel15
+        '
+        Me.Panel15.Controls.Add(Me.UltraLabel24)
+        Me.Panel15.Controls.Add(Me.btnItemRemove)
+        Me.Panel15.Controls.Add(Me.btnItemAdd)
+        resources.ApplyResources(Me.Panel15, "Panel15")
+        Me.Panel15.Name = "Panel15"
+        '
+        'UltraLabel24
+        '
+        resources.ApplyResources(Appearance59, "Appearance59")
+        resources.ApplyResources(Appearance59.FontData, "Appearance59.FontData")
+        Appearance59.ForceApplyResources = "|FontData"
+        Me.UltraLabel24.Appearance = Appearance59
+        resources.ApplyResources(Me.UltraLabel24, "UltraLabel24")
+        Me.UltraLabel24.Name = "UltraLabel24"
+        '
+        'btnItemRemove
+        '
+        Appearance60.BackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        resources.ApplyResources(Appearance60.FontData, "Appearance60.FontData")
+        resources.ApplyResources(Appearance60, "Appearance60")
+        Appearance60.ForceApplyResources = "FontData|"
+        Me.btnItemRemove.Appearance = Appearance60
+        resources.ApplyResources(Me.btnItemRemove, "btnItemRemove")
+        Me.btnItemRemove.Name = "btnItemRemove"
+        Me.btnItemRemove.UseOsThemes = Infragistics.Win.DefaultableBoolean.[False]
+        '
+        'btnItemAdd
+        '
+        Appearance61.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
+        resources.ApplyResources(Appearance61.FontData, "Appearance61.FontData")
+        resources.ApplyResources(Appearance61, "Appearance61")
+        Appearance61.ForceApplyResources = "FontData|"
+        Me.btnItemAdd.Appearance = Appearance61
+        Me.btnItemAdd.ButtonStyle = Infragistics.Win.UIElementButtonStyle.Popup
+        resources.ApplyResources(Me.btnItemAdd, "btnItemAdd")
+        Me.btnItemAdd.Name = "btnItemAdd"
+        Me.btnItemAdd.UseHotTracking = Infragistics.Win.DefaultableBoolean.[True]
+        Me.btnItemAdd.UseOsThemes = Infragistics.Win.DefaultableBoolean.[False]
+        '
+        'Panel7
+        '
+        Me.Panel7.Controls.Add(Me.UltraLabel4)
+        Me.Panel7.Controls.Add(Me.lblTotalPrice)
+        Me.Panel7.Controls.Add(Me.UltraLabel5)
+        Me.Panel7.Controls.Add(Me.lblTotalBasePrice)
+        Me.Panel7.Controls.Add(Me.UltraLabel6)
+        Me.Panel7.Controls.Add(Me.lblPerc)
+        resources.ApplyResources(Me.Panel7, "Panel7")
+        Me.Panel7.Name = "Panel7"
+        '
+        'UltraLabel4
+        '
+        resources.ApplyResources(Appearance35, "Appearance35")
+        resources.ApplyResources(Appearance35.FontData, "Appearance35.FontData")
+        Appearance35.ForceApplyResources = "|FontData"
+        Me.UltraLabel4.Appearance = Appearance35
+        resources.ApplyResources(Me.UltraLabel4, "UltraLabel4")
+        Me.UltraLabel4.Name = "UltraLabel4"
+        '
+        'lblTotalPrice
+        '
+        resources.ApplyResources(Appearance49, "Appearance49")
+        resources.ApplyResources(Appearance49.FontData, "Appearance49.FontData")
+        Appearance49.ForceApplyResources = "|FontData"
+        Me.lblTotalPrice.Appearance = Appearance49
+        resources.ApplyResources(Me.lblTotalPrice, "lblTotalPrice")
+        Me.lblTotalPrice.Name = "lblTotalPrice"
+        '
+        'UltraLabel5
+        '
+        resources.ApplyResources(Appearance123, "Appearance123")
+        resources.ApplyResources(Appearance123.FontData, "Appearance123.FontData")
+        Appearance123.ForceApplyResources = "|FontData"
+        Me.UltraLabel5.Appearance = Appearance123
+        resources.ApplyResources(Me.UltraLabel5, "UltraLabel5")
+        Me.UltraLabel5.Name = "UltraLabel5"
+        '
+        'lblTotalBasePrice
+        '
+        resources.ApplyResources(Appearance124, "Appearance124")
+        resources.ApplyResources(Appearance124.FontData, "Appearance124.FontData")
+        Appearance124.ForceApplyResources = "|FontData"
+        Me.lblTotalBasePrice.Appearance = Appearance124
+        resources.ApplyResources(Me.lblTotalBasePrice, "lblTotalBasePrice")
+        Me.lblTotalBasePrice.Name = "lblTotalBasePrice"
+        '
+        'UltraLabel6
+        '
+        resources.ApplyResources(Appearance26, "Appearance26")
+        resources.ApplyResources(Appearance26.FontData, "Appearance26.FontData")
+        Appearance26.ForceApplyResources = "|FontData"
+        Me.UltraLabel6.Appearance = Appearance26
+        resources.ApplyResources(Me.UltraLabel6, "UltraLabel6")
+        Me.UltraLabel6.Name = "UltraLabel6"
+        '
+        'lblPerc
+        '
+        resources.ApplyResources(Appearance27, "Appearance27")
+        resources.ApplyResources(Appearance27.FontData, "Appearance27.FontData")
+        Appearance27.ForceApplyResources = "|FontData"
+        Me.lblPerc.Appearance = Appearance27
+        resources.ApplyResources(Me.lblPerc, "lblPerc")
+        Me.lblPerc.Name = "lblPerc"
+        '
+        'grdItems
+        '
+        Me.grdItems.CalcManager = Me.UltraCalcManager1
+        Me.grdItems.DataSource = Me.dsHealItems
+        Appearance8.BackColor = System.Drawing.Color.White
+        Appearance8.BackGradientStyle = Infragistics.Win.GradientStyle.ForwardDiagonal
+        resources.ApplyResources(Appearance8.FontData, "Appearance8.FontData")
+        resources.ApplyResources(Appearance8, "Appearance8")
+        Appearance8.ForceApplyResources = "FontData|"
+        Me.grdItems.DisplayLayout.Appearance = Appearance8
+        UltraGridColumn69.Header.VisiblePosition = 0
+        UltraGridColumn70.Header.VisiblePosition = 1
+        UltraGridBand3.Columns.AddRange(New Object() {UltraGridColumn69, UltraGridColumn70})
+        UltraGridColumn71.Header.VisiblePosition = 0
+        UltraGridColumn72.Header.VisiblePosition = 1
+        UltraGridColumn73.Header.VisiblePosition = 2
+        UltraGridColumn74.Header.VisiblePosition = 3
+        UltraGridColumn75.Header.VisiblePosition = 4
+        UltraGridColumn76.Header.VisiblePosition = 5
+        UltraGridColumn77.Header.VisiblePosition = 6
+        UltraGridColumn78.Header.VisiblePosition = 7
+        UltraGridColumn79.Header.VisiblePosition = 8
+        UltraGridColumn80.Header.VisiblePosition = 9
+        UltraGridColumn81.Header.VisiblePosition = 10
+        UltraGridColumn82.Header.VisiblePosition = 11
+        UltraGridColumn83.Header.VisiblePosition = 12
+        UltraGridColumn84.Header.VisiblePosition = 13
+        UltraGridColumn85.Header.VisiblePosition = 14
+        UltraGridColumn86.Header.VisiblePosition = 15
+        UltraGridColumn87.Header.VisiblePosition = 16
+        UltraGridColumn88.Header.VisiblePosition = 17
+        UltraGridColumn89.Header.VisiblePosition = 18
+        UltraGridColumn90.Header.VisiblePosition = 19
+        UltraGridColumn91.Header.VisiblePosition = 20
+        UltraGridColumn92.Header.VisiblePosition = 21
+        UltraGridColumn93.Header.VisiblePosition = 22
+        UltraGridColumn94.Header.VisiblePosition = 23
+        UltraGridBand4.Columns.AddRange(New Object() {UltraGridColumn71, UltraGridColumn72, UltraGridColumn73, UltraGridColumn74, UltraGridColumn75, UltraGridColumn76, UltraGridColumn77, UltraGridColumn78, UltraGridColumn79, UltraGridColumn80, UltraGridColumn81, UltraGridColumn82, UltraGridColumn83, UltraGridColumn84, UltraGridColumn85, UltraGridColumn86, UltraGridColumn87, UltraGridColumn88, UltraGridColumn89, UltraGridColumn90, UltraGridColumn91, UltraGridColumn92, UltraGridColumn93, UltraGridColumn94})
+        UltraGridColumn95.Header.VisiblePosition = 0
+        UltraGridColumn96.Header.VisiblePosition = 1
+        UltraGridColumn97.Header.VisiblePosition = 2
+        UltraGridColumn98.Header.VisiblePosition = 3
+        UltraGridColumn99.Header.VisiblePosition = 4
+        UltraGridColumn100.Header.VisiblePosition = 5
+        UltraGridColumn101.Header.VisiblePosition = 6
+        UltraGridColumn102.Header.VisiblePosition = 7
+        UltraGridColumn103.Header.VisiblePosition = 8
+        UltraGridColumn104.Header.VisiblePosition = 9
+        UltraGridColumn105.Header.VisiblePosition = 10
+        UltraGridColumn106.Header.VisiblePosition = 11
+        UltraGridColumn107.Header.VisiblePosition = 12
+        UltraGridColumn108.Header.VisiblePosition = 13
+        UltraGridBand5.Columns.AddRange(New Object() {UltraGridColumn95, UltraGridColumn96, UltraGridColumn97, UltraGridColumn98, UltraGridColumn99, UltraGridColumn100, UltraGridColumn101, UltraGridColumn102, UltraGridColumn103, UltraGridColumn104, UltraGridColumn105, UltraGridColumn106, UltraGridColumn107, UltraGridColumn108})
+        UltraGridColumn109.Header.VisiblePosition = 0
+        UltraGridColumn110.Header.VisiblePosition = 1
+        UltraGridColumn111.Header.VisiblePosition = 2
+        UltraGridColumn112.Header.VisiblePosition = 3
+        UltraGridColumn113.Header.VisiblePosition = 4
+        UltraGridColumn114.Header.VisiblePosition = 5
+        UltraGridColumn115.Header.VisiblePosition = 6
+        UltraGridColumn116.Header.VisiblePosition = 7
+        UltraGridColumn117.Header.VisiblePosition = 8
+        UltraGridColumn118.Header.VisiblePosition = 9
+        UltraGridColumn119.Header.VisiblePosition = 10
+        UltraGridColumn120.Header.VisiblePosition = 11
+        UltraGridColumn121.Header.VisiblePosition = 12
+        UltraGridColumn122.Header.VisiblePosition = 13
+        UltraGridColumn123.Header.VisiblePosition = 14
+        UltraGridColumn124.Header.VisiblePosition = 15
+        UltraGridColumn125.Header.VisiblePosition = 16
+        UltraGridColumn126.Header.VisiblePosition = 17
+        UltraGridColumn127.Header.VisiblePosition = 18
+        UltraGridColumn128.Header.VisiblePosition = 19
+        UltraGridColumn129.Header.VisiblePosition = 20
+        UltraGridColumn130.Header.VisiblePosition = 21
+        UltraGridColumn131.Header.VisiblePosition = 22
+        UltraGridColumn132.Header.VisiblePosition = 23
+        UltraGridBand6.Columns.AddRange(New Object() {UltraGridColumn109, UltraGridColumn110, UltraGridColumn111, UltraGridColumn112, UltraGridColumn113, UltraGridColumn114, UltraGridColumn115, UltraGridColumn116, UltraGridColumn117, UltraGridColumn118, UltraGridColumn119, UltraGridColumn120, UltraGridColumn121, UltraGridColumn122, UltraGridColumn123, UltraGridColumn124, UltraGridColumn125, UltraGridColumn126, UltraGridColumn127, UltraGridColumn128, UltraGridColumn129, UltraGridColumn130, UltraGridColumn131, UltraGridColumn132})
+        UltraGridColumn133.Header.VisiblePosition = 0
+        UltraGridColumn134.Header.VisiblePosition = 1
+        UltraGridColumn135.Header.VisiblePosition = 2
+        UltraGridColumn136.Header.VisiblePosition = 3
+        UltraGridColumn137.Header.VisiblePosition = 4
+        UltraGridColumn138.Header.VisiblePosition = 5
+        UltraGridColumn139.Header.VisiblePosition = 6
+        UltraGridColumn140.Header.VisiblePosition = 7
+        UltraGridColumn141.Header.VisiblePosition = 8
+        UltraGridColumn142.Header.VisiblePosition = 9
+        UltraGridColumn143.Header.VisiblePosition = 10
+        UltraGridColumn144.Header.VisiblePosition = 11
+        UltraGridColumn145.Header.VisiblePosition = 12
+        UltraGridColumn146.Header.VisiblePosition = 13
+        UltraGridBand7.Columns.AddRange(New Object() {UltraGridColumn133, UltraGridColumn134, UltraGridColumn135, UltraGridColumn136, UltraGridColumn137, UltraGridColumn138, UltraGridColumn139, UltraGridColumn140, UltraGridColumn141, UltraGridColumn142, UltraGridColumn143, UltraGridColumn144, UltraGridColumn145, UltraGridColumn146})
+        Me.grdItems.DisplayLayout.BandsSerializer.Add(UltraGridBand3)
+        Me.grdItems.DisplayLayout.BandsSerializer.Add(UltraGridBand4)
+        Me.grdItems.DisplayLayout.BandsSerializer.Add(UltraGridBand5)
+        Me.grdItems.DisplayLayout.BandsSerializer.Add(UltraGridBand6)
+        Me.grdItems.DisplayLayout.BandsSerializer.Add(UltraGridBand7)
+        Me.grdItems.DisplayLayout.InterBandSpacing = 10
+        Me.grdItems.DisplayLayout.Override.AllowDelete = Infragistics.Win.DefaultableBoolean.[True]
+        Appearance9.BackColor = System.Drawing.Color.Transparent
+        resources.ApplyResources(Appearance9.FontData, "Appearance9.FontData")
+        resources.ApplyResources(Appearance9, "Appearance9")
+        Appearance9.ForceApplyResources = "FontData|"
+        Me.grdItems.DisplayLayout.Override.CardAreaAppearance = Appearance9
+        Me.grdItems.DisplayLayout.Override.CellClickAction = Infragistics.Win.UltraWinGrid.CellClickAction.RowSelect
+        Appearance10.BackColor = System.Drawing.Color.FromArgb(CType(CType(61, Byte), Integer), CType(CType(149, Byte), Integer), CType(CType(255, Byte), Integer))
+        Appearance10.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(1, Byte), Integer), CType(CType(68, Byte), Integer), CType(CType(208, Byte), Integer))
+        Appearance10.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Appearance10.ForeColor = System.Drawing.Color.White
+        resources.ApplyResources(Appearance10, "Appearance10")
+        Appearance10.ThemedElementAlpha = Infragistics.Win.Alpha.Transparent
+        resources.ApplyResources(Appearance10.FontData, "Appearance10.FontData")
+        Appearance10.ForceApplyResources = "|FontData"
+        Me.grdItems.DisplayLayout.Override.HeaderAppearance = Appearance10
+        Appearance11.BackColor = System.Drawing.Color.White
+        Appearance11.BorderColor = System.Drawing.Color.FromArgb(CType(CType(1, Byte), Integer), CType(CType(68, Byte), Integer), CType(CType(208, Byte), Integer))
+        resources.ApplyResources(Appearance11.FontData, "Appearance11.FontData")
+        resources.ApplyResources(Appearance11, "Appearance11")
+        Appearance11.ForceApplyResources = "FontData|"
+        Me.grdItems.DisplayLayout.Override.RowAppearance = Appearance11
+        Appearance12.BackColor = System.Drawing.Color.FromArgb(CType(CType(61, Byte), Integer), CType(CType(149, Byte), Integer), CType(CType(255, Byte), Integer))
+        Appearance12.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(1, Byte), Integer), CType(CType(68, Byte), Integer), CType(CType(208, Byte), Integer))
+        Appearance12.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        resources.ApplyResources(Appearance12.FontData, "Appearance12.FontData")
+        resources.ApplyResources(Appearance12, "Appearance12")
+        Appearance12.ForceApplyResources = "FontData|"
+        Me.grdItems.DisplayLayout.Override.RowSelectorAppearance = Appearance12
+        Me.grdItems.DisplayLayout.Override.RowSelectorWidth = 12
+        Me.grdItems.DisplayLayout.Override.RowSpacingBefore = 2
+        Appearance16.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
+        Appearance16.BackColor2 = System.Drawing.Color.White
+        Appearance16.BackGradientStyle = Infragistics.Win.GradientStyle.VerticalBump
+        Appearance16.ForeColor = System.Drawing.Color.Black
+        resources.ApplyResources(Appearance16.FontData, "Appearance16.FontData")
+        resources.ApplyResources(Appearance16, "Appearance16")
+        Appearance16.ForceApplyResources = "FontData|"
+        Me.grdItems.DisplayLayout.Override.SelectedRowAppearance = Appearance16
+        Me.grdItems.DisplayLayout.RowConnectorColor = System.Drawing.Color.FromArgb(CType(CType(1, Byte), Integer), CType(CType(68, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.grdItems.DisplayLayout.RowConnectorStyle = Infragistics.Win.UltraWinGrid.RowConnectorStyle.Solid
+        resources.ApplyResources(Me.grdItems, "grdItems")
+        Me.grdItems.Name = "grdItems"
+        '
+        'dsHealItems
+        '
+        UltraDataColumn15.DataType = GetType(System.Guid)
+        UltraDataColumn16.DataType = GetType(System.Guid)
+        UltraDataColumn17.DataType = GetType(System.Guid)
+        UltraDataColumn20.DataType = GetType(Integer)
+        UltraDataColumn21.DataType = GetType(Integer)
+        UltraDataColumn22.DataType = GetType(Integer)
+        UltraDataColumn23.DataType = GetType(Integer)
+        UltraDataColumn25.DataType = GetType(Date)
+        UltraDataColumn28.DataType = GetType(Integer)
+        UltraDataBand1.Columns.AddRange(New Object() {UltraDataColumn15, UltraDataColumn16, UltraDataColumn17, UltraDataColumn18, UltraDataColumn19, UltraDataColumn20, UltraDataColumn21, UltraDataColumn22, UltraDataColumn23, UltraDataColumn24, UltraDataColumn25, UltraDataColumn26, UltraDataColumn27, UltraDataColumn28})
+        Me.dsHealItems.Band.ChildBands.AddRange(New Object() {UltraDataBand1})
+        UltraDataColumn29.DataType = GetType(System.Guid)
+        UltraDataColumn30.DataType = GetType(System.Guid)
+        UltraDataColumn33.DataType = GetType(Integer)
+        UltraDataColumn34.DataType = GetType(Integer)
+        UltraDataColumn35.DataType = GetType(Double)
+        UltraDataColumn36.DataType = GetType(Double)
+        UltraDataColumn38.DataType = GetType(Date)
+        UltraDataColumn49.DataType = GetType(Integer)
+        UltraDataColumn50.DataType = GetType(Integer)
+        UltraDataColumn51.DataType = GetType(Integer)
+        Me.dsHealItems.Band.Columns.AddRange(New Object() {UltraDataColumn29, UltraDataColumn30, UltraDataColumn31, UltraDataColumn32, UltraDataColumn33, UltraDataColumn34, UltraDataColumn35, UltraDataColumn36, UltraDataColumn37, UltraDataColumn38, UltraDataColumn39, UltraDataColumn40, UltraDataColumn41, UltraDataColumn42, UltraDataColumn43, UltraDataColumn44, UltraDataColumn45, UltraDataColumn46, UltraDataColumn47, UltraDataColumn48, UltraDataColumn49, UltraDataColumn50, UltraDataColumn51})
+        Me.dsHealItems.Band.Key = "healItems"
+        '
+        'UltraSplitter1
+        '
+        Me.UltraSplitter1.BackColor = System.Drawing.SystemColors.Control
+        resources.ApplyResources(Me.UltraSplitter1, "UltraSplitter1")
+        Me.UltraSplitter1.Name = "UltraSplitter1"
+        Me.UltraSplitter1.RestoreExtent = 202
+        '
+        'Panel1
+        '
+        Me.Panel1.Controls.Add(Me.pnlItemSelect)
+        Me.Panel1.Controls.Add(Me.Panel3)
+        resources.ApplyResources(Me.Panel1, "Panel1")
+        Me.Panel1.Name = "Panel1"
+        '
+        'pnlItemSelect
+        '
+        Me.pnlItemSelect.BackColor = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(245, Byte), Integer))
+        Me.pnlItemSelect.Controls.Add(Me.pnlItemDetail)
+        Me.pnlItemSelect.Controls.Add(Me.UltraSplitter3)
+        Me.pnlItemSelect.Controls.Add(Me.pnlItemHeader)
+        Me.pnlItemSelect.Controls.Add(Me.UltraSplitter2)
+        resources.ApplyResources(Me.pnlItemSelect, "pnlItemSelect")
+        Me.pnlItemSelect.Name = "pnlItemSelect"
+        '
+        'pnlItemDetail
+        '
+        Me.pnlItemDetail.Controls.Add(Me.ucViewDetail)
+        resources.ApplyResources(Me.pnlItemDetail, "pnlItemDetail")
+        Me.pnlItemDetail.Name = "pnlItemDetail"
+        '
+        'UltraSplitter3
+        '
+        Me.UltraSplitter3.BackColor = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(245, Byte), Integer))
+        resources.ApplyResources(Me.UltraSplitter3, "UltraSplitter3")
+        Me.UltraSplitter3.Name = "UltraSplitter3"
+        Me.UltraSplitter3.RestoreExtent = 0
+        '
+        'pnlItemHeader
+        '
+        Me.pnlItemHeader.Controls.Add(Me.pnlDetail)
+        Me.pnlItemHeader.Controls.Add(Me.pnlItem)
+        Me.pnlItemHeader.Controls.Add(Me.pnlMaster)
+        resources.ApplyResources(Me.pnlItemHeader, "pnlItemHeader")
+        Me.pnlItemHeader.Name = "pnlItemHeader"
+        '
+        'pnlDetail
+        '
+        Me.pnlDetail.Controls.Add(Me.txtDetailName)
+        Me.pnlDetail.Controls.Add(Me.lblDetailName)
+        Me.pnlDetail.Controls.Add(Me.Panel6)
+        Me.pnlDetail.Cursor = System.Windows.Forms.Cursors.Hand
+        resources.ApplyResources(Me.pnlDetail, "pnlDetail")
+        Me.pnlDetail.Name = "pnlDetail"
+        '
+        'txtDetailName
+        '
+        Appearance31.Cursor = System.Windows.Forms.Cursors.Hand
+        resources.ApplyResources(Appearance31.FontData, "Appearance31.FontData")
+        resources.ApplyResources(Appearance31, "Appearance31")
+        Appearance31.ForceApplyResources = "FontData|"
+        Me.txtDetailName.Appearance = Appearance31
+        resources.ApplyResources(Me.txtDetailName, "txtDetailName")
+        Me.txtDetailName.DisplayStyle = Infragistics.Win.EmbeddableElementDisplayStyle.Office2007
+        Me.txtDetailName.Name = "txtDetailName"
+        Me.txtDetailName.ReadOnly = True
+        '
+        'lblDetailName
+        '
+        resources.ApplyResources(Appearance32, "Appearance32")
+        resources.ApplyResources(Appearance32.FontData, "Appearance32.FontData")
+        Appearance32.ForceApplyResources = "|FontData"
+        Me.lblDetailName.Appearance = Appearance32
+        resources.ApplyResources(Me.lblDetailName, "lblDetailName")
+        Me.lblDetailName.Name = "lblDetailName"
+        '
+        'Panel6
+        '
+        Me.Panel6.Controls.Add(Me.txtDetailNo)
+        Me.Panel6.Controls.Add(Me.btnDetailInfo)
+        Me.Panel6.Controls.Add(Me.lblDetailNo)
+        resources.ApplyResources(Me.Panel6, "Panel6")
+        Me.Panel6.Name = "Panel6"
+        '
+        'txtDetailNo
+        '
+        Appearance33.Cursor = System.Windows.Forms.Cursors.Hand
+        resources.ApplyResources(Appearance33.FontData, "Appearance33.FontData")
+        resources.ApplyResources(Appearance33, "Appearance33")
+        Appearance33.ForceApplyResources = "FontData|"
+        Me.txtDetailNo.Appearance = Appearance33
+        resources.ApplyResources(Me.txtDetailNo, "txtDetailNo")
+        Me.txtDetailNo.DisplayStyle = Infragistics.Win.EmbeddableElementDisplayStyle.Office2007
+        Me.txtDetailNo.Name = "txtDetailNo"
+        Me.txtDetailNo.ReadOnly = True
+        '
+        'btnDetailInfo
+        '
+        Appearance34.Image = Global.Clinic13.My.Resources.Resources.info
+        resources.ApplyResources(Appearance34.FontData, "Appearance34.FontData")
+        resources.ApplyResources(Appearance34, "Appearance34")
+        Appearance34.ForceApplyResources = "FontData|"
+        Me.btnDetailInfo.Appearance = Appearance34
+        resources.ApplyResources(Me.btnDetailInfo, "btnDetailInfo")
+        Me.btnDetailInfo.Name = "btnDetailInfo"
+        resources.ApplyResources(UltraToolTipInfo1, "UltraToolTipInfo1")
+        Me.UltraToolTipManager1.SetUltraToolTip(Me.btnDetailInfo, UltraToolTipInfo1)
+        '
+        'lblDetailNo
+        '
+        resources.ApplyResources(Appearance14, "Appearance14")
+        resources.ApplyResources(Appearance14.FontData, "Appearance14.FontData")
+        Appearance14.ForceApplyResources = "|FontData"
+        Me.lblDetailNo.Appearance = Appearance14
+        resources.ApplyResources(Me.lblDetailNo, "lblDetailNo")
+        Me.lblDetailNo.Name = "lblDetailNo"
+        '
+        'pnlItem
+        '
+        Me.pnlItem.Controls.Add(Me.txtItemName)
+        Me.pnlItem.Controls.Add(Me.lblItemNme)
+        Me.pnlItem.Controls.Add(Me.txtItemNo)
+        Me.pnlItem.Controls.Add(Me.Panel5)
+        Me.pnlItem.Cursor = System.Windows.Forms.Cursors.Hand
+        resources.ApplyResources(Me.pnlItem, "pnlItem")
+        Me.pnlItem.Name = "pnlItem"
+        '
+        'txtItemName
+        '
+        Appearance36.Cursor = System.Windows.Forms.Cursors.Hand
+        resources.ApplyResources(Appearance36.FontData, "Appearance36.FontData")
+        resources.ApplyResources(Appearance36, "Appearance36")
+        Appearance36.ForceApplyResources = "FontData|"
+        Me.txtItemName.Appearance = Appearance36
+        resources.ApplyResources(Me.txtItemName, "txtItemName")
+        Me.txtItemName.DisplayStyle = Infragistics.Win.EmbeddableElementDisplayStyle.Office2007
+        Me.txtItemName.Name = "txtItemName"
+        Me.txtItemName.ReadOnly = True
+        '
+        'lblItemNme
+        '
+        resources.ApplyResources(Appearance15, "Appearance15")
+        resources.ApplyResources(Appearance15.FontData, "Appearance15.FontData")
+        Appearance15.ForceApplyResources = "|FontData"
+        Me.lblItemNme.Appearance = Appearance15
+        resources.ApplyResources(Me.lblItemNme, "lblItemNme")
+        Me.lblItemNme.Name = "lblItemNme"
+        '
+        'txtItemNo
+        '
+        Appearance38.Cursor = System.Windows.Forms.Cursors.Hand
+        resources.ApplyResources(Appearance38.FontData, "Appearance38.FontData")
+        resources.ApplyResources(Appearance38, "Appearance38")
+        Appearance38.ForceApplyResources = "FontData|"
+        Me.txtItemNo.Appearance = Appearance38
+        resources.ApplyResources(Me.txtItemNo, "txtItemNo")
+        Me.txtItemNo.DisplayStyle = Infragistics.Win.EmbeddableElementDisplayStyle.Office2007
+        Me.txtItemNo.Name = "txtItemNo"
+        Me.txtItemNo.ReadOnly = True
+        '
+        'Panel5
+        '
+        Me.Panel5.Controls.Add(Me.btnHealItemNoInfo)
+        Me.Panel5.Controls.Add(Me.lblItemNo)
+        resources.ApplyResources(Me.Panel5, "Panel5")
+        Me.Panel5.Name = "Panel5"
+        '
+        'btnHealItemNoInfo
+        '
+        Appearance39.Image = Global.Clinic13.My.Resources.Resources.info
+        resources.ApplyResources(Appearance39.FontData, "Appearance39.FontData")
+        resources.ApplyResources(Appearance39, "Appearance39")
+        Appearance39.ForceApplyResources = "FontData|"
+        Me.btnHealItemNoInfo.Appearance = Appearance39
+        resources.ApplyResources(Me.btnHealItemNoInfo, "btnHealItemNoInfo")
+        Me.btnHealItemNoInfo.Name = "btnHealItemNoInfo"
+        resources.ApplyResources(UltraToolTipInfo2, "UltraToolTipInfo2")
+        Me.UltraToolTipManager1.SetUltraToolTip(Me.btnHealItemNoInfo, UltraToolTipInfo2)
+        '
+        'lblItemNo
+        '
+        resources.ApplyResources(Appearance40, "Appearance40")
+        resources.ApplyResources(Appearance40.FontData, "Appearance40.FontData")
+        Appearance40.ForceApplyResources = "|FontData"
+        Me.lblItemNo.Appearance = Appearance40
+        resources.ApplyResources(Me.lblItemNo, "lblItemNo")
+        Me.lblItemNo.Name = "lblItemNo"
+        '
+        'pnlMaster
+        '
+        Me.pnlMaster.Controls.Add(Me.txtMasterName)
+        Me.pnlMaster.Controls.Add(Me.lblMastName)
+        Me.pnlMaster.Controls.Add(Me.txtMasterNo)
+        Me.pnlMaster.Controls.Add(Me.Panel4)
+        Me.pnlMaster.Cursor = System.Windows.Forms.Cursors.Hand
+        resources.ApplyResources(Me.pnlMaster, "pnlMaster")
+        Me.pnlMaster.Name = "pnlMaster"
+        '
+        'txtMasterName
+        '
+        Appearance41.Cursor = System.Windows.Forms.Cursors.Hand
+        resources.ApplyResources(Appearance41.FontData, "Appearance41.FontData")
+        resources.ApplyResources(Appearance41, "Appearance41")
+        Appearance41.ForceApplyResources = "FontData|"
+        Me.txtMasterName.Appearance = Appearance41
+        resources.ApplyResources(Me.txtMasterName, "txtMasterName")
+        Me.txtMasterName.DisplayStyle = Infragistics.Win.EmbeddableElementDisplayStyle.Office2007
+        Me.txtMasterName.Name = "txtMasterName"
+        Me.txtMasterName.ReadOnly = True
+        '
+        'lblMastName
+        '
+        resources.ApplyResources(Appearance42, "Appearance42")
+        resources.ApplyResources(Appearance42.FontData, "Appearance42.FontData")
+        Appearance42.ForceApplyResources = "|FontData"
+        Me.lblMastName.Appearance = Appearance42
+        resources.ApplyResources(Me.lblMastName, "lblMastName")
+        Me.lblMastName.Name = "lblMastName"
+        '
+        'txtMasterNo
+        '
+        Appearance43.Cursor = System.Windows.Forms.Cursors.Hand
+        resources.ApplyResources(Appearance43.FontData, "Appearance43.FontData")
+        resources.ApplyResources(Appearance43, "Appearance43")
+        Appearance43.ForceApplyResources = "FontData|"
+        Me.txtMasterNo.Appearance = Appearance43
+        resources.ApplyResources(Me.txtMasterNo, "txtMasterNo")
+        Me.txtMasterNo.DisplayStyle = Infragistics.Win.EmbeddableElementDisplayStyle.Office2007
+        Me.txtMasterNo.Name = "txtMasterNo"
+        Me.txtMasterNo.ReadOnly = True
+        '
+        'Panel4
+        '
+        Me.Panel4.Controls.Add(Me.btnHealNoInfo)
+        Me.Panel4.Controls.Add(Me.lblMasterCode)
+        resources.ApplyResources(Me.Panel4, "Panel4")
+        Me.Panel4.Name = "Panel4"
+        '
+        'btnHealNoInfo
+        '
+        Appearance44.Image = Global.Clinic13.My.Resources.Resources.info
+        resources.ApplyResources(Appearance44.FontData, "Appearance44.FontData")
+        resources.ApplyResources(Appearance44, "Appearance44")
+        Appearance44.ForceApplyResources = "FontData|"
+        Me.btnHealNoInfo.Appearance = Appearance44
+        resources.ApplyResources(Me.btnHealNoInfo, "btnHealNoInfo")
+        Me.btnHealNoInfo.Name = "btnHealNoInfo"
+        resources.ApplyResources(UltraToolTipInfo3, "UltraToolTipInfo3")
+        Me.UltraToolTipManager1.SetUltraToolTip(Me.btnHealNoInfo, UltraToolTipInfo3)
+        '
+        'lblMasterCode
+        '
+        resources.ApplyResources(Appearance45, "Appearance45")
+        resources.ApplyResources(Appearance45.FontData, "Appearance45.FontData")
+        Appearance45.ForceApplyResources = "|FontData"
+        Me.lblMasterCode.Appearance = Appearance45
+        resources.ApplyResources(Me.lblMasterCode, "lblMasterCode")
+        Me.lblMasterCode.Name = "lblMasterCode"
+        '
+        'UltraSplitter2
+        '
+        Me.UltraSplitter2.BackColor = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(245, Byte), Integer))
+        resources.ApplyResources(Me.UltraSplitter2, "UltraSplitter2")
+        Me.UltraSplitter2.Name = "UltraSplitter2"
+        Me.UltraSplitter2.RestoreExtent = 428
+        '
+        'Panel3
+        '
+        Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(225, Byte), Integer))
+        Me.Panel3.Controls.Add(Me.btnDelete)
+        Me.Panel3.Controls.Add(Me.btnAdd)
+        Me.Panel3.Controls.Add(Me.cbxHealDetailNo)
+        Me.Panel3.Controls.Add(Me.UltraLabel1)
+        Me.Panel3.Controls.Add(Me.cbxHealPart)
+        Me.Panel3.Controls.Add(Me.UltraLabel7)
+        Me.Panel3.Controls.Add(Me.cbxHealItemNo)
+        Me.Panel3.Controls.Add(Me.Ultralbl1)
+        Me.Panel3.Controls.Add(Me.cbxHealNo)
+        Me.Panel3.Controls.Add(Me.lblHealNo)
+        resources.ApplyResources(Me.Panel3, "Panel3")
+        Me.Panel3.Name = "Panel3"
+        '
+        'btnDelete
+        '
+        resources.ApplyResources(Me.btnDelete, "btnDelete")
+        Me.btnDelete.Name = "btnDelete"
+        '
+        'btnAdd
+        '
+        resources.ApplyResources(Me.btnAdd, "btnAdd")
+        Me.btnAdd.Name = "btnAdd"
+        '
+        'cbxHealDetailNo
+        '
+        resources.ApplyResources(Me.cbxHealDetailNo, "cbxHealDetailNo")
+        Me.cbxHealDetailNo.DropDownStyle = Infragistics.Win.DropDownStyle.DropDownList
+        Me.cbxHealDetailNo.Name = "cbxHealDetailNo"
+        '
+        'UltraLabel1
+        '
+        resources.ApplyResources(Appearance106, "Appearance106")
+        resources.ApplyResources(Appearance106.FontData, "Appearance106.FontData")
+        Appearance106.ForceApplyResources = "|FontData"
+        Me.UltraLabel1.Appearance = Appearance106
+        resources.ApplyResources(Me.UltraLabel1, "UltraLabel1")
+        Me.UltraLabel1.Name = "UltraLabel1"
+        '
+        'cbxHealPart
+        '
+        resources.ApplyResources(Me.cbxHealPart, "cbxHealPart")
+        Me.cbxHealPart.DropDownStyle = Infragistics.Win.DropDownStyle.DropDownList
+        Me.cbxHealPart.Name = "cbxHealPart"
+        '
+        'UltraLabel7
+        '
+        resources.ApplyResources(Appearance46, "Appearance46")
+        resources.ApplyResources(Appearance46.FontData, "Appearance46.FontData")
+        Appearance46.ForceApplyResources = "|FontData"
+        Me.UltraLabel7.Appearance = Appearance46
+        resources.ApplyResources(Me.UltraLabel7, "UltraLabel7")
+        Me.UltraLabel7.Name = "UltraLabel7"
+        '
+        'cbxHealItemNo
+        '
+        resources.ApplyResources(Me.cbxHealItemNo, "cbxHealItemNo")
+        Me.cbxHealItemNo.DropDownStyle = Infragistics.Win.DropDownStyle.DropDownList
+        Me.cbxHealItemNo.Name = "cbxHealItemNo"
+        '
+        'Ultralbl1
+        '
+        resources.ApplyResources(Appearance47, "Appearance47")
+        resources.ApplyResources(Appearance47.FontData, "Appearance47.FontData")
+        Appearance47.ForceApplyResources = "|FontData"
+        Me.Ultralbl1.Appearance = Appearance47
+        resources.ApplyResources(Me.Ultralbl1, "Ultralbl1")
+        Me.Ultralbl1.Name = "Ultralbl1"
+        '
+        'cbxHealNo
+        '
+        resources.ApplyResources(Me.cbxHealNo, "cbxHealNo")
+        Me.cbxHealNo.DropDownStyle = Infragistics.Win.DropDownStyle.DropDownList
+        Me.cbxHealNo.Name = "cbxHealNo"
+        '
+        'lblHealNo
+        '
+        resources.ApplyResources(Appearance48, "Appearance48")
+        resources.ApplyResources(Appearance48.FontData, "Appearance48.FontData")
+        Appearance48.ForceApplyResources = "|FontData"
+        Me.lblHealNo.Appearance = Appearance48
+        resources.ApplyResources(Me.lblHealNo, "lblHealNo")
+        Me.lblHealNo.Name = "lblHealNo"
+        '
+        'UltraToolTipManager1
+        '
+        Me.UltraToolTipManager1.ContainingControl = Me
+        '
+        'bwInitLoad
+        '
+        '
+        'ucViewDetail
+        '
+        resources.ApplyResources(Me.ucViewDetail, "ucViewDetail")
+        Me.ucViewDetail.Name = "ucViewDetail"
+        '
+        'ucTreatmentSuggest
+        '
+        resources.ApplyResources(Me, "$this")
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.GroupBox1)
+        Me.Controls.Add(Me.UltraPanel1)
+        Me.Name = "ucTreatmentSuggest"
+        Me.Tag = "療程建議項目"
+        Me.UltraPanel1.ClientArea.ResumeLayout(False)
+        Me.UltraPanel1.ResumeLayout(False)
+        Me.Panel2.ResumeLayout(False)
+        Me.GroupBox1.ResumeLayout(False)
+        Me.pnlCustomerSelect.ResumeLayout(False)
+        Me.pnlBodyItems.ResumeLayout(False)
+        CType(Me.grdProdList, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.UltraCalcManager1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dsBodyItems, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel15.ResumeLayout(False)
+        Me.Panel7.ResumeLayout(False)
+        CType(Me.grdItems, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dsHealItems, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel1.ResumeLayout(False)
+        Me.pnlItemSelect.ResumeLayout(False)
+        Me.pnlItemDetail.ResumeLayout(False)
+        Me.pnlItemHeader.ResumeLayout(False)
+        Me.pnlDetail.ResumeLayout(False)
+        CType(Me.txtDetailName, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel6.ResumeLayout(False)
+        CType(Me.txtDetailNo, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlItem.ResumeLayout(False)
+        CType(Me.txtItemName, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtItemNo, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel5.ResumeLayout(False)
+        Me.pnlMaster.ResumeLayout(False)
+        CType(Me.txtMasterName, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtMasterNo, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel4.ResumeLayout(False)
+        Me.Panel3.ResumeLayout(False)
+        CType(Me.cbxHealDetailNo, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.cbxHealPart, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.cbxHealItemNo, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.cbxHealNo, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.UltraFormManager1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+
+    End Sub
+    Friend WithEvents UltraPanel1 As Infragistics.Win.Misc.UltraPanel
+    Friend WithEvents lblTitle As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
+    Friend WithEvents pnlCustomerSelect As System.Windows.Forms.Panel
+    Friend WithEvents UltraSplitter1 As Infragistics.Win.Misc.UltraSplitter
+    Friend WithEvents Panel1 As System.Windows.Forms.Panel
+    Friend WithEvents Panel2 As System.Windows.Forms.Panel
+    Friend WithEvents UltraLabel3 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents lblCustName As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents UltraLabel2 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents UltraFormManager1 As Infragistics.Win.UltraWinForm.UltraFormManager
+    Friend WithEvents grdItems As Infragistics.Win.UltraWinGrid.UltraGrid
+    Friend WithEvents Panel3 As System.Windows.Forms.Panel
+    Friend WithEvents lblHealNo As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents cbxHealNo As Infragistics.Win.UltraWinEditors.UltraComboEditor
+    Friend WithEvents cbxHealItemNo As Infragistics.Win.UltraWinEditors.UltraComboEditor
+    Friend WithEvents Ultralbl1 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents cbxHealDetailNo As Infragistics.Win.UltraWinEditors.UltraComboEditor
+    Friend WithEvents UltraLabel1 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents btnDelete As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents btnAdd As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents pnlItemSelect As System.Windows.Forms.Panel
+    Friend WithEvents UltraSplitter2 As Infragistics.Win.Misc.UltraSplitter
+    Friend WithEvents UltraToolTipManager1 As Infragistics.Win.UltraWinToolTip.UltraToolTipManager
+    Friend WithEvents pnlItemHeader As System.Windows.Forms.Panel
+    Friend WithEvents pnlDetail As System.Windows.Forms.Panel
+    Friend WithEvents txtDetailName As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents lblDetailName As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents txtDetailNo As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents pnlItem As System.Windows.Forms.Panel
+    Friend WithEvents txtItemName As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents lblItemNme As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents txtItemNo As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents pnlMaster As System.Windows.Forms.Panel
+    Friend WithEvents lblMastName As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents lblMasterCode As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents UltraSplitter3 As Infragistics.Win.Misc.UltraSplitter
+    Friend WithEvents pnlItemDetail As System.Windows.Forms.Panel
+    Friend WithEvents ucViewDetail As ucViewHealDetail
+    Friend WithEvents txtMasterName As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents txtMasterNo As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents Panel4 As System.Windows.Forms.Panel
+    Friend WithEvents Panel6 As System.Windows.Forms.Panel
+    Friend WithEvents lblDetailNo As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents Panel5 As System.Windows.Forms.Panel
+    Friend WithEvents lblItemNo As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents btnHealNoInfo As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents btnHealItemNoInfo As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents btnDetailInfo As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents dsHealItems As Infragistics.Win.UltraWinDataSource.UltraDataSource
+    Friend WithEvents UltraCalcManager1 As Infragistics.Win.UltraWinCalcManager.UltraCalcManager
+    Friend WithEvents Panel7 As System.Windows.Forms.Panel
+    Friend WithEvents UltraLabel4 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents lblTotalPrice As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents btnCustSelect As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents pnlBodyItems As System.Windows.Forms.Panel
+    Friend WithEvents grdProdList As Infragistics.Win.UltraWinGrid.UltraGrid
+    Friend WithEvents Panel15 As System.Windows.Forms.Panel
+    Friend WithEvents UltraLabel24 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents btnItemRemove As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents btnItemAdd As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents dsBodyItems As Infragistics.Win.UltraWinDataSource.UltraDataSource
+    Friend WithEvents btnCombination As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents UltraLabel5 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents lblTotalBasePrice As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents UltraLabel6 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents lblPerc As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents bwInitLoad As System.ComponentModel.BackgroundWorker
+    Friend WithEvents cbxHealPart As Infragistics.Win.UltraWinEditors.UltraComboEditor
+    Friend WithEvents UltraLabel7 As Infragistics.Win.Misc.UltraLabel
+End Class

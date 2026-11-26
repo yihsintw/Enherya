@@ -1,0 +1,171 @@
+﻿Public Class frmPhotoSettings
+    Private _IndexedPath As String = ""
+    Private _UnindexedPath As String = ""
+    Private _IndexedUser As String = ""
+    Private _IndexedPass As String = ""
+    Private _UnindexedUser As String = ""
+    Private _UnindexedPass As String = ""
+
+    Dim pb As frmLoadingData = My.Forms.frmLoadingData
+    Private Sub UltraToolbarsManager1_ToolClick(sender As Object, e As Infragistics.Win.UltraWinToolbars.ToolClickEventArgs) Handles UltraToolbarsManager1.ToolClick
+        Select Case e.Tool.Key
+            Case "關閉"
+                Me.Close()
+            Case "儲存並關閉"
+                _IndexedPath = txtIndexedPath.Text
+                _UnindexedPath = txtUnindexPath.Text
+                _IndexedUser = txtIndexUser.Text
+                _IndexedPass = txtIndexPass.Text
+                _UnindexedUser = txtUnindexUser.Text
+                _UnindexedPass = txtUnindexPass.Text
+
+                ErrorProvider1.SetError(txtUnindexPath, Nothing)
+                ErrorProvider1.SetError(txtIndexedPath, Nothing)
+
+                If String.IsNullOrEmpty(_UnindexedPath) Then
+                    ErrorProvider1.SetError(txtUnindexPath, "必須指定未索引路徑")
+                    MessageBox.Show("必須指定未索引路徑", "警告", MessageBoxButtons.OK)
+                    txtUnindexPath.Focus()
+                    Exit Sub
+                ElseIf String.IsNullOrEmpty(_IndexedPath) Then
+                    ErrorProvider1.SetError(txtIndexedPath, "必須指定未索引路徑")
+                    MessageBox.Show("必須指定已索引路徑", "警告", MessageBoxButtons.OK)
+                    txtIndexedPath.Focus()
+                    Exit Sub
+                ElseIf Not My.Computer.FileSystem.DirectoryExists(_UnindexedPath) Then
+                    ErrorProvider1.SetError(txtUnindexPath, "無效的路徑")
+                    MessageBox.Show("[未索引路徑]無效的路徑", "警告", MessageBoxButtons.OK)
+                    txtUnindexPath.Focus()
+                    txtUnindexPath.SelectAll()
+                    Exit Sub
+                ElseIf Not My.Computer.FileSystem.DirectoryExists(_IndexedPath) Then
+                    ErrorProvider1.SetError(txtIndexedPath, "無效的路徑")
+                    MessageBox.Show("[已索引路徑]無效的路徑", "警告", MessageBoxButtons.OK)
+                    txtIndexedPath.Focus()
+                    txtIndexedPath.SelectAll()
+                    Exit Sub
+                End If
+
+                If Not bwUpdate.IsBusy Then
+                    pb.ShowLoadingBar()
+                    bwUpdate.RunWorkerAsync()
+                End If
+        End Select
+    End Sub
+
+    Private Sub frmPhotoSettings_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        InitLoad()
+    End Sub
+
+    Sub InitLoad()
+        If Not bwLoad.IsBusy Then
+            pb.ShowLoadingBar()
+            bwLoad.RunWorkerAsync()
+        End If
+    End Sub
+
+    Private Sub bwLoad_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoad.DoWork
+        Dim lst = ImageFactory.instance.GetImagePath()
+        Dim idx = lst.Where(Function(p) p.name = "IDX_PATH").FirstOrDefault
+        If idx IsNot Nothing Then
+            _IndexedPath = idx.strVal
+        End If
+        Dim idxUser = lst.Where(Function(p) p.name = "IDX_USER").FirstOrDefault
+        If idxUser IsNot Nothing Then
+            _IndexedUser = idxUser.strVal
+        End If
+        Dim idxPass = lst.Where(Function(p) p.name = "IDX_PASS").FirstOrDefault
+        If idxPass IsNot Nothing Then
+            _IndexedPass = idxPass.strVal
+        End If
+        Dim uidx = lst.Where(Function(p) p.name = "UIDX_PATH").FirstOrDefault
+        If uidx IsNot Nothing Then
+            _UnindexedPath = uidx.strVal
+        End If
+        Dim uidxUser = lst.Where(Function(p) p.name = "UIDX_USER").FirstOrDefault
+        If uidxUser IsNot Nothing Then
+            _UnindexedUser = uidxUser.strVal
+        End If
+        Dim uidxPass = lst.Where(Function(p) p.name = "UIDX_PASS").FirstOrDefault
+        If uidxPass IsNot Nothing Then
+            _UnindexedPass = uidxPass.strVal
+        End If
+    End Sub
+
+    Private Sub bwLoad_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwLoad.RunWorkerCompleted
+        BeginInvoke(Sub()
+                        pb.Hide()
+                        If e.Error Is Nothing Then
+                            txtIndexedPath.Text = _IndexedPath
+                            txtUnindexPath.Text = _UnindexedPath
+                            txtIndexUser.Text = _IndexedUser
+                            txtIndexPass.Text = _IndexedPass
+                            txtUnindexUser.Text = _UnindexedUser
+                            txtUnindexPass.Text = _UnindexedPass
+                        Else
+                            MessageBox.Show(e.Error.Message, "讀取錯誤", MessageBoxButtons.OK)
+                        End If
+                    End Sub)
+    End Sub
+
+    Private Sub btnCustSelect_Click(sender As Object, e As EventArgs) Handles btnCustSelect.Click
+        Dim dlg As New FolderBrowserDialog
+        If dlg.ShowDialog = Windows.Forms.DialogResult.OK Then
+            txtUnindexPath.Text = dlg.SelectedPath
+        End If
+    End Sub
+
+    Private Sub UltraButton1_Click(sender As Object, e As EventArgs) Handles UltraButton1.Click
+        Dim dlg As New FolderBrowserDialog
+        If dlg.ShowDialog = Windows.Forms.DialogResult.OK Then
+            txtIndexedPath.Text = dlg.SelectedPath
+        End If
+    End Sub
+
+    Private Sub bwUpdate_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwUpdate.DoWork
+        e.Result = ImageFactory.instance.UpdateImagePath(_UnindexedPath, _UnindexedUser, _UnindexedPass, _IndexedPath, _IndexedUser, _IndexedPass)
+    End Sub
+
+    Private Sub bwUpdate_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwUpdate.RunWorkerCompleted
+        BeginInvoke(Sub()
+                        pb.Hide()
+                        If e.Error Is Nothing Then
+                            Dim rs As ReturnStatus = e.Result
+                            If rs.IsSuccess Then
+                                ImageFactory.instance.LoadImagePaths()
+                                Factory.ShowBalloonTip("設定變更成功")
+                                Me.Close()
+                            Else
+                                MessageBox.Show(rs.message, "更新錯誤", MessageBoxButtons.OK)
+                            End If
+
+                        Else
+                            MessageBox.Show(e.Error.Message, "更新錯誤", MessageBoxButtons.OK)
+                        End If
+                    End Sub)
+    End Sub
+
+    Private Sub txtUnindexPath_LostFocus(sender As Object, e As EventArgs) Handles txtUnindexPath.LostFocus
+        _UnindexedPath = txtUnindexPath.Text
+        If Not My.Computer.FileSystem.DirectoryExists(_UnindexedPath) Then
+            ErrorProvider1.SetError(txtUnindexPath, "無效的路徑")
+            Exit Sub
+        Else
+            ErrorProvider1.SetError(txtUnindexPath, Nothing)
+        End If
+    End Sub
+
+    Private Sub txtIndexedPath_LostFocus(sender As Object, e As EventArgs) Handles txtIndexedPath.LostFocus
+        _IndexedPath = txtIndexedPath.Text
+        If Not My.Computer.FileSystem.DirectoryExists(_IndexedPath) Then
+            ErrorProvider1.SetError(txtIndexedPath, "無效的路徑")
+            Exit Sub
+        Else
+            ErrorProvider1.SetError(txtIndexedPath, Nothing)
+        End If
+    End Sub
+
+    Private Sub txtUnindexPath_Leave(sender As Object, e As EventArgs) Handles txtUnindexPath.Leave
+
+    End Sub
+End Class

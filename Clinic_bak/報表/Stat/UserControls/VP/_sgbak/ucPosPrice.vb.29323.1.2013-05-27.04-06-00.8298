@@ -1,0 +1,169 @@
+﻿Imports Microsoft.Reporting.WinForms
+Imports BeautyDAL
+Imports BeautyBase
+Imports BeautyBase.Factory
+
+
+Public Class ucPosPrice
+    Enum enuFormName
+        ucRevenue_State
+    End Enum
+
+    Private _yr As Integer
+    Public Property yr() As Integer
+        Get
+            Return _yr
+        End Get
+        Set(ByVal value As Integer)
+            _yr = value
+        End Set
+    End Property
+    Private _mon As Integer
+    Public Property mon() As Integer
+        Get
+            Return _mon
+        End Get
+        Set(ByVal value As Integer)
+            _mon = value
+        End Set
+    End Property
+
+    Private _formName As enuFormName
+    Public Property formName() As enuFormName
+        Get
+            Return _formName
+        End Get
+        Set(ByVal value As enuFormName)
+            _formName = value
+        End Set
+    End Property
+
+    Private _header_name As String
+    Public Property headerName() As String
+        Get
+            Return _header_name
+        End Get
+        Set(ByVal value As String)
+            _header_name = value
+        End Set
+    End Property
+
+
+    Private _dateFrom As Date
+    Public Property dateFrom() As Date
+        Get
+            Return _dateFrom
+        End Get
+        Set(ByVal value As Date)
+            _dateFrom = value
+        End Set
+    End Property
+
+    Private _dateEnd As Date
+    Public Property dateEnd() As Date
+        Get
+            Return _dateEnd
+        End Get
+        Set(ByVal value As Date)
+            _dateEnd = value
+        End Set
+    End Property
+
+    Private _InvList As List(Of rssp_InvPurchasePriceResult)
+    Public Property InvList() As List(Of rssp_InvPurchasePriceResult)
+        Get
+            Return _InvList
+        End Get
+        Set(ByVal value As List(Of rssp_InvPurchasePriceResult))
+            _InvList = value
+        End Set
+    End Property
+
+
+    Sub New()
+
+        ' This call is required by the Windows Form Designer.
+        InitializeComponent()
+
+        ' Add any initialization after the InitializeComponent() call.
+    End Sub
+
+    Sub InitLoad()
+        ucDate.Year = DateTime.Today.Year
+        ucDate.Month = DateTime.Today.Month
+
+        yr = ucDate.Year
+        mon = ucDate.Month
+        InvList = RptFactory.instance.GetInvPurchasePrice(yr)
+    End Sub
+
+    Private Sub ReportViewer_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+        InitLoad()
+
+        Dim eResource As System.Reflection.Assembly = Reflection.Assembly.GetEntryAssembly()
+        Dim proj_name As String = eResource.GetName().Name.ToString()
+        Dim eResourceName As String = ""
+        Dim rds As ReportDataSource = Nothing
+
+        ReportViewer1.ProcessingMode = ProcessingMode.Local
+        AddHandler ReportViewer1.LocalReport.SubreportProcessing, AddressOf subReportProcessing
+
+        btnFind.PerformClick()
+    End Sub
+
+    Private Sub btnFind_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnFind.Click
+        ReportViewer1.Reset()
+        ReportViewer1.LocalReport.DataSources.Clear()
+
+        Dim eResource As System.Reflection.Assembly = Reflection.Assembly.GetEntryAssembly()
+        Dim proj_name As String = eResource.GetName().Name.ToString()
+        Dim eResourceName As String = ""
+
+        'ReportViewer1.LocalReport.DataSources.Clear()
+        Dim ReportFile As String = ""
+        ReportFile = "採購價格統計.rdlc"
+        Dim rptName As String = ""
+
+        '主報表
+        eResourceName = String.Format("{0}.{1}", proj_name, ReportFile)
+        ReportViewer1.LocalReport.LoadReportDefinition(Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+        If ucDate.Year <> yr OrElse ucDate.Month <> mon Then
+            yr = ucDate.Year
+            mon = ucDate.Month
+            InvList = RptFactory.instance.GetInvPurchasePrice(yr)
+        End If
+
+        Dim rds As ReportDataSource = Nothing
+        Dim lst = InvList.ToList
+        
+        If Not lst.Where(Function(p) p.Season = 1).Any Then
+            lst.Add(New rssp_InvPurchasePriceResult With {.Season = 1, .prod_no = lst(0).prod_no, .prod_name = lst(0).prod_name})
+        End If
+        If Not lst.Where(Function(p) p.Season = 2).Any Then
+            lst.Add(New rssp_InvPurchasePriceResult With {.Season = 2, .prod_no = lst(0).prod_no, .prod_name = lst(0).prod_name})
+        End If
+        If Not lst.Where(Function(p) p.Season = 3).Any Then
+            lst.Add(New rssp_InvPurchasePriceResult With {.Season = 3, .prod_no = lst(0).prod_no, .prod_name = lst(0).prod_name})
+        End If
+        If Not lst.Where(Function(p) p.Season = 4).Any Then
+            lst.Add(New rssp_InvPurchasePriceResult With {.Season = 4, .prod_no = lst(0).prod_no, .prod_name = lst(0).prod_name})
+        End If
+
+        If lst.Count = 0 Then
+            lst.Add(New rssp_InvPurchasePriceResult)
+        End If
+
+        rds = New ReportDataSource("InvPosPrice", lst)
+        ReportViewer1.LocalReport.DataSources.Add(rds)
+
+        ReportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.PrintLayout)
+        ReportViewer1.ZoomMode = ZoomMode.PageWidth
+
+        Me.ReportViewer1.RefreshReport()
+    End Sub
+
+    Dim strConn As String = RbdmsConfig.Config.GetItems("clinicConnectionString")
+    Sub subReportProcessing(ByVal sender As Object, ByVal e As SubreportProcessingEventArgs)
+    End Sub
+End Class

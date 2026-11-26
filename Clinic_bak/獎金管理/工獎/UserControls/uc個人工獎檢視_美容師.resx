@@ -1,0 +1,1371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Appearance1.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="lblSummHeader.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="lblSummHeader.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 10pt</value>
+  </data>
+  <data name="lblSummHeader.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="lblSummHeader.Size" type="System.Drawing.Size, System.Drawing">
+    <value>131, 30</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="lblSummHeader.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="lblSummHeader.Text" xml:space="preserve">
+    <value>業績獎金個表</value>
+  </data>
+  <data name="&gt;&gt;lblSummHeader.Name" xml:space="preserve">
+    <value>lblSummHeader</value>
+  </data>
+  <data name="&gt;&gt;lblSummHeader.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;lblSummHeader.Parent" xml:space="preserve">
+    <value>Panel1</value>
+  </data>
+  <data name="&gt;&gt;lblSummHeader.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Panel1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="Panel1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>2076, 30</value>
+  </data>
+  <data name="Panel1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;Panel1.Name" xml:space="preserve">
+    <value>Panel1</value>
+  </data>
+  <data name="&gt;&gt;Panel1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Panel1.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <metadata name="dsItems.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <data name="Appearance414.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance415.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraGridColumn259.Header.Caption" xml:space="preserve">
+    <value>年份</value>
+  </data>
+  <data name="Appearance416.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance417.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraGridColumn260.Header.Caption" xml:space="preserve">
+    <value>月份</value>
+  </data>
+  <data name="Appearance418.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance419.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="UltraGridColumn261.Header.Caption" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="resource.Caption" xml:space="preserve">
+    <value>業績總表</value>
+  </data>
+  <data name="Appearance420.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance421.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance422.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="UltraGridBand1.SummaryFooterCaption" xml:space="preserve">
+    <value>小計</value>
+  </data>
+  <data name="UltraGridColumn267.Header.Caption" xml:space="preserve">
+    <value>醫師</value>
+  </data>
+  <data name="Appearance423.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn268.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance424.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn268.Header.Caption" xml:space="preserve">
+    <value>工作獎金</value>
+  </data>
+  <data name="Appearance425.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn269.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance426.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraGridColumn269.Header.Caption" xml:space="preserve">
+    <value>己審核</value>
+  </data>
+  <data name="Appearance427.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="resource.Caption1" xml:space="preserve">
+    <value>醫師工獎</value>
+  </data>
+  <data name="Appearance428.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance429.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="UltraGridColumn271.Header.Caption" xml:space="preserve">
+    <value>最近執行日期</value>
+  </data>
+  <data name="UltraGridColumn272.Header.Caption" xml:space="preserve">
+    <value>訂單編號</value>
+  </data>
+  <data name="UltraGridColumn273.Header.Caption" xml:space="preserve">
+    <value>客戶</value>
+  </data>
+  <data name="UltraGridColumn274.Header.Caption" xml:space="preserve">
+    <value>客戶類型</value>
+  </data>
+  <data name="Appearance430.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn275.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance431.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn275.Header.Caption" xml:space="preserve">
+    <value>收款分配金額</value>
+  </data>
+  <data name="UltraGridColumn276.Header.Caption" xml:space="preserve">
+    <value>記錄表編號</value>
+  </data>
+  <data name="Appearance432.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance433.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraGridColumn277.Header.Caption" xml:space="preserve">
+    <value>組合</value>
+  </data>
+  <data name="Appearance434.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance435.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn278.Header.Caption" xml:space="preserve">
+    <value>記錄單筆數</value>
+  </data>
+  <data name="Appearance436.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraGridColumn279.Header.Caption" xml:space="preserve">
+    <value>己審核</value>
+  </data>
+  <data name="Appearance437.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn280.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance438.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn280.Header.Caption" xml:space="preserve">
+    <value>工作獎金</value>
+  </data>
+  <data name="Appearance439.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn281.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance440.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn281.Header.Caption" xml:space="preserve">
+    <value>分攤後收款分配</value>
+  </data>
+  <data name="Appearance441.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance442.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraGridColumn282.Header.Caption" xml:space="preserve">
+    <value>轉介</value>
+  </data>
+  <data name="Appearance443.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn283.Format" xml:space="preserve">
+    <value>#,##0%</value>
+  </data>
+  <data name="Appearance444.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn283.Header.Caption" xml:space="preserve">
+    <value>轉介分攤%</value>
+  </data>
+  <data name="Appearance445.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="resource.Caption2" xml:space="preserve">
+    <value>記錄表</value>
+  </data>
+  <data name="Appearance446.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance447.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance448.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance448.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance450.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance450.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance452.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance452.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance454.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance454.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance456.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance456.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn287.Header.Caption" xml:space="preserve">
+    <value>銷售類型</value>
+  </data>
+  <data name="UltraGridColumn288.Header.Caption" xml:space="preserve">
+    <value>療程代碼</value>
+  </data>
+  <data name="UltraGridColumn289.Header.Caption" xml:space="preserve">
+    <value>療程項目</value>
+  </data>
+  <data name="Appearance458.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn290.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance459.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn290.Header.Caption" xml:space="preserve">
+    <value>銷售價格</value>
+  </data>
+  <data name="Appearance460.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn291.Format" xml:space="preserve">
+    <value>#,##0.##</value>
+  </data>
+  <data name="Appearance461.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn291.Header.Caption" xml:space="preserve">
+    <value>銷售數量</value>
+  </data>
+  <data name="Appearance462.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn292.Format" xml:space="preserve">
+    <value>#,##0.##</value>
+  </data>
+  <data name="Appearance463.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn292.Header.Caption" xml:space="preserve">
+    <value>消耗數量</value>
+  </data>
+  <data name="Appearance464.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn293.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance465.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn293.Header.Caption" xml:space="preserve">
+    <value>收款分配</value>
+  </data>
+  <data name="Appearance466.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn294.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance467.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn294.Header.Caption" xml:space="preserve">
+    <value>分攤後收款分配</value>
+  </data>
+  <data name="Appearance468.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn295.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance469.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn295.Header.Caption" xml:space="preserve">
+    <value>贈品(-)</value>
+  </data>
+  <data name="Appearance470.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn296.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance471.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn296.Header.Caption" xml:space="preserve">
+    <value>信用卡(-)</value>
+  </data>
+  <data name="Appearance472.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn297.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance473.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn297.Header.Caption" xml:space="preserve">
+    <value>耗材成本(-)</value>
+  </data>
+  <data name="Appearance474.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn298.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance475.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn298.Header.Caption" xml:space="preserve">
+    <value>麻醉(-)</value>
+  </data>
+  <data name="Appearance476.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn299.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance477.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn299.Header.Caption" xml:space="preserve">
+    <value>轉介(-)</value>
+  </data>
+  <data name="UltraGridColumn300.Header.Caption" xml:space="preserve">
+    <value>計獎方式</value>
+  </data>
+  <data name="UltraGridColumn301.Header.Caption" xml:space="preserve">
+    <value>計獎方式</value>
+  </data>
+  <data name="Appearance478.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn302.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance479.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn302.Header.Caption" xml:space="preserve">
+    <value>淨收款分配</value>
+  </data>
+  <data name="Appearance480.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn303.Format" xml:space="preserve">
+    <value>#,##0%</value>
+  </data>
+  <data name="Appearance481.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn303.Header.Caption" xml:space="preserve">
+    <value>金額比率</value>
+  </data>
+  <data name="Appearance482.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn304.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance483.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn304.Header.Caption" xml:space="preserve">
+    <value>工作獎金</value>
+  </data>
+  <data name="Appearance484.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance485.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn305.Header.Caption" xml:space="preserve">
+    <value>計量</value>
+  </data>
+  <data name="Appearance486.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance487.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn306.Header.Caption" xml:space="preserve">
+    <value>計量獎金</value>
+  </data>
+  <data name="Appearance488.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance489.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn307.Header.Caption" xml:space="preserve">
+    <value>操作部位數</value>
+  </data>
+  <data name="Appearance490.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance491.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn308.Header.Caption" xml:space="preserve">
+    <value>部位數獎金</value>
+  </data>
+  <data name="Appearance492.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance493.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn309.Header.Caption" xml:space="preserve">
+    <value>計次</value>
+  </data>
+  <data name="Appearance494.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance495.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn310.Header.Caption" xml:space="preserve">
+    <value>計次獎金</value>
+  </data>
+  <data name="Appearance496.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="resource.Caption3" xml:space="preserve">
+    <value>組合療程項目(記錄表)</value>
+  </data>
+  <data name="Appearance497.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance498.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance499.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance499.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance501.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance501.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance503.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance503.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance505.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance505.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance507.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance507.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance509.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance509.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance511.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance511.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn311.Header.Caption" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="UltraGridColumn312.Header.Caption" xml:space="preserve">
+    <value>時間(起)</value>
+  </data>
+  <data name="UltraGridColumn313.Header.Caption" xml:space="preserve">
+    <value>時間(迄)</value>
+  </data>
+  <data name="Appearance513.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance514.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn314.Header.Caption" xml:space="preserve">
+    <value>時數</value>
+  </data>
+  <data name="Appearance515.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn315.Format" xml:space="preserve">
+    <value>#,##0.##</value>
+  </data>
+  <data name="Appearance516.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn315.Header.Caption" xml:space="preserve">
+    <value>消耗數量</value>
+  </data>
+  <data name="UltraGridColumn316.Header.Caption" xml:space="preserve">
+    <value>實際使用單位</value>
+  </data>
+  <data name="Appearance517.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance518.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn317.Header.Caption" xml:space="preserve">
+    <value>實際使用數量</value>
+  </data>
+  <data name="Appearance519.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance520.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn318.Header.Caption" xml:space="preserve">
+    <value>操作部位數</value>
+  </data>
+  <data name="Appearance521.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn319.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance522.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn319.Header.Caption" xml:space="preserve">
+    <value>麻醉成本</value>
+  </data>
+  <data name="Appearance523.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn320.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance524.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn320.Header.Caption" xml:space="preserve">
+    <value>耗材成本</value>
+  </data>
+  <data name="Appearance525.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraGridColumn321.Header.Caption" xml:space="preserve">
+    <value>己審核</value>
+  </data>
+  <data name="Appearance526.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance527.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraGridColumn322.Header.Caption" xml:space="preserve">
+    <value>醫師參與人數</value>
+  </data>
+  <data name="Appearance528.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="resource.Caption4" xml:space="preserve">
+    <value>記錄單明細</value>
+  </data>
+  <data name="Appearance529.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance530.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="UltraGridColumn323.Header.Caption" xml:space="preserve">
+    <value>銷售類型</value>
+  </data>
+  <data name="UltraGridColumn324.Header.Caption" xml:space="preserve">
+    <value>療程代碼</value>
+  </data>
+  <data name="UltraGridColumn325.Header.Caption" xml:space="preserve">
+    <value>療程項目</value>
+  </data>
+  <data name="Appearance531.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn326.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance532.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn326.Header.Caption" xml:space="preserve">
+    <value>銷售價格</value>
+  </data>
+  <data name="Appearance533.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn327.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance534.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn327.Header.Caption" xml:space="preserve">
+    <value>銷售市(底)價</value>
+  </data>
+  <data name="Appearance535.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn328.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance536.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn328.Header.Caption" xml:space="preserve">
+    <value>數量</value>
+  </data>
+  <data name="Appearance537.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn329.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance538.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn329.Header.Caption" xml:space="preserve">
+    <value>收款分配</value>
+  </data>
+  <data name="Appearance539.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn330.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance540.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn330.Header.Caption" xml:space="preserve">
+    <value>信用卡金額</value>
+  </data>
+  <data name="Appearance541.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn331.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance542.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn331.Header.Caption" xml:space="preserve">
+    <value>分攤信用卡金額</value>
+  </data>
+  <data name="Appearance543.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn332.Format" xml:space="preserve">
+    <value>#,##0%</value>
+  </data>
+  <data name="Appearance544.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn332.Header.Caption" xml:space="preserve">
+    <value>信用卡成本%</value>
+  </data>
+  <data name="Appearance545.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn333.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance546.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn333.Header.Caption" xml:space="preserve">
+    <value>分攤信用卡成本</value>
+  </data>
+  <data name="Appearance547.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn334.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance548.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn334.Header.Caption" xml:space="preserve">
+    <value>贈品成本</value>
+  </data>
+  <data name="Appearance549.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn335.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance550.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn335.Header.Caption" xml:space="preserve">
+    <value>分攤贈品成本</value>
+  </data>
+  <data name="Appearance551.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="resource.Caption5" xml:space="preserve">
+    <value>訂單療程明細</value>
+  </data>
+  <data name="Appearance552.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance553.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="UltraGridColumn336.Header.Caption" xml:space="preserve">
+    <value>護理師</value>
+  </data>
+  <data name="Appearance554.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn337.Format" xml:space="preserve">
+    <value>#,##0.#</value>
+  </data>
+  <data name="Appearance555.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn337.Header.Caption" xml:space="preserve">
+    <value>跟診時數</value>
+  </data>
+  <data name="Appearance556.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn338.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance557.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn338.Header.Caption" xml:space="preserve">
+    <value>獎金(時)</value>
+  </data>
+  <data name="Appearance558.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraGridColumn339.Header.Caption" xml:space="preserve">
+    <value>己審核</value>
+  </data>
+  <data name="Appearance559.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn340.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance560.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn340.Header.Caption" xml:space="preserve">
+    <value>跟診獎金</value>
+  </data>
+  <data name="Appearance561.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="resource.Caption6" xml:space="preserve">
+    <value>護理師跟診工獎</value>
+  </data>
+  <data name="Appearance562.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance563.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="UltraGridBand7.SummaryFooterCaption" xml:space="preserve">
+    <value>[BANDHEADER] 小計:</value>
+  </data>
+  <data name="UltraGridColumn343.Header.Caption" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="UltraGridColumn344.Header.Caption" xml:space="preserve">
+    <value>客戶</value>
+  </data>
+  <data name="UltraGridColumn345.Header.Caption" xml:space="preserve">
+    <value>醫師</value>
+  </data>
+  <data name="UltraGridColumn346.Header.Caption" xml:space="preserve">
+    <value>訂單號碼</value>
+  </data>
+  <data name="UltraGridColumn347.Header.Caption" xml:space="preserve">
+    <value>療程名稱</value>
+  </data>
+  <data name="UltraGridColumn348.Header.Caption" xml:space="preserve">
+    <value>跟診起迄</value>
+  </data>
+  <data name="Appearance564.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance565.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn349.Header.Caption" xml:space="preserve">
+    <value>跟診時數</value>
+  </data>
+  <data name="Appearance566.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance567.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn350.Header.Caption" xml:space="preserve">
+    <value>跟診獎金</value>
+  </data>
+  <data name="Appearance568.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraGridColumn351.Header.Caption" xml:space="preserve">
+    <value>己審核</value>
+  </data>
+  <data name="Appearance569.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn352.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance570.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn352.Header.Caption" xml:space="preserve">
+    <value>獎金(時)</value>
+  </data>
+  <data name="Appearance571.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn353.Format" xml:space="preserve">
+    <value>#,##0.#</value>
+  </data>
+  <data name="Appearance572.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn353.Header.Caption" xml:space="preserve">
+    <value>己審核時數</value>
+  </data>
+  <data name="resource.Caption7" xml:space="preserve">
+    <value>跟診工獎</value>
+  </data>
+  <data name="Appearance574.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance575.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance576.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance578.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance580.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn354.Header.Caption" xml:space="preserve">
+    <value>服務日期</value>
+  </data>
+  <data name="UltraGridColumn355.Header.Caption" xml:space="preserve">
+    <value>服務項目</value>
+  </data>
+  <data name="UltraGridColumn356.Header.Caption" xml:space="preserve">
+    <value>客戶</value>
+  </data>
+  <data name="UltraGridColumn357.Header.Caption" xml:space="preserve">
+    <value>訂單號碼</value>
+  </data>
+  <data name="UltraGridColumn358.Header.Caption" xml:space="preserve">
+    <value>計算單位</value>
+  </data>
+  <data name="Appearance582.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance583.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn359.Header.Caption" xml:space="preserve">
+    <value>單位獎金</value>
+  </data>
+  <data name="Appearance584.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance585.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn360.Header.Caption" xml:space="preserve">
+    <value>數量</value>
+  </data>
+  <data name="UltraGridColumn361.Header.Caption" xml:space="preserve">
+    <value>己審核</value>
+  </data>
+  <data name="Appearance586.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance587.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn362.Header.Caption" xml:space="preserve">
+    <value>服務工獎</value>
+  </data>
+  <data name="resource.Caption8" xml:space="preserve">
+    <value>服務工獎</value>
+  </data>
+  <data name="Appearance588.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance589.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="UltraGridColumn363.Header.Caption" xml:space="preserve">
+    <value>護理師</value>
+  </data>
+  <data name="UltraGridColumn364.Header.Caption" xml:space="preserve">
+    <value>己審核</value>
+  </data>
+  <data name="Appearance590.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn365.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance591.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn365.Header.Caption" xml:space="preserve">
+    <value>服務獎金</value>
+  </data>
+  <data name="Appearance592.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="resource.Caption9" xml:space="preserve">
+    <value>護理師服務工獎</value>
+  </data>
+  <data name="Appearance593.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance594.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="UltraGridColumn367.Header.Caption" xml:space="preserve">
+    <value>服務日期</value>
+  </data>
+  <data name="UltraGridColumn368.Header.Caption" xml:space="preserve">
+    <value>服務項目</value>
+  </data>
+  <data name="UltraGridColumn369.Header.Caption" xml:space="preserve">
+    <value>客戶</value>
+  </data>
+  <data name="UltraGridColumn370.Header.Caption" xml:space="preserve">
+    <value>訂單號碼</value>
+  </data>
+  <data name="UltraGridColumn371.Header.Caption" xml:space="preserve">
+    <value>計算單位</value>
+  </data>
+  <data name="Appearance595.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn372.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance596.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn372.Header.Caption" xml:space="preserve">
+    <value>單位獎金</value>
+  </data>
+  <data name="Appearance597.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn373.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance598.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn373.Header.Caption" xml:space="preserve">
+    <value>數量</value>
+  </data>
+  <data name="Appearance599.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraGridColumn374.Header.Caption" xml:space="preserve">
+    <value>己審核</value>
+  </data>
+  <data name="Appearance600.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn375.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance601.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn375.Header.Caption" xml:space="preserve">
+    <value>服務獎金</value>
+  </data>
+  <data name="resource.Caption10" xml:space="preserve">
+    <value>服務工獎</value>
+  </data>
+  <data name="Appearance602.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance603.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="UltraGridColumn376.Header.Caption" xml:space="preserve">
+    <value>美容師</value>
+  </data>
+  <data name="Appearance604.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="resource.Caption11" xml:space="preserve">
+    <value>美容師工獎</value>
+  </data>
+  <data name="Appearance605.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance606.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="UltraGridBand12.SummaryFooterCaption" xml:space="preserve">
+    <value>[BANDHEADER] 小計:</value>
+  </data>
+  <data name="UltraGridColumn378.Header.Caption" xml:space="preserve">
+    <value>服務日期</value>
+  </data>
+  <data name="UltraGridColumn379.Header.Caption" xml:space="preserve">
+    <value>服務項目</value>
+  </data>
+  <data name="UltraGridColumn380.Header.Caption" xml:space="preserve">
+    <value>客戶</value>
+  </data>
+  <data name="UltraGridColumn381.Header.Caption" xml:space="preserve">
+    <value>訂單號碼</value>
+  </data>
+  <data name="UltraGridColumn382.Header.Caption" xml:space="preserve">
+    <value>計算單位</value>
+  </data>
+  <data name="Appearance607.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn383.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance608.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn383.Header.Caption" xml:space="preserve">
+    <value>單位獎金</value>
+  </data>
+  <data name="Appearance609.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn384.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance610.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn384.Header.Caption" xml:space="preserve">
+    <value>數量</value>
+  </data>
+  <data name="Appearance611.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraGridColumn385.Header.Caption" xml:space="preserve">
+    <value>己審核</value>
+  </data>
+  <data name="Appearance612.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn386.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="Appearance613.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn386.Header.Caption" xml:space="preserve">
+    <value>服務獎金</value>
+  </data>
+  <data name="Appearance615.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance616.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="resource.Caption12" xml:space="preserve">
+    <value>護理師開刀房分紅獎金</value>
+  </data>
+  <data name="Appearance10.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="grdResult.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="grdResult.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 9.75pt</value>
+  </data>
+  <data name="grdResult.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 30</value>
+  </data>
+  <data name="grdResult.Size" type="System.Drawing.Size, System.Drawing">
+    <value>2076, 594</value>
+  </data>
+  <data name="grdResult.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;grdResult.Name" xml:space="preserve">
+    <value>grdResult</value>
+  </data>
+  <data name="&gt;&gt;grdResult.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinGrid.UltraGrid, Infragistics4.Win.UltraWinGrid.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;grdResult.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;grdResult.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <metadata name="bwLoadSubItems.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>128, 17</value>
+  </metadata>
+  <metadata name="bwUpdateDoctorReferral.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>331, 17</value>
+  </metadata>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>6, 13</value>
+  </data>
+  <data name="$this.Size" type="System.Drawing.Size, System.Drawing">
+    <value>2076, 624</value>
+  </data>
+  <data name="&gt;&gt;dsItems.Name" xml:space="preserve">
+    <value>dsItems</value>
+  </data>
+  <data name="&gt;&gt;dsItems.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinDataSource.UltraDataSource, Infragistics4.Win.UltraWinDataSource.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;bwLoadSubItems.Name" xml:space="preserve">
+    <value>bwLoadSubItems</value>
+  </data>
+  <data name="&gt;&gt;bwLoadSubItems.Type" xml:space="preserve">
+    <value>System.ComponentModel.BackgroundWorker, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bwUpdateDoctorReferral.Name" xml:space="preserve">
+    <value>bwUpdateDoctorReferral</value>
+  </data>
+  <data name="&gt;&gt;bwUpdateDoctorReferral.Type" xml:space="preserve">
+    <value>System.ComponentModel.BackgroundWorker, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>uc個人工獎檢視_美容師</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.UserControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+</root>

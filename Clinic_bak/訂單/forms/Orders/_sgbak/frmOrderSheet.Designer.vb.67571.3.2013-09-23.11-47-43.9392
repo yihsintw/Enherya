@@ -1,0 +1,224 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class frmOrderSheet
+    Inherits BaseForm ' System.Windows.Forms.Form
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
+        Dim UltraToolbar1 As Infragistics.Win.UltraWinToolbars.UltraToolbar = New Infragistics.Win.UltraWinToolbars.UltraToolbar("UltraToolbar1")
+        Dim ButtonTool2 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuClose")
+        Dim ButtonTool4 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuUpdate")
+        Dim ButtonTool9 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuDelete")
+        Dim ButtonTool6 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuModify")
+        Dim Appearance13 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim ButtonTool1 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuClose")
+        Dim Appearance12 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim ButtonTool7 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuModify")
+        Dim Appearance15 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim ButtonTool8 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuDelete")
+        Dim Appearance16 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmOrderSheet))
+        Dim ButtonTool3 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuUpdate")
+        Dim Appearance11 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Me.frmTreatAgreement_Fill_Panel = New Infragistics.Win.Misc.UltraPanel()
+        Me.pnlBody = New Infragistics.Win.Misc.UltraPanel()
+        Me.tpnlBody = New System.Windows.Forms.TableLayoutPanel()
+        Me.pnlContent = New System.Windows.Forms.Panel()
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Left = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.UltraToolbarsManager1 = New Infragistics.Win.UltraWinToolbars.UltraToolbarsManager(Me.components)
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Right = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Top = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Bottom = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.bwLoad = New System.ComponentModel.BackgroundWorker()
+        Me.frmTreatAgreement_Fill_Panel.ClientArea.SuspendLayout()
+        Me.frmTreatAgreement_Fill_Panel.SuspendLayout()
+        Me.pnlBody.ClientArea.SuspendLayout()
+        Me.pnlBody.SuspendLayout()
+        Me.tpnlBody.SuspendLayout()
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'frmTreatAgreement_Fill_Panel
+        '
+        '
+        'frmTreatAgreement_Fill_Panel.ClientArea
+        '
+        Me.frmTreatAgreement_Fill_Panel.ClientArea.Controls.Add(Me.pnlBody)
+        Me.frmTreatAgreement_Fill_Panel.Cursor = System.Windows.Forms.Cursors.Default
+        Me.frmTreatAgreement_Fill_Panel.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.frmTreatAgreement_Fill_Panel.Location = New System.Drawing.Point(0, 32)
+        Me.frmTreatAgreement_Fill_Panel.Name = "frmTreatAgreement_Fill_Panel"
+        Me.frmTreatAgreement_Fill_Panel.Size = New System.Drawing.Size(1051, 242)
+        Me.frmTreatAgreement_Fill_Panel.TabIndex = 0
+        '
+        'pnlBody
+        '
+        '
+        'pnlBody.ClientArea
+        '
+        Me.pnlBody.ClientArea.Controls.Add(Me.tpnlBody)
+        Me.pnlBody.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.pnlBody.Location = New System.Drawing.Point(0, 0)
+        Me.pnlBody.Name = "pnlBody"
+        Me.pnlBody.Size = New System.Drawing.Size(1051, 242)
+        Me.pnlBody.TabIndex = 4
+        '
+        'tpnlBody
+        '
+        Me.tpnlBody.BackColor = System.Drawing.SystemColors.ControlDark
+        Me.tpnlBody.BackgroundImage = Global.Clinic13.My.Resources.Resources._1940394
+        Me.tpnlBody.ColumnCount = 3
+        Me.tpnlBody.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
+        Me.tpnlBody.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 1040.0!))
+        Me.tpnlBody.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
+        Me.tpnlBody.Controls.Add(Me.pnlContent, 1, 0)
+        Me.tpnlBody.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.tpnlBody.Location = New System.Drawing.Point(0, 0)
+        Me.tpnlBody.Name = "tpnlBody"
+        Me.tpnlBody.RowCount = 1
+        Me.tpnlBody.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
+        Me.tpnlBody.Size = New System.Drawing.Size(1051, 242)
+        Me.tpnlBody.TabIndex = 39
+        '
+        'pnlContent
+        '
+        Me.pnlContent.AutoScroll = True
+        Me.pnlContent.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
+        Me.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.pnlContent.Location = New System.Drawing.Point(8, 3)
+        Me.pnlContent.Name = "pnlContent"
+        Me.pnlContent.Size = New System.Drawing.Size(1034, 236)
+        Me.pnlContent.TabIndex = 30
+        '
+        '_frmTreatAgreement_Toolbars_Dock_Area_Left
+        '
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Left.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Left.BackColor = System.Drawing.Color.FromArgb(CType(CType(191, Byte), Integer), CType(CType(219, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Left.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Left
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Left.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Left.Location = New System.Drawing.Point(0, 32)
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Left.Name = "_frmTreatAgreement_Toolbars_Dock_Area_Left"
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Left.Size = New System.Drawing.Size(0, 242)
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Left.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'UltraToolbarsManager1
+        '
+        Me.UltraToolbarsManager1.DesignerFlags = 0
+        Me.UltraToolbarsManager1.DockWithinContainer = Me
+        Me.UltraToolbarsManager1.DockWithinContainerBaseType = GetType(System.Windows.Forms.Form)
+        Me.UltraToolbarsManager1.MenuAnimationStyle = Infragistics.Win.UltraWinToolbars.MenuAnimationStyle.Fade
+        Me.UltraToolbarsManager1.ShowFullMenusDelay = 500
+        Me.UltraToolbarsManager1.Style = Infragistics.Win.UltraWinToolbars.ToolbarStyle.Office2007
+        UltraToolbar1.DockedColumn = 0
+        UltraToolbar1.DockedRow = 0
+        UltraToolbar1.NonInheritedTools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool2, ButtonTool4, ButtonTool9, ButtonTool6})
+        Appearance13.FontData.SizeInPoints = 11.0!
+        UltraToolbar1.Settings.Appearance = Appearance13
+        UltraToolbar1.Text = "UltraToolbar1"
+        Me.UltraToolbarsManager1.Toolbars.AddRange(New Infragistics.Win.UltraWinToolbars.UltraToolbar() {UltraToolbar1})
+        Appearance12.Image = Global.Clinic13.My.Resources.Resources.PurpleSquare
+        ButtonTool1.SharedPropsInternal.AppearancesSmall.Appearance = Appearance12
+        ButtonTool1.SharedPropsInternal.Caption = "關閉"
+        ButtonTool1.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        Appearance15.Image = Global.Clinic13.My.Resources.Resources.TaskDialog
+        ButtonTool7.SharedPropsInternal.AppearancesSmall.Appearance = Appearance15
+        ButtonTool7.SharedPropsInternal.Caption = "修改明細"
+        ButtonTool7.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        Appearance16.Image = CType(resources.GetObject("Appearance16.Image"), Object)
+        ButtonTool8.SharedPropsInternal.AppearancesSmall.Appearance = Appearance16
+        ButtonTool8.SharedPropsInternal.Caption = "刪除訂單"
+        ButtonTool8.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        Appearance11.Image = CType(resources.GetObject("Appearance11.Image"), Object)
+        ButtonTool3.SharedPropsInternal.AppearancesSmall.Appearance = Appearance11
+        ButtonTool3.SharedPropsInternal.Caption = "儲存變更"
+        ButtonTool3.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        ButtonTool3.SharedPropsInternal.Visible = False
+        Me.UltraToolbarsManager1.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool1, ButtonTool7, ButtonTool8, ButtonTool3})
+        '
+        '_frmTreatAgreement_Toolbars_Dock_Area_Right
+        '
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Right.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Right.BackColor = System.Drawing.Color.FromArgb(CType(CType(191, Byte), Integer), CType(CType(219, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Right.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Right
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Right.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Right.Location = New System.Drawing.Point(1051, 32)
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Right.Name = "_frmTreatAgreement_Toolbars_Dock_Area_Right"
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Right.Size = New System.Drawing.Size(0, 242)
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Right.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_frmTreatAgreement_Toolbars_Dock_Area_Top
+        '
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Top.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Top.BackColor = System.Drawing.Color.FromArgb(CType(CType(191, Byte), Integer), CType(CType(219, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Top.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Top
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Top.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Top.Location = New System.Drawing.Point(0, 0)
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Top.Name = "_frmTreatAgreement_Toolbars_Dock_Area_Top"
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Top.Size = New System.Drawing.Size(1051, 32)
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Top.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_frmTreatAgreement_Toolbars_Dock_Area_Bottom
+        '
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Bottom.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Bottom.BackColor = System.Drawing.Color.FromArgb(CType(CType(191, Byte), Integer), CType(CType(219, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Bottom.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Bottom
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Bottom.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Bottom.Location = New System.Drawing.Point(0, 274)
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Bottom.Name = "_frmTreatAgreement_Toolbars_Dock_Area_Bottom"
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Bottom.Size = New System.Drawing.Size(1051, 0)
+        Me._frmTreatAgreement_Toolbars_Dock_Area_Bottom.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'bwLoad
+        '
+        '
+        'frmOrderSheet
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(1051, 274)
+        Me.Controls.Add(Me.frmTreatAgreement_Fill_Panel)
+        Me.Controls.Add(Me._frmTreatAgreement_Toolbars_Dock_Area_Left)
+        Me.Controls.Add(Me._frmTreatAgreement_Toolbars_Dock_Area_Right)
+        Me.Controls.Add(Me._frmTreatAgreement_Toolbars_Dock_Area_Bottom)
+        Me.Controls.Add(Me._frmTreatAgreement_Toolbars_Dock_Area_Top)
+        Me.Name = "frmOrderSheet"
+        Me.Text = "療程建議"
+        Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
+        Me.frmTreatAgreement_Fill_Panel.ClientArea.ResumeLayout(False)
+        Me.frmTreatAgreement_Fill_Panel.ResumeLayout(False)
+        Me.pnlBody.ClientArea.ResumeLayout(False)
+        Me.pnlBody.ResumeLayout(False)
+        Me.tpnlBody.ResumeLayout(False)
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+
+    End Sub
+    Friend WithEvents UltraToolbarsManager1 As Infragistics.Win.UltraWinToolbars.UltraToolbarsManager
+    Friend WithEvents frmTreatAgreement_Fill_Panel As Infragistics.Win.Misc.UltraPanel
+    Friend WithEvents _frmTreatAgreement_Toolbars_Dock_Area_Left As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmTreatAgreement_Toolbars_Dock_Area_Right As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmTreatAgreement_Toolbars_Dock_Area_Top As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmTreatAgreement_Toolbars_Dock_Area_Bottom As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents pnlBody As Infragistics.Win.Misc.UltraPanel
+    Friend WithEvents tpnlBody As System.Windows.Forms.TableLayoutPanel
+    Friend WithEvents pnlContent As System.Windows.Forms.Panel
+    Friend WithEvents bwLoad As System.ComponentModel.BackgroundWorker
+End Class

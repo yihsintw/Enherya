@@ -1,0 +1,3472 @@
+﻿Imports BeautyBase.Factory
+Imports BeautyDAL
+Imports System.Text
+
+Public Class OrderFactory
+    Public Shared CurrentFormMode As enuFormMode
+    Shared Function UpdateOrder(ByVal ord As ord010) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Dim order_num As String = ""
+        Dim cust_id As String = ord.cust_id
+
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim svrDate = Factory.ServerDateTime
+            order_num = ord.order_num
+            Try
+                Dim obj = db.ord010s.Where(Function(p) p.pkey = ord.pkey).FirstOrDefault
+                If obj Is Nothing Then
+                    db.ord010s.InsertOnSubmit(ord)
+                    Dim qryC = db.ord010_commissions.Where(Function(p) p.order_num = ord.order_num AndAlso p.bonus_type = "S" AndAlso p.emp_id = ord.create_id).FirstOrDefault
+                    If qryC Is Nothing Then
+                        Dim newC As New ord010_commission
+                        '預設訂單分享
+                        newC.pkey = Guid.NewGuid
+                        db.ord010_commissions.InsertOnSubmit(newC)
+                        newC.bonus_type = "S"
+                        newC.emp_id = ord.create_id
+                        newC.emp_name = ord.create_name
+                        newC.perc_general = 100
+                        newC.order_num = ord.order_num
+                        newC.create_id = CurrentUser.instance.LoginInfo.emp_id
+                        newC.create_date = svrDate
+                        '收現獎金
+                        Dim qryCC = db.comm_configs.Where(Function(p) p.comm_type = "C").FirstOrDefault
+                        Dim perc_cash As Double = 0
+                        If qryCC IsNot Nothing Then
+                            perc_cash = qryCC.perc1
+                        End If
+                        newC = New ord010_commission
+                        newC.pkey = Guid.NewGuid
+                        db.ord010_commissions.InsertOnSubmit(newC)
+                        newC.bonus_type = "C"
+                        newC.emp_id = ord.create_id
+                        newC.emp_name = ord.create_name
+                        newC.perc_general = 100
+                        newC.perc_cash = perc_cash
+                        newC.order_num = ord.order_num
+                        newC.create_id = CurrentUser.instance.LoginInfo.emp_id
+                        newC.create_date = svrDate
+                    End If
+                Else
+                    If ord.is_active = False Then
+                        LogFactory.LogOrderShadowTable(ord.order_num, LogFactory.enuAction.DELETE, "訂單修改")
+
+                        Dim qryC = db.ord010_commissions.Where(Function(p) p.order_num = ord.order_num).ToList
+                        If qryC.Count > 0 Then
+                            db.ord010_commissions.DeleteAllOnSubmit(qryC)
+                        End If
+
+                        Dim qryL = db.ord_SharedPayment_Logs.Where(Function(p) p.order_num = ord.order_num).ToList
+                        If qryL.Count > 0 Then
+                            db.ord_SharedPayment_Logs.DeleteAllOnSubmit(qryL)
+                        End If
+                        Dim qryS = db.ord_SharedPayments.Where(Function(p) p.order_num = ord.order_num).ToList
+                        If qryS.Count > 0 Then
+                            db.ord_SharedPayments.DeleteAllOnSubmit(qryS)
+                        End If
+
+                        Dim qryInv = db.Inv010s.Where(Function(p) p.order_num = ord.order_num).ToList()
+                        If qryInv.Count > 0 Then
+                            db.Inv010s.DeleteAllOnSubmit(qryInv)
+                        End If
+
+                        Dim qryPayments = db.ord010_payments.Where(Function(p) p.order_num = ord.order_num).ToList()
+                        If qryPayments.Count > 0 Then
+                            db.ord010_payments.DeleteAllOnSubmit(qryPayments)
+                        End If
+
+                        Dim qryItems = db.ord010_items.Where(Function(p) p.ord_pkey = ord.pkey).ToList()
+                        If qryItems.Count > 0 Then
+                            db.ord010_items.DeleteAllOnSubmit(qryItems)
+                        End If
+
+                        Dim qryProds = db.ord020_items.Where(Function(p) p.orderP_num = ord.order_num).ToList()
+                        If qryProds.Count > 0 Then
+                            db.ord020_items.DeleteAllOnSubmit(qryProds)
+                        End If
+
+                        Dim qryOrd = db.ord010s.Where(Function(p) p.pkey = ord.pkey).FirstOrDefault
+                        If qryOrd IsNot Nothing Then
+                            db.ord010s.DeleteOnSubmit(qryOrd)
+                        End If
+                        db.SubmitChanges()
+                    Else
+                        With obj
+                            .order_num = ord.order_num
+                            .cust_id = ord.cust_id
+                            .photoshot_compare = ord.photoshot_compare
+                            .phone_afterservice = ord.phone_afterservice
+                            .comment_noservice = ord.comment_noservice
+                            .create_id = ord.create_id
+                            .create_date = ord.create_date
+                            .is_paidoff = ord.is_paidoff
+                            .is_closed = ord.is_closed
+                            .payable_amount = ord.payable_amount
+                            .memo = ord.memo
+                            .is_active = ord.is_active
+                            .before_therapy = ord.before_therapy
+                            .after_therapy = ord.after_therapy
+                            .is_approved = ord.is_approved
+                            .comm_type = ord.comm_type
+                            .commission = ord.commission
+                            .perc_comm = ord.perc_comm
+                            .is_force_closed = ord.is_force_closed
+                            .force_closed_emp_id = ord.force_closed_emp_id
+                            .force_closed_date = ord.force_closed_date
+                            .force_unclosed_date = ord.force_unclosed_date
+                            .force_unclosed_emp_id = ord.force_unclosed_emp_id
+                            .closed_date = ord.closed_date
+                            .closed_emp_id = ord.closed_emp_id
+                            .auditor = ord.auditor
+                            .is_transferred = ord.is_transferred
+                            .transfer_store = ord.transfer_store
+                            .deposit = ord.deposit
+                            .lead_days = ord.lead_days
+                            .phone_afterservice = ord.phone_afterservice
+                            .comment_noservice = ord.comment_noservice
+                            .update_id = ord.update_id
+                            .update_date = ord.update_date
+                            .audit_date = ord.audit_date
+                        End With
+                    End If
+                End If
+
+                Dim cust = db.customers.Where(Function(p) p.cust_id = cust_id).FirstOrDefault
+                If cust IsNot Nothing Then
+                    If Not cust.frequenter_date.HasValue Then
+                        cust.frequenter_date = ord.create_date.AddDays(7)
+                        cust.is_frequenter = True
+                    End If
+                End If
+                db.SubmitChanges()
+                rs.IsSuccess = True
+            Catch ex As Exception
+                rs.IsSuccess = False
+                rs.message = ex.Message
+            End Try
+        End Using
+        Return rs
+    End Function
+
+    ''' <summary>
+    ''' 變更付款審核狀態
+    ''' </summary>
+    ''' <param name="order_num"></param>
+    ''' <param name="is_reviewed"></param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Shared Function ChangePaymentReviewStatus(ByVal order_num As String, ByVal is_reviewed As Boolean) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim qry = db.ord010_payments.Where(Function(p) p.is_reviewed = False AndAlso p.order_num = order_num).ToList()
+                If qry.Count > 0 Then
+                    For Each item In qry
+                        item.review_date = DateTime.Now
+                        item.is_reviewed = is_reviewed
+                    Next
+                    db.SubmitChanges()
+                End If
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    ''' <summary>
+    ''' 變更付款入帳確認狀態
+    ''' </summary>
+    ''' <param name="order_num"></param>
+    ''' <param name="is_approved">確認入帳</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Shared Function ChangePaymentApprovedStatus(ByVal order_num As String, ByVal is_approved As Boolean) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim qry = db.ord010_payments.Where(Function(p) p.order_num = order_num).ToList()
+                If qry.Count > 0 Then
+                    For Each item In qry
+                        item.is_approved = is_approved
+                    Next
+                    db.SubmitChanges()
+                End If
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function UpdateOrder020(ByVal ord As ord020) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Try
+                Dim obj = db.ord020s.Where(Function(p) p.pkey = ord.pkey).FirstOrDefault
+                If obj Is Nothing Then
+                    db.ord020s.InsertOnSubmit(ord)
+                Else
+                    With obj
+                        .orderP_num = ord.orderP_num
+                        .cust_id = ord.cust_id
+                        .cust_name = ord.cust_name
+                        .comment = ord.comment
+                        .create_date = ord.create_date
+                        .create_id = ord.create_id
+                        .is_claimed = ord.is_claimed
+                        .is_closed = ord.is_closed
+                        .is_paidoff = ord.is_paidoff
+                        .payment_type = ord.payment_type
+                        .phone_home = ord.phone_home
+                        .phone_mobile = ord.phone_mobile
+                        .phone_work = ord.phone_work
+                        .sale_price = ord.sale_price
+                        .update_date = ord.update_date
+                        '.update_id = ord.update_id
+                        .price_type = ord.price_type
+                    End With
+                End If
+                db.SubmitChanges()
+                rs.IsSuccess = True
+            Catch ex As Exception
+                rs.IsSuccess = False
+                rs.message = ex.Message
+            End Try
+        End Using
+        Return rs
+    End Function
+
+    Shared Function UpdateOrder020Item(ByVal itm As ord020_item) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim obj = db.ord020_items.Where(Function(p) p.pkey = itm.pkey).FirstOrDefault
+                If obj Is Nothing Then
+                    db.ord020_items.InsertOnSubmit(itm)
+                Else
+                    With obj
+                        .orderP_num = itm.orderP_num
+                        .prod_no = itm.prod_no
+                        .prod_name = itm.prod_name
+                        .prod_spec = itm.prod_spec
+                        .prod_unit = itm.prod_unit
+                        .qty = itm.qty
+                        .unit_price = itm.unit_price
+                    End With
+                End If
+                db.SubmitChanges()
+                rs.IsSuccess = True
+            End Using
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function UpdateOrder020Items(ByVal orderP_num As String, ByRef itms As List(Of ord020_item)) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+
+                Dim invObj As Inv010 = Nothing
+                Dim pkeyItem As Guid
+                Dim pkeyClaimed As Guid
+                For Each item In itms
+                    pkeyItem = item.pkey
+                    If item.pkey_claimed.HasValue Then
+                        pkeyClaimed = item.pkey_claimed
+                    End If
+                    Dim qry = db.ord020_items.Where(Function(p) p.pkey = pkeyItem).FirstOrDefault
+                    If qry IsNot Nothing Then
+                        If item.is_deleted Then
+                            db.ord020_items.DeleteOnSubmit(qry)
+                            If item.pkey_claimed.HasValue Then
+                                '從庫存移除
+                                Dim pkey_claimed As Guid = item.pkey_claimed
+                                Dim qryInv = db.Inv010s.Where(Function(p) p.pkey = pkey_claimed).FirstOrDefault
+                                If qryInv IsNot Nothing Then
+                                    db.Inv010s.DeleteOnSubmit(qryInv)
+                                End If
+                            End If
+                        Else
+                            With qry
+                                .qty = item.qty
+                                .unit_price = item.unit_price
+                                .is_claimed = item.is_claimed
+                                '.pkey_claimed = item.pkey_claimed
+                            End With
+                            If Not item.pkey_claimed.HasValue Then
+                                '加入庫存
+                                invObj = New Inv010
+                                invObj.pkey = Guid.NewGuid
+                                invObj.status = "R"
+                                invObj.claim_type = "銷售"
+                                invObj.prod_no = item.prod_no
+                                invObj.prod_name = item.prod_name
+                                invObj.prod_spec = item.prod_spec
+                                invObj.prod_unit = item.prod_unit
+                                invObj.qty = item.qty
+                                invObj.create_date = DateTime.Now
+                                invObj.create_id = CurrentUser.instance.LoginInfo.emp_id
+                                invObj.order_type = "S2"
+                                invObj.order_num = item.orderP_num
+                                InvFactory.RetrieveItems(invObj)
+
+                                item.pkey_claimed = invObj.pkey
+                                qry.pkey_claimed = invObj.pkey
+                            End If
+                        End If
+                    Else
+                        If item.is_deleted Then
+                            If item.pkey_claimed.HasValue Then
+                                '從庫存移除
+                                Dim qryInv = db.Inv010s.Where(Function(p) p.pkey = pkeyClaimed).FirstOrDefault
+
+                                If qryInv IsNot Nothing Then
+                                    db.Inv010s.DeleteOnSubmit(qryInv)
+                                End If
+                            End If
+                        Else
+                            db.ord020_items.InsertOnSubmit(item)
+                            If Not item.pkey_claimed.HasValue Then
+                                '加入庫存
+                                invObj = New Inv010
+                                invObj.pkey = Guid.NewGuid
+                                invObj.status = "R"
+                                invObj.claim_type = "銷售"
+                                invObj.prod_no = item.prod_no
+                                invObj.prod_name = item.prod_name
+                                invObj.prod_spec = item.prod_spec
+                                invObj.prod_unit = item.prod_unit
+                                invObj.qty = item.qty
+                                invObj.create_date = DateTime.Now
+                                invObj.create_id = CurrentUser.instance.LoginInfo.emp_id
+                                invObj.order_type = "S2"
+                                invObj.order_num = item.orderP_num
+                                InvFactory.RetrieveItems(invObj)
+
+                                item.pkey_claimed = invObj.pkey
+                            End If
+                        End If
+                    End If
+
+                    'If item.is_claimed Then
+                    '    invObj = New Inv010
+                    '    invObj.pkey = Guid.NewGuid
+                    '    invObj.status = "R"
+                    '    invObj.claim_type = "銷售"
+                    '    invObj.prod_no = item.prod_no
+                    '    invObj.prod_name = item.prod_name
+                    '    invObj.prod_spec = item.prod_spec
+                    '    invObj.prod_unit = item.prod_unit
+                    '    invObj.qty = item.qty
+                    '    invObj.create_date = DateTime.Now
+                    '    invObj.create_id = CurrentUser.instance.LoginInfo.emp_id
+                    '    invObj.order_type = "S2"
+                    '    invObj.order_num = item.orderP_num
+                    '    InvFactory.RetrieveItems(invObj)
+                    'End If
+                Next
+                db.SubmitChanges()
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.StackTrace
+        End Try
+        Return rs
+    End Function
+
+    Shared Function UpdateOrder020Items(ByRef ItemList As List(Of ord020_item)) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim invObj As Inv010 = Nothing
+                Dim pkeyItem As Guid
+                For Each item In ItemList
+                    pkeyItem = item.pkey
+                    Select Case item.RecordState
+                        Case BaseBeauty.enuRecordState.Inserted
+                            Dim qry = db.ord020_items.Where(Function(p) p.pkey = item.pkey).FirstOrDefault
+                            If qry IsNot Nothing Then
+                                db.ord020_items.DeleteOnSubmit(qry)
+                            End If
+                            db.ord020_items.InsertOnSubmit(item)
+                        Case BaseBeauty.enuRecordState.Deleted
+                            Dim qry = db.ord020_items.Where(Function(p) p.pkey = item.pkey).FirstOrDefault
+                            If qry IsNot Nothing Then
+                                Dim logList = db.ord_SharedPayment_Logs.Where(Function(p) p.item_key = item.pkey).ToList
+                                If logList.Count > 0 Then
+                                    db.ord_SharedPayment_Logs.DeleteAllOnSubmit(logList)
+                                End If
+                                db.ord020_items.DeleteOnSubmit(qry)
+                            End If
+                    End Select
+                Next
+                db.SubmitChanges()
+
+                Dim delItems = ItemList.Where(Function(p) p.RecordState = BaseBeauty.enuRecordState.Deleted).ToList
+                For Each item In delItems
+                    ItemList.Remove(item)
+                Next
+                For Each item In ItemList
+                    item.RecordState = BaseBeauty.enuRecordState.None
+                Next
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.StackTrace
+        End Try
+        Return rs
+    End Function
+
+    Public Shared Function GetHealItemsByOrderNum(order_num As String) As List(Of ord010_item)
+        Dim retVal As New List(Of ord010_item)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.ord010_items.Where(Function(p) p.orderH_num = order_num).ToList
+        End Using
+        Return retVal
+    End Function
+
+    Public Shared Function GetProdItemsByOrderNum(order_num As String) As List(Of ord020_item)
+        Dim retVal As New List(Of ord020_item)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.ord020_items.Where(Function(p) p.orderP_num = order_num).ToList
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetOrderByOrderNum(ByVal ordno As String) As ord010
+        Using db As New BeautyClassesDataContext(ConnStr)
+            'Dim retVal = db.ord010s.Where(Function(p) p.order_num = ordno).FirstOrDefault
+
+            Dim sb As New StringBuilder
+            sb.Append(" SELECT ord.*, cust.cust_name, emp.emp_name AS create_name ")
+            sb.Append(" ,(SELECT ISNULL(SUM(amount),0) amount FROM ord010_payment WHERE order_num = ord.order_num) AS payment ")
+            sb.Append(" , ( ")
+            sb.Append(" ISNULL((SELECT SUM(ISNULL(base_price,0)) FROM ord010_items WHERE ord_pkey = ord.pkey),0) + ISNULL((SELECT SUM(ISNULL(base_price,0)) FROM ord020_items WHERE orderP_num = ord.order_num),0) ")
+            sb.Append(" ) as total_base_price ")
+            sb.Append(" FROM ord010 ord ")
+            sb.Append(" LEFT JOIN customer cust ON cust.cust_id = ord.cust_id ")
+            sb.Append(" LEFT JOIN empp010 emp ON emp.emp_id = ord.create_id ")
+            sb.Append(" WHERE order_num = '" & ordno & "'")
+            Dim retval = SQLtoLinqInstance(Of ord010)(sb.ToString())
+            'Dim cust_id As String
+            If retval IsNot Nothing Then
+                retval.balance = retval.payable_amount - retval.payment
+                
+            End If
+            Return retval
+        End Using
+    End Function
+
+    Shared Function GetOrdersByOrderNum(ByVal ordno As String) As List(Of ord010)
+        Dim retVal As List(Of ord010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim sb As New StringBuilder
+            sb.Append(" SELECT ord.*, cust.cust_name, emp.emp_name AS create_name ")
+            sb.Append(" ,(SELECT ISNULL(SUM(amount),0) amount FROM ord010_payment WHERE order_num = ord.order_num) AS payment ")
+            sb.Append(" FROM ord010 ord ")
+            sb.Append(" LEFT JOIN customer cust ON cust.cust_id = ord.cust_id ")
+            sb.Append(" LEFT JOIN empp010 emp ON emp.emp_id = ord.create_id ")
+            sb.Append(" WHERE order_num like '%" & ordno & "%'")
+            retVal = SQLtoLinqCollection(Of ord010)(sb.ToString())
+            'Dim cust_id As String
+            For Each item In retVal
+                item.balance = item.payable_amount - item.payment
+            Next
+            Return retVal
+        End Using
+    End Function
+
+    Shared Function GetOrders(ByVal order_num As String, ByVal cust_id As String, ByVal cust_name As String, ByVal startDate As String, ByVal endDate As String, ByVal ordStatus As String, ByVal confirmStatus As String) As List(Of ord010)
+        Dim retVal As List(Of ord010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim sb As New StringBuilder
+            'sb.Append(" DECLARE @order_num varchar(20) ")
+            'sb.Append(" DECLARE @cust_id varchar(30) ")
+            'sb.Append(" DECLARE @cust_name varchar(30) ")
+            'sb.Append(" DECLARE @startDate date ")
+            'sb.Append(" DECLARE @endDate date ")
+            'If Not String.IsNullOrEmpty(order_num) Then
+            '    sb.Append(" SET @order_num = '" & order_num & "'")
+            'End If
+            'If Not String.IsNullOrEmpty(cust_id) Then
+            '    sb.Append(" SET @cust_id = '" & cust_id & "'")
+            'End If
+            'If Not String.IsNullOrEmpty(cust_name) Then
+            '    sb.Append(" SET @cust_name = '" & cust_name & "'")
+            'End If
+            'If Not String.IsNullOrEmpty(startDate) Then
+            '    sb.Append(" SET @startDate = '" & Convert.ToDateTime(startDate).ToString("yyyy/MM/dd") & "'")
+            'End If
+            'If Not String.IsNullOrEmpty(endDate) Then
+            '    sb.Append(" SET @endDate = '" & Convert.ToDateTime(endDate).ToString("yyyy/MM/dd") & "'")
+            'End If
+
+            sb.Append(" SELECT ord.*, cust.cust_name FROM ord010 ord ")
+            sb.Append(" LEFT JOIN customer cust ON cust.cust_id = ord.cust_id ")
+            sb.Append(" WHERE 1=1 ")
+            If Not String.IsNullOrEmpty(order_num) Then
+                sb.Append(String.Format(" AND order_num like '%{0}%' ", order_num))
+            ElseIf Not String.IsNullOrEmpty(cust_id) Then
+                sb.Append(String.Format(" AND ord.cust_id LIKE '%{0}%' ", cust_id))
+            ElseIf Not String.IsNullOrEmpty(cust_name) Then
+                sb.Append(String.Format(" AND CONVERT(varchar,cust.cust_name) LIKE '%{0}%' ", cust_name))
+            Else
+                If Not String.IsNullOrEmpty(startDate) AndAlso Not String.IsNullOrEmpty(endDate) Then
+                    sb.Append(String.Format(" AND CONVERT(date, ord.create_date) BETWEEN '{0}' AND '{1}' ", startDate, endDate))
+                ElseIf Not String.IsNullOrEmpty(startDate) Then
+                    sb.Append(String.Format(" AND CONVERT(date, ord.create_date) >= '{0}' ", startDate))
+                ElseIf Not String.IsNullOrEmpty(endDate) Then
+                    sb.Append(String.Format(" AND CONVERT(date, ord.create_date) <= '{0}' ", endDate))
+                End If
+                Select Case ordStatus
+                    Case "U"
+                        sb.Append(" AND ISNULL(ord.is_closed,0) = 0 ")
+                    Case "C"
+                        sb.Append(" AND ISNULL(ord.is_closed,0) = 1 ")
+                End Select
+
+                Select Case confirmStatus
+                    Case "U"
+                        sb.Append(" AND ISNULL(ord.is_approved,0) = 0 ")
+                    Case "C"
+                        sb.Append(" AND ISNULL(ord.is_approved,0) = 1 ")
+                End Select
+            End If
+
+            'retVal = db.ExecuteQuery(Of ord010)(sb.ToString()).ToList
+            'For Each item In retVal
+            '    If item.customer IsNot Nothing Then
+            '        item.cust_name = item.customer.cust_name
+            '    End If
+            'Next
+            retVal = Factory.SQLtoLinqCollection(Of ord010)(sb.ToString())
+
+
+        End Using
+        Return retVal.OrderBy(Function(p) p.order_num).ToList()
+    End Function
+
+    Shared Function GetOrderAgreementReport(ByVal ordno As String) As v_rpt_OrderAgreement
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim retVal = db.v_rpt_OrderAgreements.Where(Function(p) p.order_num = ordno).FirstOrDefault
+            Return retVal
+        End Using
+    End Function
+
+    Shared Function GetOrderItemByItemPkey(ByVal pkey As Guid) As ord010_item
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim item = db.ord010_items.Where(Function(p) p.pkey = pkey).FirstOrDefault
+            Dim heal_detail_no As String
+            If item IsNot Nothing Then
+                If item.ord010 IsNot Nothing Then
+                    item.order_num = item.ord010.order_num
+                End If
+
+                heal_detail_no = item.heal_detail_no
+                If Not String.IsNullOrEmpty(item.heal_detail_no) Then
+                    If item.ckey.HasValue Then
+                        item.detail_full_name = item.combined_name
+                        item.detail_name = item.combined_name
+                        'Dim mstObj = (From mst In db.heal_masters _
+                        '             Join itm In db.heal_items On itm.heal_no Equals mst.heal_no _
+                        '             Where itm.heal_item_no = heal_detail_no _
+                        '             Select mst).FirstOrDefault
+
+                        Dim mstObj = db.heal_masters.Where(Function(p) p.heal_no = heal_detail_no).FirstOrDefault
+                        If mstObj IsNot Nothing Then
+                            item.log_type = mstObj.log_type
+                        End If
+                    Else
+                        item.detail_full_name = item.full_name ' String.Format("{0}({1})", item.full_name, item.heal_detail_no)
+                        'Dim detailObj = db.heal_details.Where(Function(p) p.heal_detail_no = heal_detail_no).FirstOrDefault
+                        'If detailObj IsNot Nothing Then
+                        '    item.detail_name = detailObj.detail_name
+                        '    If detailObj.heal_item IsNot Nothing Then
+                        '        item.item_name = detailObj.heal_item.item_name
+                        '        If detailObj.heal_item.heal_master IsNot Nothing Then
+                        '            item.master_name = detailObj.heal_item.heal_master.item_name
+                        '            item.detail_full_name = String.Format("{0}/{1}/{2}", item.master_name, item.item_name, item.detail_name)
+                        '            item.log_type = detailObj.heal_item.heal_master.log_type
+                        '        End If
+                        '    End If
+                        'End If
+                    End If
+                    item.sale_method = item.sys_sale_method.method_description
+                End If
+                item.laser_count = db.therapy_laser_items.Where(Function(p) p.laser_pkey = item.pkey AndAlso p.is_complete IsNot Nothing AndAlso p.is_complete = True).ToList().Count
+                item.niddle_count = db.therapy_niddle_items.Where(Function(p) p.niddle_pkey = item.pkey AndAlso p.is_complete IsNot Nothing AndAlso p.is_complete = True).ToList().Count
+                item.micro_count = db.therapy_micro_items.Where(Function(p) p.micro_pkey = item.pkey AndAlso p.is_complete IsNot Nothing AndAlso p.is_complete = True).ToList().Count
+                item.operate_count = db.ord010_items.Where(Function(p) p.pkey = pkey AndAlso p.is_closed <> Nothing AndAlso p.is_closed = True).ToList().Count
+                item.disfat_count = db.ord010_items.Where(Function(p) p.pkey = pkey AndAlso p.is_closed <> Nothing AndAlso p.is_closed = True).ToList().Count
+            End If
+
+            Return item
+        End Using
+    End Function
+
+    Shared Function GetOrderItemByHealDetailNo(ByVal order_num As String, ByVal heal_detail_no As String) As ord010_item
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim item = (From itm In db.ord010_items _
+                       Join ord In db.ord010s On ord.pkey Equals itm.ord_pkey _
+                       Where ord.order_num = order_num AndAlso itm.heal_detail_no = heal_detail_no _
+                       Select itm).FirstOrDefault
+
+
+            If item IsNot Nothing Then
+
+                heal_detail_no = item.heal_detail_no
+                If Not String.IsNullOrEmpty(item.heal_detail_no) Then
+                    Dim detailObj = db.heal_details.Where(Function(p) p.heal_detail_no = heal_detail_no).FirstOrDefault
+                    If detailObj IsNot Nothing Then
+                        item.detail_name = detailObj.detail_name
+                        If detailObj.heal_item IsNot Nothing Then
+                            item.item_name = detailObj.heal_item.item_name
+                            If detailObj.heal_item.heal_master IsNot Nothing Then
+                                item.master_name = detailObj.heal_item.heal_master.item_name
+                            End If
+                        End If
+                        item.sale_method = item.sys_sale_method.method_description
+                    End If
+                End If
+
+                item.laser_count = db.therapy_laser_items.Where(Function(p) p.laser_pkey = item.pkey AndAlso p.is_complete IsNot Nothing AndAlso p.is_complete = True).ToList().Count
+                item.niddle_count = db.therapy_niddle_items.Where(Function(p) p.niddle_pkey = item.pkey AndAlso p.is_complete IsNot Nothing AndAlso p.is_complete = True).ToList().Count
+                item.micro_count = db.therapy_micro_items.Where(Function(p) p.pkey = item.pkey AndAlso p.is_complete IsNot Nothing AndAlso p.is_complete = True).ToList().Count
+                item.operate_count = db.ord010_items.Where(Function(p) p.pkey = item.pkey AndAlso p.is_closed <> Nothing AndAlso p.is_closed = True).ToList().Count
+                item.disfat_count = db.ord010_items.Where(Function(p) p.pkey = item.pkey AndAlso p.is_closed <> Nothing AndAlso p.is_closed = True).ToList().Count
+            End If
+
+
+            Return item
+        End Using
+    End Function
+
+    Shared Function UpdateOrderItemsTsfCount(ByVal itemLst As List(Of ord010_item)) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+
+
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim pkey As Guid
+                For Each item In itemLst
+                    pkey = item.pkey
+                    Dim qry = db.ord010_items.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                    If qry IsNot Nothing Then
+                        qry.comm_tsf_count = item.comm_tsf_count
+                    End If
+                Next
+                db.SubmitChanges()
+                rs.IsSuccess = True
+            End Using
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function UpdateOrderItems(ByRef itemLst As List(Of ord010_item)) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Try
+                If itemLst.Count > 0 Then
+                    For Each item In itemLst
+                        Select Case item.RecordState
+                            Case BaseBeauty.enuRecordState.Inserted
+                                Dim qry = db.ord010_items.Where(Function(p) p.pkey = item.pkey).FirstOrDefault
+                                If qry IsNot Nothing Then
+                                    db.ord010_items.DeleteOnSubmit(qry)
+                                End If
+                                db.ord010_items.InsertOnSubmit(item)
+                            Case BaseBeauty.enuRecordState.Deleted
+                                Dim qry = db.ord010_items.Where(Function(p) p.pkey = item.pkey).FirstOrDefault
+                                If qry IsNot Nothing Then
+                                    Dim oldLogs = db.ord_SharedPayment_Logs.Where(Function(p) p.item_key = item.pkey).ToList()
+                                    If oldLogs.Count > 0 Then
+                                        db.ord_SharedPayment_Logs.DeleteAllOnSubmit(oldLogs)
+                                    End If
+                                    db.ord010_items.DeleteOnSubmit(qry)
+                                End If
+                        End Select
+                    Next
+                    db.SubmitChanges()
+                End If
+
+                Dim delItems = itemLst.Where(Function(p) p.RecordState = BaseBeauty.enuRecordState.Deleted).ToList
+
+                For Each item In delItems
+                    itemLst.Remove(item)
+                Next
+                For Each itm In itemLst
+                    itm.RecordState = BaseBeauty.enuRecordState.None
+                Next
+
+                rs.IsSuccess = True
+            Catch ex As Exception
+                rs.IsSuccess = False
+                rs.message = ex.Message
+            End Try
+        End Using
+        Return rs
+    End Function
+
+    'Shared Function UpdateOrderPayments(ByVal paymentLst As List(Of ord010_payment)) As ReturnStatus
+    '    Dim rs As New ReturnStatus
+    '    Dim order_num As String = ""
+    '    Using db As New BeautyClassesDataContext(ConnStr)
+    '        Try
+    '            Dim sb As New StringBuilder
+    '            Dim is_payment_changed As Boolean = True
+    '            Dim pkey As Guid
+    '            For Each item In paymentLst
+    '                order_num = item.order_num
+    '                pkey = item.pkey
+    '                Select Case item.record_state
+    '                    Case enuRecordState.Inserted
+    '                        Dim qry = db.ord010_payments.Where(Function(p) p.pkey = item.pkey).FirstOrDefault
+    '                        If qry IsNot Nothing Then
+    '                            db.ord010_payments.DeleteOnSubmit(qry)
+    '                        End If
+    '                        db.ord010_payments.InsertOnSubmit(item)
+    '                        is_payment_changed = True
+
+    '                        'With item
+    '                        '    'db.sp_update_ord010_payment("I" _
+    '                        '    '                            , .pkey _
+    '                        '    '                            , .order_num, .payment_type, .amount, .create_id, .create_date, .invoice_type _
+    '                        '    '                            , .invoice_no, .is_approved, .approved_date, .approved_emp_id _
+    '                        '    '                            , .accounting_date, .unapproved_date, .unapproved_emp_id, .is_reviewed, .route_num)
+    '                        'End With
+
+    '                        'With item
+    '                        '    db.ExecuteCommand(sb.ToString(), .pkey _
+    '                        '                      , .order_num & "" _
+    '                        '                      , .payment_type & "" _
+    '                        '                      , .amount _
+    '                        '                      , .create_id & "" _
+    '                        '                      , .create_date & "" _
+    '                        '                      , .invoice_type & "" _
+    '                        '                      , .invoice_no & "" _
+    '                        '                      , .is_approved _
+    '                        '                      , .approved_date & "" _
+    '                        '                      , .approved_emp_id & "" _
+    '                        '                      , .accounting_date & "" _
+    '                        '                      , IIf(.unapproved_date.HasValue, .unapproved_date, DBNull.Value) _
+    '                        '                      , .unapproved_emp_id & "")
+
+    '                        'End With
+
+
+    '                        is_payment_changed = True
+
+    '                    Case enuRecordState.Deleted
+
+    '                        Dim qry = db.ord010_payments.Where(Function(p) p.pkey = pkey).FirstOrDefault
+    '                        If qry IsNot Nothing Then
+    '                            db.ord010_payments.DeleteOnSubmit(qry)
+    '                            is_payment_changed = True
+    '                        End If
+    '                End Select
+    '            Next
+
+    '            Dim DelItems = paymentLst.Where(Function(p) p.record_state = enuRecordState.Deleted).ToList
+    '            For Each item In DelItems
+    '                paymentLst.Remove(item)
+    '            Next
+    '            For Each item In paymentLst
+    '                item.record_state = enuRecordState.None
+    '            Next
+
+    '            If is_payment_changed = True Then
+    '                Dim qryOrd = db.ord010s.Where(Function(p) p.order_num = order_num).FirstOrDefault
+    '                If qryOrd IsNot Nothing Then
+    '                    qryOrd.is_approved = False
+    '                End If
+    '            End If
+    '            db.SubmitChanges()
+    '            rs.IsSuccess = True
+    '        Catch ex As Exception
+    '            rs.IsSuccess = False
+    '            rs.message = "[*] " & ex.Message
+    '        End Try
+    '    End Using
+    '    Return rs
+    'End Function
+
+    'Shared Function UpdateOrderPayments(ByVal order_num As String, ByVal paymentLst As List(Of ord010_payment)) As ReturnStatus
+    '    Dim rs As New ReturnStatus
+    '    Using db As New BeautyClassesDataContext(ConnStr)
+    '        Try
+    '            Dim sb As New StringBuilder
+    '            Dim is_payment_changed As Boolean = True
+    '            Dim pkey As Guid
+    '            For Each item In paymentLst
+    '                pkey = item.pkey
+    '                Select Case item.record_state
+    '                    Case enuRecordState.Inserted
+    '                        With item
+    '                            'db.sp_update_ord010_payment("I" _
+    '                            '                            , .pkey _
+    '                            '                            , .order_num, .payment_type, .amount, .create_id, .create_date, .invoice_type _
+    '                            '                            , .invoice_no, .is_approved, .approved_date, .approved_emp_id _
+    '                            '                            , .accounting_date, .unapproved_date, .unapproved_emp_id, .is_reviewed, .route_num)
+    '                        End With
+
+    '                        'With item
+    '                        '    db.ExecuteCommand(sb.ToString(), .pkey _
+    '                        '                      , .order_num & "" _
+    '                        '                      , .payment_type & "" _
+    '                        '                      , .amount _
+    '                        '                      , .create_id & "" _
+    '                        '                      , .create_date & "" _
+    '                        '                      , .invoice_type & "" _
+    '                        '                      , .invoice_no & "" _
+    '                        '                      , .is_approved _
+    '                        '                      , .approved_date & "" _
+    '                        '                      , .approved_emp_id & "" _
+    '                        '                      , .accounting_date & "" _
+    '                        '                      , IIf(.unapproved_date.HasValue, .unapproved_date, DBNull.Value) _
+    '                        '                      , .unapproved_emp_id & "")
+
+    '                        'End With
+
+
+    '                        is_payment_changed = True
+
+    '                    Case enuRecordState.Modified
+    '                        Dim qry = db.ord010_payments.Where(Function(p) p.pkey = pkey).FirstOrDefault
+    '                        If qry IsNot Nothing Then
+    '                            With item
+    '                                'db.sp_update_ord010_payment("U" _
+    '                                '                           , .pkey _
+    '                                '                           , .order_num, .payment_type, .amount, .create_id, .create_date, .invoice_type _
+    '                                '                           , .invoice_no, .is_approved, .approved_date, .approved_emp_id _
+    '                                '                           , .accounting_date, .unapproved_date, .unapproved_emp_id, .is_reviewed, .route_num)
+    '                            End With
+    '                            is_payment_changed = True
+    '                        End If
+    '                    Case enuRecordState.Deleted
+
+    '                        Dim qry = db.ord010_payments.Where(Function(p) p.pkey = pkey).FirstOrDefault
+    '                        If qry IsNot Nothing Then
+    '                            db.ord010_payments.DeleteOnSubmit(qry)
+    '                            db.SubmitChanges()
+    '                            is_payment_changed = True
+    '                        End If
+    '                End Select
+    '            Next
+    '            If is_payment_changed = True Then
+    '                Dim qryOrd = db.ord010s.Where(Function(p) p.order_num = order_num).FirstOrDefault
+    '                If qryOrd IsNot Nothing Then
+    '                    qryOrd.is_approved = False
+    '                    db.SubmitChanges()
+    '                End If
+    '            End If
+    '            rs.IsSuccess = True
+    '        Catch ex As Exception
+    '            rs.IsSuccess = False
+    '            rs.message = "[*] " & ex.Message
+    '        End Try
+    '    End Using
+    '    Return rs
+    'End Function
+
+    Shared Function UpdateOrderPayments(order_num As String, ByVal paymentLst As List(Of ord010_payment)) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Try
+                Dim ordObj As ord010 = db.ord010s.Where(Function(p) p.order_num = order_num).FirstOrDefault
+
+                Dim sb As New StringBuilder
+                Dim is_payment_changed As Boolean = False
+                Dim pkey As Guid
+                'Dim order_num As String = ""
+                'Dim TotalPayable As Integer = ordObj.payable_amount
+                'Dim TotalPayment As Integer = paymentLst.Where(Function(p) p.record_state <> enuRecordState.Deleted).Select(Function(p) p.amount).ToList.Sum()
+                Dim HasDeletedPayment As Boolean = False
+                For Each item In paymentLst
+                    'order_num = item.order_num
+                    pkey = item.pkey
+                    Select Case item.record_state
+                        Case enuRecordState.Inserted
+                            Dim qry = db.ord010_payments.Where(Function(p) p.pkey = item.pkey).FirstOrDefault
+                            If qry IsNot Nothing Then
+                                db.ord010_payments.DeleteOnSubmit(qry)
+                                db.SubmitChanges()
+                            End If
+
+                            db.ord010_payments.InsertOnSubmit(item)
+                            is_payment_changed = True
+
+                        Case enuRecordState.Modified
+                            Dim qry = db.ord010_payments.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                            If qry IsNot Nothing Then
+                                With qry
+                                    .payment_type = item.payment_type
+                                    If Not item.amount.HasValue Then
+                                        item.amount = 0
+                                    End If
+                                    .amount = item.amount
+                                    .invoice_no = item.invoice_no
+                                    .invoice_type = item.invoice_type
+                                    .is_approved = item.is_approved
+                                    If item.approved_date.HasValue Then
+                                        .approved_date = item.approved_date
+                                    End If
+
+                                    .approved_emp_id = item.approved_emp_id
+                                    If item.accounting_date.HasValue Then
+                                        .accounting_date = item.accounting_date
+                                    End If
+                                    If item.unapproved_date.HasValue Then
+                                        .unapproved_date = item.unapproved_date
+                                    End If
+
+                                    .unapproved_emp_id = item.unapproved_emp_id
+                                    
+                                    .is_reviewed = item.is_reviewed
+                                    .route_num = item.route_num
+                                    .refund_type = item.refund_type
+                                End With
+                                db.SubmitChanges()
+                                is_payment_changed = True
+                            End If
+                        Case enuRecordState.Deleted
+                            If item.pkey_SharedPayment.HasValue Then
+                                Dim qrySP = db.ord_SharedPayment_Logs.Where(Function(p) p.pkey_shared_payment = item.pkey_SharedPayment).ToList
+                                If qrySP.Count > 0 Then
+                                    db.ord_SharedPayment_Logs.DeleteAllOnSubmit(qrySP)
+                                End If
+                                Dim qryS = db.ord_SharedPayments.Where(Function(p) p.pkey = item.pkey_SharedPayment).FirstOrDefault
+                                If qryS IsNot Nothing Then
+                                    db.ord_SharedPayments.DeleteOnSubmit(qryS)
+                                End If
+                                db.SubmitChanges()
+                            End If
+
+                            Dim qry = db.ord010_payments.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                            If qry IsNot Nothing Then
+                                db.ord010_payments.DeleteOnSubmit(qry)
+                                db.SubmitChanges()
+                                HasDeletedPayment = True
+                                is_payment_changed = True
+                            End If
+                    End Select
+                Next
+
+                Dim DelItems = paymentLst.Where(Function(p) p.record_state = enuRecordState.Deleted).ToList
+                For Each item In DelItems
+                    paymentLst.Remove(item)
+                Next
+                For Each item In paymentLst
+                    item.record_state = enuRecordState.None
+                Next
+
+                If is_payment_changed = True Then
+                    Dim qryOrd = db.ord010s.Where(Function(p) p.order_num = order_num).FirstOrDefault
+                    If qryOrd IsNot Nothing Then
+                        qryOrd.is_approved = False
+                    End If
+                End If
+
+                db.SubmitChanges()
+
+                rs.IsSuccess = True
+            Catch ex As Exception
+                rs.IsSuccess = False
+                rs.message = "[*] " & ex.Message
+            End Try
+        End Using
+        Return rs
+    End Function
+
+    Shared Function UpdateOrderPayment(ByVal sender As ord010_payment) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Dim order_num As String = sender.order_num
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Try
+                Dim sb As New StringBuilder
+                Dim is_payment_changed As Boolean = True
+                Dim pkey As Guid
+                Dim item = sender
+
+                pkey = item.pkey
+                Select Case item.record_state
+                    Case enuRecordState.Inserted
+                        Dim qry = db.ord010_payments.Where(Function(p) p.pkey = item.pkey).FirstOrDefault
+                        If qry IsNot Nothing Then
+                            db.ord010_payments.DeleteOnSubmit(qry)
+                            db.SubmitChanges()
+                        End If
+
+                        db.ord010_payments.InsertOnSubmit(item)
+                        is_payment_changed = True
+                    Case enuRecordState.Modified
+                        Dim qry = db.ord010_payments.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                        If qry IsNot Nothing Then
+                            With qry
+                                .payment_type = item.payment_type
+                                If Not item.amount.HasValue Then
+                                    item.amount = 0
+                                End If
+                                .amount = item.amount
+                                .invoice_no = item.invoice_no
+                                .invoice_type = item.invoice_type
+                                .is_approved = item.is_approved
+                                If item.approved_date.HasValue Then
+                                    .approved_date = item.approved_date
+                                End If
+
+                                .approved_emp_id = item.approved_emp_id
+                                If item.accounting_date.HasValue Then
+                                    .accounting_date = item.accounting_date
+                                End If
+                                If item.unapproved_date.HasValue Then
+                                    .unapproved_date = item.unapproved_date
+                                End If
+
+                                .unapproved_emp_id = item.unapproved_emp_id
+                                .is_reviewed = item.is_reviewed
+                                .route_num = item.route_num
+                                .refund_type = item.refund_type
+                            End With
+                            db.SubmitChanges()
+                            is_payment_changed = True
+                        End If
+                    Case enuRecordState.Deleted
+
+                        Dim qry = db.ord010_payments.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                        If qry IsNot Nothing Then
+                            db.ord010_payments.DeleteOnSubmit(qry)
+                            db.SubmitChanges()
+                            is_payment_changed = True
+                        End If
+                End Select
+
+                If is_payment_changed = True Then
+                    Dim qryOrd = db.ord010s.Where(Function(p) p.order_num = order_num).FirstOrDefault
+                    If qryOrd IsNot Nothing Then
+                        qryOrd.is_approved = False
+                        db.SubmitChanges()
+                    End If
+                End If
+                rs.IsSuccess = True
+            Catch ex As Exception
+                rs.IsSuccess = False
+                rs.message = "[*] " & ex.Message
+            End Try
+        End Using
+        Return rs
+    End Function
+
+    'Shared Function UpdateOrderPayments(ByVal order_num As String, ByVal paymentLst As List(Of ord010_payment)) As ReturnStatus
+    '    Dim rs As New ReturnStatus
+    '    Using db As New BeautyClassesDataContext(ConnStr)
+    '        Try
+    '            db.ExecuteCommand("DELETE FROM ord010_payment WHERE order_num={0} ", order_num)
+    '            'Dim obj As ord010_payment
+    '            For Each item In paymentLst
+    '                Dim strSQL As String = ""
+    '                strSQL = "INSERT INTO ord010_payment "
+    '                strSQL &= " (pkey, order_num, payment_type, amount, create_id, create_date, invoice_type, invoice_no) "
+    '                strSQL &= " VALUES({0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}) "
+
+    '                If String.IsNullOrEmpty((item.invoice_type & "")) Then item.invoice_type = ""
+    '                If String.IsNullOrEmpty((item.invoice_no & "")) Then item.invoice_no = ""
+    '                db.ExecuteCommand(strSQL, item.pkey, item.order_num, item.payment_type, item.amount, item.create_id, item.create_date, item.invoice_type, item.invoice_no)
+    '                'obj = New ord010_payment
+    '                'With obj
+    '                '    .pkey = item.pkey
+    '                '    .order_num = item.order_num
+    '                '    .payment_type = item.payment_type
+    '                '    .amount = item.amount
+    '                '    .create_id = item.create_id
+    '                '    .create_date = item.create_date
+    '                'End With
+    '                'db.ord010_payments.InsertOnSubmit(obj)
+
+    '                db.SubmitChanges()
+    '            Next
+    '            rs.IsSuccess = True
+    '        Catch ex As Exception
+    '            rs.IsSuccess = False
+    '            rs.message = "[*] " & ex.Message
+    '        End Try
+    '    End Using
+    '    Return rs
+    'End Function
+
+    Shared Function UpdateOrd020Payments(ByVal obj As ord020_payment) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Try
+                Dim oldObj = db.ord020_payments.Where(Function(p) p.pkey = obj.pkey).FirstOrDefault
+
+                If oldObj IsNot Nothing Then
+                    db.ord020_payments.DeleteOnSubmit(oldObj)
+                    db.SubmitChanges()
+                End If
+                Dim newObj As New ord020_payment
+                With newObj
+                    .pkey = obj.pkey
+                    .orderP_num = obj.orderP_num
+                    .payment_type = obj.payment_type
+                    .amount = obj.amount
+                    .create_id = obj.create_id
+                    .create_date = obj.create_date
+                    .invoice_type = obj.invoice_type
+                    .invoice_no = obj.invoice_no
+                End With
+                db.ord020_payments.InsertOnSubmit(newObj)
+
+                db.SubmitChanges()
+
+                'For Each item In paymentLst
+                '    Dim strSQL As String = ""
+                '    strSQL = "INSERT INTO ord010_payment "
+                '    strSQL &= " (pkey, order_num, payment_type, amount, create_id, create_date, invoice_type, invoice_no) "
+                '    strSQL &= " VALUES({0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}) "
+
+                '    If String.IsNullOrEmpty((item.invoice_type & "")) Then item.invoice_type = ""
+                '    If String.IsNullOrEmpty((item.invoice_no & "")) Then item.invoice_no = ""
+                '    'db.ExecuteCommand(strSQL, item.pkey, item.order_num, item.payment_type, item.amount, item.create_id, item.create_date, item.invoice_type, item.invoice_no)
+                '    obj = New ord010_payment
+                '    With obj
+                '        .pkey = item.pkey
+                '        .order_num = item.order_num
+                '        .payment_type = item.payment_type
+                '        .amount = item.amount
+                '        .create_id = item.create_id
+                '        .create_date = item.create_date
+                '    End With
+                '    db.ord010_payments.InsertOnSubmit(obj)
+
+                '    db.SubmitChanges()
+                'Next
+                rs.IsSuccess = True
+            Catch ex As Exception
+                rs.IsSuccess = False
+                rs.message = "[*] " & ex.Message
+            End Try
+        End Using
+        Return rs
+    End Function
+
+    Shared Function DeleteOrderPayment(ByVal payment As ord010_payment) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Try
+                Dim qry = db.ord010_payments.Where(Function(p) p.pkey = payment.pkey).FirstOrDefault
+                If qry IsNot Nothing Then
+                    Dim strSQL As String = "DELETE FROM ord010_payment WHERE pkey =  {0}"
+                    db.ExecuteCommand(strSQL, payment.pkey)
+                    Dim qryOrd = db.ord010s.Where(Function(p) p.order_num = payment.order_num).FirstOrDefault
+                    If qryOrd IsNot Nothing Then
+                        qryOrd.is_approved = False
+                    End If
+                    db.SubmitChanges()
+                End If
+                rs.IsSuccess = True
+            Catch ex As Exception
+                rs.IsSuccess = False
+                rs.message = ex.Message
+            End Try
+        End Using
+        Return rs
+    End Function
+
+    Shared Function GetPaymentByOrderNum(ByVal ordno As String) As List(Of ord010_payment)
+        Dim retval As New List(Of ord010_payment)
+        Using db As New BeautyClassesDataContext(ConnStr)
+
+            retval = db.ord010_payments.Where(Function(p) p.order_num = ordno).ToList()
+            Dim route_num As String
+            Dim payment_type As String = ""
+            Dim create_id As String = ""
+            Dim PaymentTypes = db.sys_payment_types.ToList
+            Dim Banks = db.sys_banks.ToList
+            Dim EmpList = db.empp010s.ToList
+            For Each item In retval
+                route_num = item.route_num & ""
+                payment_type = item.payment_type & ""
+                create_id = item.create_id & ""
+                If Not String.IsNullOrEmpty(route_num) Then
+                    Dim qry = Banks.Where(Function(p) p.route_num = route_num).FirstOrDefault
+                    If qry IsNot Nothing Then
+                        item.bank_name = Trim(qry.bank_name & "")
+                    End If
+                End If
+
+                If Not String.IsNullOrEmpty(payment_type) Then
+                    Dim obj = PaymentTypes.Where(Function(p) p.payment_type = payment_type).FirstOrDefault
+                    If obj IsNot Nothing Then
+                        item.payment_descr = obj.description
+                    End If
+                End If
+                If Not String.IsNullOrEmpty(item.refund_type) Then
+                    Dim obj = PaymentTypes.Where(Function(p) p.payment_type = item.refund_type).FirstOrDefault
+                    If obj IsNot Nothing Then
+                        item.refund_type_name = obj.description
+                    End If
+                End If
+
+                If Not String.IsNullOrEmpty(create_id) Then
+                    Dim qry = EmpList.Where(Function(p) p.emp_id = create_id).FirstOrDefault
+                    If qry IsNot Nothing Then
+                        item.create_name = qry.emp_name
+                    End If
+                End If
+            Next
+        End Using
+        Return retval
+    End Function
+
+    Shared Function PaymentTypeConvert(ByVal sender As String) As String
+        Dim retVal As String = ""
+        Select Case (sender & "").ToUpper().Trim()
+            Case "CASH"
+                retVal = "現金"
+            Case "CREDIT"
+                retVal = "信用卡"
+            Case "CHECK"
+                retVal = "支票"
+            Case "REMIT"
+                retVal = "匯款"
+        End Select
+        Return retVal
+    End Function
+
+    Shared Function GetProdPaymentByOrderNum(ByVal ordno As String) As List(Of ord020_payment)
+        Dim retval As New List(Of ord020_payment)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retval = db.ord020_payments.Where(Function(p) p.orderP_num = ordno).ToList()
+        End Using
+        Return retval
+    End Function
+
+    Shared Function SearchOrders(ByVal ordno As String, ByVal cust_name As String, ByVal orderStatus As String, ByVal balanceStatus As String, Optional ByVal emp_name As String = "", Optional ByVal paymentDate As Object = "", Optional ByVal paymentDate2 As Object = "", Optional orderDate As Object = "") As List(Of ord010)
+        Dim retVal As List(Of ord010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim sb As New StringBuilder
+
+            sb.Append(" DECLARE @ordno varchar(30), @cust_name varchar(30) ")
+            sb.Append(" DECLARE @orderStatus varchar(10), @balanceStatus varchar(10) ")
+            sb.Append(" DECLARE @emp_name varchar(20) ")
+            sb.Append(" DECLARE @payment_date date,@payment_date2 date ")
+            sb.Append(" SET @ordno = '{0}' ")
+            sb.Append(" SET @cust_name = '{1}' ")
+            sb.Append(" SET @orderStatus = '{2}' ")
+            sb.Append(" SET @balanceStatus = '{3}' ")
+            sb.Append(" SET @emp_name = '{4}' ")
+            sb.Append(" SET @payment_date = '{5}' ")
+            sb.Append(" SET @payment_date2 = '{6}' ")
+
+
+            sb.Append(" SELECT o.*, cust.cust_name, emp.emp_name AS create_name ")
+            sb.Append(" , (SELECT count(*) FROM ord010_items WHERE ord_pkey = o.pkey) AS item_count ")
+            sb.Append(" , ISNULL((select SUM(amount) from ord010_payment where order_num = o.order_num),0) As payment ")
+            sb.Append(" FROM ord010 o ")
+            sb.Append(" LEFT JOIN empp010 emp ON emp.emp_id = o.create_id ")
+            sb.Append(" LEFT JOIN customer cust ON cust.cust_id = o.cust_id ")
+            sb.Append(" WHERE 1 = 1 ")
+
+            If Not String.IsNullOrEmpty(ordno) Then
+                sb.Append(" AND o.order_num LIKE '%'+ @ordno +'%' ")
+            ElseIf Not String.IsNullOrEmpty(cust_name) Then
+                sb.Append(" AND CONVERT(varchar,cust.cust_name) like '%' + @cust_name + '%' ")
+            Else
+                Select Case orderStatus
+                    Case "F"
+                        sb.Append(" AND ISNULL(o.is_force_closed,0) = 1 ")
+                    Case "C"
+                        sb.Append(" AND ISNULL(o.is_closed,0) = 1 AND ISNULL(o.is_force_closed,0) = 0 ")
+                    Case "U"
+                        sb.Append(" AND ISNULL(o.is_closed,0) = 0 ")
+                End Select
+
+                Select Case balanceStatus
+                    Case "U"
+                        sb.Append(" AND ISNULL((SELECT sum(amount) FROM ord010_payment p WHERE p.order_num = o.order_num), 0) < o.payable_amount ")
+                    Case "P"
+                        sb.Append(" AND ISNULL((SELECT sum(amount) FROM ord010_payment p WHERE p.order_num = o.order_num), 0) >= o.payable_amount ")
+                End Select
+                If Not String.IsNullOrEmpty(emp_name) Then
+                    sb.Append(" AND CONVERT(varchar,emp.emp_name) LIKE '%' + @emp_name + '%' ")
+                End If
+
+                If Not String.IsNullOrEmpty(paymentDate) AndAlso Not String.IsNullOrEmpty(paymentDate2) Then
+                    sb.Append(" AND EXISTS(SELECT * FROM ord010_payment WHERE order_num = o.order_num AND CONVERT(date,create_date) BETWEEN @payment_date AND @payment_date2) ")
+                ElseIf Not String.IsNullOrEmpty(paymentDate) AndAlso String.IsNullOrEmpty(paymentDate2) Then
+                    sb.Append(" AND EXISTS(SELECT * FROM ord010_payment WHERE order_num = o.order_num AND @payment_date <= CONVERT(date,create_date)) ")
+                ElseIf String.IsNullOrEmpty(paymentDate) AndAlso Not String.IsNullOrEmpty(paymentDate2) Then
+                    sb.Append(" AND EXISTS(SELECT * FROM ord010_payment WHERE order_num = o.order_num AND CONVERT(date,create_date) <= @payment_date2) ")
+                End If
+
+                orderDate = orderDate & ""
+                If Not String.IsNullOrEmpty(orderDate) Then
+                    sb.Append(String.Format(" AND CONVERT(date,o.create_date) = '{0}' ", Convert.ToDateTime(orderDate).ToString("yyyy/MM/dd")))
+                End If
+            End If
+
+            ordno = IIf(ordno Is Nothing, "", ordno)
+            cust_name = IIf(cust_name Is Nothing, "", cust_name)
+            orderStatus = IIf(orderStatus Is Nothing, "", orderStatus)
+            balanceStatus = IIf(balanceStatus Is Nothing, "", balanceStatus)
+            paymentDate = paymentDate & ""
+            paymentDate2 = paymentDate2 & ""
+
+            retVal = SQLtoLinqCollection(Of ord010)(String.Format(sb.ToString(), ordno, cust_name, orderStatus, balanceStatus, emp_name, paymentDate, paymentDate2))
+
+            For Each item In retVal
+                If item.phone_afterservice = Nothing Then
+                    item.phone_afterservice = False
+                End If
+
+                If item.is_paidoff Is Nothing Then
+                    item.is_paidoff = False
+                End If
+                If item.is_closed Is Nothing Then
+                    item.is_closed = False
+                End If
+            Next
+        End Using
+
+        'Dim comp As New Comparison(Of ord010)(AddressOf OrdComp)
+        'retVal.Sort()
+        Return retVal.OrderBy(Function(p) p.order_num).ToList()
+    End Function
+
+    Shared Function Get療程記錄查詢清單(order_num As String, OrderDateFrom As Date?, OrderDateEnd As Date?, CustId As String, strOperator As String, TreatDateFrom As Date?, TreatDateEnd As Date?, heal_no As String, heal_item_no As String, heal_detail_no As String) As List(Of sp_GetTreatHistoryResult)
+        '{order_num, order_date_from, order_date_end, cust_id, strOperator, treat_date_from, treat_date_end})
+        Dim retval As List(Of sp_GetTreatHistoryResult)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retval = db.sp_GetTreatHistory(order_num, CustId, OrderDateFrom, OrderDateEnd, TreatDateFrom, TreatDateEnd, strOperator, heal_no, heal_item_no, heal_detail_no).ToList
+            For Each item In retval
+                item.log_type = item.log_type & ""
+                Dim arr = item.log_type.Split("/")
+                For i As Integer = 0 To arr.Count - 1
+                    arr(i) = Treatment.instance.GetLogTypeDescr(arr(i))
+                Next
+                item.log_type = String.Join("/", arr)
+            Next
+        End Using
+        Return retval
+    End Function
+
+    Shared Function SearchOrdersNew(ByVal ordno As String, ByVal cust_id As String, ByVal cust_name As String, ByVal orderStatus As String, ByVal therapyStatus As String, ByVal app_datetime As String, ByVal app_datetime_end As String, create_name As String, strOperator As String) As List(Of ord010)
+        Dim retVal As List(Of ord010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            ordno = IIf(ordno Is Nothing, "", ordno)
+            cust_name = (cust_name & "").Trim()
+            cust_id = (cust_id & "").Trim()
+            orderStatus = IIf(orderStatus Is Nothing, "", orderStatus)
+            therapyStatus = IIf(therapyStatus Is Nothing, "全部", therapyStatus)
+            If app_datetime Is Nothing Then app_datetime = ""
+            If app_datetime_end Is Nothing Then app_datetime_end = ""
+
+            Dim sb As New StringBuilder
+
+            sb.Append(" DECLARE @ordno varchar(30), @cust_name varchar(30) ")
+            sb.Append(" DECLARE @orderStatus varchar(10), @therapyStatus varchar(10) ")
+            sb.Append(" DECLARE @cust_id varchar(30) ")
+            sb.Append(" DECLARE @app_date date ")
+            sb.Append(String.Format(" SET @ordno = '{0}' ", ordno))
+            sb.Append(String.Format(" SET @cust_name = '{0}' ", cust_name))
+            sb.Append(String.Format(" SET @cust_id = '{0}' ", cust_id))
+            sb.Append(String.Format(" SET @orderStatus = '{0}' ", orderStatus))
+            sb.Append(String.Format(" SET @therapyStatus = '{0}' ", therapyStatus))
+
+            sb.Append(" SELECT o.pkey, o.order_num, o.cust_id,photoshot_compare ")
+            sb.Append(" ,ISNULL(phone_afterservice,0) AS phone_afterservice , o.comment_noservice, o.payable_amount, o.memo, o.create_id, o.create_date ")
+            sb.Append(" ,ISNULL(is_paidoff,0) AS is_paidoff, ISNULL(is_closed, 0) AS is_closed,is_active,before_therapy,after_therapy,is_approved,comm_type,perc_comm,commission,auditor,is_force_closed,force_closed_emp_id,force_closed_date,force_unclosed_emp_id,force_unclosed_date,closed_date,closed_emp_id ")
+            sb.Append(" , (SELECT COUNT(*) FROM ord010_items WHERE ord_pkey = o.pkey) AS item_count ")
+            sb.Append(" , c.cust_name, emp.emp_name AS create_name ")
+            sb.Append(" FROM ord010 o ")
+            sb.Append(" LEFT JOIN customer c ON c.cust_id = o.cust_id ")
+            sb.Append(" LEFT JOIN empp010 emp ON emp.emp_id = o.create_id ")
+            sb.Append(" WHERE 1 = 1 ")
+
+            If Not String.IsNullOrEmpty(ordno) Then
+                sb.Append(" AND o.order_num like '%' + @ordno + '%' ")
+            ElseIf Not String.IsNullOrEmpty(cust_id) Then
+                sb.Append(" AND c.cust_id like '%' + @cust_id + '%' ")
+            ElseIf Not String.IsNullOrEmpty(cust_name) Then
+                sb.Append(" AND CONVERT(varchar,c.cust_name) like '%' + @cust_name + '%' ")
+            Else
+                If Not String.IsNullOrEmpty(orderStatus) AndAlso orderStatus <> "A" Then
+                    Select Case orderStatus
+                        Case "F"
+                            sb.Append(" AND ISNULL(o.is_force_closed,0) = 1 ")
+                        Case "C"
+                            sb.Append(" AND ISNULL(o.is_closed,0) = 1 AND ISNULL(o.is_force_closed,0) = 0 ")
+                        Case "U"
+                            sb.Append(" AND ISNULL(o.is_closed,0) = 0 ")
+                    End Select
+                End If
+                Select Case therapyStatus
+                    Case "療程未預約"
+                        sb.Append(" AND EXISTS(SELECT * FROM ord010_items WHERE ord_pkey = o.pkey AND therapy_status = 'TU') ")
+                        'sb.Append(" AND NOT EXISTS(SELECT * FROM appointments WHERE orditem_pkey IN (SELECT pkey FROM ord010_items WHERE ord_pkey =o.pkey)) ")
+                    Case "療程已預約"
+                        sb.Append(" AND EXISTS(SELECT * FROM ord010_items WHERE ord_pkey = o.pkey AND therapy_status = 'TA') ")
+                        'sb.Append(" AND EXISTS(SELECT * FROM appointments WHERE ISNULL(SignIn,0) = 0 AND orditem_pkey IN (SELECT pkey FROM ord010_items WHERE ord_pkey =o.pkey)) ")
+                    Case "療程結案"
+                        sb.Append(" AND EXISTS(SELECT * FROM ord010_items WHERE ord_pkey = o.pkey AND therapy_status = 'TC') ")
+                        'sb.Append(" SELECT * FROM ord010_items WHERE ISNULL(is_closed, 0) = 1 AND ord_pkey = o.pkey) ")
+                    Case "療程進行中"
+                        sb.Append(" AND EXISTS(SELECT * FROM ord010_items WHERE ord_pkey = o.pkey AND therapy_status = 'TP') ")
+                    Case "預約已確認"
+                        sb.Append(" AND EXISTS(SELECT * FROM ord010_items WHERE ord_pkey = o.pkey AND therapy_status = 'AC') ")
+                End Select
+
+                If Not String.IsNullOrEmpty(app_datetime) AndAlso Not String.IsNullOrEmpty(app_datetime_end) Then
+                    'sb.Append(" AND (SELECT MAX(CONVERT(date,StartDateTime)) from appointments WHERE order_num = o.order_num) BETWEEN '" & app_datetime & "' AND '" & app_datetime_end & "' ")
+                    sb.Append(" AND CONVERT(date, o.create_date) BETWEEN '" & app_datetime & "' AND '" & app_datetime_end & "' ")
+                ElseIf Not String.IsNullOrEmpty(app_datetime) AndAlso String.IsNullOrEmpty(app_datetime_end) Then
+                    'sb.Append(" AND (SELECT MAX(CONVERT(date,StartDateTime)) from appointments WHERE order_num = o.order_num) >= '" & app_datetime & "' ")
+                    sb.Append(" AND CONVERT(date, o.create_date) >= '" & app_datetime & "' ")
+                ElseIf Not String.IsNullOrEmpty(app_datetime_end) AndAlso String.IsNullOrEmpty(app_datetime) Then
+                    'sb.Append(" AND (SELECT MAX(CONVERT(date,StartDateTime)) from appointments WHERE order_num = o.order_num) <= '" & app_datetime_end & "' ")
+                    sb.Append(" AND CONVERT(date, o.create_date)  <= '" & app_datetime_end & "' ")
+                End If
+
+                If Not String.IsNullOrEmpty(create_name) Then
+                    sb.Append(" AND EXISTS(SELECT * FROM appointments AA JOIN empp010 BB ON BB.emp_id = AA.CreateId WHERE AA.order_num = o.order_num AND BB.emp_name like '%" & create_name & "%' ) ")
+                End If
+                If Not String.IsNullOrEmpty(strOperator) Then
+                    sb.Append(" AND EXISTS(SELECT * FROM appointments AA JOIN empp010 BB ON BB.emp_id = AA.emp_id WHERE AA.order_num = o.order_num AND BB.emp_name like '%" & strOperator & "%' ) ")
+                End If
+            End If
+
+            retVal = SQLtoLinqCollection(Of ord010)(sb.ToString())
+            Dim ord_pkey As Guid
+            Dim log_descr As String = ""
+
+            Dim order_nums = retVal.Select(Function(p) p.order_num).ToList
+            Dim lst1 = db.ord010_items.Where(Function(p) order_nums.Contains(p.orderH_num)).ToList
+            For Each order_num In order_nums
+                Dim ord = retVal.Where(Function(p) p.order_num = order_num).FirstOrDefault
+                If ord.log_types Is Nothing Then
+                    ord.log_types = New List(Of String)
+                End If
+                ord_pkey = ord.pkey
+                Dim lst = lst1.Where(Function(p) p.orderH_num = order_num).Select(Function(p) p.log_type).ToList().Distinct
+                For Each itm In lst
+                    Select Case itm
+                        Case "L"
+                            log_descr = "雷射"
+                        Case "N"
+                            log_descr = "針理"
+                        Case "M"
+                            log_descr = "微整"
+                        Case "D", "O"
+                            log_descr = "術溶"
+                    End Select
+                    If Not ord.log_types.Contains(log_descr) Then
+                        ord.log_types.Add(log_descr)
+                    End If
+                Next
+            Next
+        End Using
+
+        Return retVal.OrderBy(Function(p) p.order_num).ToList()
+    End Function
+
+    Shared Function OrdComp(ByVal x As ord010, ByVal y As ord010) As Boolean
+        Return x.order_num < y.order_num
+    End Function
+
+    Shared Function SearchProdOrders(ByVal ordno As String, ByVal cust_name As String, ByVal orderStatus As String, ByVal balanceStatus As String) As List(Of ord020)
+        Dim retVal As List(Of ord020)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.ord020s.Where(Function(p) (String.IsNullOrEmpty(ordno) OrElse p.orderP_num.Contains(ordno)) _
+                                          AndAlso (String.IsNullOrEmpty(cust_name) OrElse p.cust_name.Contains(cust_name)) _
+                                          AndAlso (orderStatus = "A" OrElse (orderStatus = "C" AndAlso p.is_closed) OrElse (orderStatus = "U" AndAlso p.is_closed = False)) _
+                                          AndAlso (balanceStatus = "A" OrElse (balanceStatus = "P" AndAlso p.is_paidoff) OrElse (balanceStatus = "U" AndAlso p.is_paidoff = False)) _
+                                          ).OrderByDescending(Function(pp) pp.create_date).ToList
+
+            For Each item In retVal
+                If item.is_claimed = True Then
+                    item.claim_status = True
+                Else
+                    item.claim_status = False
+                End If
+                If item.is_paidoff = Nothing Then
+                    item.is_paidoff = False
+                End If
+                If item.is_closed = Nothing Then
+                    item.is_closed = False
+                End If
+                If item.is_claimed = Nothing Then
+                    item.is_claimed = False
+                End If
+                If item.sale_price Is Nothing Then
+                    item.sale_price = 0
+                End If
+                If Not String.IsNullOrEmpty(item.update_id & "") Then
+                    Dim update_id As String = item.update_id
+                    Dim obj = db.empp010s.Where(Function(p) p.emp_id = update_id).FirstOrDefault
+                    If obj IsNot Nothing Then
+                        item.update_name = obj.emp_name
+                        item.emp_code = Trim(obj.emp_code & "")
+                    End If
+                End If
+
+
+            Next
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetOrderItemsByOrd010(ByVal pkey_root As Guid, ByVal master_no As String, ByVal item_no As String, ByVal detail_no As String) As List(Of sp_GetCustOrd010ItemsResult)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim retVal = db.sp_GetCustOrd010Items(IIf(pkey_root = Guid.Empty, Nothing, pkey_root) _
+                                      , IIf(String.IsNullOrEmpty(master_no), Nothing, master_no) _
+                                      , IIf(String.IsNullOrEmpty(item_no), Nothing, item_no) _
+                                      , IIf(String.IsNullOrEmpty(detail_no), Nothing, detail_no)).ToList()
+
+            Return (From ret In retVal Order By ret.item_id, ret.item_qty Descending Select ret).ToList()
+
+        End Using
+    End Function
+
+    Shared Function GetOrderItemsByCustID(ByVal cust_id As String, ByVal startDate As Date, ByVal endDate As Date) As List(Of sp_cust_saleitemsResult)
+        Using db As New BeautyClassesDataContext(ConnStr)
+
+            Return db.sp_cust_saleitems(cust_id, startDate, endDate).ToList()
+        End Using
+    End Function
+
+    Shared Function GetOrdersByCustID(ByVal cust_id As String, ByVal startDate As Date, ByVal endDate As Date) As List(Of ord010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim sb As New StringBuilder()
+            sb.Append(" SELECT ord.* ")
+            sb.Append(" , ISNULL((SELECT SUM(amount) FROM ord010_payment WHERE order_num = ord.order_num AND YEAR(create_date) = YEAR(ord.create_date) AND MONTH(create_date) = MONTH(ord.create_date)), 0) as payment ")
+            sb.Append(" FROM ord010 ord ")
+            sb.Append(String.Format(" WHERE cust_id = '{0}' ", cust_id))
+            sb.Append(String.Format(" AND CONVERT(date, create_date) BETWEEN '{0}' AND '{1}' ", startDate.ToString("yyyy/MM/dd"), endDate.ToString("yyyy/MM/dd")))
+
+            Dim retVal = SQLtoLinqCollection(Of ord010)(sb.ToString())
+            Return retVal
+        End Using
+    End Function
+
+    Shared Function GetOrderItemsByOrd020(ByVal prod_no As String) As List(Of sp_GetCustOrd020ItemsResult)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim retVal = db.sp_GetCustOrd020Items(IIf(String.IsNullOrEmpty(prod_no), Nothing, prod_no)).ToList()
+
+            Return (From ret In retVal Order By ret.item_id, ret.item_qty Descending Select ret).ToList()
+        End Using
+    End Function
+
+    Shared Function GetOrderItemsByOrd020(ByVal intYr As Integer, ByVal intMon As Integer, ByVal prod_no As String) As List(Of ord020_item)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim retVal = From ord In db.ord010s _
+                         Join itm In db.ord020_items On itm.orderP_num Equals ord.order_num _
+                         Where itm.prod_no = prod_no AndAlso ord.create_date.Year = intYr AndAlso ord.create_date.Month = intMon _
+                         Order By itm.prod_no _
+                         Select itm
+
+            Dim order_num As String
+            For Each item In retVal
+                order_num = item.orderP_num
+                order_num = item.orderP_num
+                Dim ordHeader = db.ord010s.Where(Function(p) p.order_num = order_num).FirstOrDefault
+                If ordHeader IsNot Nothing Then
+                    item.order_date = ordHeader.create_date
+                End If
+
+                Dim strCustName = (From ord In db.ord010s _
+                                Join cust In db.customers On cust.cust_id Equals ord.cust_id _
+                                Where ord.order_num = order_num _
+                                Select cust.cust_name).FirstOrDefault
+
+                item.cust_name = strCustName
+            Next
+            Return retVal.ToList()
+        End Using
+    End Function
+
+    Shared Function GetOrderItemsByTrackingOperateDates(ByVal days As Integer) As List(Of sp_track_operate_custResult)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim retVal = db.sp_track_operate_cust(days).ToList()
+            Return (From ret In retVal Order By ret.operate_date Select ret).ToList()
+        End Using
+    End Function
+
+    Shared Function GetReportOrderItemsByOrderNum(ByVal order_num As String) As List(Of ord010_item)
+        Dim retVal As List(Of ord010_item)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            'Dim masterno As String, itemno As String
+            Dim cust_id As String = ""
+            Dim sb As New StringBuilder
+            sb.Append(" SELECT AA.* ")
+            sb.Append(" , CASE WHEN parent_ckey IS NOT NULL THEN '' ELSE sale_descr END sale_method ")
+            'sb.Append(" , detail_full_name  ")
+            sb.Append(" FROM ( ")
+            sb.Append(" SELECT itm.pkey,itm.ord_pkey,itm.heal_detail_no,itm.method_code,itm.qty,itm.sale_count,itm.sale_price,itm.discount,itm.create_id ")
+            sb.Append(" ,itm.create_date,itm.additional_items,itm.is_closed,itm.closed_emp_id,itm.closed_date,itm.comm_tsf_count,st.type_name As sale_type,ckey ")
+            sb.Append(" ,itm.parent_ckey,itm.original_sale_price,itm.original_discount,itm.combined_name,itm.therapy_status ")
+            sb.Append(" ,CASE WHEN itm.defined_price IS NOT NULL THEN itm.defined_price ")
+            sb.Append(" WHEN itm.defined_price IS NULL AND itm.method_code = 'S' THEN itm.qty * ISNULL(dtl.unit_price, 0) ")
+            sb.Append(" WHEN itm.defined_price IS NULL AND itm.method_code = 'P' THEN itm.qty * ISNULL(dtl.pack_price, 0) ")
+            sb.Append(" ELSE 0 END defined_price ")
+
+            sb.Append(" , CASE WHEN itm.ckey IS NULL AND itm.parent_ckey IS NULL THEN 0  ")
+            sb.Append(" ELSE 1 END grp ")
+            sb.Append(" , CASE WHEN itm.ckey IS NOT NULL THEN itm.ckey ELSE itm.parent_ckey END [!grp2] ")
+            sb.Append(" , CASE WHEN itm.ckey IS NOT NULL THEN itm.combined_name  ")
+            sb.Append(" ELSE ISNULL(itm.full_name,'')  END AS detail_full_name ")
+            sb.Append(" , sm.method_description AS sale_descr ")
+            sb.Append(" , CASE WHEN itm.ckey IS NULL THEN 1 ELSE 0 END AS is_count")
+            sb.Append(" , itm.parent_pkey ")
+            sb.Append(" FROM ord010_items itm ")
+            sb.Append(" JOIN ord010 ord ON ord.pkey = itm.ord_pkey ")
+            sb.Append(" LEFT JOIN heal_detail dtl ON dtl.heal_detail_no = itm.heal_detail_no  ")
+            sb.Append(" LEFT JOIN sys_sale_type st ON st.sale_type = itm.sale_type ")
+            'sb.Append(" LEFT JOIN heal_item hitm ON hitm.heal_item_no = dtl.heal_item_no ")
+            'sb.Append(" LEFT JOIN heal_master mst ON mst.heal_no = hitm.heal_no  ")
+            sb.Append(" LEFT JOIN sys_sale_method sm ON sm.method_code = itm.method_code  ")
+            sb.Append(" WHERE ord.order_num = '" & order_num & "' ")
+            sb.Append(" ) AA ")
+            sb.Append(" ORDER BY grp, [!grp2], ckey DESC, parent_ckey, parent_pkey,heal_detail_no ")
+            retVal = SQLtoLinqCollection(Of ord010_item)(sb.ToString())
+
+            Dim pack_price As Integer = 0, unit_price As Integer = 0
+            Dim heal_detail_no As String = ""
+        End Using
+        Return retVal
+    End Function
+    Shared Function GetBrieftOrderItemsByOrderPkey(ByVal pkey_ord As Guid) As List(Of ord010_item)
+        Dim retVal As List(Of ord010_item)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            'retVal = db.ord010_items.Where(Function(p) p.ord_pkey = pkey_ord).OrderBy(Function(p) p.heal_detail_no).ToList
+            Dim sb As New StringBuilder
+            sb.Append(" SELECT itm.*, sm.method_description as sale_method, st.type_name as sale_type_name ")
+            sb.Append(" FROM ord010_items itm ")
+            sb.Append(" LEFT JOIN sys_sale_method sm ON sm.method_code = itm.method_code ")
+            sb.Append(" LEFT JOIN sys_sale_type st ON st.sale_type = itm.sale_type ")
+            sb.Append(String.Format(" WHERE itm.ord_pkey = '{0}' ", pkey_ord.ToString()))
+
+            retVal = SQLtoLinqCollection(Of ord010_item)(sb.ToString())
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetOrderItemsByOrderPkey(ByVal pkey_ord As Guid) As List(Of ord010_item)
+        Dim retVal As List(Of ord010_item)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            'retVal = db.ord010_items.Where(Function(p) p.ord_pkey = pkey_ord).OrderBy(Function(p) p.heal_detail_no).ToList
+            Dim sb As New StringBuilder
+            sb.Append(" SELECT itm.pkey, itm.ord_pkey, itm.heal_detail_no, itm.method_code ")
+            sb.Append(" , itm.qty ")
+            sb.Append(" , itm.sale_count ")
+            sb.Append(" , CASE WHEN ISNULL(dtl.volume, 0) > 0 THEN dtl.volume * itm.qty ELSE itm.sale_count End As therapy_count ")
+            sb.Append(" , itm.sale_price, itm.discount, itm.create_id, itm.create_date,itm.additional_items ")
+            sb.Append(" , itm.is_closed, itm.closed_emp_id, itm.closed_date, itm.comm_tsf_count, itm.sale_type,st.type_name as sale_type_name, itm.ckey, itm.parent_ckey ")
+            sb.Append(" , itm.original_sale_price, itm.original_discount , itm.combined_name , itm.therapy_status  ")
+            sb.Append(" , ord.order_num  ")
+            sb.Append(" , sm.method_description AS sale_method ")
+            sb.Append(" , itm.full_name AS detail_full_name ")
+            sb.Append(" , itm.full_name ")
+            'sb.Append(" , mst.log_type  ")
+            sb.Append(" , CASE WHEN itm.ckey IS NOT NULL THEN 0 ELSE hitm.comm_tsf_first END AS comm_tsf_first ")
+            sb.Append(" , CASE WHEN itm.ckey IS NOT NULL THEN 0 ELSE hitm.comm_tsf_next END AS comm_tsf_next ")
+            sb.Append(" , CASE WHEN itm.ckey IS NOT NULL THEN NULL ELSE dtl.detail_name END AS detail_name ")
+            sb.Append(" , itm.defined_price, base_price, shared_payment ")
+            sb.Append(" , itm.log_type ")
+            sb.Append(" , itm.item_name ")
+            sb.Append(" , hitm.heal_no ")
+            sb.Append(" , hitm.heal_item_no  ")
+            sb.Append(" , hitm.comm_cost  ")
+            sb.Append(" , itm.master_name ")
+            sb.Append(" , (SELECT COUNT(*) FROM therapy_laser_items WHERE laser_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) AS laser_count ")
+            sb.Append(" , (SELECT COUNT(*) FROM therapy_niddle_items WHERE niddle_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) AS niddle_count ")
+            'sb.Append(" , (SELECT COUNT(*) FROM therapy_micro_items WHERE micro_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) AS micro_count ")
+
+            sb.Append(" , CASE WHEN ISNULL(dtl.volume,0) >0 THEN ")
+            sb.Append(" (SELECT SUM(ISNULL(total_vol, 0)) FROM therapy_micro_items WHERE micro_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) ")
+            sb.Append(" ELSE (SELECT COUNT(*) FROM therapy_micro_items WHERE micro_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) END AS micro_count ")
+
+            sb.Append(" , CASE WHEN ISNULL(itm.is_closed,0) = 1 THEN 1 ELSE 0 END operate_count ")
+            sb.Append(" , CASE WHEN ISNULL(itm.is_closed,0) = 1 THEN 1 ELSE 0 END disfat_count ")
+            sb.Append(" ,(SELECT MAX(StartDateTime) FROM appointments WHERE orditem_pkey = itm.pkey) AS app_datetime ")
+            sb.Append(" , CASE WHEN ISNULL(dtl.volume,0) > 0 THEN dtl.volume * itm.qty ELSE itm.sale_count END As therapy_volume ")
+            sb.Append(" FROM ord010_items itm ")
+            sb.Append(" LEFT JOIN ord010 ord ON ord.pkey = itm.ord_pkey  ")
+            sb.Append(" LEFT JOIN sys_sale_method sm ON sm.method_code = itm.method_code ")
+            sb.Append(" LEFT JOIN heal_detail dtl ON dtl.heal_detail_no = itm.heal_detail_no  ")
+            sb.Append(" LEFT JOIN heal_item hitm ON hitm.heal_item_no = dtl.heal_item_no  ")
+            sb.Append(" LEFT JOIN heal_master mst ON mst.heal_no = hitm.heal_no  ")
+            sb.Append(" LEFT JOIN sys_sale_type st ON st.sale_type = itm.sale_type")
+            sb.Append(String.Format(" WHERE ord.pkey = '{0}' AND itm.ckey IS NULL ", pkey_ord.ToString()))
+            sb.Append(" UNION ")
+            sb.Append(" SELECT itm.pkey, itm.ord_pkey, itm.heal_detail_no, itm.method_code ")
+            sb.Append(" , itm.qty ")
+            sb.Append(" , itm.sale_count ")
+            sb.Append(" , CASE WHEN ISNULL(dtl.volume, 0) >0 THEN dtl.volume * itm.qty ELSE itm.sale_count End As therapy_count ")
+            sb.Append(" , itm.sale_price, itm.discount, itm.create_id, itm.create_date,itm.additional_items ")
+            sb.Append(" , itm.is_closed, itm.closed_emp_id, itm.closed_date, itm.comm_tsf_count, itm.sale_type, st.type_name as sale_type_name, itm.ckey, itm.parent_ckey ")
+            sb.Append(" , itm.original_sale_price, itm.original_discount , itm.combined_name , itm.therapy_status  ")
+            sb.Append(" , ord.order_num  ")
+            sb.Append(" , sm.method_description AS sale_method ")
+            sb.Append(" , itm.combined_name AS detail_full_name ")
+            sb.Append(" , itm.full_name ")
+            sb.Append(" , 0 AS comm_tsf_first ")
+            sb.Append(" , 0 AS comm_tsf_next ")
+            sb.Append(" , NULL AS detail_name ")
+            sb.Append(" , itm.defined_price, base_price, shared_payment ")
+            sb.Append(" , itm.log_type ")
+            sb.Append(" , itm.item_name ")
+            sb.Append(" , itm.heal_detail_no ")
+            sb.Append(" , '' AS heal_item_no  ")
+            sb.Append(" , 0 comm_cost  ")
+            sb.Append(" , itm.master_name ")
+            sb.Append(" , (SELECT COUNT(*) FROM therapy_laser_items WHERE laser_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) AS laser_count ")
+            sb.Append(" , (SELECT COUNT(*) FROM therapy_niddle_items WHERE niddle_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) AS niddle_count ")
+            sb.Append(" , CASE WHEN ISNULL(dtl.volume,0) >0 THEN ")
+            sb.Append(" (SELECT SUM(ISNULL(total_vol, 0)) FROM therapy_micro_items WHERE micro_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) ")
+            sb.Append(" ELSE (SELECT COUNT(*) FROM therapy_micro_items WHERE micro_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) END AS micro_count ")
+            sb.Append(" , CASE WHEN ISNULL(itm.is_closed,0) = 1 THEN 1 ELSE 0 END operate_count ")
+            sb.Append(" , CASE WHEN ISNULL(itm.is_closed,0) = 1 THEN 1 ELSE 0 END disfat_count ")
+            sb.Append(" ,(SELECT MAX(StartDateTime) FROM appointments WHERE orditem_pkey = itm.pkey) AS app_datetime ")
+            sb.Append(" , CASE WHEN ISNULL(dtl.volume,0) > 0 THEN dtl.volume * itm.qty ELSE itm.sale_count END As therapy_volume ")
+            sb.Append(" FROM ord010_items itm ")
+            sb.Append(" LEFT JOIN ord010 ord ON ord.pkey = itm.ord_pkey  ")
+            sb.Append(" LEFT JOIN sys_sale_method sm ON sm.method_code = itm.method_code ")
+            sb.Append(" LEFT JOIN heal_detail dtl ON dtl.heal_detail_no = itm.heal_detail_no  ")
+            'sb.Append(" LEFT JOIN heal_item hitm ON hitm.heal_item_no = dtl.heal_item_no  ")
+            sb.Append(" LEFT JOIN heal_master mst ON mst.heal_no = itm.heal_detail_no  ")
+            sb.Append(" LEFT JOIN sys_sale_type st ON st.sale_type = itm.sale_type")
+            sb.Append(String.Format(" WHERE ord.pkey = '{0}' AND itm.ckey IS NOT NULL ", pkey_ord.ToString()))
+
+            retVal = SQLtoLinqCollection(Of ord010_item)(sb.ToString())
+            'Dim masterno As String, itemno As String
+            'Dim heal_detail_no As String
+            Dim pkey As Guid
+            Dim cust_id As String = ""
+            Dim order_num As String = ""
+
+            Dim ordObj = db.ord010s.Where(Function(p) p.pkey = pkey_ord).FirstOrDefault
+            Dim intTotalPayment As Integer = 0
+            Dim intOrd010Amount As Integer = 0
+            Dim intOrd020Amount As Integer = 0
+            Dim heal_item_no As String = ""
+            If ordObj IsNot Nothing Then
+                order_num = ordObj.order_num
+
+                intTotalPayment = db.ord010_payments.Where(Function(p) p.order_num = order_num).Select(Function(p) p.amount).ToList().Sum()
+                intOrd010Amount = db.ord010_items.Where(Function(p) p.ord_pkey = pkey_ord).Select(Function(p) p.sale_price).ToList().Sum()
+                intOrd020Amount = db.ord020_items.Where(Function(p) p.orderP_num = order_num).Select(Function(p) p.qty * p.unit_price).ToList().Sum()
+            End If
+
+            Dim therapy_status As String = ""
+            Dim therapy_status_descr As String = ""
+            Dim qrySaleConfigs = db.comm_sale_configs.ToList()
+            Dim cust_imgs = db.customer_images.Where(Function(p) p.cust_id = cust_id AndAlso p.order_num = order_num).ToList()
+
+            For Each item In retVal
+                pkey = item.pkey
+                Select Case item.log_type
+                    Case "L"
+                        item.therapy_balance = item.therapy_count - item.laser_count
+                    Case "N"
+                        item.therapy_balance = item.therapy_count - item.niddle_count
+                    Case "M"
+                        item.therapy_balance = item.therapy_count - item.micro_count
+                    Case "D", "O"
+                        item.therapy_balance = item.therapy_count - item.disfat_count
+                End Select
+                If item.ckey.HasValue Then
+                    item.full_name = item.combined_name
+                End If
+                Dim intBeforeOperateCount As Integer = 0, intAfterOperateCount As Integer = 0
+                Dim lst = cust_imgs.Where(Function(p) p.pkey_item = pkey).ToList()
+                intBeforeOperateCount = lst.Where(Function(p) p.time_stamp = "BO").ToList().Count()
+                intAfterOperateCount = lst.Where(Function(p) p.time_stamp = "AO").ToList().Count()
+                item.photo_track = String.Format("{0}/{1}", intBeforeOperateCount.ToString(), intAfterOperateCount.ToString())
+                '讓療程實收金額
+                Dim intSalePrice As Integer = IIf(item.sale_price.HasValue, item.sale_price, 0)
+                Dim intSharedReceiving As Integer = 0
+                If (Convert.ToDouble(intOrd010Amount) + Convert.ToDouble(intOrd020Amount)) > 0 Then
+                    intSharedReceiving = Math.Round(Convert.ToDouble(intTotalPayment) * Convert.ToDouble(intSalePrice) / (Convert.ToDouble(intOrd010Amount) + Convert.ToDouble(intOrd020Amount)), 0)
+                End If
+                item.real_receiving = intSharedReceiving
+
+                '業務獎金比率清單
+                Dim qrySaleConfig = qrySaleConfigs.Where(Function(p) p.heal_item_no = heal_item_no).ToList()
+                If qrySaleConfig.Count > 0 Then
+                    Dim intMaxAmount = qrySaleConfig.Select(Function(p) p.ceil_amount).ToList().Max()
+                    Dim intMinAmount = qrySaleConfig.Select(Function(p) p.floor_amount).ToList().Min()
+
+                    Dim qualifiedCriteria = qrySaleConfig.Where(Function(p) p.floor_amount <= intSharedReceiving AndAlso intSharedReceiving <= p.ceil_amount).ToList()
+                    If qualifiedCriteria.Count > 0 Then
+                        item.comm_sale_perc = qualifiedCriteria.Select(Function(p) p.perc).ToList().Max()
+                    Else
+                        If intSharedReceiving > intMaxAmount Then
+                            item.comm_sale_perc = qrySaleConfig.Where(Function(p) p.ceil_amount = intMaxAmount).Select(Function(p) p.perc).ToList().Max()
+                        Else
+                            item.comm_sale_perc = 0
+                        End If
+                    End If
+                Else
+                    item.comm_sale_perc = 0
+                End If
+
+                GetTherapyStatus(item)
+            Next
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetOrderItemsByOrderPkeyBrief(ByVal pkey_ord As Guid) As List(Of ord010_item)
+        Dim retVal As List(Of ord010_item)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            'retVal = db.ord010_items.Where(Function(p) p.ord_pkey = pkey_ord).OrderBy(Function(p) p.heal_detail_no).ToList
+            Dim sb As New StringBuilder
+            sb.Append(" SELECT itm.pkey, itm.ord_pkey, itm.heal_detail_no, itm.method_code ")
+            sb.Append(" , itm.qty ")
+            sb.Append(" , itm.sale_count ")
+            sb.Append(" , CASE WHEN ISNULL(dtl.volume, 0) > 0 THEN dtl.volume * itm.qty ELSE itm.sale_count End As therapy_count ")
+            sb.Append(" , itm.sale_price, itm.discount, itm.create_id, itm.create_date,itm.additional_items ")
+            sb.Append(" , itm.is_closed, itm.closed_emp_id, itm.closed_date, itm.comm_tsf_count, itm.sale_type,st.type_name as sale_type_name, itm.ckey, itm.parent_ckey ")
+            sb.Append(" , itm.original_sale_price, itm.original_discount , itm.combined_name , itm.therapy_status  ")
+            sb.Append(" , ord.order_num  ")
+            sb.Append(" , sm.method_description AS sale_method ")
+            sb.Append(" , itm.full_name + ' (' + itm.heal_detail_no + ')' AS detail_full_name ")
+            sb.Append(" , itm.full_name ")
+            'sb.Append(" , mst.log_type  ")
+            sb.Append(" , CASE WHEN itm.ckey IS NOT NULL THEN 0 ELSE hitm.comm_tsf_first END AS comm_tsf_first ")
+            sb.Append(" , CASE WHEN itm.ckey IS NOT NULL THEN 0 ELSE hitm.comm_tsf_next END AS comm_tsf_next ")
+            sb.Append(" , CASE WHEN itm.ckey IS NOT NULL THEN NULL ELSE dtl.detail_name END AS detail_name ")
+            sb.Append(" , itm.defined_price, base_price, shared_payment ")
+            sb.Append(" , itm.log_type ")
+            sb.Append(" , itm.item_name ")
+            sb.Append(" , hitm.heal_no ")
+            sb.Append(" , hitm.heal_item_no  ")
+            sb.Append(" , hitm.comm_cost  ")
+            sb.Append(" , itm.master_name ")
+            sb.Append(" , (SELECT COUNT(*) FROM therapy_laser_items WHERE laser_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) AS laser_count ")
+            sb.Append(" , (SELECT COUNT(*) FROM therapy_niddle_items WHERE niddle_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) AS niddle_count ")
+            'sb.Append(" , (SELECT COUNT(*) FROM therapy_micro_items WHERE micro_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) AS micro_count ")
+
+            sb.Append(" , CASE WHEN ISNULL(dtl.volume,0) >0 THEN ")
+            sb.Append(" (SELECT SUM(ISNULL(total_vol, 0)) FROM therapy_micro_items WHERE micro_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) ")
+            sb.Append(" ELSE (SELECT COUNT(*) FROM therapy_micro_items WHERE micro_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) END AS micro_count ")
+
+            sb.Append(" , CASE WHEN ISNULL(itm.is_closed,0) = 1 THEN 1 ELSE 0 END operate_count ")
+            sb.Append(" , CASE WHEN ISNULL(itm.is_closed,0) = 1 THEN 1 ELSE 0 END disfat_count ")
+            sb.Append(" ,(SELECT MAX(StartDateTime) FROM appointments WHERE orditem_pkey = itm.pkey) AS app_datetime ")
+            sb.Append(" , CASE WHEN ISNULL(dtl.volume,0) > 0 THEN dtl.volume * itm.qty ELSE itm.sale_count END As therapy_volume ")
+
+            sb.Append(" , CASE WHEN itm.log_type = 'L' THEN (SELECT top 1 COALESCE(doctor,operator) FROM therapy_laser_items WHERE laser_pkey = itm.pkey AND ISNULL(is_complete,0)=1 ORDER BY create_date DESC)  ")
+            sb.Append(" WHEN itm.log_type = 'N' THEN (SELECT top 1 COALESCE(doctor,operator) FROM therapy_niddle_items WHERE niddle_pkey = itm.pkey AND ISNULL(is_complete,0)=1 ORDER BY create_date DESC)  ")
+            sb.Append(" WHEN itm.log_type = 'M' THEN (SELECT top 1 COALESCE(doctor,operator) FROM therapy_micro_items WHERE micro_pkey = itm.pkey AND ISNULL(is_complete,0)=1 ORDER BY create_date DESC)  ")
+            sb.Append(" WHEN itm.log_type = 'O' THEN (SELECT TOP 1 emp_name FROM therapy_disfat_doctors WHERE pkey_disfat = itm.pkey)  ")
+            sb.Append(" ELSE '' END as operator_name ")
+
+            sb.Append(" , CASE WHEN itm.log_type = 'L' THEN (SELECT top 1 create_date FROM therapy_laser_items WHERE laser_pkey = itm.pkey ORDER BY create_date DESC)  ")
+            sb.Append(" WHEN itm.log_type = 'N' THEN (SELECT top 1 create_date FROM therapy_niddle_items WHERE niddle_pkey = itm.pkey ORDER BY create_date DESC)  ")
+            sb.Append(" WHEN itm.log_type = 'M' THEN (SELECT top 1 create_date FROM therapy_micro_items WHERE micro_pkey = itm.pkey ORDER BY create_date DESC)  ")
+            sb.Append(" WHEN itm.log_type = 'O' THEN (SELECT  operate_date FROM therapy_disfat WHERE pkey = itm.pkey)  ")
+            sb.Append(" ELSE null END as operate_date ")
+
+            sb.Append(" FROM ord010_items itm ")
+            sb.Append(" LEFT JOIN ord010 ord ON ord.pkey = itm.ord_pkey  ")
+            sb.Append(" LEFT JOIN sys_sale_method sm ON sm.method_code = itm.method_code ")
+            sb.Append(" LEFT JOIN heal_detail dtl ON dtl.heal_detail_no = itm.heal_detail_no  ")
+            sb.Append(" LEFT JOIN heal_item hitm ON hitm.heal_item_no = dtl.heal_item_no  ")
+            sb.Append(" LEFT JOIN heal_master mst ON mst.heal_no = hitm.heal_no  ")
+            sb.Append(" LEFT JOIN sys_sale_type st ON st.sale_type = itm.sale_type")
+            sb.Append(String.Format(" WHERE ord.pkey = '{0}' AND itm.ckey IS NULL ", pkey_ord.ToString()))
+            sb.Append(" UNION ")
+            sb.Append(" SELECT itm.pkey, itm.ord_pkey, itm.heal_detail_no, itm.method_code ")
+            sb.Append(" , itm.qty ")
+            sb.Append(" , itm.sale_count ")
+            sb.Append(" , CASE WHEN ISNULL(dtl.volume, 0) >0 THEN dtl.volume * itm.qty ELSE itm.sale_count End As therapy_count ")
+            sb.Append(" , itm.sale_price, itm.discount, itm.create_id, itm.create_date,itm.additional_items ")
+            sb.Append(" , itm.is_closed, itm.closed_emp_id, itm.closed_date, itm.comm_tsf_count, itm.sale_type, st.type_name as sale_type_name, itm.ckey, itm.parent_ckey ")
+            sb.Append(" , itm.original_sale_price, itm.original_discount , itm.combined_name , itm.therapy_status  ")
+            sb.Append(" , ord.order_num  ")
+            sb.Append(" , sm.method_description AS sale_method ")
+            sb.Append(" , itm.combined_name AS detail_full_name ")
+            sb.Append(" , itm.full_name ")
+            sb.Append(" , 0 AS comm_tsf_first ")
+            sb.Append(" , 0 AS comm_tsf_next ")
+            sb.Append(" , NULL AS detail_name ")
+            sb.Append(" , itm.defined_price, base_price, shared_payment ")
+            sb.Append(" , itm.log_type ")
+            sb.Append(" , itm.item_name ")
+            sb.Append(" , itm.heal_detail_no ")
+            sb.Append(" , '' AS heal_item_no  ")
+            sb.Append(" , 0 comm_cost  ")
+            sb.Append(" , itm.master_name ")
+            sb.Append(" , (SELECT COUNT(*) FROM therapy_laser_items WHERE laser_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) AS laser_count ")
+            sb.Append(" , (SELECT COUNT(*) FROM therapy_niddle_items WHERE niddle_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) AS niddle_count ")
+            sb.Append(" , CASE WHEN ISNULL(dtl.volume,0) >0 THEN ")
+            sb.Append(" (SELECT SUM(ISNULL(total_vol, 0)) FROM therapy_micro_items WHERE micro_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) ")
+            sb.Append(" ELSE (SELECT COUNT(*) FROM therapy_micro_items WHERE micro_pkey = itm.pkey AND ISNULL(is_complete,0) = 1) END AS micro_count ")
+            sb.Append(" , CASE WHEN ISNULL(itm.is_closed,0) = 1 THEN 1 ELSE 0 END operate_count ")
+            sb.Append(" , CASE WHEN ISNULL(itm.is_closed,0) = 1 THEN 1 ELSE 0 END disfat_count ")
+            sb.Append(" ,(SELECT MAX(StartDateTime) FROM appointments WHERE orditem_pkey = itm.pkey) AS app_datetime ")
+            sb.Append(" , CASE WHEN ISNULL(dtl.volume,0) > 0 THEN dtl.volume * itm.qty ELSE itm.sale_count END As therapy_volume ")
+
+            sb.Append(" , CASE WHEN itm.log_type = 'L' THEN (SELECT top 1 COALESCE(doctor,operator) FROM therapy_laser_items WHERE laser_pkey = itm.pkey AND ISNULL(is_complete,0)=1 ORDER BY create_date DESC)  ")
+            sb.Append(" WHEN itm.log_type = 'N' THEN (SELECT top 1 COALESCE(doctor,operator) FROM therapy_niddle_items WHERE niddle_pkey = itm.pkey AND ISNULL(is_complete,0)=1 ORDER BY create_date DESC)  ")
+            sb.Append(" WHEN itm.log_type = 'M' THEN (SELECT top 1 COALESCE(doctor,operator) FROM therapy_micro_items WHERE micro_pkey = itm.pkey AND ISNULL(is_complete,0)=1 ORDER BY create_date DESC)  ")
+            sb.Append(" WHEN itm.log_type = 'O' THEN (SELECT TOP 1 emp_name FROM therapy_disfat_doctors WHERE pkey_disfat = itm.pkey)  ")
+            sb.Append(" ELSE '' END as operator_name ")
+
+            sb.Append(" , CASE WHEN itm.log_type = 'L' THEN (SELECT top 1 create_date FROM therapy_laser_items WHERE laser_pkey = itm.pkey ORDER BY create_date DESC)  ")
+            sb.Append(" WHEN itm.log_type = 'N' THEN (SELECT top 1 create_date FROM therapy_niddle_items WHERE niddle_pkey = itm.pkey ORDER BY create_date DESC)  ")
+            sb.Append(" WHEN itm.log_type = 'M' THEN (SELECT top 1 create_date FROM therapy_micro_items WHERE micro_pkey = itm.pkey ORDER BY create_date DESC)  ")
+            sb.Append(" WHEN itm.log_type = 'O' THEN (SELECT  operate_date FROM therapy_disfat WHERE pkey = itm.pkey)  ")
+            sb.Append(" ELSE null END as operate_date ")
+
+            sb.Append(" FROM ord010_items itm ")
+            sb.Append(" LEFT JOIN ord010 ord ON ord.pkey = itm.ord_pkey  ")
+            sb.Append(" LEFT JOIN sys_sale_method sm ON sm.method_code = itm.method_code ")
+            sb.Append(" LEFT JOIN heal_detail dtl ON dtl.heal_detail_no = itm.heal_detail_no  ")
+            'sb.Append(" LEFT JOIN heal_item hitm ON hitm.heal_item_no = dtl.heal_item_no  ")
+            sb.Append(" LEFT JOIN heal_master mst ON mst.heal_no = itm.heal_detail_no  ")
+            sb.Append(" LEFT JOIN sys_sale_type st ON st.sale_type = itm.sale_type")
+            sb.Append(String.Format(" WHERE ord.pkey = '{0}' AND itm.ckey IS NOT NULL ", pkey_ord.ToString()))
+
+            retVal = SQLtoLinqCollection(Of ord010_item)(sb.ToString())
+            'Dim masterno As String, itemno As String
+            'Dim heal_detail_no As String
+            Dim pkey As Guid
+            Dim cust_id As String = ""
+            Dim order_num As String = ""
+
+            Dim ordObj = db.ord010s.Where(Function(p) p.pkey = pkey_ord).FirstOrDefault
+            Dim intTotalPayment As Integer = 0
+            Dim intOrd010Amount As Integer = 0
+            Dim intOrd020Amount As Integer = 0
+            Dim heal_item_no As String = ""
+            If ordObj IsNot Nothing Then
+                order_num = ordObj.order_num
+
+                intTotalPayment = db.ord010_payments.Where(Function(p) p.order_num = order_num).Select(Function(p) p.amount).ToList().Sum()
+                intOrd010Amount = db.ord010_items.Where(Function(p) p.ord_pkey = pkey_ord).Select(Function(p) p.sale_price).ToList().Sum()
+                intOrd020Amount = db.ord020_items.Where(Function(p) p.orderP_num = order_num).Select(Function(p) p.qty * p.unit_price).ToList().Sum()
+            End If
+
+            'Dim therapy_status As String = ""
+            'Dim therapy_status_descr As String = ""
+            'Dim qrySaleConfigs = db.comm_sale_configs.ToList()
+            'Dim cust_imgs = db.customer_images.Where(Function(p) p.cust_id = cust_id AndAlso p.order_num = order_num).ToList()
+            Dim empList = db.empp010s.ToList
+            For Each item In retVal
+                Dim emp_id As String = item.operator_name
+                Dim emp = empList.Where(Function(p) p.emp_id = emp_id).FirstOrDefault
+                If emp IsNot Nothing Then
+                    item.operator_name = emp.emp_name
+                End If
+                pkey = item.pkey
+                Select Case item.log_type
+                    Case "L"
+                        item.therapy_balance = item.therapy_count - item.laser_count
+                    Case "N"
+                        item.therapy_balance = item.therapy_count - item.niddle_count
+                    Case "M"
+                        item.therapy_balance = item.therapy_count - item.micro_count
+                    Case "D", "O"
+                        item.therapy_balance = item.therapy_count - item.disfat_count
+                End Select
+                If item.ckey.HasValue Then
+                    item.full_name = item.combined_name
+                End If
+            Next
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetTherapyStatusDescription(ByVal therapy_status As String) As String
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim qry = db.sys_therapy_status.Where(Function(p) p.therapy_status = therapy_status).FirstOrDefault
+            If qry IsNot Nothing Then
+                Return qry.description
+            Else
+                Return ""
+            End If
+        End Using
+    End Function
+
+    Shared Sub GetTherapyStatus(ByRef item As ord010_item)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim ord_pkey As Guid, log_type As String
+            ord_pkey = item.pkey
+            log_type = item.log_type
+            Dim sale_count As Integer = item.sale_count
+            Dim retVal As String = ""
+            Dim therapy_status As String = item.therapy_status & ""
+            If String.IsNullOrEmpty(therapy_status) Then
+                Dim lst = db.appointmentBs.Where(Function(p) p.orditem_pkey = ord_pkey).ToList()
+                If item.is_closed Then
+                    item.therapy_status = "TC"
+                ElseIf lst.Count = 0 Then
+                    item.therapy_status = "TU"
+
+                ElseIf lst.Count > 0 AndAlso lst.Where(Function(p) p.SignIn.HasValue AndAlso p.SignIn = True).ToList().Count = 0 Then
+                    item.therapy_status = "TA"
+                Else
+
+                    Dim cnt As Integer = 0
+                    Select Case log_type
+                        Case "L"
+                            cnt = item.laser_count
+                        Case "D", "O"
+                            item.therapy_status = "TP"
+                        Case "M"
+                            cnt = item.micro_count ' db.therapy_micro_items.Where(Function(p) p.micro_pkey = ord_pkey).ToList().Count
+                        Case "N"
+                            cnt = item.niddle_count ' db.therapy_niddle_items.Where(Function(p) p.niddle_pkey = ord_pkey).ToList().Count
+                    End Select
+
+                    If cnt > 0 Then
+                        item.therapy_status = "TP"
+                    Else
+                        item.therapy_status = "AC"
+                    End If
+                End If
+            End If
+
+            therapy_status = item.therapy_status & ""
+            item.therapy_status_descr = OrderFactory.GetTherapyStatusDescription(therapy_status)
+        End Using
+
+    End Sub
+
+    Shared Function GetBriefProdOrderItems(ByVal orderP_num As String) As List(Of ord020_item)
+        Dim retVal As List(Of ord020_item)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim sb As New StringBuilder
+            sb.Append(" SELECT itm.* ")
+            sb.Append(" FROM ord020_items itm ")
+            sb.Append(" WHERE itm.orderp_num = {0} ")
+
+            retVal = db.ExecuteQuery(Of ord020_item)(sb.ToString(), orderP_num).ToList
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetProdOrderItems(ByVal orderP_num As String) As List(Of ord020_item)
+        Dim retVal As List(Of ord020_item)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim SalePrice As Integer = 0
+            Dim qryOrd = GetOrderByOrderNum(orderP_num)
+            Dim payment As Integer = 0
+            Dim perc As Decimal
+            If qryOrd IsNot Nothing Then
+                SalePrice = qryOrd.payable_amount
+                payment = qryOrd.payment
+                If SalePrice > 0 Then
+                    perc = Math.Round(payment / SalePrice, 2)
+                Else
+                    perc = 0
+                End If
+            End If
+
+            Dim qryInvClosedDate = db.inv_closed_dates.OrderByDescending(Function(p) p.closed_date).FirstOrDefault
+            Dim pkey_closed_date As Guid = Guid.Empty
+            Dim closed_date As Nullable(Of Date)
+            If qryInvClosedDate IsNot Nothing Then
+                pkey_closed_date = qryInvClosedDate.pkey_closed_date
+                closed_date = qryInvClosedDate.closed_date
+            End If
+
+            Dim sb As New StringBuilder
+            sb.Append(" SELECT itm.pkey,itm.orderP_num,itm.prod_no,itm.prod_name,itm.prod_spec,itm.prod_unit ")
+            sb.Append(" ,ISNULL(itm.qty, 0) AS qty,ISNULL(itm.unit_price, 0) AS unit_price ")
+            sb.Append(" ,itm.is_claimed,itm.pkey_claimed,itm.price_type,itm.sale_type ")
+            sb.Append(" , itm.sale_price ")
+            sb.Append(" , itm.defined_price, itm.base_price, itm.shared_payment ")
+            sb.Append(" , prod.img_id   ")
+            sb.Append(" , ISNULL(s.type_name,'') as sale_type_name ")
+            sb.Append(String.Format(" , ISNULL((SELECT SUM(qty) FROM inv010 WHERE status = 'R' AND order_num = '{0}' ", orderP_num))
+            sb.Append(" AND (1 = CASE WHEN pkey_orditem IS NOT NULL AND pkey_orditem = itm.pkey THEN 1 ")
+            sb.Append(" WHEN pkey_orditem IS NULL AND prod_no = itm.prod_no THEN 1 ELSE 0 END) ")
+            sb.Append(" ),0) as qty_claimed ")
+            sb.Append(" , itm.full_name ")
+            sb.Append(" ,itm.parent_pkey ")
+            sb.Append(" FROM ord020_items itm ")
+            sb.Append(" LEFT JOIN prod010 prod ON prod.prod_no = itm.prod_no  ")
+            sb.Append(" LEFT JOIN sys_sale_type s ON s.sale_type = itm.sale_type ")
+            sb.Append(String.Format(" WHERE itm.orderP_num = '{0}' ", orderP_num))
+
+            retVal = SQLtoLinqCollection(Of ord020_item)(sb.ToString())
+            If retVal.Count > 0 Then
+                Dim svrdate = Factory.ServerDateTime
+                Dim hasAudit As Boolean? = False
+                Dim closedInst = InvFactory.GetClosedDate(svrdate.Year, svrdate.Month)
+                If closedInst IsNot Nothing Then
+                    hasAudit = closedInst.audit_date.HasValue
+                End If
+                Dim qryInv = InvFactory.GetInvList_v1(svrdate.Year, svrdate.Month)
+                Dim shared_payment As Integer = 0
+                Dim total_shared_payment = retVal.Where(Function(p) p.shared_payment.HasValue).Select(Function(p) p.shared_payment).ToList.Sum()
+                Dim total_unshared_sale_price = retVal.Where(Function(p) Not p.shared_payment.HasValue).Select(Function(p) p.sale_price).ToList().Sum
+                Dim unshared_payment = payment - shared_payment
+                For Each item In retVal
+                    Dim prod_no As String = item.prod_no
+                    Dim InvObj = qryInv.Where(Function(p) p.prod_no = prod_no).FirstOrDefault
+                    If Not item.shared_payment.HasValue Then
+                        item.shared_payment = 0
+                    End If
+                    shared_payment = item.shared_payment
+                    If item.sale_price > 0 Then
+                        perc = Math.Round(Convert.ToDecimal(shared_payment / item.sale_price), 2)
+                    Else
+                        perc = 0
+                    End If
+                    If InvObj IsNot Nothing Then
+                        If Not InvObj.qty_add.HasValue Then
+                            InvObj.qty_add = 0
+                        End If
+                        item.qty_add = InvObj.qty_add
+                        If Not InvObj.qty_remove.HasValue Then
+                            InvObj.qty_remove = 0
+                        End If
+                        item.qty_remove = InvObj.qty_remove
+                        If hasAudit Then
+                            item.qty_stock = InvObj.real_stock
+                        Else
+                            item.qty_stock = InvObj.qty_instock
+                        End If
+                    End If
+                    item.qty_acceptable = Math.Floor(Convert.ToDecimal(perc * item.qty))
+                    '如非正常銷貨, 允許不收款分配領貨
+                    If item.sale_type <> "S" Then
+                        item.qty_acceptable = item.qty
+                    End If
+                    item.qty_balance = item.qty_acceptable - item.qty_claimed
+                Next
+            End If
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetProdOrder(ByVal orderP_num As String) As ord020
+        Dim retVal As ord020
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.ord020s.Where(Function(p) p.orderP_num = orderP_num).FirstOrDefault
+            If retVal IsNot Nothing Then
+                Dim update_id As String = retVal.update_id & ""
+                If Not String.IsNullOrEmpty(update_id) Then
+                    Dim qry = db.empp010s.Where(Function(p) p.emp_id = update_id).FirstOrDefault
+                    If qry IsNot Nothing Then
+                        retVal.update_name = qry.emp_name
+                    End If
+                End If
+            End If
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetOrderPaymentsByOrderNum(ByVal orderno As String) As List(Of ord010_payment)
+        Dim retVal As List(Of ord010_payment)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim sb As New StringBuilder
+            sb.Append(" SELECT p.*, e.emp_name as create_name ")
+            sb.Append(" , pt.description as payment_descr ")
+            sb.Append(" , b.bank_name as bank_name ")
+            sb.Append(" FROM ord010_payment p ")
+            sb.Append(" LEFT JOIN empp010 e ON e.emp_id = p.create_id ")
+            sb.Append(" LEFT JOIN sys_payment_type pt ON pt.payment_type = p.payment_type ")
+            sb.Append(" LEFT JOIN sys_banks b ON b.route_num = p.route_num  ")
+            sb.Append(String.Format(" WHERE p.order_num = '{0}' ", orderno))
+            retVal = SQLtoLinqCollection(Of ord010_payment)(sb.ToString())
+
+        End Using
+        Return retVal.OrderBy(Function(p) p.create_date).ToList
+    End Function
+
+    Shared Function GetOrderPaymentsByAccountingDate(ByVal dte As Date, is_transferred As Boolean) As List(Of ord010_payment)
+        Dim retVal As List(Of ord010_payment)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.ord010_payments.Where(Function(p) p.accounting_date = dte).ToList
+            'Dim masterno As String, itemno As String
+            Dim payment_type As String
+            Dim route_num As String
+            Dim payment_types = db.sys_payment_types.ToList
+            For Each item In retVal
+                If item.ord010 IsNot Nothing Then
+                    Dim ord = GetOrderByOrderNum(item.order_num)
+                    If ord IsNot Nothing Then
+                        item.cust_name = ord.cust_name
+                        If Not ord.is_transferred.HasValue Then
+                            ord.is_transferred = False
+                        End If
+                        item.is_transferred = ord.is_transferred
+                    End If
+                End If
+                If item.empp010 IsNot Nothing Then
+                    item.create_name = item.empp010.emp_name
+                End If
+                payment_type = item.payment_type & ""
+                If Not String.IsNullOrEmpty(payment_type) Then
+                    Dim obj = payment_types.Where(Function(p) p.payment_type = payment_type).FirstOrDefault
+                    If obj IsNot Nothing Then
+                        item.payment_descr = obj.description
+                    End If
+                End If
+                Dim refund_type = item.refund_type
+                If Not String.IsNullOrEmpty(refund_type) Then
+                    Dim obj = payment_types.Where(Function(p) p.payment_type = refund_type).FirstOrDefault
+                    If obj IsNot Nothing Then
+                        item.refund_type_name = obj.description
+                    End If
+                End If
+                route_num = item.route_num & ""
+                If Not String.IsNullOrEmpty(route_num) Then
+                    Dim qrybank = db.sys_banks.Where(Function(p) p.route_num = route_num).FirstOrDefault
+                    If qrybank IsNot Nothing Then
+                        item.bank_name = Trim(qrybank.bank_name & "")
+                    End If
+                End If
+            Next
+        End Using
+        Return retVal.Where(Function(p) p.is_transferred = is_transferred).OrderBy(Function(p) p.order_num).ToList()
+    End Function
+
+    Shared Function GetOrderPaymentsByCreateDate(ByVal dte As Date, is_transferred As Boolean) As List(Of ord010_payment)
+        Dim retVal As List(Of ord010_payment)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.ord010_payments.Where(Function(p) p.create_date = dte).ToList
+            'Dim masterno As String, itemno As String
+            Dim payment_type As String
+            Dim route_num As String
+            Dim payment_types = db.sys_payment_types.ToList
+            For Each item In retVal
+                If item.ord010 IsNot Nothing Then
+                    Dim ord = GetOrderByOrderNum(item.order_num)
+                    If ord IsNot Nothing Then
+                        item.cust_name = ord.cust_name
+                        If Not ord.is_transferred.HasValue Then
+                            ord.is_transferred = False
+                        End If
+                        item.is_transferred = ord.is_transferred
+                    End If
+                End If
+                If item.empp010 IsNot Nothing Then
+                    item.create_name = item.empp010.emp_name
+                End If
+                payment_type = item.payment_type & ""
+                If Not String.IsNullOrEmpty(payment_type) Then
+                    Dim obj = payment_types.Where(Function(p) p.payment_type = payment_type).FirstOrDefault
+                    If obj IsNot Nothing Then
+                        item.payment_descr = obj.description
+                    End If
+                End If
+                Dim refund_type As String = item.refund_type
+                If Not String.IsNullOrEmpty(refund_type) Then
+                    Dim obj = payment_types.Where(Function(p) p.payment_type = refund_type).FirstOrDefault
+                    If obj IsNot Nothing Then
+                        item.refund_type_name = obj.description
+                    End If
+                End If
+                route_num = item.route_num & ""
+                If Not String.IsNullOrEmpty(route_num) Then
+                    Dim qrybank = db.sys_banks.Where(Function(p) p.route_num = route_num).FirstOrDefault
+                    If qrybank IsNot Nothing Then
+                        item.bank_name = Trim(qrybank.bank_name & "")
+                    End If
+                End If
+            Next
+        End Using
+        Return retVal.Where(Function(p) p.is_transferred = is_transferred).OrderBy(Function(p) p.order_num).ToList()
+    End Function
+
+    Shared Sub GetOrderBalance(ByVal orderno As String, ByRef intPayment As Integer, ByRef intBalance As Integer)
+        Using db As New BeautyClassesDataContext(ConnStr)
+
+            Dim intPayable As Integer = 0
+            Dim qry = db.ord010s.Where(Function(p) p.order_num = orderno).FirstOrDefault
+            If qry IsNot Nothing Then
+                intPayable = qry.payable_amount
+            End If
+            Dim strSQL As String = "SELECT ISNULL(SUM(amount),0) amount FROM ord010_payment WHERE order_num = {0}"
+            intPayment = db.ExecuteQuery(Of Integer)(strSQL, orderno).FirstOrDefault
+            intBalance = intPayable - intPayment
+        End Using
+    End Sub
+
+    Shared Function GetOrderBalance(ByVal orderno As String) As Integer
+        Using db As New BeautyClassesDataContext(ConnStr)
+
+            Dim intPayable As Integer = 0
+            Dim qry = db.ord010s.Where(Function(p) p.order_num = orderno).FirstOrDefault
+            If qry IsNot Nothing Then
+                intPayable = qry.payable_amount
+            End If
+            Dim strSQL As String = "SELECT ISNULL(SUM(amount),0) amount FROM ord010_payment WHERE order_num = {0}"
+            Dim intPayment As Integer = db.ExecuteQuery(Of Integer)(strSQL, orderno).FirstOrDefault
+            Dim intBalance As Integer = intPayable - intPayment
+            Return intBalance
+        End Using
+    End Function
+
+    Shared Function GetConsultSheet(ByVal pkey As Guid)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim retVal = db.ord010_consults.Where(Function(p) p.pkey = pkey).FirstOrDefault
+            If retVal IsNot Nothing Then
+                If retVal.customer IsNot Nothing Then
+                    retVal.cust_name = retVal.customer.cust_name
+                End If
+                If retVal.empp010 IsNot Nothing Then
+                    retVal.create_name = retVal.empp010.emp_name
+                End If
+            End If
+            Return retVal
+        End Using
+    End Function
+    Shared Function UpdateConsultSeet(ByVal sheet As ord010_consult) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim obj = db.ord010_consults.Where(Function(p) p.pkey = sheet.pkey).FirstOrDefault
+                If obj Is Nothing Then
+                    db.ord010_consults.InsertOnSubmit(sheet)
+                Else
+                    With obj
+                        .order_num = sheet.order_num
+                        .heal_detail_no = sheet.heal_detail_no
+                        .create_id = sheet.create_id
+                        .consult_content = sheet.consult_content
+                        .create_date = sheet.create_date
+                        .cust_id = sheet.cust_id
+                    End With
+                End If
+                db.SubmitChanges()
+                rs.IsSuccess = True
+            End Using
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function GetConsultSummary(ByVal ordno As String) As List(Of v_consult_summary)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim retval = db.v_consult_summaries.Where(Function(p) p.order_num = ordno).ToList
+            For Each item In retval
+                If item.heal_detail IsNot Nothing Then
+                    item.detail_name = item.heal_detail.detail_name
+                    If item.heal_detail.heal_item IsNot Nothing Then
+                        item.item_name = item.heal_detail.heal_item.item_name
+                        If item.heal_detail.heal_item.heal_master IsNot Nothing Then
+                            item.master_name = item.heal_detail.heal_item.heal_master.item_name
+                        End If
+                    End If
+                End If
+            Next
+            Return retval
+        End Using
+    End Function
+
+    Shared Function GetConsultDetails(ByVal ordno As String, ByVal detail_no As String) As List(Of ord010_consult)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim retVal = db.ord010_consults.Where(Function(p) p.order_num = ordno AndAlso p.heal_detail_no = detail_no).ToList()
+            For Each item In retVal
+                If item.empp010 IsNot Nothing Then
+                    item.create_name = item.empp010.emp_name
+                End If
+            Next
+            Return retVal
+        End Using
+    End Function
+
+    Shared Function DeleteConsultSheet(ByVal pkey As Guid) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim obj = db.ord010_consults.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                If obj IsNot Nothing Then
+                    db.ord010_consults.DeleteOnSubmit(obj)
+                    db.SubmitChanges()
+                End If
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function GetUnclosedOrdersByCustID(ByVal cust_id As String) As List(Of ord010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim retVal = db.ord010s.Where(Function(p) p.cust_id = cust_id AndAlso (p.is_closed Is Nothing OrElse p.is_closed = False)).ToList
+            For Each item In retVal
+                If item.customer IsNot Nothing Then
+                    item.cust_name = item.customer.cust_name
+                End If
+
+                If item.empp010 IsNot Nothing Then
+                    item.create_name = item.empp010.emp_name
+                End If
+                Dim intPayment As Integer
+                GetOrderBalance(item.order_num, intPayment, item.balance)
+                item.item_count = item.ord010_items.Count
+            Next
+            Return retVal
+        End Using
+    End Function
+
+    Shared Function UpdateOrderStatus(ByVal order_num As String, ByVal status As Boolean) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Dim ord_pkey As Guid
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim qry = db.ord010s.Where(Function(p) p.order_num = order_num).FirstOrDefault
+                If qry IsNot Nothing Then
+                    ord_pkey = qry.pkey
+                    qry.is_closed = status
+                    If status Then
+                        qry.closed_date = DateTime.Now
+                        qry.closed_emp_id = CurrentUser.instance.LoginInfo.emp_id
+                        Dim cust_id As String = qry.cust_id
+                        Dim cust = db.customers.Where(Function(p) p.cust_id = cust_id).FirstOrDefault
+                        If cust IsNot Nothing Then
+                            If Not cust.init_treatment_date.HasValue Then
+                                cust.init_treatment_date = DateTime.Now()
+                            End If
+                        End If
+
+                        Dim ordItems = db.ord010_items.Where(Function(p) p.ord_pkey = ord_pkey).ToList
+                        For Each item In ordItems
+                            item.is_closed = True
+                            item.therapy_status = "TC"
+                        Next
+                    End If
+                    db.SubmitChanges()
+                End If
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = True
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function UpdateOrderForceClose(ByVal order_num As String, ByVal force_closed As Boolean) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Dim ord_pkey As Guid
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim qry = db.ord010s.Where(Function(p) p.order_num = order_num).FirstOrDefault
+                If qry IsNot Nothing Then
+                    ord_pkey = qry.pkey
+                    If force_closed Then
+                        qry.is_force_closed = True
+                        qry.force_closed_date = DateTime.Now
+                        qry.force_closed_emp_id = CurrentUser.instance.LoginInfo.emp_id
+                        qry.is_closed = True
+                        qry.closed_emp_id = CurrentUser.instance.LoginInfo.emp_id
+                        qry.closed_date = DateTime.Now
+
+                        Dim cust_id As String = qry.cust_id
+                        Dim cust = db.customers.Where(Function(p) p.cust_id = cust_id).FirstOrDefault
+                        If cust IsNot Nothing Then
+                            If Not cust.init_treatment_date.HasValue Then
+                                cust.init_treatment_date = DateTime.Now()
+                            End If
+                        End If
+
+                        Dim ordItems = db.ord010_items.Where(Function(p) p.ord_pkey = ord_pkey).ToList()
+                        For Each item In ordItems
+                            item.is_closed = True
+                            item.therapy_status = "TC"
+                        Next
+                    Else
+                        qry.is_force_closed = False
+                        qry.force_unclosed_date = DateTime.Now
+                        qry.force_unclosed_emp_id = CurrentUser.instance.LoginInfo.emp_id
+                        qry.is_closed = False
+                    End If
+                    db.SubmitChanges()
+                End If
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function UpdateOrderUnClose(ByVal sender As ord010) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Dim order_num As String = sender.order_num
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim qry = db.ord010s.Where(Function(p) p.order_num = order_num).FirstOrDefault
+                If qry IsNot Nothing Then
+                    qry.is_closed = sender.is_closed
+                    qry.closed_date = sender.closed_date
+                    qry.closed_emp_id = sender.closed_emp_id
+
+                    qry.is_force_closed = sender.is_force_closed
+                    qry.force_closed_date = sender.force_closed_date
+                    qry.force_closed_emp_id = sender.force_closed_emp_id
+
+                    qry.force_unclosed_date = sender.force_unclosed_date
+                    qry.force_unclosed_emp_id = sender.force_unclosed_emp_id
+
+                    db.SubmitChanges()
+                End If
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function DeleteOrder020(ByVal orderP_num As String) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim qry020 = db.ord020_items.Where(Function(p) p.orderP_num = orderP_num)
+                If qry020.Count > 0 Then
+                    db.ord020_items.DeleteAllOnSubmit(qry020)
+                    db.SubmitChanges()
+                End If
+
+                Dim qry = db.ord020s.Where(Function(p) p.orderP_num = orderP_num)
+                If qry.Count > 0 Then
+                    db.ord020s.DeleteAllOnSubmit(qry)
+                    db.SubmitChanges()
+                End If
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function GetRS_ProdList(ByVal order_no As String, ByVal order_status As String, ByVal balance_status As String, ByVal cust_name As String) As List(Of rssp_GetProdListResult)
+        Dim retVal As New List(Of rssp_GetProdListResult)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.rssp_GetProdList(order_no, order_status, balance_status, cust_name).ToList
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetReceivableByCriteria(ByVal order_no As String, ByVal cust_name As String, ByVal confirmStatus As String, ByVal paidType As String, DateFrom As Nullable(Of Date), DateEnd As Nullable(Of Date) _
+                                            , is_transferred As Boolean?) As List(Of sp_get_receivableResult)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim dtpDateFrom As Object = Nothing
+            Dim dtpDateEnd As Object = Nothing
+            If DateFrom.HasValue Then
+                dtpDateFrom = DateFrom.Value
+            End If
+            If DateEnd.HasValue Then
+                dtpDateEnd = DateEnd.Value
+            End If
+            Dim lst = db.sp_get_receivable(order_no, cust_name, confirmStatus, paidType, dtpDateFrom, _
+                                               dtpDateEnd, IIf(is_transferred.HasValue, is_transferred, Nothing)).ToList
+            Return lst
+        End Using
+    End Function
+
+    Shared Function UpdatePaymentConfirm(ByVal pkey As Guid, ByVal isConfirm As Boolean) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim strSQL As String = "UPDATE dbo.ord010_payment SET is_approved = {0} WHERE pkey = {1}"
+                db.ExecuteCommand(strSQL, isConfirm, pkey)
+
+                'Dim qry = db.ord010_payments.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                'If qry IsNot Nothing Then
+                '    qry.is_approved = isConfirm
+                '    db.SubmitChanges()
+                'End If
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function UpdatePaymentConfirm(ByVal sender As sp_get_receivableResult) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Dim pkey As Guid = sender.pkey
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim qry = db.ord010_payments.Where(Function(p) p.pkey = sender.pkey).FirstOrDefault()
+                If qry IsNot Nothing Then
+                    With sender
+                        qry.is_approved = .is_approved
+                        qry.approved_date = .approved_date
+                        qry.approved_emp_id = .approved_emp_id
+                        qry.unapproved_date = .unapproved_date
+                        qry.unapproved_emp_id = .unapproved_emp_id
+                        qry.accounting_date = .accounting_date
+                    End With
+                    db.SubmitChanges()
+                End If
+                'Dim strSQL As String = "UPDATE dbo.ord010_payment SET is_approved = {0} WHERE pkey = {1}"
+
+                ''db.ExecuteCommand(strSQL, isConfirm, pkey)
+                'Dim fn As New cogcc.functions(db.Connection.ConnectionString)
+                'Dim sb As New StringBuilder
+                'With sender
+                '    sb.Append(" UPDATE ord010_payment ")
+                '    sb.Append(" SET is_approved = " & IIf(.is_approved <> Nothing AndAlso .is_approved, "1 ", "0 "))
+                '    If .approved_date.HasValue Then
+                '        sb.Append(" , approved_date = '" & .approved_date.Value.ToString("yyyy/MM/dd") & "' ")
+                '    End If
+                '    If .approved_emp_id IsNot Nothing Then
+                '        sb.Append(" , approved_emp_id = '" & .approved_emp_id & "' ")
+                '    End If
+                '    If .unapproved_date.HasValue Then
+                '        sb.Append(" , unapproved_date = '" & .unapproved_date.Value.ToString("yyyy/MM/dd") & "' ")
+                '    End If
+                '    If .unapproved_emp_id IsNot Nothing Then
+                '        sb.Append(" , unapproved_emp_id = '" & .unapproved_emp_id & "' ")
+                '    End If
+                '    If .accounting_date.HasValue Then
+                '        sb.Append(" , accounting_date = '" & .accounting_date.Value.ToString("yyyy/MM/dd") & "' ")
+                '    Else
+                '        sb.Append(" , accounting_date = null ")
+                '    End If
+                '    sb.Append(" WHERE pkey = {0} ")
+                '    db.ExecuteCommand(sb.ToString(), .pkey)
+                'End With
+
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function GetAuditOrders(ByVal order_num As String, ByVal confirmStatus As String, ByVal cust_name As String) As List(Of ord010)
+        Dim retVal As List(Of ord010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            If order_num Is Nothing Then
+                order_num = ""
+            End If
+            If confirmStatus Is Nothing Then
+                confirmStatus = ""
+            End If
+
+            Dim sb As New StringBuilder
+            sb.Append(" DECLARE @order_num varchar(20), @confirmStatus varchar(10), @cust_name varchar(30)  ")
+            sb.Append(String.Format(" SET @order_num = '{0}' ", order_num))
+            sb.Append(String.Format(" SET @confirmStatus = '{0}' ", confirmStatus))
+            sb.Append(String.Format(" SET @cust_name = '{0}' ", cust_name))
+            sb.Append(" SELECT ord.* ")
+            sb.Append(" , cust.cust_name, emp.emp_name AS create_name, emp1.emp_name AS auditor ")
+            sb.Append(" ,(SELECT MAX(create_date) latest_payment_date FROM ord010_payment WHERE order_num = ord.order_num) AS latest_payment_date ")
+
+            sb.Append(" , ISNULL((SELECT SUM(amount) FROM ord010_payment WHERE order_num = ord.order_num), 0) As payment ")
+            sb.Append(" , ISNULL((SELECT SUM(amount) FROM ord010_payment WHERE order_num = ord.order_num AND payment_type = 'CREDIT'  ), 0) As credit_amount ")
+            sb.Append(" , ISNULL((SELECT SUM(amount) FROM ord010_payment WHERE order_num = ord.order_num AND payment_type <> 'CREDIT'  ), 0) As cash_amount ")
+
+            sb.Append(" FROM ord010 ord ")
+            sb.Append(" LEFT JOIN customer cust ON cust.cust_id = ord.cust_id ")
+            sb.Append(" LEFT JOIN empp010 emp ON emp.emp_id = ord.create_id ")
+            sb.Append(" LEFT JOIN empp010 emp1 ON emp.emp_id = ord.auditor ")
+
+
+            sb.Append(" WHERE 1=1")
+            If Not String.IsNullOrEmpty(order_num) Then
+                sb.Append(" AND ord.order_num like '%' + @order_num + '%' ")
+            Else
+                If Not String.IsNullOrEmpty(cust_name) Then
+                    sb.Append(" AND CONVERT(varchar,cust.cust_name) like '%' + @cust_name + '%' ")
+                End If
+                If Not String.IsNullOrEmpty(confirmStatus) Then
+                    Select Case confirmStatus
+                        Case "C"
+                            sb.Append(" AND ISNULL(ord.is_approved,0) = 1 ")
+                        Case "U"
+                            sb.Append(" AND ISNULL(ord.is_approved,0) = 0 ")
+                    End Select
+                End If
+            End If
+            retVal = SQLtoLinqCollection(Of ord010)(sb.ToString())
+
+            'Dim str As String = ""
+            'Dim strOrderNum As String = ""
+            'For Each item In retVal
+            '    strOrderNum = item.order_num
+
+            '    'Dim paymentList = db.ord010_payments.Where(Function(p) p.order_num = strOrderNum).ToList()
+            '    'item.payment = paymentList.Select(Function(p) p.amount).ToList().Sum()
+
+            '    'Dim intCash As Integer = paymentList.Where(Function(p) p.payment_type <> "CREDIT").Select(Function(p) p.amount).ToList().Sum()
+            '    'Dim intCredit As Integer = paymentList.Where(Function(p) p.payment_type = "CREDIT").Select(Function(p) p.amount).ToList().Sum()
+            '    'item.cash_amount = intCash
+            '    'item.credit_amount = intCredit
+            'Next
+        End Using
+        Return retVal.OrderByDescending(Function(p) p.create_date).ToList
+    End Function
+
+    Shared Function UpdateOrderCommission(ByVal order_num As String, ByVal list As List(Of ord010_commission)) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Try
+                db.Connection.Open()
+                db.Transaction = db.Connection.BeginTransaction
+                Dim qry = db.ord010_commissions.Where(Function(p) p.order_num = order_num).ToList()
+                If qry.Count > 0 Then
+                    db.ord010_commissions.DeleteAllOnSubmit(qry)
+                    db.SubmitChanges()
+                End If
+                db.ord010_commissions.InsertAllOnSubmit(list)
+                db.SubmitChanges()
+                db.Transaction.Commit()
+                rs.IsSuccess = True
+            Catch ex As Exception
+                db.Transaction.Rollback()
+                rs.IsSuccess = False
+                rs.message = ex.Message
+            Finally
+                If db.Connection.State = ConnectionState.Open Then
+                    db.Connection.Close()
+                End If
+            End Try
+        End Using
+
+        Return rs
+    End Function
+
+    Shared Function GetOrd010Commission(ByVal order_num As String, Optional ByVal bonus_type As String = "") As List(Of ord010_commission)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim retVal = db.ord010_commissions.Where(Function(p) p.order_num = order_num _
+                                                         AndAlso (String.IsNullOrEmpty(bonus_type) OrElse p.bonus_type = bonus_type)).ToList()
+            Dim str As String = ""
+            For Each item In retVal
+                str = item.emp_id
+                If Not String.IsNullOrEmpty(str) Then
+                    Dim qry = db.empp010s.Where(Function(p) p.emp_id = str).FirstOrDefault
+                    If qry IsNot Nothing Then
+                        item.emp_name = qry.emp_name
+                    End If
+                End If
+                str = item.create_id
+                If Not String.IsNullOrEmpty(str) Then
+                    Dim qry = db.empp010s.Where(Function(p) p.emp_id = str).FirstOrDefault
+                    If qry IsNot Nothing Then
+                        item.create_name = qry.emp_name
+                    End If
+                End If
+                If item.position_id.HasValue Then
+                    Dim pos_id As Integer = item.position_id
+                    Dim posObj = db.sec_Positions.Where(Function(p) p.position_id = pos_id).FirstOrDefault
+                    If posObj IsNot Nothing Then
+                        item.position_name = posObj.position
+                    End If
+                End If
+            Next
+            Return retVal
+        End Using
+    End Function
+
+    Public Shared Function GetOrdTotalSalePrice(ByVal startDate As Date, ByVal endDate As Date) As Integer
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim intTotal = db.ord010s.Where(Function(p) p.create_date.Year = startDate.Year AndAlso p.create_date.Month >= startDate.Month AndAlso p.create_date.Month <= endDate.Month).Select(Function(p) p.payable_amount).Sum()
+
+            'Dim lst = db.customers.Where(Function(p) p.create_date.Year = startDate.Year AndAlso p.create_date.Month >= startDate.Month AndAlso p.create_date.Month <= endDate.Month _
+            '                                 AndAlso db.ord010s.Where(Function(pp) pp.create_id = p.create_id).Count > 0).ToList()
+            Return IIf(intTotal.HasValue, intTotal, 0)
+        End Using
+    End Function
+
+    Public Shared Function GetOrderMonthActualReceiving(ByVal yr As Integer, ByVal mon As Integer) As Integer
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim actualReceiving As Integer = db.ord010_payments.Where(Function(p) p.create_date.HasValue AndAlso p.create_date.Value.Year = yr AndAlso p.create_date.Value.Month = mon).Select(Function(p) p.amount).ToList().Sum()
+            Return actualReceiving
+        End Using
+    End Function
+
+    Public Shared Function GetOrderMonthOldCustActualReceiving(ByVal yr As Integer, ByVal mon As Integer) As Integer
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim sb As New StringBuilder
+            sb.Append(" SELECT SUM(amount) amount FROM ord010_payment p ")
+            sb.Append(" JOIN ord010 ord ON ord.order_num = p.order_num ")
+            sb.Append(" JOIN customer cust ON cust.cust_id = ord.cust_id ")
+            sb.Append(" WHERE Year(p.create_date) = {0} And Month(p.create_date) = {1} ")
+            sb.Append(" AND cust.init_treatment_date IS NOT NULL ")
+            Dim lst = db.ExecuteQuery(Of Integer)(sb.ToString(), yr, mon).ToList()
+            If lst.Count > 0 Then
+                Return lst(0)
+            Else
+                Return 0
+            End If
+        End Using
+    End Function
+
+    Public Shared Function monthlyOrderAmountByCustID(ByVal cust_id As String, ByVal yr As Integer, ByVal mn As Integer) As Integer
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Return db.ord010s.Where(Function(p) p.cust_id = cust_id AndAlso p.create_date.Year = yr AndAlso p.create_date.Month = mn).Select(Function(p) p.payable_amount).ToList().Sum()
+        End Using
+    End Function
+
+    Public Shared Function monthlyOrderPaymentByCustID(ByVal cust_id As String, ByVal yr As Integer, ByVal mn As Integer) As Integer
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim retVal = From ord In db.ord010s _
+                         Join p In db.ord010_payments On p.order_num Equals ord.order_num _
+                         Where ord.cust_id = cust_id AndAlso p.create_date.HasValue AndAlso p.create_date.Value.Year = yr AndAlso p.create_date.Value.Month = mn _
+                         Select p.amount
+
+            Return retVal.ToList().Sum()
+        End Using
+    End Function
+    ''' <summary>
+    ''' 取得入帳查詢資料
+    ''' </summary>
+    ''' <param name="yr"></param>
+    ''' <param name="mn"></param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function GetFinAccSearch(ByVal yr As Integer, ByVal mn As Integer, is_transferred As Boolean?) As List(Of sp_fin_GetAccSearchResult)
+        Dim retVal As List(Of sp_fin_GetAccSearchResult)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.sp_fin_GetAccSearch(yr, mn, is_transferred).ToList()
+        End Using
+        Return retVal
+    End Function
+
+    ''' <summary>
+    ''' 取得實收查詢資料
+    ''' </summary>
+    ''' <param name="yr"></param>
+    ''' <param name="mn"></param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function GetFinActualSearch(ByVal yr As Integer, ByVal mn As Integer, is_transferred As Boolean?) As List(Of sp_fin_GetActualSearchResult)
+        Dim retVal As List(Of sp_fin_GetActualSearchResult)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.sp_fin_GetActualSearch(yr, mn, is_transferred).ToList()
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetLatestOrdersByCustID(ByVal cust_id As String) As List(Of ord010)
+        Dim retVal As New List(Of ord010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim sb As New StringBuilder
+            sb.Append(" SELECT ord.*, c.cust_name, emp.emp_name AS create_name FROM ord010 ord ")
+            sb.Append(" JOIN ( ")
+            sb.Append(" SELECT ord.cust_id, MAX(CONVERT(date,ord.create_date)) ord_date ")
+            sb.Append(" FROM ord010 ord ")
+            sb.Append(" GROUP BY ord.cust_id) cust ON cust.cust_id = ord.cust_id AND cust.ord_date = CONVERT(date,ord.create_date) ")
+            sb.Append(" LEFT JOIN customer c ON c.cust_id = ord.cust_id ")
+            sb.Append(" LEFT JOIN empp010 emp ON emp.emp_id = ord.create_id ")
+            sb.Append(String.Format(" WHERE ord.cust_id = '{0}' ", cust_id))
+            retVal = SQLtoLinqCollection(Of ord010)(sb.ToString())
+
+            Dim ord_pkey As Guid
+            For Each ord In retVal
+                ord_pkey = ord.pkey
+                If ord.doctors Is Nothing Then
+                    ord.doctors = New List(Of empp010)
+                End If
+                Dim itemList = GetOrderItemsByOrderPkey(ord_pkey)
+                Dim emp_id As String = ""
+                For Each orditem In itemList
+                    Dim drs = GetDoctorsByOrdItem(orditem)
+                    Dim orditem_pkey As Guid = orditem.pkey
+                    Select Case orditem.log_type
+                        Case "L"
+                            Dim qry = db.therapy_laser_items.Where(Function(p) p.laser_pkey = orditem_pkey).FirstOrDefault()
+                            If qry IsNot Nothing Then
+                                emp_id = qry.doctor
+                                If Not String.IsNullOrEmpty(emp_id) Then
+                                    If Not ord.doctors.Where(Function(p) p.emp_id = emp_id).Any Then
+                                        Dim emp = BeautyBase.Emp.GetEmpByEmpID(emp_id)
+                                        If emp IsNot Nothing Then
+                                            ord.doctors.Add(emp)
+                                        End If
+                                    End If
+                                End If
+                            End If
+                        Case "N"
+                            Dim qry = db.therapy_niddle_items.Where(Function(p) p.niddle_pkey = orditem_pkey).FirstOrDefault()
+                            If qry IsNot Nothing Then
+                                emp_id = qry.doctor
+                                If Not String.IsNullOrEmpty(emp_id) Then
+                                    If Not ord.doctors.Where(Function(p) p.emp_id = emp_id).Any Then
+                                        Dim emp = BeautyBase.Emp.GetEmpByEmpID(emp_id)
+                                        If emp IsNot Nothing Then
+                                            ord.doctors.Add(emp)
+                                        End If
+                                    End If
+                                End If
+                            End If
+                        Case "M"
+                            Dim qry = db.therapy_micro_items.Where(Function(p) p.micro_pkey = orditem_pkey).FirstOrDefault()
+                            If qry IsNot Nothing Then
+                                emp_id = qry.doctor
+                                If Not String.IsNullOrEmpty(emp_id) Then
+                                    If Not ord.doctors.Where(Function(p) p.emp_id = emp_id).Any Then
+                                        Dim emp = BeautyBase.Emp.GetEmpByEmpID(emp_id)
+                                        If emp IsNot Nothing Then
+                                            ord.doctors.Add(emp)
+                                        End If
+                                    End If
+                                End If
+                            End If
+                        Case "D", "O"
+                            Dim qry = db.therapy_disfat_doctors.Where(Function(p) p.pkey_disfat = orditem_pkey).Select(Function(p) p.emp_id).ToList.Distinct()
+                            If qry.Count > 0 Then
+                                For Each emp_id In qry
+                                    If Not ord.doctors.Where(Function(p) p.emp_id = emp_id).Any Then
+                                        Dim emp = BeautyBase.Emp.GetEmpByEmpID(emp_id)
+                                        If emp IsNot Nothing Then
+                                            ord.doctors.Add(emp)
+                                        End If
+                                    End If
+                                Next
+                            End If
+                    End Select
+
+                Next
+            Next
+
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetDoctorsByOrdItem(ByVal orditem As ord010_item) As List(Of empp010)
+        Dim retVal As New List(Of empp010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim sb As New StringBuilder
+            Select Case orditem.log_type
+                Case "L"
+                    sb.Append(" select DISTINCT b.* from therapy_laser_items a JOIN empp010 b ON b.emp_id = a.doctor WHERE a.laser_pkey = {0} ")
+                Case "N"
+                    sb.Append(" select DISTINCT b.* from therapy_niddle_items a JOIN empp010 b ON b.emp_id = a.doctor WHERE a.niddle_pkey = {0} ")
+                Case "M"
+                    sb.Append(" select DISTINCT b.* from therapy_micro_items a JOIN empp010 b ON b.emp_id = a.doctor WHERE a.micro_pkey = {0} ")
+                Case "D", "O"
+                    sb.Append(" SELECT DISTINCT b.* FROM therapy_disfat_doctors  a JOIN empp010 b ON b.emp_id = a.emp_id WHERE a.pkey_disfat = {0} ")
+            End Select
+            If Not String.IsNullOrEmpty(sb.ToString()) Then
+                retVal = db.ExecuteQuery(Of empp010)(sb.ToString(), orditem.pkey).ToList
+            End If
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function RemoveCombinedItems(ckey As Guid) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim lst = db.ord010_items.Where(Function(p) p.parent_ckey = ckey).ToList
+                For Each item In lst
+                    item.parent_ckey = Nothing
+                Next
+                Dim clst = db.ord010_items.Where(Function(p) p.ckey = ckey).FirstOrDefault
+                If clst IsNot Nothing Then
+                    db.ord010_items.DeleteOnSubmit(clst)
+                End If
+                db.SubmitChanges()
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function UpdateSharedPayments(order_num As String, HealItems As List(Of ord010_item), BodyItems As List(Of ord020_item), Payments As List(Of ord010_payment), SharedPayments As List(Of ord_SharedPayment), SharedPaymentLogs As List(Of ord_SharedPayment_Log)) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            rs.IsSuccess = True
+            Using db As New BeautyClassesDataContext(ConnStr)
+                db.ord_SharedPayments.InsertAllOnSubmit(SharedPayments)
+                db.ord_SharedPayment_Logs.InsertAllOnSubmit(SharedPaymentLogs)
+
+                '收款分配不需變更審核狀態 on 2/22/2014
+                'Dim ordObj = db.ord010s.Where(Function(p) p.order_num = order_num).FirstOrDefault
+                'If ordObj IsNot Nothing Then
+                '    ordObj.is_approved = False
+                'End If
+
+                For Each item In Payments
+                    Dim pkey As Guid = item.pkey
+                    Dim qry = db.ord010_payments.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                    If qry IsNot Nothing Then
+                        qry.IsSharedPayment = item.IsSharedPayment
+                        qry.pkey_SharedPayment = item.pkey_SharedPayment
+                    End If
+                Next
+
+                For Each item In HealItems
+                    Dim pkey As Guid = item.pkey
+                    Dim qry = db.ord010_items.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                    If qry IsNot Nothing Then
+                        qry.sharing_payment = item.sharing_payment
+                        qry.shared_payment = item.shared_payment
+                    End If
+                Next
+
+                For Each item In BodyItems
+                    Dim pkey As Guid = item.pkey
+                    Dim qry = db.ord020_items.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                    If qry IsNot Nothing Then
+                        qry.sharing_payment = item.sharing_payment
+                        qry.shared_payment = item.shared_payment
+                    End If
+                Next
+
+                db.SubmitChanges()
+
+                'Dim NewSharedPayment As New ord_SharedPayment
+                'db.ord_SharedPayments.InsertOnSubmit(NewSharedPayment)
+                'NewSharedPayment.pkey = Guid.NewGuid
+                'Dim pkey_shared_payment As Guid = NewSharedPayment.pkey
+                'NewSharedPayment.order_num = OrdHeader.order_num
+                'NewSharedPayment.sale_price = OrdHeader.payable_amount
+                'NewSharedPayment.payment = OrdHeader.payment
+                'Dim HealSharedPayment = HealItems.Select(Function(p) p.shared_payment).ToList.Sum()
+                'Dim ProdSharedPayment = ProdItems.Select(Function(p) p.shared_payment).ToList.Sum()
+                'NewSharedPayment.heal_shared_payment = HealSharedPayment
+                'NewSharedPayment.prod_shared_payment = ProdSharedPayment
+                'NewSharedPayment.create_date = DateTime.Now
+                'NewSharedPayment.create_name = CurrentUser.instance.LoginInfo.emp_name
+
+
+                'For Each item In HealItems
+                '    Dim pkey As Guid = item.pkey
+                '    Dim qry = db.ord010_items.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                '    If qry IsNot Nothing Then
+                '        If Not item.shared_payment.HasValue Then
+                '            item.shared_payment = 0
+                '        End If
+                '        qry.shared_payment = item.shared_payment
+
+                '        Dim newLog As New ord_SharedPayment_Log
+                '        db.ord_SharedPayment_Logs.InsertOnSubmit(newLog)
+                '        newLog.pkey = Guid.NewGuid
+                '        newLog.pkey_shared_payment = pkey_shared_payment
+                '        newLog.item_type = "H"
+                '        newLog.order_num = OrdHeader.order_num
+                '        newLog.item_key = item.pkey
+                '        newLog.prod_no = item.heal_detail_no
+                '        newLog.prod_name = item.full_name
+                '        newLog.sale_price = item.sale_price
+                '        newLog.shared_payment = item.shared_payment
+                '        newLog.sharing_payment = item.sharing_payment
+                '        newLog.create_date = DateTime.Now
+                '        newLog.create_name = CurrentUser.instance.LoginInfo.emp_name
+                '    End If
+
+                'Next
+
+                'For Each item In ProdItems
+                '    Dim pkey As Guid = item.pkey
+                '    Dim qry = db.ord020_items.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                '    If qry IsNot Nothing Then
+                '        If Not item.shared_payment.HasValue Then
+                '            item.shared_payment = 0
+                '        End If
+                '        qry.shared_payment = item.shared_payment
+
+                '        Dim newLog As New ord_SharedPayment_Log
+                '        db.ord_SharedPayment_Logs.InsertOnSubmit(newLog)
+                '        newLog.pkey = Guid.NewGuid
+                '        newLog.pkey_shared_payment = pkey_shared_payment
+                '        newLog.item_type = "P"
+                '        newLog.order_num = OrdHeader.order_num
+                '        newLog.item_key = item.pkey
+                '        newLog.prod_no = item.prod_no
+                '        newLog.prod_name = item.full_name
+                '        newLog.sale_price = item.sale_price
+                '        newLog.shared_payment = item.shared_payment
+                '        newLog.sharing_payment = item.sharing_payment
+                '        newLog.create_date = DateTime.Now
+                '        newLog.create_name = CurrentUser.instance.LoginInfo.emp_name
+                '    End If
+                'Next
+                'db.SubmitChanges()
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function Get收款分配歷史記錄(order_num As String) As List(Of ord_SharedPayment)
+        Dim retVal As List(Of ord_SharedPayment)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.ord_SharedPayments.Where(Function(p) p.order_num = order_num).ToList
+        End Using
+        Return retVal.OrderBy(Function(p) p.create_date).ToList
+    End Function
+    Shared Function Delete收款分配歷史記錄(order_num As String, pkey_shared_payment As Guid) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim logs = db.ord_SharedPayment_Logs.Where(Function(p) p.pkey_shared_payment = pkey_shared_payment).ToList
+                If logs.Count > 0 Then
+                    db.ord_SharedPayment_Logs.DeleteAllOnSubmit(logs)
+                End If
+                Dim SharedPayment = db.ord_SharedPayments.Where(Function(p) p.pkey = pkey_shared_payment).FirstOrDefault
+                If SharedPayment IsNot Nothing Then
+                    db.ord_SharedPayments.DeleteOnSubmit(SharedPayment)
+                End If
+
+                Dim QtySharedPaymentPayment = db.ord_SharedPayment_OrdPayments.Where(Function(p) p.pkey_shared_payment = pkey_shared_payment).ToList
+                If QtySharedPaymentPayment.Count > 0 Then
+                    db.ord_SharedPayment_OrdPayments.DeleteAllOnSubmit(QtySharedPaymentPayment)
+                End If
+
+                Dim paymentList = db.ord010_payments.Where(Function(p) p.pkey_SharedPayment.HasValue AndAlso p.pkey_SharedPayment = pkey_shared_payment).ToList()
+                For Each p In paymentList
+                    p.pkey_SharedPayment = Nothing
+                    p.IsSharedPayment = False
+                    'p.is_reviewed = False
+                Next
+                db.SubmitChanges()
+
+                If Not String.IsNullOrEmpty(order_num) Then
+                    Dim ord = db.ord010s.Where(Function(p) p.order_num = order_num).FirstOrDefault
+                    If ord IsNot Nothing Then
+                        Dim ord_pkey = ord.pkey
+                        Dim qryItems = db.ord010_items.Where(Function(p) p.ord_pkey = ord_pkey).ToList
+                        For Each item In qryItems
+                            Dim item_pkey = item.pkey
+                            Dim total_shared_payment = db.ord_SharedPayment_Logs.Where(Function(p) p.item_key = item_pkey).Select(Function(p) p.sharing_payment).ToList.Sum()
+                            item.shared_payment = total_shared_payment
+                        Next
+                        Dim qryBodys = db.ord020_items.Where(Function(p) p.orderP_num = order_num).ToList
+                        For Each item In qryBodys
+                            Dim item_pkey = item.pkey
+                            Dim total_shared_payment = db.ord_SharedPayment_Logs.Where(Function(p) p.item_key = item_pkey).Select(Function(p) p.sharing_payment).ToList.Sum()
+                            item.shared_payment = total_shared_payment
+                        Next
+                        db.SubmitChanges()
+                    End If
+                End If
+
+                '收款分配無需變動審核狀態 on 2/22/2014
+                'Dim ordObj = db.ord010s.Where(Function(p) p.order_num = order_num).FirstOrDefault
+                'If ordObj IsNot Nothing Then
+                '    ordObj.is_approved = False
+                'End If
+
+                db.SubmitChanges()
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function 補足未分配收款(order_num As String) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Dim emp_id = CurrentUser.instance.LoginInfo.emp_id
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                db.sp_CleanUnsharedPayment(order_num, emp_id)
+
+                'Dim ordObj = db.ord010s.Where(Function(p) p.order_num = order_num).FirstOrDefault
+
+                'Dim payList = db.ord010_payments.Where(Function(p) p.order_num = order_num AndAlso p.IsSharedPayment = False).ToList
+
+                'Dim MonCount = payList.Select(Function(p) p.create_date.Value.ToString("yyyyMM")).ToList.Distinct().Count
+
+                'Dim UnsharedList = OrderFactory.Get訂單未收款分配項目(order_num, emp_id).Where(Function(p) p.balance > 0).ToList
+
+                'For Each item In UnsharedList
+                '    item.amount_left = item.balance
+                'Next
+
+                'Dim ord_pkey As Guid = ordObj.pkey
+                'Dim lst1 = db.ord010_items.Where(Function(p) p.ord_pkey = ord_pkey).ToList
+                'For Each item In lst1
+                '    If Not item.shared_payment.HasValue Then
+                '        item.shared_payment = 0
+                '    End If
+                'Next
+                'Dim lst2 = db.ord020_items.Where(Function(p) p.orderP_num = order_num).ToList
+                'For Each item In lst2
+                '    If Not item.shared_payment.HasValue Then
+                '        item.shared_payment = 0
+                '    End If
+                'Next
+
+                'Dim healItems = lst1.Where(Function(p) p.sale_price.HasValue AndAlso p.sale_price <> p.shared_payment).ToList()
+                'Dim prodItems = lst2.Where(Function(p) p.sale_price <> p.shared_payment).ToList
+
+                'Dim payMonths = payList.Select(Function(p) New With {.yr = p.create_date.Value.Year, .mon = p.create_date.Value.Month}).ToList.Distinct
+
+
+                'For Each item In payMonths.OrderBy(Function(p) p.mon).ToList.OrderBy(Function(p) p.yr).ToList
+                '    Dim yr = item.yr
+                '    Dim mon = item.mon
+
+                '    Dim monthlyPayList = payList.Where(Function(p) p.create_date.Value.Year = yr AndAlso p.create_date.Value.Month = mon).ToList
+                '    For Each mn In monthlyPayList
+                '        mn.IsSharedPayment = True
+                '    Next
+                '    Dim totalMonthlyPayment = monthlyPayList.Select(Function(p) p.amount).ToList.Sum
+
+                'Next
+
+
+                'For Each item In payList
+                '    item.IsSharedPayment = True
+                'Next
+
+
+
+
+                'Dim TotalHealAmount As Integer = healItems.Select(Function(p) p.sale_price - p.shared_payment).ToList.Sum()
+                'Dim TotalProdAmount As Integer = prodItems.Select(Function(p) p.sale_price - p.shared_payment).ToList.Sum()
+
+                'If TotalHealAmount = 0 AndAlso TotalProdAmount = 0 Then
+                '    db.SubmitChanges()
+                '    rs.IsSuccess = True
+                '    Return rs
+                'End If
+
+                'Dim LastestPaymentDate As Nullable(Of Date)
+                'Dim PaymentObj = payList.OrderByDescending(Function(p) p.create_date).FirstOrDefault
+                'If PaymentObj IsNot Nothing Then
+                '    LastestPaymentDate = PaymentObj.create_date
+                'End If
+                'If Not LastestPaymentDate.HasValue Then
+                '    LastestPaymentDate = DateTime.Now
+                'End If
+
+                'Dim pkey_SharedPayment As Guid = Guid.NewGuid
+                'Dim SharedPaymentobj As New ord_SharedPayment
+                'db.ord_SharedPayments.InsertOnSubmit(SharedPaymentobj)
+                'SharedPaymentobj.pkey = pkey_SharedPayment
+                'SharedPaymentobj.order_num = order_num
+                'SharedPaymentobj.sale_price = ordObj.payable_amount
+                'SharedPaymentobj.payment = TotalHealAmount + TotalProdAmount
+                'SharedPaymentobj.heal_shared_payment = TotalHealAmount
+                'SharedPaymentobj.prod_shared_payment = TotalProdAmount
+                'SharedPaymentobj.create_date = DateTime.Now
+                'SharedPaymentobj.create_name = CurrentUser.instance.LoginInfo.emp_name
+                'SharedPaymentobj.payment_year = LastestPaymentDate.Value.Year
+                'SharedPaymentobj.payment_month = LastestPaymentDate.Value.Month
+
+                'For Each item In payList
+                '    item.pkey_SharedPayment = pkey_SharedPayment
+                '    item.is_reviewed = False
+                'Next
+
+                'Dim logs = db.ord_SharedPayment_Logs.Where(Function(p) p.order_num = order_num).ToList
+                'For Each item In healItems
+                '    Dim newLog As New ord_SharedPayment_Log
+                '    db.ord_SharedPayment_Logs.InsertOnSubmit(newLog)
+                '    newLog.pkey = Guid.NewGuid
+                '    newLog.pkey_shared_payment = pkey_SharedPayment
+                '    newLog.item_type = "H"
+                '    newLog.order_num = order_num
+                '    newLog.item_key = item.pkey
+                '    newLog.prod_no = item.heal_detail_no
+                '    If String.IsNullOrEmpty(item.full_name) Then
+                '        item.full_name = item.detail_name
+                '    End If
+                '    newLog.prod_name = item.full_name & ""
+                '    newLog.sale_price = item.sale_price
+
+                '    Dim shared_payment = logs.Where(Function(p) p.item_key = item.pkey).Select(Function(p) p.sharing_payment).ToList().Sum
+                '    newLog.shared_payment = shared_payment
+                '    newLog.sharing_payment = item.sale_price - shared_payment
+                '    newLog.create_date = DateTime.Now
+                '    newLog.create_name = CurrentUser.instance.LoginInfo.emp_name
+
+                '    item.shared_payment = item.sale_price
+                'Next
+
+                'If lst1.Where(Function(p) p.ckey.HasValue).Any Then
+                '    Dim citems = lst1.Where(Function(p) p.ckey.HasValue).ToList
+                '    For Each citem In citems
+                '        Dim ckey = citem.ckey
+                '        Dim item_keys = lst1.Where(Function(p) p.parent_ckey.HasValue AndAlso p.parent_ckey = ckey).Select(Function(p) p.pkey).ToList
+                '        Dim TotalSharedPayemnetForCitem = logs.Where(Function(p) item_keys.Contains(p.item_key)).Select(Function(p) p.sharing_payment).ToList.Sum
+                '        citem.shared_payment = TotalSharedPayemnetForCitem
+                '    Next
+                'End If
+
+                'For Each item In prodItems
+                '    Dim newLog As New ord_SharedPayment_Log
+                '    db.ord_SharedPayment_Logs.InsertOnSubmit(newLog)
+                '    newLog.pkey = Guid.NewGuid
+                '    newLog.pkey_shared_payment = pkey_SharedPayment
+                '    newLog.item_type = "P"
+                '    newLog.order_num = order_num
+                '    newLog.item_key = item.pkey
+                '    newLog.prod_no = item.prod_no
+                '    If String.IsNullOrEmpty(item.full_name) Then
+                '        item.full_name = item.prod_name
+                '    End If
+                '    newLog.prod_name = item.full_name & ""
+                '    newLog.sale_price = item.sale_price
+                '    Dim shared_payment = logs.Where(Function(p) p.item_key = item.pkey).Select(Function(p) p.sharing_payment).ToList.Sum()
+                '    newLog.shared_payment = shared_payment
+                '    newLog.sharing_payment = item.sale_price - shared_payment
+                '    newLog.create_date = DateTime.Now
+                '    newLog.create_name = CurrentUser.instance.LoginInfo.emp_name
+
+                '    item.shared_payment = item.sale_price
+                'Next
+                'ordObj.is_approved = False
+                'db.SubmitChanges()
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function GetOrd010_Referral(order_num As String) As ord010_referral
+        Dim retVal As ord010_referral = Nothing
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.ord010_referrals.Where(Function(p) p.order_num = order_num).FirstOrDefault
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function UpdateOrd010_Referral(order_num As String, referral As ord010_referral) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim svr_date = Factory.ServerDateTime
+                If referral IsNot Nothing Then
+                    referral.create_user = CurrentUser.instance.LoginInfo.emp_name
+                    referral.create_date = svr_date
+                    Dim qry = db.ord010_referrals.Where(Function(p) p.order_num = order_num).FirstOrDefault
+                    If qry IsNot Nothing Then
+                        qry.referral_id = referral.referral_id
+                        qry.referral_name = referral.referral_name
+                    Else
+                        db.ord010_referrals.InsertOnSubmit(referral)
+                    End If
+                    db.SubmitChanges()
+                Else
+                    Dim qry = db.ord010_referrals.Where(Function(p) p.order_num = order_num).FirstOrDefault
+                    If qry IsNot Nothing Then
+                        db.ord010_referrals.DeleteOnSubmit(qry)
+                        db.SubmitChanges()
+                    End If
+                End If
+            End Using
+
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+
+
+        Return rs
+    End Function
+
+    Shared Function GetPaymentByMonth(order_num As String, yr As Integer, mon As Integer) As List(Of ord010_payment)
+        Dim retval As New List(Of ord010_payment)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim sb As New StringBuilder
+            sb.Append(" select p.*, pt.description as payment_descr, emp.emp_name as create_name ")
+            sb.Append(" from ord010_payment p ")
+            sb.Append(" LEFT JOIN sys_payment_type pt ON pt.payment_type = p.payment_type ")
+            sb.Append(" LEFT JOIN empp010 emp ON emp.emp_id = p.create_id ")
+            sb.Append(String.Format(" WHERE Year(p.create_date) = {0} ", yr))
+            sb.Append(String.Format(" AND MONTH(p.create_date) = {0} ", mon))
+            sb.Append(String.Format(" AND p.order_num = '{0}' ", order_num))
+            retval = SQLtoLinqCollection(Of ord010_payment)(sb.ToString())
+        End Using
+
+        Return retval.OrderBy(Function(p) p.create_date).ToList
+    End Function
+
+    Shared Function Get訂單未收款分配項目(order_num As String, emp_id As String) As List(Of sp_GetUnSharedPaymentResult)
+        Dim retVal As New List(Of sp_GetUnSharedPaymentResult)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.sp_GetUnSharedPayment(order_num, emp_id).ToList
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function Get未分配收款(yr As Integer?, mon As Integer?, Optional emp_id As String = "") As List(Of ord010_payment)
+        Dim retVal As New List(Of ord010_payment)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim sb As New StringBuilder
+            sb.Append(" SEleCT p.*, c.cust_name, pt.description as payment_descr FROM ord010_payment p ")
+            sb.Append(" JOIN ord010 o ON o.order_num = p.order_num ")
+            sb.Append(" LEFT JOIN customer c ON c.cust_id = o.cust_id ")
+            sb.Append(" LEFT JOIN sys_payment_type pt ON pt.payment_type = p.payment_type ")
+            sb.Append(" WHERE 1=1 ")
+            If yr.HasValue Then
+                sb.Append(String.Format(" AND Year(p.create_date) = {0} ", yr))
+                sb.Append(String.Format(" AND Month(p.create_date) = {0} ", mon))
+            Else
+                Dim svrdate = Factory.ServerDateTime
+                Dim currDate = New Date(svrdate.Year, svrdate.Month, 1)
+                sb.Append(String.Format(" AND CONVERT(date,p.create_date) < '{0}' ", currDate.ToString("yyyy/MM/dd")))
+            End If
+            sb.Append(" AND ISNULL(p.IsSharedPayment,0) = 0 ")
+            If Not String.IsNullOrEmpty(emp_id) Then
+                sb.Append(String.Format(" AND EXISTS(SELECT * FROM ord010_commission WHERE bonus_type = 'S' AND order_num = o.order_num AND emp_id = '{0}' ) ", emp_id))
+            End If
+            retVal = SQLtoLinqCollection(Of ord010_payment)(sb.ToString())
+            If yr.HasValue Then
+                retVal = retVal.OrderBy(Function(p) p.create_date).ToList
+            Else
+                retVal = retVal.OrderByDescending(Function(p) p.create_date).ToList
+            End If
+        End Using
+
+        Return retVal
+    End Function
+
+    Shared Function GetOrdSharedPaymentLogs(pkey_shared As Guid) As List(Of ord_SharedPayment_Log)
+        Dim retVal As New List(Of ord_SharedPayment_Log)
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                retVal = db.ord_SharedPayment_Logs.Where(Function(p) p.pkey_shared_payment = pkey_shared).OrderBy(Function(p) p.prod_no).OrderBy(Function(p) p.item_type).ToList()
+            End Using
+
+        Catch ex As Exception
+
+        End Try
+        Return retVal
+    End Function
+
+    Public Shared Function GetExistOrdersByCustId(cust_id As String) As List(Of ord010)
+        Dim retVal As New List(Of ord010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.ord010s.Where(Function(p) p.cust_id = cust_id).ToList()
+        End Using
+        Return retVal
+    End Function
+End Class

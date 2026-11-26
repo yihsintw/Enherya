@@ -1,0 +1,1563 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="clinicConnectionString">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString>Data Source=localhost\sqlexpress;Initial Catalog=clinic;Persist Security Info=True;User ID=clinic_user;Password=clinic$user</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>e9a08851-0073-4738-be5f-d37caa89ec8d</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="clinicDataSet_ord010">
+      <Query>
+        <DataSourceName>clinicConnectionString</DataSourceName>
+        <CommandText>SELECT ord.* 
+, cust.cust_name 
+, '' create_name
+, 0 balance
+, 0 payment
+FROM ord010 ord
+JOIN customer cust ON cust.cust_id = ord.cust_id 
+JOIN empp010 emp ON emp.emp_id = ord.create_id 
+</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <Fields>
+        <Field Name="pkey">
+          <DataField>pkey</DataField>
+          <rd:TypeName>System.Guid</rd:TypeName>
+        </Field>
+        <Field Name="order_num">
+          <DataField>order_num</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="cust_id">
+          <DataField>cust_id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="photoshot_compare">
+          <DataField>photoshot_compare</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="phone_afterservice">
+          <DataField>phone_afterservice</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="comment_noservice">
+          <DataField>comment_noservice</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="payable_amount">
+          <DataField>payable_amount</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="memo">
+          <DataField>memo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="create_id">
+          <DataField>create_id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="create_date">
+          <DataField>create_date</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="is_paidoff">
+          <DataField>is_paidoff</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="is_closed">
+          <DataField>is_closed</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="cust_name">
+          <DataField>cust_name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="balance">
+          <DataField>balance</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="is_active">
+          <DataField>is_active</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="before_therapy">
+          <DataField>before_therapy</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="after_therapy">
+          <DataField>after_therapy</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="is_approved">
+          <DataField>is_approved</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="comm_type">
+          <DataField>comm_type</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="perc_comm">
+          <DataField>perc_comm</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="commission">
+          <DataField>commission</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="auditor">
+          <DataField>auditor</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="payment">
+          <DataField>payment</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="create_name">
+          <DataField>create_name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="is_force_closed">
+          <DataField>is_force_closed</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="force_closed_emp_id">
+          <DataField>force_closed_emp_id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="force_closed_date">
+          <DataField>force_closed_date</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="force_unclosed_emp_id">
+          <DataField>force_unclosed_emp_id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="force_unclosed_date">
+          <DataField>force_unclosed_date</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="closed_date">
+          <DataField>closed_date</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="closed_emp_id">
+          <DataField>closed_emp_id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="deposit">
+          <DataField>deposit</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="lead_days">
+          <DataField>lead_days</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="update_id">
+          <DataField>update_id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="update_date">
+          <DataField>update_date</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="is_transferred">
+          <DataField>is_transferred</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="transfer_store">
+          <DataField>transfer_store</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="base_price_status">
+          <DataField>base_price_status</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="base_price_approve_date">
+          <DataField>base_price_approve_date</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="base_price_approve_name">
+          <DataField>base_price_approve_name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="total_base_price">
+          <DataField>total_base_price</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="audit_date">
+          <DataField>audit_date</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="secret_garden">
+          <DataField>secret_garden</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="DefinedPrice">
+          <DataField>DefinedPrice</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="SalePrice">
+          <DataField>SalePrice</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>clinicDataSet</rd:DataSetName>
+        <rd:SchemaPath>C:\Projects\Enherya\Beauty\Main\Clinic\clinicDataSet.xsd</rd:SchemaPath>
+        <rd:TableName>ord010</rd:TableName>
+        <rd:TableAdapterFillMethod>Fill</rd:TableAdapterFillMethod>
+        <rd:TableAdapterGetDataMethod>GetData</rd:TableAdapterGetDataMethod>
+        <rd:TableAdapterName>ord010TableAdapter</rd:TableAdapterName>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="list1">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>18.06886cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>15.67937cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Rectangle Name="list1_Contents">
+                          <ReportItems>
+                            <Rectangle Name="rectangle1">
+                              <ReportItems>
+                                <Textbox Name="textbox31">
+                                  <CanGrow>true</CanGrow>
+                                  <KeepTogether>true</KeepTogether>
+                                  <Paragraphs>
+                                    <Paragraph>
+                                      <TextRuns>
+                                        <TextRun>
+                                          <Value>備註:</Value>
+                                          <Style>
+                                            <FontFamily>標楷體</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                          </Style>
+                                        </TextRun>
+                                      </TextRuns>
+                                      <Style>
+                                        <TextAlign>Left</TextAlign>
+                                      </Style>
+                                    </Paragraph>
+                                  </Paragraphs>
+                                  <Top>1.26935in</Top>
+                                  <Height>0.2in</Height>
+                                  <Width>0.55in</Width>
+                                  <Visibility>
+                                    <Hidden>=iif((Fields!memo.Value &amp; "")= "",True,False)</Hidden>
+                                  </Visibility>
+                                  <DataElementOutput>NoOutput</DataElementOutput>
+                                  <Style>
+                                    <PaddingLeft>2pt</PaddingLeft>
+                                    <PaddingRight>2pt</PaddingRight>
+                                    <PaddingTop>2pt</PaddingTop>
+                                    <PaddingBottom>2pt</PaddingBottom>
+                                  </Style>
+                                </Textbox>
+                                <Textbox Name="textbox28">
+                                  <CanGrow>true</CanGrow>
+                                  <KeepTogether>true</KeepTogether>
+                                  <Paragraphs>
+                                    <Paragraph>
+                                      <TextRuns>
+                                        <TextRun>
+                                          <Value>餘額: </Value>
+                                          <Style>
+                                            <FontFamily>標楷體</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <TextDecoration>None</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value xml:space="preserve"> </Value>
+                                          <Style>
+                                            <FontFamily>標楷體</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value>=Fields!balance.Value</Value>
+                                          <Style>
+                                            <FontFamily>DFKai-SB</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <Format>$#,##0</Format>
+                                            <TextDecoration>None</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                      </TextRuns>
+                                      <Style>
+                                        <TextAlign>Left</TextAlign>
+                                      </Style>
+                                    </Paragraph>
+                                  </Paragraphs>
+                                  <Top>0.98949in</Top>
+                                  <Left>4.25in</Left>
+                                  <Height>0.2in</Height>
+                                  <Width>1.9in</Width>
+                                  <ZIndex>1</ZIndex>
+                                  <Style>
+                                    <Border>
+                                      <Style>None</Style>
+                                      <Width>0.3pt</Width>
+                                    </Border>
+                                    <BottomBorder>
+                                      <Style>Solid</Style>
+                                    </BottomBorder>
+                                    <VerticalAlign>Top</VerticalAlign>
+                                    <PaddingLeft>2pt</PaddingLeft>
+                                    <PaddingRight>2pt</PaddingRight>
+                                    <PaddingTop>2pt</PaddingTop>
+                                    <PaddingBottom>2pt</PaddingBottom>
+                                  </Style>
+                                </Textbox>
+                                <Textbox Name="textbox25">
+                                  <CanGrow>true</CanGrow>
+                                  <KeepTogether>true</KeepTogether>
+                                  <Paragraphs>
+                                    <Paragraph>
+                                      <TextRuns>
+                                        <TextRun>
+                                          <Value>已付金額: </Value>
+                                          <Style>
+                                            <FontFamily>標楷體</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value xml:space="preserve"> </Value>
+                                          <Style>
+                                            <FontFamily>DFKai-SB</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value>=Fields!payment.Value</Value>
+                                          <Style>
+                                            <FontFamily>MingLiU</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <Format>$#,##0</Format>
+                                            <TextDecoration>None</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                      </TextRuns>
+                                      <Style>
+                                        <TextAlign>Left</TextAlign>
+                                      </Style>
+                                    </Paragraph>
+                                  </Paragraphs>
+                                  <Top>0.98949in</Top>
+                                  <Left>2.1625in</Left>
+                                  <Height>0.2in</Height>
+                                  <Width>1.9in</Width>
+                                  <ZIndex>2</ZIndex>
+                                  <Style>
+                                    <Border>
+                                      <Style>None</Style>
+                                      <Width>0.3pt</Width>
+                                    </Border>
+                                    <BottomBorder>
+                                      <Style>Solid</Style>
+                                    </BottomBorder>
+                                    <VerticalAlign>Top</VerticalAlign>
+                                    <PaddingLeft>2pt</PaddingLeft>
+                                    <PaddingRight>2pt</PaddingRight>
+                                    <PaddingTop>2pt</PaddingTop>
+                                    <PaddingBottom>2pt</PaddingBottom>
+                                  </Style>
+                                </Textbox>
+                                <Textbox Name="textbox27">
+                                  <KeepTogether>true</KeepTogether>
+                                  <Paragraphs>
+                                    <Paragraph>
+                                      <TextRuns>
+                                        <TextRun>
+                                          <Value>應付金額: </Value>
+                                          <Style>
+                                            <FontFamily>標楷體</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value xml:space="preserve"> </Value>
+                                          <Style>
+                                            <FontFamily>DFKai-SB</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value>=Fields!payable_amount.Value</Value>
+                                          <Style>
+                                            <FontFamily>MingLiU</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <Format>$#,##0</Format>
+                                            <TextDecoration>None</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                      </TextRuns>
+                                      <Style>
+                                        <TextAlign>Left</TextAlign>
+                                      </Style>
+                                    </Paragraph>
+                                  </Paragraphs>
+                                  <Top>0.99991in</Top>
+                                  <Left>0.0625in</Left>
+                                  <Height>0.2in</Height>
+                                  <Width>1.9in</Width>
+                                  <ZIndex>3</ZIndex>
+                                  <Style>
+                                    <Border>
+                                      <Style>None</Style>
+                                      <Width>0.3pt</Width>
+                                    </Border>
+                                    <BottomBorder>
+                                      <Style>Solid</Style>
+                                    </BottomBorder>
+                                    <BackgroundColor>=IIF(Fields!payable_amount.Value &lt; Fields!total_base_price.Value, "#ffe0e0","No Color")</BackgroundColor>
+                                    <VerticalAlign>Top</VerticalAlign>
+                                    <PaddingLeft>2pt</PaddingLeft>
+                                    <PaddingRight>2pt</PaddingRight>
+                                    <PaddingTop>2pt</PaddingTop>
+                                    <PaddingBottom>2pt</PaddingBottom>
+                                  </Style>
+                                </Textbox>
+                                <Subreport Name="subreport3">
+                                  <ReportName>ProdItems</ReportName>
+                                  <Top>0.67421in</Top>
+                                  <Left>0.025in</Left>
+                                  <Height>0.15in</Height>
+                                  <Width>7.07792in</Width>
+                                  <ZIndex>4</ZIndex>
+                                  <Style>
+                                    <FontFamily>DFKai-SB</FontFamily>
+                                  </Style>
+                                </Subreport>
+                                <Subreport Name="subreport2">
+                                  <ReportName>OrderPayment</ReportName>
+                                  <Top>0.85546in</Top>
+                                  <Left>0.025in</Left>
+                                  <Height>0.1in</Height>
+                                  <Width>4.7in</Width>
+                                  <ZIndex>5</ZIndex>
+                                  <Style>
+                                    <FontFamily>DFKai-SB</FontFamily>
+                                  </Style>
+                                </Subreport>
+                                <Textbox Name="textbox2">
+                                  <CanGrow>true</CanGrow>
+                                  <KeepTogether>true</KeepTogether>
+                                  <Paragraphs>
+                                    <Paragraph>
+                                      <TextRuns>
+                                        <TextRun>
+                                          <Value>一</Value>
+                                          <Style>
+                                            <FontFamily>標楷體</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value>、</Value>
+                                          <Style>
+                                            <FontStyle>Normal</FontStyle>
+                                            <FontFamily>標楷體</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <FontWeight>Normal</FontWeight>
+                                            <TextDecoration>None</TextDecoration>
+                                            <Color>#000000</Color>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value>本人</Value>
+                                          <Style>
+                                            <FontFamily>標楷體</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value xml:space="preserve"> </Value>
+                                          <Style>
+                                            <FontFamily>DFKai-SB</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value>=Fields!cust_name.Value</Value>
+                                          <Style>
+                                            <FontFamily>DFKai-SB</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <TextDecoration>Underline</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value xml:space="preserve"> </Value>
+                                          <Style>
+                                            <FontFamily>DFKai-SB</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value>同意自費療程項目如下:</Value>
+                                          <Style>
+                                            <FontFamily>標楷體</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                          </Style>
+                                        </TextRun>
+                                      </TextRuns>
+                                      <Style>
+                                        <TextAlign>Left</TextAlign>
+                                      </Style>
+                                    </Paragraph>
+                                  </Paragraphs>
+                                  <rd:DefaultName>textbox2</rd:DefaultName>
+                                  <Top>0.23825in</Top>
+                                  <Height>0.2in</Height>
+                                  <Width>3.04651in</Width>
+                                  <ZIndex>6</ZIndex>
+                                  <Style>
+                                    <VerticalAlign>Middle</VerticalAlign>
+                                    <PaddingLeft>2pt</PaddingLeft>
+                                    <PaddingRight>2pt</PaddingRight>
+                                    <PaddingTop>2pt</PaddingTop>
+                                    <PaddingBottom>2pt</PaddingBottom>
+                                  </Style>
+                                </Textbox>
+                                <Subreport Name="srptOrderItems">
+                                  <ReportName>OrderItems</ReportName>
+                                  <Parameters>
+                                    <Parameter Name="DefinedPrice">
+                                      <Value>=Fields!DefinedPrice.Value</Value>
+                                    </Parameter>
+                                    <Parameter Name="SalePrice">
+                                      <Value>=Fields!SalePrice.Value</Value>
+                                    </Parameter>
+                                  </Parameters>
+                                  <Top>0.49296in</Top>
+                                  <Left>0.025in</Left>
+                                  <Height>0.15in</Height>
+                                  <Width>7.07792in</Width>
+                                  <ZIndex>7</ZIndex>
+                                  <Style>
+                                    <Border>
+                                      <Style>None</Style>
+                                    </Border>
+                                    <FontFamily>DFKai-SB</FontFamily>
+                                  </Style>
+                                </Subreport>
+                                <Textbox Name="textbox32">
+                                  <CanGrow>true</CanGrow>
+                                  <KeepTogether>true</KeepTogether>
+                                  <Paragraphs>
+                                    <Paragraph>
+                                      <TextRuns>
+                                        <TextRun>
+                                          <Value>=(Fields!memo.Value &amp; "")</Value>
+                                          <Style>
+                                            <FontFamily>標楷體</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                          </Style>
+                                        </TextRun>
+                                      </TextRuns>
+                                      <Style>
+                                        <TextAlign>Left</TextAlign>
+                                      </Style>
+                                    </Paragraph>
+                                  </Paragraphs>
+                                  <Top>1.25755in</Top>
+                                  <Left>0.425in</Left>
+                                  <Height>0.2in</Height>
+                                  <Width>6.55in</Width>
+                                  <ZIndex>8</ZIndex>
+                                  <Visibility>
+                                    <Hidden>=iif((Fields!memo.Value &amp; "")= "",True,False)</Hidden>
+                                  </Visibility>
+                                  <DataElementOutput>NoOutput</DataElementOutput>
+                                  <Style>
+                                    <Border>
+                                      <Style>Solid</Style>
+                                      <Width>0.3pt</Width>
+                                    </Border>
+                                    <PaddingLeft>2pt</PaddingLeft>
+                                    <PaddingRight>2pt</PaddingRight>
+                                    <PaddingTop>2pt</PaddingTop>
+                                    <PaddingBottom>2pt</PaddingBottom>
+                                  </Style>
+                                </Textbox>
+                                <Rectangle Name="Rectangle6">
+                                  <ReportItems>
+                                    <Textbox Name="textbox5">
+                                      <CanGrow>true</CanGrow>
+                                      <CanShrink>true</CanShrink>
+                                      <Paragraphs>
+                                        <Paragraph>
+                                          <TextRuns>
+                                            <TextRun>
+                                              <Value>二、本人聲明對於上列選定之治療項目，應注意之術前衛教、術後護理；及可能發生的風險已經由醫護人員詳實解說，對於
+　　各項書面資料已詳細閱讀且充分了解，故本人願意配合醫囑醫囑進行治療。 
+　
+　　　　　　　　　　　　　　　　　　　　　　　　　　　簽名： x</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value xml:space="preserve">　　　　　　　　　　</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>Underline</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value xml:space="preserve">
+</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                          </TextRuns>
+                                          <Style />
+                                        </Paragraph>
+                                        <Paragraph>
+                                          <TextRuns>
+                                            <TextRun>
+                                              <Value>三、其它注意事項：(確認無誤請於空格中打勾)
+</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                          </TextRuns>
+                                          <HangingIndent>-27pt</HangingIndent>
+                                          <Style>
+                                            <TextAlign>Left</TextAlign>
+                                          </Style>
+                                        </Paragraph>
+                                        <Paragraph>
+                                          <TextRuns>
+                                            <TextRun>
+                                              <Value>　1.經診斷後病人主訴無隱匿病史，願意接受以上治療，且了解治療過程及費用皆無異議。
+　2.副治療項目需於主購買治療項目使用完畢後才可使用。
+　3.已付清款項之各式治療項目費用，非因懷孕、重大傷病、死亡等重大原因不得要求全額退費。</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                          </TextRuns>
+                                          <Style>
+                                            <TextAlign>Left</TextAlign>
+                                          </Style>
+                                        </Paragraph>
+                                        <Paragraph>
+                                          <TextRuns>
+                                            <TextRun>
+                                              <Value>　4.本人同意預約上述治療項目進行日期之同時應給付服務費用5,000元(含抽血、心電圖檢驗費用、諮詢費及其他服務費用)、
+　　專為個人訂製之塑身衣每件16,000元及其他特殊訂製耗材等費用</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value>=Fields!deposit.Value</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <Format>#,##0</Format>
+                                                <TextDecoration>Underline</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value>元，且無上述第3點所列之重大因素外，不得無故
+</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <Format>#,##0</Format>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value xml:space="preserve">　　</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value>取消原預定進行之治療項目，但可經本診所同意變更治療項目、或變更進行治療之日期。(上述所列金額均包含於手術療程
+</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <Format>#,##0</Format>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value xml:space="preserve">　　</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value>總金額內)</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <Format>#,##0</Format>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value>。</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                          </TextRuns>
+                                          <Style>
+                                            <TextAlign>Left</TextAlign>
+                                          </Style>
+                                        </Paragraph>
+                                        <Paragraph>
+                                          <TextRuns>
+                                            <TextRun>
+                                              <Value>　5.本人同意預定進行治療項目為手術類時，若無第3點所列重大因素發生，於手術當日或之前仍堅持取消預定手術者，醫療必
+　　須之已完成前置作業費用(抽血、心電圖檢驗、諮詢費及其他服務費用共5,000元、已量身訂做之塑身衣每件16,000元及其
+　　他特殊訂製耗材費用)由退費金額中扣除不予退還，若金額不足扣除，需補回差額。</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                          </TextRuns>
+                                          <Style>
+                                            <TextAlign>Left</TextAlign>
+                                          </Style>
+                                        </Paragraph>
+                                        <Paragraph>
+                                          <TextRuns>
+                                            <TextRun>
+                                              <Value>　6.注意：手術項目若為臉部之項目，同部位再次手術收費標準依：
+　　(一)雙眼皮手術：半年內收費壹萬元，超過半年以原價收費。
+　　(二)隆鼻手術：半年內收費伍萬元，超過半年以原價收費。</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                          </TextRuns>
+                                          <Style>
+                                            <TextAlign>Left</TextAlign>
+                                          </Style>
+                                        </Paragraph>
+                                        <Paragraph>
+                                          <TextRuns>
+                                            <TextRun>
+                                              <Value>　7.注意：手術項目若為胸部之項目，同部位再次手術收費標準依：</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                          </TextRuns>
+                                          <Style>
+                                            <TextAlign>Left</TextAlign>
+                                          </Style>
+                                        </Paragraph>
+                                        <Paragraph>
+                                          <TextRuns>
+                                            <TextRun>
+                                              <Value>　　(一)隆乳手術：半年內收費伍萬元，超過半年以原價收費。
+　　(二)平胸手術：半年內收費伍萬元，超過半年以原價收費。</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                          </TextRuns>
+                                          <Style>
+                                            <TextAlign>Left</TextAlign>
+                                          </Style>
+                                        </Paragraph>
+                                        <Paragraph>
+                                          <TextRuns>
+                                            <TextRun>
+                                              <Value>　8.因治療項目均有固定之療效作用期，預訂治療請於約定期間內完成，如有其他無法於預定期間內使用完畢者請提前告知本
+　　診所。
+　9.術後如有皮膚不適，需本所提供購買治療項目之外的治療或服務，需檢附公立醫院診斷證明，註明皮膚不適之發生原因與
+　　已在本公司進行之治療有因果關係。
+　10.</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value>本人就術後復原情形與貴診所醫師診斷結果意見相左時，本人願意接受將本病例 送主管機關所屬之「醫事審議
+</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Bold</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value xml:space="preserve">　　</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value>委員會」鑑定，並無條件接受鑑定結果。</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Bold</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value>
+　11.本人同意治療部位拍照留存，作為個人治療前後比對。
+</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value xml:space="preserve">
+</Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>5pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>Underline</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value>　12.是否同意拍照部分僅提供診所做為不露臉但揭露身體其他部位肖像權使用，如未勾選擇則視為同意。  </Value>
+                                              <Style>
+                                                <FontStyle>Normal</FontStyle>
+                                                <FontFamily>標楷體</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <FontWeight>Normal</FontWeight>
+                                                <TextDecoration>None</TextDecoration>
+                                                <Color>#000000</Color>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value>=iif(NOT ISNOTHING(Fields!phone_afterservice.Value) ANDALSO Fields!phone_afterservice.Value=false," V ","　")</Value>
+                                              <Style>
+                                                <FontFamily>DFKai-SB</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <TextDecoration>Underline</TextDecoration>
+                                              </Style>
+                                            </TextRun>
+                                            <TextRun>
+                                              <Value> 不同意</Value>
+                                              <Style>
+                                                <FontFamily>DFKai-SB</FontFamily>
+                                                <FontSize>9pt</FontSize>
+                                                <TextDecoration>None</TextDecoration>
+                                              </Style>
+                                            </TextRun>
+                                          </TextRuns>
+                                          <Style>
+                                            <TextAlign>Left</TextAlign>
+                                          </Style>
+                                        </Paragraph>
+                                      </Paragraphs>
+                                      <Height>3.6241in</Height>
+                                      <Width>7.10292in</Width>
+                                      <Style>
+                                        <Border>
+                                          <Style>None</Style>
+                                        </Border>
+                                        <PaddingLeft>2pt</PaddingLeft>
+                                        <PaddingRight>2pt</PaddingRight>
+                                      </Style>
+                                    </Textbox>
+                                    <Rectangle Name="Rectangle3">
+                                      <ReportItems>
+                                        <Textbox Name="textbox21">
+                                          <CanGrow>true</CanGrow>
+                                          <KeepTogether>true</KeepTogether>
+                                          <Paragraphs>
+                                            <Paragraph>
+                                              <TextRuns>
+                                                <TextRun>
+                                                  <Value>本人對以上其他注意事項內容皆表認同，無任何異議！</Value>
+                                                  <Style>
+                                                    <FontFamily>標楷體</FontFamily>
+                                                    <FontSize>9pt</FontSize>
+                                                  </Style>
+                                                </TextRun>
+                                              </TextRuns>
+                                              <Style>
+                                                <TextAlign>Left</TextAlign>
+                                              </Style>
+                                            </Paragraph>
+                                          </Paragraphs>
+                                          <Top>0.04152in</Top>
+                                          <Left>2.83444in</Left>
+                                          <Height>0.20848in</Height>
+                                          <Width>3.39573in</Width>
+                                          <Style>
+                                            <PaddingLeft>2pt</PaddingLeft>
+                                            <PaddingRight>2pt</PaddingRight>
+                                            <PaddingTop>2pt</PaddingTop>
+                                            <PaddingBottom>2pt</PaddingBottom>
+                                          </Style>
+                                        </Textbox>
+                                        <Textbox Name="textbox20">
+                                          <CanGrow>true</CanGrow>
+                                          <KeepTogether>true</KeepTogether>
+                                          <Paragraphs>
+                                            <Paragraph>
+                                              <TextRuns>
+                                                <TextRun>
+                                                  <Value>= code.ChineseDate(Fields!create_date.Value)</Value>
+                                                  <Style>
+                                                    <FontFamily>標楷體</FontFamily>
+                                                    <FontSize>9pt</FontSize>
+                                                  </Style>
+                                                </TextRun>
+                                              </TextRuns>
+                                              <Style>
+                                                <TextAlign>Center</TextAlign>
+                                              </Style>
+                                            </Paragraph>
+                                          </Paragraphs>
+                                          <Top>0.63365in</Top>
+                                          <Height>0.25in</Height>
+                                          <Width>7.10292in</Width>
+                                          <ZIndex>1</ZIndex>
+                                          <Style>
+                                            <VerticalAlign>Bottom</VerticalAlign>
+                                            <PaddingLeft>2pt</PaddingLeft>
+                                            <PaddingRight>2pt</PaddingRight>
+                                            <PaddingTop>2pt</PaddingTop>
+                                            <PaddingBottom>2pt</PaddingBottom>
+                                          </Style>
+                                        </Textbox>
+                                        <Textbox Name="textbox17">
+                                          <CanGrow>true</CanGrow>
+                                          <KeepTogether>true</KeepTogether>
+                                          <Paragraphs>
+                                            <Paragraph>
+                                              <TextRuns>
+                                                <TextRun>
+                                                  <Value />
+                                                  <Style>
+                                                    <FontFamily>MingLiU</FontFamily>
+                                                    <FontSize>12pt</FontSize>
+                                                  </Style>
+                                                </TextRun>
+                                              </TextRuns>
+                                              <Style />
+                                            </Paragraph>
+                                          </Paragraphs>
+                                          <Top>0.05in</Top>
+                                          <Left>0.65in</Left>
+                                          <Height>0.2in</Height>
+                                          <Width>2.14in</Width>
+                                          <ZIndex>2</ZIndex>
+                                          <Style>
+                                            <Border>
+                                              <Width>0.3pt</Width>
+                                            </Border>
+                                            <BottomBorder>
+                                              <Style>Solid</Style>
+                                            </BottomBorder>
+                                            <PaddingLeft>2pt</PaddingLeft>
+                                            <PaddingRight>2pt</PaddingRight>
+                                            <PaddingTop>2pt</PaddingTop>
+                                            <PaddingBottom>2pt</PaddingBottom>
+                                          </Style>
+                                        </Textbox>
+                                        <Textbox Name="textbox16">
+                                          <CanGrow>true</CanGrow>
+                                          <KeepTogether>true</KeepTogether>
+                                          <Paragraphs>
+                                            <Paragraph>
+                                              <TextRuns>
+                                                <TextRun>
+                                                  <Value>請簽名：</Value>
+                                                  <Style>
+                                                    <FontFamily>標楷體</FontFamily>
+                                                    <FontSize>9pt</FontSize>
+                                                  </Style>
+                                                </TextRun>
+                                              </TextRuns>
+                                              <Style />
+                                            </Paragraph>
+                                          </Paragraphs>
+                                          <Top>0.04152in</Top>
+                                          <Height>0.20848in</Height>
+                                          <Width>0.65187in</Width>
+                                          <ZIndex>3</ZIndex>
+                                          <Style>
+                                            <VerticalAlign>Middle</VerticalAlign>
+                                            <PaddingLeft>2pt</PaddingLeft>
+                                            <PaddingRight>2pt</PaddingRight>
+                                            <PaddingTop>2pt</PaddingTop>
+                                            <PaddingBottom>2pt</PaddingBottom>
+                                          </Style>
+                                        </Textbox>
+                                        <Textbox Name="textbox33">
+                                          <CanGrow>true</CanGrow>
+                                          <KeepTogether>true</KeepTogether>
+                                          <Paragraphs>
+                                            <Paragraph>
+                                              <TextRuns>
+                                                <TextRun>
+                                                  <Value>法定代理人：</Value>
+                                                  <Style>
+                                                    <FontFamily>標楷體</FontFamily>
+                                                    <FontSize>9pt</FontSize>
+                                                  </Style>
+                                                </TextRun>
+                                              </TextRuns>
+                                              <Style />
+                                            </Paragraph>
+                                          </Paragraphs>
+                                          <Top>0.41117in</Top>
+                                          <Height>0.18961in</Height>
+                                          <Width>0.93116in</Width>
+                                          <ZIndex>4</ZIndex>
+                                          <Style>
+                                            <VerticalAlign>Middle</VerticalAlign>
+                                            <PaddingLeft>2pt</PaddingLeft>
+                                            <PaddingRight>2pt</PaddingRight>
+                                            <PaddingTop>2pt</PaddingTop>
+                                            <PaddingBottom>2pt</PaddingBottom>
+                                          </Style>
+                                        </Textbox>
+                                        <Textbox Name="textbox34">
+                                          <CanGrow>true</CanGrow>
+                                          <KeepTogether>true</KeepTogether>
+                                          <Paragraphs>
+                                            <Paragraph>
+                                              <TextRuns>
+                                                <TextRun>
+                                                  <Value />
+                                                  <Style>
+                                                    <FontFamily>MingLiU</FontFamily>
+                                                    <FontSize>12pt</FontSize>
+                                                  </Style>
+                                                </TextRun>
+                                              </TextRuns>
+                                              <Style />
+                                            </Paragraph>
+                                          </Paragraphs>
+                                          <Top>0.40078in</Top>
+                                          <Left>0.89in</Left>
+                                          <Height>0.2in</Height>
+                                          <Width>1.85in</Width>
+                                          <ZIndex>5</ZIndex>
+                                          <Style>
+                                            <Border>
+                                              <Width>0.3pt</Width>
+                                            </Border>
+                                            <BottomBorder>
+                                              <Style>Solid</Style>
+                                            </BottomBorder>
+                                            <PaddingLeft>2pt</PaddingLeft>
+                                            <PaddingRight>2pt</PaddingRight>
+                                            <PaddingTop>2pt</PaddingTop>
+                                            <PaddingBottom>2pt</PaddingBottom>
+                                          </Style>
+                                        </Textbox>
+                                      </ReportItems>
+                                      <Top>9.41191cm</Top>
+                                      <Left>0cm</Left>
+                                      <Height>2.24447cm</Height>
+                                      <Width>18.04142cm</Width>
+                                      <ZIndex>1</ZIndex>
+                                      <Style>
+                                        <Border>
+                                          <Style>None</Style>
+                                        </Border>
+                                      </Style>
+                                    </Rectangle>
+                                  </ReportItems>
+                                  <Top>3.94185cm</Top>
+                                  <Left>0cm</Left>
+                                  <Height>11.65638cm</Height>
+                                  <Width>18.06886cm</Width>
+                                  <ZIndex>9</ZIndex>
+                                  <Style>
+                                    <Border>
+                                      <Style>None</Style>
+                                    </Border>
+                                  </Style>
+                                </Rectangle>
+                                <Textbox Name="textbox23">
+                                  <CanGrow>true</CanGrow>
+                                  <KeepTogether>true</KeepTogether>
+                                  <Paragraphs>
+                                    <Paragraph>
+                                      <TextRuns>
+                                        <TextRun>
+                                          <Value>訂單號碼</Value>
+                                          <Style>
+                                            <FontFamily>DFKai-SB</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <TextDecoration>None</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value>:</Value>
+                                          <Style>
+                                            <FontFamily>MingLiU</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <TextDecoration>None</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value>=Fields!order_num.Value</Value>
+                                          <Style>
+                                            <FontFamily>MingLiU</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <TextDecoration>Underline</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                      </TextRuns>
+                                      <Style>
+                                        <TextAlign>Right</TextAlign>
+                                      </Style>
+                                    </Paragraph>
+                                    <Paragraph>
+                                      <TextRuns>
+                                        <TextRun>
+                                          <Value>處理人員</Value>
+                                          <Style>
+                                            <FontFamily>DFKai-SB</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <TextDecoration>None</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value>:</Value>
+                                          <Style>
+                                            <FontFamily>MingLiU</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <TextDecoration>None</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value>=Fields!create_name.Value</Value>
+                                          <Style>
+                                            <FontFamily>DFKai-SB</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <TextDecoration>Underline</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                      </TextRuns>
+                                      <Style>
+                                        <TextAlign>Right</TextAlign>
+                                      </Style>
+                                    </Paragraph>
+                                    <Paragraph>
+                                      <TextRuns>
+                                        <TextRun>
+                                          <Value>客戶編號</Value>
+                                          <Style>
+                                            <FontFamily>DFKai-SB</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <TextDecoration>None</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value>:</Value>
+                                          <Style>
+                                            <FontFamily>MingLiU</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <TextDecoration>None</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                        <TextRun>
+                                          <Value>=Fields!cust_id.Value</Value>
+                                          <Style>
+                                            <FontFamily>MingLiU</FontFamily>
+                                            <FontSize>9pt</FontSize>
+                                            <TextDecoration>Underline</TextDecoration>
+                                          </Style>
+                                        </TextRun>
+                                      </TextRuns>
+                                      <Style>
+                                        <TextAlign>Right</TextAlign>
+                                      </Style>
+                                    </Paragraph>
+                                  </Paragraphs>
+                                  <Left>4.48875in</Left>
+                                  <Height>0.43825in</Height>
+                                  <Width>2.61417in</Width>
+                                  <ZIndex>10</ZIndex>
+                                  <Style>
+                                    <PaddingLeft>2pt</PaddingLeft>
+                                    <PaddingRight>2pt</PaddingRight>
+                                    <PaddingTop>2pt</PaddingTop>
+                                    <PaddingBottom>2pt</PaddingBottom>
+                                  </Style>
+                                </Textbox>
+                              </ReportItems>
+                              <DataElementOutput>ContentsOnly</DataElementOutput>
+                              <Height>15.67937cm</Height>
+                              <Width>18.06886cm</Width>
+                              <Style />
+                            </Rectangle>
+                          </ReportItems>
+                          <Style />
+                        </Rectangle>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <Group Name="list1_Details_Group">
+                    <DataElementName>Item</DataElementName>
+                  </Group>
+                  <DataElementName>Item_Collection</DataElementName>
+                  <DataElementOutput>Output</DataElementOutput>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>clinicDataSet_ord010</DataSetName>
+            <Height>15.67937cm</Height>
+            <Width>18.06886cm</Width>
+            <Style />
+          </Tablix>
+        </ReportItems>
+        <Height>15.67937cm</Height>
+        <Style />
+      </Body>
+      <Width>18.06887cm</Width>
+      <Page>
+        <PageHeader>
+          <Height>0.95034cm</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="textbox1">
+              <CanGrow>true</CanGrow>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Parameters!ReportName.Value</Value>
+                      <Style>
+                        <FontFamily>DFKai-SB</FontFamily>
+                        <FontSize>11pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                        <Color>SteelBlue</Color>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Center</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>textbox1</rd:DefaultName>
+              <Top>0.04583in</Top>
+              <Height>0.26774in</Height>
+              <Width>7.10292in</Width>
+              <Style>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+            <Textbox Name="Textbox3">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>價格過低</Value>
+                      <Style>
+                        <FontStyle>Normal</FontStyle>
+                        <FontFamily>標楷體</FontFamily>
+                        <FontSize>11pt</FontSize>
+                        <FontWeight>Normal</FontWeight>
+                        <TextDecoration>None</TextDecoration>
+                        <Color>Red</Color>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Center</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>Textbox3</rd:DefaultName>
+              <Top>0.18315cm</Top>
+              <Left>0cm</Left>
+              <Height>0.48976cm</Height>
+              <Width>1.94973cm</Width>
+              <ZIndex>1</ZIndex>
+              <Visibility>
+                <Hidden>=IIF(Fields!payable_amount.Value &lt; Fields!total_base_price.Value, False,True)</Hidden>
+              </Visibility>
+              <Style>
+                <Border>
+                  <Color>#999999</Color>
+                  <Style>Solid</Style>
+                  <Width>0.5pt</Width>
+                </Border>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+          </ReportItems>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </PageHeader>
+        <PageFooter>
+          <Height>0.48161cm</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="textbox35">
+              <CanGrow>true</CanGrow>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>="第 " &amp; Globals!PageNumber &amp; " 頁/共 " &amp; Globals!TotalPages &amp; " 頁"</Value>
+                      <Style>
+                        <FontFamily>標楷體</FontFamily>
+                        <FontSize>8pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Left</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Height>0.18961in</Height>
+              <Width>2.16262in</Width>
+              <Style>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+            <Textbox Name="textbox36">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>QP-C-04G</Value>
+                      <Style>
+                        <FontFamily>DFKai-SB</FontFamily>
+                        <FontSize>8pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Left>6.33788in</Left>
+              <Height>0.18961in</Height>
+              <Width>0.76504in</Width>
+              <ZIndex>1</ZIndex>
+              <Style>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+          </ReportItems>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </PageFooter>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>21cm</PageWidth>
+        <LeftMargin>1.5cm</LeftMargin>
+        <RightMargin>0.5cm</RightMargin>
+        <TopMargin>0.5cm</TopMargin>
+        <BottomMargin>0.5cm</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="ReportName">
+      <DataType>String</DataType>
+      <Nullable>true</Nullable>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>ReportParameter1</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>1</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>ReportName</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <Code>Function ChineseDate(dte as Object) As String
+        	Dim dteCreateDate As Date
+        	If Not Date.TryParse(dte, dteCreateDate) Then
+		dteCreateDate = DateTime.Now
+        	End if
+	Dim yr As String = dteCreateDate.Year - 1911
+	Dim mon As String = dteCreateDate.ToString("MM")
+	Dim dy As String = dteCreateDate.ToString("dd") 
+            
+	Return String.Format("中華民國 {0} 年 {1} 月 {2} 日", yr, mon, dy)
+End Function</Code>
+  <EmbeddedImages>
+    <EmbeddedImage Name="cbx_on">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>iVBORw0KGgoAAAANSUhEUgAAABUAAAATCAYAAAB/TkaLAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAJhJREFUOE/FlEEOgCAMBPVR3HkaX+E3Hj34Ax5S2YOmMdDWZI1NuC1TYJeu0mthVylFmOvYN1lw0pwzZYF1Q3FSgBk1hdZapbXm9oAGWl1DKETdN0kpmWAAoYFWg4dQLZ6BLc30+tYmr6lp1GizBwy5/4Rcb2i9dyhSGhwx8B8o/fp0o+iRisTmdfg/+aYIMH2guKPJESCnJ852nhrl1GRVAAAAAElFTkSuQmCC</ImageData>
+    </EmbeddedImage>
+    <EmbeddedImage Name="cbx_off">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>iVBORw0KGgoAAAANSUhEUgAAABUAAAAWCAYAAAAvg9c4AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAF1JREFUSEtj/A8EDNQGDQ0N/zfvuko1fP7q2/8MIJfOXbqfKvjuk///4YaCXAoyGCRIKR41FBJRo2E6mqRGc9TILFAoLUOR9YPL0ysXToBLa2pglJIfVFJRC4AcCQB5HU3zOv2IUwAAAABJRU5ErkJggg==</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+  <Language>zh-TW</Language>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportID>c1885244-686c-4710-bd48-c1257c48e16b</rd:ReportID>
+</Report>

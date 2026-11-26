@@ -1,0 +1,410 @@
+﻿Imports Microsoft.Reporting.WinForms
+Imports BeautyBase
+Imports BeautyDAL
+Imports System.IO
+
+Public Class ReportViewer
+
+    Enum enuFormName
+        OrderAgreement
+        PurchaseOrder
+        Receiving
+        InventoryAudit
+        ProdOrder
+        ProdList
+    End Enum
+
+    Private _doc_num As Object
+    Public Property OrderNum() As Object
+        Get
+            Return _doc_num
+        End Get
+        Set(ByVal value As Object)
+            _doc_num = value
+        End Set
+    End Property
+
+    Private _formName As enuFormName
+    Public Property formName() As enuFormName
+        Get
+            Return _formName
+        End Get
+        Set(ByVal value As enuFormName)
+            _formName = value
+        End Set
+    End Property
+
+
+    Private _header_name As String
+    Public Property headerName() As String
+        Get
+            Return _header_name
+        End Get
+        Set(ByVal value As String)
+            _header_name = value
+        End Set
+    End Property
+
+
+    Sub New(ByVal strDocNum As Object, ByVal frmName As enuFormName)
+
+        ' This call is required by the Windows Form Designer.
+        InitializeComponent()
+
+        ' Add any initialization after the InitializeComponent() call.
+        OrderNum = strDocNum
+        formName = frmName
+
+        ReportDefinition()
+    End Sub
+
+    Sub New()
+        ' This call is required by the Windows Form Designer.
+        InitializeComponent()
+        ReportDefinition()
+    End Sub
+
+    Sub ReportDefinition()
+        Dim eResource As System.Reflection.Assembly = Reflection.Assembly.GetEntryAssembly()
+        Dim proj_name As String = eResource.GetName().Name.ToString()
+        Dim eResourceName As String = ""
+        ReportViewer1.ProcessingMode = ProcessingMode.Local
+        ReportViewer1.Reset()
+
+        ReportViewer1.LocalReport.DataSources.Clear()
+        AddHandler ReportViewer1.LocalReport.SubreportProcessing, AddressOf subReportProcessing
+
+        Select Case formName
+            Case enuFormName.ProdList
+                '產品訂購清單
+                'Header
+                eResourceName = String.Format("{0}.{1}", proj_name, "CompanyHeader.rdlc")
+                ReportViewer1.LocalReport.LoadSubreportDefinition("CompanyHeader", Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                '主報表
+                eResourceName = String.Format("{0}.{1}", proj_name, "ProdOrderList.rdlc")
+                ReportViewer1.LocalReport.LoadReportDefinition(Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                headerName = "產品訂購清單"
+            Case enuFormName.ProdOrder
+                '產品訂購單
+                'Header
+                eResourceName = String.Format("{0}.{1}", proj_name, "CompanyHeader.rdlc")
+                ReportViewer1.LocalReport.LoadSubreportDefinition("CompanyHeader", Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                '主報表
+                eResourceName = String.Format("{0}.{1}", proj_name, "ProdOrder.rdlc")
+                ReportViewer1.LocalReport.LoadReportDefinition(Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                '報表明細
+                eResourceName = String.Format("{0}.{1}", proj_name, "ProdOrder_Items.rdlc")
+                ReportViewer1.LocalReport.LoadSubreportDefinition("ProdOrder_Items", Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                eResourceName = String.Format("{0}.{1}", proj_name, "ProdOrder_Payment.rdlc")
+                ReportViewer1.LocalReport.LoadSubreportDefinition("ProdOrder_Payment", Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                headerName = "產品訂購單"
+            Case enuFormName.InventoryAudit
+                '盤點查帳報表
+                'Header
+                eResourceName = String.Format("{0}.{1}", proj_name, "CompanyHeader.rdlc")
+                ReportViewer1.LocalReport.LoadSubreportDefinition("CompanyHeader", Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                '主報表
+                eResourceName = String.Format("{0}.{1}", proj_name, "InventoryAudit.rdlc")
+                ReportViewer1.LocalReport.LoadReportDefinition(Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+
+            Case enuFormName.Receiving
+                'Header
+                eResourceName = String.Format("{0}.{1}", proj_name, "CompanyHeader.rdlc")
+                ReportViewer1.LocalReport.LoadSubreportDefinition("CompanyHeader", Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                '主報表
+                eResourceName = String.Format("{0}.{1}", proj_name, "Receiving.rdlc")
+                ReportViewer1.LocalReport.LoadReportDefinition(Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                '報表明細
+                eResourceName = String.Format("{0}.{1}", proj_name, "Rec_Items.rdlc")
+                ReportViewer1.LocalReport.LoadSubreportDefinition("Rec_Items", Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                headerName = "收貨單"
+            Case enuFormName.OrderAgreement
+                '主報表
+                eResourceName = String.Format("{0}.{1}", proj_name, LangReportName("OrderAgreement"))
+                ReportViewer1.LocalReport.LoadReportDefinition(Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+                '報表明細
+                eResourceName = String.Format("{0}.{1}", proj_name, "OrderItems.rdlc")
+                ReportViewer1.LocalReport.LoadSubreportDefinition("OrderItems", Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                eResourceName = String.Format("{0}.{1}", proj_name, "ProdItems.rdlc")
+                ReportViewer1.LocalReport.LoadSubreportDefinition("ProdItems", Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                eResourceName = String.Format("{0}.{1}", proj_name, "OrderPayment.rdlc")
+                ReportViewer1.LocalReport.LoadSubreportDefinition("OrderPayment", Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+            Case enuFormName.PurchaseOrder
+                'Header
+                eResourceName = String.Format("{0}.{1}", proj_name, "CompanyHeader.rdlc")
+                ReportViewer1.LocalReport.LoadSubreportDefinition("CompanyHeader", Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                '主報表
+                eResourceName = String.Format("{0}.{1}", proj_name, "PurchaseOrder.rdlc")
+                ReportViewer1.LocalReport.LoadReportDefinition(Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                '報表明細
+                eResourceName = String.Format("{0}.{1}", proj_name, "pos_items.rdlc")
+                ReportViewer1.LocalReport.LoadSubreportDefinition("pos_items", Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+                headerName = "採購單"
+        End Select
+    End Sub
+
+    Private _param_values As Dictionary(Of String, Object)
+    Public Property param_values() As Dictionary(Of String, Object)
+        Get
+            Return _param_values
+        End Get
+        Set(ByVal value As Dictionary(Of String, Object))
+            _param_values = value
+        End Set
+    End Property
+
+    Sub LoadProdListParameters(ByVal fname As enuFormName, ByVal dic As Dictionary(Of String, Object))
+        formName = fname
+        param_values = dic
+    End Sub
+
+    Private Sub ReportViewer_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+        pb.ShowLoadingBar("正在為報表載入資料中 ...")
+        bwLoad.RunWorkerAsync()
+        Select Case formName
+            Case enuFormName.OrderAgreement
+                bwOrderItems.RunWorkerAsync()
+                bwProdItems.RunWorkerAsync()
+                bwOrderPayments.RunWorkerAsync()
+        End Select
+    End Sub
+    Dim strConn As String = RbdmsConfig.Config.GetItems("clinicConnectionString")
+    Sub subReportProcessing(ByVal sender As Object, ByVal e As SubreportProcessingEventArgs)
+        Dim db As New BeautyDAL.BeautyClassesDataContext(strConn)
+        Dim qry As Object = Nothing
+        'clinicDataSet_ord010_it
+
+        For Each sourceName In e.DataSourceNames
+            Select Case sourceName
+                Case "clinicDataSet_company"
+                    qry = BeautyBase.Factory.GetCompany
+                    If qry.count > 0 Then
+                        CType(qry(0), BeautyDAL.company).report_name = headerName
+                    End If
+                Case "clinicDataSet_rec010_items"
+                    qry = BeautyBase.SupFactory.GetRec_ItemsByRecNo(OrderNum)
+                Case "clinicDataSet_pos010_items"
+                    qry = BeautyBase.SupFactory.GetPOS_Items(OrderNum)
+                Case "clinicDataSet_ord010_items"
+                    qry = orderItems ' BeautyBase.OrderFactory.GetReportOrderItemsByOrderNum(OrderNum)
+                    'Dim items As List(Of BeautyDAL.ord010_item) = BeautyBase.OrderFactory.GetOrderItemsByOrderPkey(ord_pkey)
+                Case "clinicDataSet_ord020_items"
+                    qry = prodItems ' OrderFactory.GetProdOrderItems(OrderNum)
+                    'If qry Is Nothing Then
+                    '    qry = New List(Of ord020_item)
+                    'End If
+                Case "clinicDataSet_ord010_payment_new"
+                    qry = orderPayments 'BeautyBase.OrderFactory.GetOrderPaymentsByOrderNum(OrderNum)
+                Case "clinicDataSet_ord020_payment"
+                    qry = BeautyBase.OrderFactory.GetProdPaymentByOrderNum(OrderNum) '.GetProdOrderItems(doc_num)
+            End Select
+            Dim rds As ReportDataSource = New ReportDataSource(sourceName, qry)
+            e.DataSources.Add(rds)
+        Next
+    End Sub
+
+    Private CompanyList As New List(Of company)
+    Private Sub bwLoad_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoad.DoWork
+        Select Case formName
+            Case enuFormName.ProdList
+                '產品訂購清單
+
+                '載入資料
+                Dim lst As New List(Of rssp_GetProdListResult)
+                
+                Dim order_no As String = "", orderStatus As String = "", balanceStatus As String = "", cust_name As String = ""
+                If param_values IsNot Nothing Then
+                    order_no = param_values("order_no")
+                    orderStatus = param_values("orderStatus")
+                    balanceStatus = param_values("balanceStatus")
+                    cust_name = param_values("cust_name")
+                    lst = OrderFactory.GetRS_ProdList(order_no, orderStatus, balanceStatus, cust_name)
+                End If
+                e.Result = lst
+                headerName = "產品訂購清單"
+            Case enuFormName.ProdOrder
+                '載入資料
+                Dim lst As New List(Of Object)
+                Dim ord As ord020 = BeautyBase.OrderFactory.GetProdOrder(OrderNum)
+                If ord Is Nothing Then
+                    ord = New ord020
+                End If
+                lst.Add(ord)
+                e.Result = lst
+                headerName = "產品訂購單"
+            Case enuFormName.InventoryAudit
+                Dim yr As String = "", mon As String = ""
+                yr = OrderNum.ToString().Substring(0, 4)
+                mon = OrderNum.ToString().Substring(4, 2)
+                Dim qryProd = InvFactory.GetInvList_v1(yr, mon)
+
+                If String.IsNullOrEmpty(OrderNum) Then
+                    headerName = String.Format("{0}年 {1}月盤點查帳報表", Date.Today.Year, Date.Today.Month)
+                Else
+                    Dim ClosedDate = InvFactory.GetClosedDate(yr, mon)
+                    If ClosedDate IsNot Nothing Then
+                        headerName = String.Format("{0}年 {1}月盤點查帳報表", ClosedDate.yr, ClosedDate.mon)
+                    Else
+                        headerName = "盤點查帳報表"
+                    End If
+                End If
+                e.Result = qryProd
+            Case enuFormName.Receiving
+                '載入資料
+                'Dim cmp = BeautyBase.Factory.GetCompany
+                'rds = New ReportDataSource("clinicDataSet_company", cmp)
+                'ReportViewer1.LocalReport.DataSources.Add(rds)
+
+                Dim lst As New List(Of Object)
+                Dim rec = BeautyBase.SupFactory.GetRec(OrderNum)
+                If rec IsNot Nothing Then
+                    lst.Add(rec)
+                End If
+                e.Result = lst
+
+                headerName = "收貨單"
+            Case enuFormName.OrderAgreement
+                '載入資料
+                Dim ord = BeautyBase.OrderFactory.GetOrderByOrderNum(OrderNum)
+                Dim lst As New List(Of Object)
+                If ord IsNot Nothing Then
+                    lst.Add(ord)
+                End If
+
+                e.Result = lst
+            Case enuFormName.PurchaseOrder
+                '載入資料
+                CompanyList = BeautyBase.Factory.GetCompany
+
+                Dim lst As New List(Of Object)
+                Dim pos = BeautyBase.SupFactory.GetPOS(OrderNum)
+                If pos IsNot Nothing Then
+                    lst.Add(pos)
+                End If
+                e.Result = lst
+                headerName = "採購單"
+        End Select
+    End Sub
+
+    Dim pb As New frmLoadingData
+    Private Sub bwLoad_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwLoad.RunWorkerCompleted
+        BeginInvoke(Sub()
+                        Dim rds As ReportDataSource = Nothing
+
+                        Select Case formName
+                            Case enuFormName.ProdList
+                                '產品訂購清單
+
+                                '載入資料
+                                Dim lst As List(Of rssp_GetProdListResult) = e.Result
+                                rds = New ReportDataSource("clinicDataSet_ProdList", lst)
+                            Case enuFormName.ProdOrder
+                                '載入資料
+                                Dim lst As List(Of Object) = e.Result
+                                rds = New ReportDataSource("clinicDataSet_ord020", lst)
+                            Case enuFormName.InventoryAudit
+                                '盤點查帳報表
+                                '載入資料
+                                'Dim cmp = BeautyBase.Factory.GetCompany
+                                'rds = New ReportDataSource("clinicDataSet_company", cmp)
+                                'ReportViewer1.LocalReport.DataSources.Add(rds)
+
+                                Dim qryProd = e.Result
+                                rds = New ReportDataSource("clinicDataSet_sp_get_inv_list", qryProd)
+
+                                ReportViewer1.LocalReport.SetParameters(New ReportParameter() {New ReportParameter("RptName", headerName)})
+                            Case enuFormName.Receiving
+                                '載入資料
+                                Dim lst As List(Of Object) = e.Result
+                                rds = New ReportDataSource("clinicDataSet_rec010", lst)
+                            Case enuFormName.OrderAgreement
+                                '載入資料
+                                Dim lst As List(Of Object) = e.Result
+                                rds = New ReportDataSource("clinicDataSet_ord010", lst)
+                            Case enuFormName.PurchaseOrder
+                                '載入資料
+                                Dim cmp = CompanyList
+                                rds = New ReportDataSource("clinicDataSet_company", cmp)
+                                ReportViewer1.LocalReport.DataSources.Add(rds)
+
+                                Dim lst As List(Of Object) = e.Result
+                                rds = New ReportDataSource("clinicDataSet_pos010", lst)
+                        End Select
+                        If rds IsNot Nothing Then
+                            ReportViewer1.LocalReport.DataSources.Add(rds)
+                        End If
+
+                        'ReportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.PrintLayout)
+                        'ReportViewer1.ZoomMode = ZoomMode.PageWidth
+
+                        If formName = enuFormName.OrderAgreement Then
+                            產生訂單畫面()
+                        Else
+                            Me.ReportViewer1.RefreshReport()
+                            pb.Hide()
+                        End If
+                    End Sub)
+    End Sub
+
+    Private Sub bwOrderItems_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwOrderItems.DoWork
+        orderItems = BeautyBase.OrderFactory.GetReportOrderItemsByOrderNum(OrderNum)
+    End Sub
+
+    Private Sub bwProdItems_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwProdItems.DoWork
+        prodItems = OrderFactory.GetProdOrderItems(OrderNum)
+        For Each item In prodItems
+            item.sale_type = item.sale_type_name
+        Next
+    End Sub
+
+    Private Sub bwOrderPayments_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwOrderPayments.DoWork
+        orderPayments = BeautyBase.OrderFactory.GetOrderPaymentsByOrderNum(OrderNum)
+    End Sub
+
+    Sub 產生訂單畫面()
+        If Not bwLoad.IsBusy AndAlso _
+            Not bwOrderItems.IsBusy AndAlso _
+            Not bwProdItems.IsBusy AndAlso _
+            Not bwOrderPayments.IsBusy Then
+
+            Me.ReportViewer1.RefreshReport()
+            pb.Hide()
+
+        End If
+    End Sub
+
+    Private Sub bwOrderItems_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwOrderItems.RunWorkerCompleted
+        BeginInvoke(Sub()
+                        產生訂單畫面()
+                    End Sub)
+    End Sub
+
+    Private Sub bwOrderPayments_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwOrderPayments.RunWorkerCompleted
+        BeginInvoke(Sub()
+                        產生訂單畫面()
+                    End Sub)
+    End Sub
+
+    Private Sub bwProdItems_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwProdItems.RunWorkerCompleted
+        BeginInvoke(Sub()
+                        產生訂單畫面()
+                    End Sub)
+    End Sub
+End Class

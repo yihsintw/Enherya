@@ -1,0 +1,976 @@
+﻿Imports System.IO
+Imports Infragistics.Win.UltraWinListView
+Imports Infragistics.Win.UltraMessageBox
+Imports Infragistics.Win.UltraWinEditors
+
+Public Class ucIndexedPhotos
+    Private _uidxPathExist As Boolean = False
+    Public Property uidxPathExist() As Boolean
+        Get
+            Return _uidxPathExist
+        End Get
+        Set(ByVal value As Boolean)
+            _uidxPathExist = value
+        End Set
+    End Property
+    Private _idxPathExist As Boolean = False
+    Public Property idxPathExist() As Boolean
+        Get
+            Return _idxPathExist
+        End Get
+        Set(ByVal value As Boolean)
+            _idxPathExist = value
+        End Set
+    End Property
+
+    Private _ParentForm As Form
+    Public Property ParentControl() As Form
+        Get
+            Return _ParentForm
+        End Get
+        Set(ByVal value As Form)
+            _ParentForm = value
+        End Set
+    End Property
+
+    Dim pb As BeautyBase.LoadingData = New BeautyBase.LoadingData
+    'Implements pb
+    Private Sub btnFindUnindex_Click(sender As Object, e As EventArgs)
+        If Not bwLoadIndexed.IsBusy Then
+            Try
+                pb.ShowLoadingBar("未索引檔案搜尋中...")
+                bwLoadIndexed.RunWorkerAsync()
+            Catch ex As Exception
+
+            End Try
+
+        End If
+    End Sub
+
+    Private Sub bwLoadUnindex_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoadIndexed.DoWork
+        Dim rs As New ReturnStatus
+        Try
+            rs.tag = ImageController.instance.LoadindexedFiles()
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        e.Result = rs
+    End Sub
+
+    Private Sub bwLoadUnindex_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwLoadIndexed.RunWorkerCompleted
+        If InvokeRequired Then
+            BeginInvoke(Sub()
+                            If e.Error Is Nothing Then
+                                LoadIndexedBackToMain(e.Result)
+                            Else
+                                MessageBox.Show(e.Error.Message, "系統警告", MessageBoxButtons.OK)
+                            End If
+
+                        End Sub)
+        Else
+            If e.Error Is Nothing Then
+                LoadIndexedBackToMain(e.Result)
+            Else
+                MessageBox.Show(e.Error.Message, "系統警告", MessageBoxButtons.OK)
+            End If
+        End If
+    End Sub
+
+    Private _IndexedFiles As List(Of v_img_toc)
+    Public Property IndexedFiles() As List(Of v_img_toc)
+        Get
+            Return _IndexedFiles
+        End Get
+        Set(ByVal value As List(Of v_img_toc))
+            _IndexedFiles = value
+        End Set
+    End Property
+    Sub LoadIndexedBackToMain(rs As ReturnStatus)
+        If rs.IsSuccess Then
+            IndexedFiles = rs.tag
+
+            pnlFileProperty.Enabled = True
+            btnFindIndexed.Enabled = True
+            btnIndexed.Text = String.Format("已索引圖檔 [{0}]", IndexedFiles.Count)
+            'LoadListViewItems(lst)
+            pb.Hide()
+        Else
+            pb.Hide()
+            MessageBox.Show(rs.message, "系統警告", MessageBoxButtons.OK)
+        End If
+    End Sub
+
+    Sub LoadListViewItems(lst As List(Of v_img_toc))
+        lvFileList.Items.Clear()
+        lvFileList.Update()
+        Dim extnames() As String = {"png", "gif", "jpg", "bmp"}
+        Dim fileIndex As Integer = 0
+        Dim total_count As Integer = lst.Count
+        For Each item In lst
+            Dim current_index As Integer = lst.IndexOf(item) + 1
+            pb.ShowLoadingBar(String.Format("載入圖檔[{0}/{1}]中...", current_index, total_count))
+            If Not (item.directory_path & "").EndsWith("\") Then
+                item.directory_path &= "\"
+            End If
+            Dim filePath As String = String.Format("{0}{1}", item.directory_path, item.file_name)
+            Dim ext_name As String = (item.file_type & "").ToLower().Replace(".", "")
+            Dim f As New FileInfo(filePath)
+            If f.Exists() Then
+                If Not extnames.Contains(ext_name) Then
+                    Continue For
+                End If
+                Dim sItems As New List(Of UltraListViewSubItem)
+                Dim lvItem = lvFileList.Items.Add(Nothing, item.cust_name)
+                Dim dirName As String = f.DirectoryName
+                lvItem.SubItems("doc_name").Value = item.doc_name
+                lvItem.SubItems("doc_descr").Value = item.doc_descr
+
+                'lvItem.SubItems("cust_name").Value = item.cust_name
+                lvItem.SubItems("doctor").Value = item.doctor
+                lvItem.SubItems("period").Value = item.period
+                If item.photo_time.HasValue Then
+                    lvItem.SubItems("photo_time").Value = item.photo_time.Value.ToString("yyyy年MM月dd日")
+                End If
+                If item.index_date.HasValue Then
+                    lvItem.SubItems("index_date").Value = item.index_date.Value.ToString("yyyy年MM月dd日")
+                End If
+                Dim heal_name As String = item.heal_name
+                lvItem.SubItems("heal_name").Value = item.heal_name
+
+                If item.profile Then
+                    lvItem.SubItems("profile").Value = "有"
+                End If
+
+                If item.display Then
+                    lvItem.SubItems("display").Value = "有"
+                End If
+
+                lvItem.Tag = f
+                lvItem.SubItems(0).Tag = item
+                Dim fs As New FileStream(f.FullName, FileMode.Open, FileAccess.Read)
+                lvItem.Appearance.Image = Image.FromStream(fs).GetThumbnailImage(240, 180, Nothing, Nothing)
+                fs.Close()
+                lblTotalFiles.Text = lvFileList.Items.Count
+            End If
+
+        Next
+    End Sub
+
+    Private Sub lvFileList_ViewChanged(sender As Object, e As EventArgs) Handles lvFileList.ViewChanged
+        Select Case lvFileList.View
+            Case UltraListViewStyle.Details
+                lvFileList.ViewSettingsDetails.ImageList = Me.ImageList1
+                lvFileList.ViewSettingsDetails.ImageSize = New Size(16, 16)
+                lvFileList.ItemSettings.DefaultImage = ImageList1.Images("user-1.png") ' Image.FromFile("user-1.png")
+            'ImageList1.Images()
+            Case UltraListViewStyle.List
+            Case UltraListViewStyle.Icons
+
+            Case UltraListViewStyle.Tiles
+
+
+            Case UltraListViewStyle.Thumbnails
+
+        End Select
+    End Sub
+
+    Private Sub btnImage_Click(sender As Object, e As EventArgs) Handles btnThumbNail.Click
+        lvFileList.View = UltraListViewStyle.Thumbnails
+    End Sub
+
+    Private Sub btnList_Click(sender As Object, e As EventArgs) Handles btnDetail.Click
+        lvFileList.View = UltraListViewStyle.Details
+    End Sub
+
+    Private Sub btnIcon_Click(sender As Object, e As EventArgs) Handles btnIcon.Click
+        lvFileList.View = UltraListViewStyle.Icons
+    End Sub
+
+    Private Sub lvFileList_ItemSelectionChanging(sender As Object, e As ItemSelectionChangingEventArgs) Handles lvFileList.ItemSelectionChanging
+        If e.SelectedItems.Count > 0 Then
+            Dim f As FileInfo = e.SelectedItems(0).Tag
+            lblSelectedFileName.Text = f.Name
+            pbxSelected.Image = e.SelectedItems(0).Appearance.Image
+            pbxSelected.Tag = e.SelectedItems(0)
+            'If e.SelectedItems(0).SubItems(0).Tag Is Nothing Then
+            '    Dim toc As New img_toc
+            '    toc.source_file_name = f.Name
+            '    toc.source_directory_path = e.SelectedItems(0).SubItems("DirName").Text
+            '    toc.file_size = Math.Round(f.Length / 1024, 0)
+            '    toc.file_type = f.Extension
+            '    toc.create_date = e.SelectedItems(0).SubItems("CreateTime").Text
+            '    If CurrentUser.instance.LoginInfo IsNot Nothing Then
+            '        toc.create_name = CurrentUser.instance.LoginInfo.emp_name
+            '    Else
+            '        toc.create_name = "Admin"
+            '    End If
+
+            '    e.SelectedItems(0).SubItems(0).Tag = toc
+            'End If
+            'LoadProperties()
+
+        End If
+    End Sub
+
+    Sub OnPropertyChanged(sender As Object, e As System.ComponentModel.PropertyChangedEventArgs)
+
+    End Sub
+
+    Sub CleanProperties()
+        Dim ctrls = GetControls(pnlFileProperty)
+        For Each item In ctrls
+            Select Case item.GetType()
+                Case GetType(UltraTextEditor)
+                    CType(item, UltraTextEditor).Text = String.Empty
+                Case GetType(UltraDateTimeEditor)
+                    CType(item, UltraDateTimeEditor).Value = Nothing
+            End Select
+        Next
+    End Sub
+
+    Sub LoadProperties()
+        txtName.DataBindings.Clear()
+        txtDescription.DataBindings.Clear()
+        txtCustID.DataBindings.Clear()
+        txtCustName.DataBindings.Clear()
+        txtDoctor.DataBindings.Clear()
+        cboPeriod.DataBindings.Clear()
+        dtpPhotoTime.DataBindings.Clear()
+
+
+        Dim toc As img_toc = CType(pbxSelected.Tag, UltraListViewItem).SubItems(0).Tag
+        If toc Is Nothing Then
+            toc = New img_toc
+            CType(pbxSelected.Tag, UltraListViewItem).SubItems(0).Tag = toc
+        End If
+        txtName.DataBindings.Add("text", toc, "doc_name", True, DataSourceUpdateMode.OnPropertyChanged)
+        txtDescription.DataBindings.Add("text", toc, "doc_descr", True, DataSourceUpdateMode.OnPropertyChanged)
+
+        txtCustID.DataBindings.Add("text", toc, "cust_id", True, DataSourceUpdateMode.OnPropertyChanged)
+        txtCustName.DataBindings.Add("text", toc, "cust_name", True, DataSourceUpdateMode.OnPropertyChanged)
+        txtDoctor.DataBindings.Add("text", toc, "doctor", True, DataSourceUpdateMode.OnPropertyChanged)
+        txtDoctor.DataBindings.Add("tag", toc, "doctor_id", True, DataSourceUpdateMode.OnPropertyChanged)
+        cboPeriod.DataBindings.Add("value", toc, "period", True, DataSourceUpdateMode.OnPropertyChanged)
+        dtpPhotoTime.DataBindings.Add("value", toc, "photo_time", True, DataSourceUpdateMode.OnPropertyChanged)
+    End Sub
+
+    Function GetControls(c As Control) As List(Of Control)
+        Dim retVal As New List(Of Control)
+        Select Case c.GetType()
+            Case GetType(Panel)
+                retVal.AddRange(GetChildControls(c.Controls))
+            Case Else
+                retVal.Add(c)
+        End Select
+        Return retVal
+    End Function
+
+    Function GetChildControls(lst As ControlCollection) As List(Of Control)
+        Dim retVal As New List(Of Control)
+        For Each c In lst
+            Select Case c.GetType()
+                Case GetType(Panel)
+                    retVal.AddRange(GetChildControls(CType(c, Panel).Controls))
+                Case Else
+                    retVal.Add(c)
+            End Select
+        Next
+        Return retVal
+    End Function
+
+    Private Sub pbxSelected_DoubleClick(sender As Object, e As EventArgs) Handles pbxSelected.DoubleClick
+        Dim f As FileInfo = CType(pbxSelected.Tag, UltraListViewItem).Tag
+        Dim frm As New frmImageViewer(f)
+        frm.Show(Me)
+    End Sub
+
+    Sub InitLoad()
+        dtpPhotoTime.Value = Nothing
+        dtpIndexDate.Value = Nothing
+        chk1x.Checked = True
+        If idxPathExist Then
+            btnIndexed.PerformClick()
+        End If
+
+        'If Emp.Permission("PHOTOEXP", Emp.enuPermissionType.enable_access) Then
+        '    btnExport.Visible = True
+        'Else
+        '    btnExport.Visible = False
+        'End If
+        btnExport.Visible = False
+
+    End Sub
+
+    Private Sub ucUnindexPhotos_Load(sender As Object, e As EventArgs) Handles Me.Load
+        ParentControl.Text = String.Format("圖片管理系統 - [{0}]", "已索引圖檔維護")
+        InitLoad()
+    End Sub
+
+    Private Sub pbxSelected_MouseHover(sender As Object, e As EventArgs) Handles pbxSelected.MouseHover
+        pbxSelected.Cursor = Cursors.Hand
+    End Sub
+
+    Private Sub pbxSelected_MouseLeave(sender As Object, e As EventArgs) Handles pbxSelected.MouseLeave
+        pbxSelected.Cursor = Cursors.Default
+    End Sub
+
+    Private Sub lvFileList_DoubleClick(sender As Object, e As EventArgs) Handles lvFileList.DoubleClick
+        If lvFileList.SelectedItems.Count > 0 Then
+            If chk1x.Checked Then
+                If lvFileList.SelectedItems.Count > 0 Then
+                    Dim v_toc As v_img_toc = lvFileList.SelectedItems(0).SubItems(0).Tag
+                    Dim filePath As String = v_toc.full_name
+                    Dim uc As New ucOneView(filePath)
+                    pnlContent.Controls.Clear()
+                    uc.tblPanel.Dock = DockStyle.Fill
+                    uc.Dock = DockStyle.Fill
+                    uc.Width = pnlContent.Width
+                    uc.Height = pnlContent.Height
+                    uc.Anchor = AnchorStyles.None
+                    uc.Update()
+                    pnlContent.Controls.Add(uc)
+                End If
+            ElseIf chk2x.Checked
+                Dim v_toc As v_img_toc = lvFileList.SelectedItems(0).SubItems(0).Tag
+                Dim filePath As String = v_toc.full_name
+                Dim uc As New ucTwoView()
+                If pnlContent.Controls.Count > 0 Then
+                    If pnlContent.Controls(0).GetType() = GetType(ucTwoView) Then
+                        uc = pnlContent.Controls(0)
+                    Else
+                        pnlContent.Controls.Clear()
+                        uc = New ucTwoView()
+                        pnlContent.Controls.Add(uc)
+                        uc.tblPanel.Dock = DockStyle.Fill
+                        uc.Dock = DockStyle.Fill
+                        uc.Width = pnlContent.Width
+                        uc.Height = pnlContent.Height
+                        uc.Anchor = AnchorStyles.None
+                    End If
+                Else
+                    uc = New ucTwoView()
+                    pnlContent.Controls.Add(uc)
+                    uc.tblPanel.Dock = DockStyle.Fill
+                    uc.Dock = DockStyle.Fill
+                    uc.Width = pnlContent.Width
+                    uc.Height = pnlContent.Height
+                    uc.Anchor = AnchorStyles.None
+                End If
+                uc.Add(filePath)
+            ElseIf chk3x.Checked
+                Dim v_toc As v_img_toc = lvFileList.SelectedItems(0).SubItems(0).Tag
+                Dim filePath As String = v_toc.full_name
+                Dim uc As New ucThreeView()
+                If pnlContent.Controls.Count > 0 Then
+                    If pnlContent.Controls(0).GetType() = GetType(ucThreeView) Then
+                        uc = pnlContent.Controls(0)
+                    Else
+                        pnlContent.Controls.Clear()
+                        uc = New ucThreeView()
+                        pnlContent.Controls.Add(uc)
+                        uc.tblPanel.Dock = DockStyle.Fill
+                        uc.Dock = DockStyle.Fill
+                        uc.Width = pnlContent.Width
+                        uc.Height = pnlContent.Height
+                        uc.Anchor = AnchorStyles.None
+                    End If
+                Else
+                    uc = New ucThreeView()
+                    pnlContent.Controls.Add(uc)
+                    uc.tblPanel.Dock = DockStyle.Fill
+                    uc.Dock = DockStyle.Fill
+                    uc.Width = pnlContent.Width
+                    uc.Height = pnlContent.Height
+                    uc.Anchor = AnchorStyles.None
+                End If
+                uc.Add(filePath)
+            End If
+        End If
+
+    End Sub
+
+    Function ShowMessage() As DialogResult
+
+    End Function
+
+    Private Sub lvFileList_KeyDown(sender As Object, e As KeyEventArgs) Handles lvFileList.KeyDown
+        Select Case e.KeyCode
+            Case Keys.Enter
+                If lvFileList.SelectedItems.Count > 0 Then
+                    Dim f As FileInfo = lvFileList.SelectedItems(0).Tag
+                    Dim frm As New frmImageViewer(f)
+                    frm.Show()
+                End If
+            Case Keys.Delete
+                If Not uidxPathExist Then
+                    Exit Sub
+                End If
+
+                If lvFileList.SelectedItems.Count > 0 Then
+                    刪除圖檔ToolStripMenuItem_Click(cnsListView, Nothing)
+                    'Dim msg As String = ""
+
+                    'If lvFileList.SelectedItems.Count > 1 Then
+                    '    msg = String.Format("確定刪除 {0} 個圖檔?", lvFileList.SelectedItems.Count)
+                    'Else
+                    '    Dim f As FileInfo
+                    '    f = lvFileList.SelectedItems(0).Tag
+                    '    msg = String.Format("確定刪除此圖檔 [{0}]?", f.Name)
+                    'End If
+                    'Dim caption As String = "警告: 此圖檔將永久被移除"
+
+                    'Dim mbxInfo As New UltraMessageBoxInfo(MessageBoxStyle.Default, Me, msg, caption, MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2, Infragistics.Win.DefaultableBoolean.Default)
+                    'If UltraMessageBoxManager1.ShowMessageBox(mbxInfo) = DialogResult.Cancel Then
+                    '    Exit Sub
+                    'End If
+
+                    'If Not bwDeleteFile.IsBusy Then
+                    '    pb.ShowLoadingBar("刪檔案中...")
+                    '    bwDeleteFile.RunWorkerAsync(lvFileList.SelectedItems(0))
+                    'End If
+                End If
+        End Select
+    End Sub
+
+    Private Sub bwDeleteFile_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwDeleteFile.DoWork
+        Dim lst As UltraListViewSelectedItemsCollection = e.Argument
+        Dim rs As New ReturnStatus
+        Try
+            rs.tag = lst
+            For Each lvitem In lst
+                Dim f As FileInfo = lvitem.Tag
+
+                If My.Computer.FileSystem.FileExists(f.FullName) Then
+                    My.Computer.FileSystem.DeleteFile(f.FullName)
+                Else
+                    Throw New Exception("檔案不存在")
+                End If
+            Next
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+
+        e.Result = rs
+    End Sub
+
+    Private Sub bwDeleteFile_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwDeleteFile.RunWorkerCompleted
+        Me.BeginInvoke(Sub()
+                           pb.Hide()
+                           Dim rs As ReturnStatus = e.Result
+                           Dim selectedItems As UltraListViewSelectedItemsCollection = rs.tag
+                           Dim mbxInfo As UltraMessageBoxInfo
+                           Dim msg As String = ""
+                           Dim caption As String = ""
+                           If rs.IsSuccess Then
+                               caption = "系統提示"
+                               If selectedItems.Count = 1 Then
+                                   msg = String.Format("圖檔 [{0}]移除成功", CType(selectedItems(0).Tag, FileInfo).Name)
+                               Else
+                                   msg = String.Format("{0} 個圖檔移除成功", selectedItems.Count)
+                               End If
+
+                               Factory.ShowBalloonTip(msg)
+                               Dim idx As Integer = selectedItems(0).Index
+                               Dim sItem = selectedItems.OrderByDescending(Function(p) p.Index).ToList
+                               For Each item In sItem
+                                   lvFileList.Items.Remove(item)
+                               Next
+
+                               If lvFileList.Items.Count > 0 Then
+                                   If lvFileList.Items.Count - 1 >= idx Then
+                                       lvFileList.SelectedItems.Add(lvFileList.Items(idx))
+                                   Else
+                                       lvFileList.SelectedItems.Add(lvFileList.Items(lvFileList.Items.Count - 1))
+                                   End If
+                               End If
+                           Else
+                               caption = "系統錯誤"
+                               msg = rs.message
+                               mbxInfo = New UltraMessageBoxInfo(MessageBoxStyle.Default, Me, msg, caption, MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, Infragistics.Win.DefaultableBoolean.Default)
+                               UltraMessageBoxManager1.ShowMessageBox(mbxInfo)
+                           End If
+
+
+                       End Sub)
+    End Sub
+
+    Private Sub lvFileList_Paint(sender As Object, e As PaintEventArgs) Handles lvFileList.Paint
+        If lvFileList.CheckedItems.Count > 0 Then
+            btnMultiEdit.Text = String.Format("屬性修改[{0}]", lvFileList.CheckedItems.Count)
+            btnMultiEdit.Enabled = True
+            btnExport.Enabled = True
+        Else
+            btnMultiEdit.Text = "屬性修改"
+            btnMultiEdit.Enabled = False
+            btnExport.Enabled = False
+        End If
+        'lblTotalFiles.Text = lvFileList.Items.Count
+
+        'If lvFileList.CheckedItems.Count > 0 Then
+        '    btnIndexed.Enabled = True
+        'Else
+        '    btnIndexed.Enabled = False
+        '    CleanProperties()
+        'End If
+        'btnIndexed.Text = String.Format("索引圖檔 [{0}]", lvFileList.CheckedItems.Count)
+    End Sub
+
+    Private Sub btnFindCustomer_Click(sender As Object, e As EventArgs) Handles btnFindCustomer.Click
+        Dim frm As New Selectors.frmSelectCustomer
+        Dim cust_id As String = ""
+        If frm.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            If frm.returnCustomer IsNot Nothing Then
+                Dim cust As customer = frm.returnCustomer
+                cust_id = cust.cust_id
+                Dim cust_name As String = cust.cust_name
+                Dim dob = cust.birthday
+                txtCustID.Text = cust_id
+                txtCustName.Text = cust_name
+            End If
+        Else
+            txtCustID.Text = String.Empty
+            txtCustName.Text = String.Empty
+        End If
+        btnFindIndexed.PerformClick()
+    End Sub
+
+    Private Sub chkSelected_CheckStateChanged(sender As Object, e As EventArgs)
+
+    End Sub
+
+    Private Sub UltraButton1_Click(sender As Object, e As EventArgs) Handles UltraButton1.Click
+        Dim frm As New Selectors.frmSelectEmp((New String() {"醫生"}).ToList)
+        If frm.ShowDialog(Me) = DialogResult.OK Then
+            Dim emp = frm.returnEMP
+            txtDoctor.Text = emp.emp_name
+            txtDoctor.Tag = emp.emp_id
+        Else
+            txtDoctor.Text = String.Empty
+            txtDoctor.Tag = String.Empty
+        End If
+        btnFindIndexed.PerformClick()
+    End Sub
+
+    Private Sub btnIndex_Click(sender As Object, e As EventArgs) Handles btnIndexed.Click
+        If Not bwLoadIndexed.IsBusy Then
+            If Not idxPathExist Then
+                MessageBox.Show("已索引檔案路徑不存在" & vbCrLf & "已確認已索引檔案路徑可由本機登入", "系統警告", MessageBoxButtons.OK)
+            End If
+            Try
+                pb.ShowLoadingBar("更新索引檔案...")
+                bwLoadIndexed.RunWorkerAsync()
+            Catch ex As Exception
+
+            End Try
+
+        End If
+    End Sub
+
+    Sub IndexPhoto()
+        Dim lst As New List(Of v_img_toc)
+        For Each item As UltraListViewItem In lvFileList.CheckedItems
+            Dim toc As v_img_toc = ImageController.ConvertImgTocToView(item.SubItems(0).Tag)
+            lst.Add(toc)
+        Next
+        Dim rs = ImageController.instance.IndexPhoto(lst)
+        If rs.IsSuccess Then
+            For Each lvitem As UltraListViewItem In lvFileList.CheckedItems
+                lvFileList.Items.Remove(lvitem)
+            Next
+        End If
+
+    End Sub
+
+    Private Sub btnFindUnindex_Click_1(sender As Object, e As EventArgs) Handles btnFindIndexed.Click
+        If Not bwSearchIndexed.IsBusy Then
+            Dim doc_name As String = txtName.Text
+            Dim doc_descr As String = txtDescription.Text
+            Dim cust_id As String = txtCustID.Text
+            Dim doctor_id As String = txtDoctor.Tag
+            Dim period As String = cboPeriod.Value & ""
+            Dim photo_time As Date? = dtpPhotoTime.Value
+            Dim heal_detail_no As String = txtHealDetailNo.Tag
+            Dim profile As Boolean? = chkProfile.Checked
+            Dim display As Boolean? = chkDisplay.Checked
+            Dim indexDate As Date? = dtpIndexDate.Value
+            If String.IsNullOrEmpty(doc_name) _
+                AndAlso String.IsNullOrEmpty(doc_descr) _
+                AndAlso String.IsNullOrEmpty(cust_id) _
+                AndAlso String.IsNullOrEmpty(doctor_id) _
+                AndAlso String.IsNullOrEmpty(period) _
+                AndAlso Not photo_time.HasValue _
+                AndAlso String.IsNullOrEmpty(heal_detail_no) _
+                AndAlso profile.Value = False _
+                AndAlso display.Value = False _
+                AndAlso Not indexDate.HasValue Then
+
+                MessageBox.Show("至少要設定一個搜尋條件", "系統提示", MessageBoxButtons.OK)
+                Exit Sub
+            End If
+            pb.ShowLoadingBar("搜尋條件中...")
+
+            Dim dic As New Dictionary(Of String, Object)
+
+            dic.Add("doc_name", doc_name)
+            dic.Add("doc_descr", doc_descr)
+            dic.Add("cust_id", cust_id)
+            dic.Add("doctor_id", doctor_id)
+            dic.Add("period", period)
+            dic.Add("photo_time", photo_time)
+
+            dic.Add("heal_detail_no", heal_detail_no)
+            dic.Add("profile", profile)
+            dic.Add("display", display)
+            dic.Add("index_date", indexDate)
+            bwSearchIndexed.RunWorkerAsync(dic)
+        End If
+    End Sub
+
+    Private Sub bwSearchIndexed_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwSearchIndexed.DoWork
+        Dim dic As Dictionary(Of String, Object) = e.Argument
+        Dim doc_name As String = dic("doc_name")
+        Dim doc_descr As String = dic("doc_descr")
+        Dim cust_id As String = dic("cust_id")
+        Dim doctor_id As String = dic("doctor_id")
+        Dim period As String = dic("period")
+        Dim photo_time As Date? = dic("photo_time")
+
+        Dim heal_detail_no As String = dic("heal_detail_no")
+        Dim profile As Boolean? = dic("profile")
+        Dim display As Boolean? = dic("display")
+        Dim index_date As Date? = dic("index_date")
+        Dim rs As New ReturnStatus
+        Try
+            If IndexedFiles Is Nothing Then
+                Dim params = New Dictionary(Of String, Object)
+                IndexedFiles = ImageController.instance.GetImgTocList(params)
+            End If
+
+            Dim lst As List(Of v_img_toc) = IndexedFiles
+            'doc_name
+            If Not String.IsNullOrEmpty(doc_name) Then
+                If doc_name <> "%" Then
+                    lst = lst.Where(Function(p) (p.doc_name & "").Contains(doc_name)).ToList
+                End If
+
+            End If
+            'doc_descr
+            If Not String.IsNullOrEmpty(doc_descr) Then
+                If doc_descr <> "%" Then
+                    lst = lst.Where(Function(p) (p.doc_descr & "").Contains(doc_descr)).ToList
+                End If
+            End If
+            'cust_id
+            If Not String.IsNullOrEmpty(cust_id) Then
+                lst = lst.Where(Function(p) (p.cust_id & "") = cust_id).ToList
+            End If
+            'doctor_id
+            If Not String.IsNullOrEmpty(doctor_id) Then
+                lst = lst.Where(Function(p) (p.doctor_id & "") = doctor_id).ToList
+            End If
+            'period
+            If Not String.IsNullOrEmpty(period) Then
+                lst = lst.Where(Function(p) (p.period & "") = period).ToList
+            End If
+            'photo_time
+            If photo_time.HasValue Then
+                lst = lst.Where(Function(p) p.photo_time.HasValue AndAlso p.photo_time.Value = photo_time.Value).ToList
+            End If
+            'heal_detail_no
+            If Not String.IsNullOrEmpty(heal_detail_no) Then
+                lst = lst.Where(Function(p) (p.heal_detail_no & "") = heal_detail_no).ToList
+            End If
+            'index_date
+            'If index_date.HasValue Then
+            '    lst = lst.Where(Function(p) p.index_date.HasValue AndAlso p.index_date.Value = index_date.Value).ToList
+            'End If
+            'profile
+            If profile.HasValue AndAlso profile.Value Then
+                lst = lst.Where(Function(p) p.profile = profile).ToList
+            End If
+            'display
+            If display.HasValue AndAlso display.Value Then
+                lst = lst.Where(Function(p) p.display = display).ToList
+            End If
+            'index_date
+            If index_date.HasValue Then
+                lst = lst.Where(Function(p) p.index_date.HasValue AndAlso p.index_date.Value.Date = index_date.Value).ToList
+            End If
+
+            rs.tag = lst
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        e.Result = rs
+    End Sub
+
+    Private Sub bwSearchIndexed_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwSearchIndexed.RunWorkerCompleted
+        Me.BeginInvoke(Sub()
+
+                           If e.Error Is Nothing Then
+                               Dim rs As ReturnStatus = e.Result
+                               Dim lst As List(Of v_img_toc) = rs.tag
+                               LoadListViewItems(lst)
+                               pb.Hide()
+                           Else
+                               MessageBox.Show(e.Error.Message, "系統錯誤", MessageBoxButtons.OK)
+                               pb.Hide()
+                           End If
+                       End Sub)
+    End Sub
+
+
+    Private Sub txtName_KeyDown(sender As Object, e As KeyEventArgs) Handles txtName.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            btnFindIndexed.PerformClick()
+        End If
+    End Sub
+
+    Private Sub cboPeriod_SelectionChangeCommitted(sender As Object, e As EventArgs) Handles cboPeriod.SelectionChangeCommitted
+        btnFindIndexed.PerformClick()
+    End Sub
+
+    Private Sub dtpPhotoTime_ValueChanged(sender As Object, e As EventArgs) Handles dtpPhotoTime.ValueChanged
+        btnFindIndexed.PerformClick()
+    End Sub
+
+
+
+    Private Sub lvFileList_MouseDown(sender As Object, e As MouseEventArgs) Handles lvFileList.MouseDown
+        If e.Button = Windows.Forms.MouseButtons.Right Then
+            lvFileList.SelectedItems.Clear()
+            Dim lv As UltraListView = sender
+            If lv IsNot Nothing Then
+                Dim itemAtPoint = lv.ItemFromPoint(e.Location)
+                If itemAtPoint IsNot Nothing Then
+                    Dim controlKeyDown As Boolean = ((Control.ModifierKeys & Keys.Control) = Keys.Control)
+                    lvFileList.SelectedItems.Add(itemAtPoint, controlKeyDown = False)
+                End If
+            End If
+        End If
+    End Sub
+
+    Private Sub 編輯ToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles 編輯ToolStripMenuItem.Click
+        If lvFileList.SelectedItems.Count > 0 Then
+            lvFileList.SelectedItems(0).CheckState = CheckState.Checked
+            Dim frm As New frmMultiImagePropertyEditor
+            frm.lvFileList = lvFileList
+            If frm.ShowDialog(Me) = DialogResult.OK Then
+
+            End If
+
+            'Dim selectedItem As UltraListViewItem = lvFileList.SelectedItems(0)
+            'Dim frm As New frmImgPropertyEditor
+            'frm.lvImg = lvFileList
+            'frm.selectedListViewItem = selectedItem
+            'frm.Show(Me)
+        End If
+    End Sub
+
+    Private Sub 檢視圖片ToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles 檢視圖片ToolStripMenuItem.Click
+        If lvFileList.SelectedItems.Count > 0 Then
+            Dim f As FileInfo = lvFileList.SelectedItems(0).Tag
+            Dim frm As New frmImageViewer(f)
+            frm.Show(Me)
+        End If
+    End Sub
+
+    Private Sub cnsListView_Opening(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles cnsListView.Opening
+        If lvFileList.SelectedItems.Count = 0 Then
+            e.Cancel = True
+        End If
+        If uidxPathExist Then
+            刪除圖檔ToolStripMenuItem.Enabled = True
+        Else
+            刪除圖檔ToolStripMenuItem.Enabled = False
+        End If
+    End Sub
+
+    Private Sub 刪除圖檔ToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles 刪除圖檔ToolStripMenuItem.Click
+        If lvFileList.SelectedItems.Count > 0 Then
+            Dim msg As String = "確定刪除此索引?" & vbCrLf & vbCrLf & "P.S. 引索移除後, 之前所有屬性將被刪除" & vbCrLf & "檔案將被移回[未索引]目錄"
+            If MessageBox.Show(msg, "刪除警告", MessageBoxButtons.OKCancel) = DialogResult.OK Then
+                Dim selectedItem As UltraListViewItem = lvFileList.SelectedItems(0)
+                Dim toc As v_img_toc = selectedItem.SubItems(0).Tag
+                If Not bwDeleteImage.IsBusy Then
+                    pb.ShowLoadingBar("刪除圖檔中...")
+                    bwDeleteImage.RunWorkerAsync(toc)
+                End If
+            End If
+        End If
+    End Sub
+
+    Private Sub bwDeleteImage_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwDeleteImage.DoWork
+        Dim toc As v_img_toc = e.Argument
+        Dim rs As ReturnStatus = ImageController.instance.DeleteToc(toc.toc_id)
+        e.Result = rs
+    End Sub
+
+    Private Sub bwDeleteImage_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwDeleteImage.RunWorkerCompleted
+        BeginInvoke(Sub()
+                        pb.Hide()
+                        Dim rs As ReturnStatus = e.Result
+                        If rs.IsSuccess Then
+                            If lvFileList.SelectedItems.Count > 0 Then
+                                Dim prev_index As Integer = lvFileList.SelectedItems(0).Index
+                                lvFileList.Items.Remove(lvFileList.SelectedItems(0))
+                                lvFileList.SelectedItems.Clear()
+                                If prev_index <= lvFileList.Items.Count - 1 Then
+                                    lvFileList.SelectedItems.Add(lvFileList.Items(prev_index))
+                                Else
+                                    Dim last_index As Integer = lvFileList.Items.Count - 1
+                                    If last_index >= 0 Then
+                                        lvFileList.SelectedItems.Add(lvFileList.Items(last_index))
+                                    End If
+                                End If
+                            End If
+                            If pnlContent.Controls.Count > 0 Then
+                                For Each item In pnlContent.Controls
+                                    If item.GetType() Is GetType(ucOneView) Then
+                                        For Each uc In CType(item, ucOneView).tblPanel.Controls
+                                            If uc.GetType() Is GetType(ucPhotoViewer) Then
+                                                Dim fi = CType(uc, ucPhotoViewer).fi
+                                                If fi.FullName.ToLower() = (rs.tag & "").ToString().ToLower() Then
+                                                    CType(item, ucOneView).tblPanel.Controls.Remove(uc)
+                                                End If
+                                            End If
+                                        Next
+                                    ElseIf item.GetType() Is GetType(ucTwoView)
+                                        For Each uc In CType(item, ucTwoView).tblPanel.Controls
+                                            If uc.GetType() Is GetType(ucPhotoViewer) Then
+                                                Dim fi = CType(uc, ucPhotoViewer).fi
+                                                If fi.FullName.ToLower() = (rs.tag & "").ToString().ToLower() Then
+                                                    CType(item, ucTwoView).tblPanel.Controls.Remove(uc)
+                                                End If
+                                            End If
+                                        Next
+                                    ElseIf item.GetType() Is GetType(ucThreeView)
+                                        For Each uc In CType(item, ucThreeView).tblPanel.Controls
+                                            If uc.GetType() Is GetType(ucPhotoViewer) Then
+                                                Dim fi = CType(uc, ucPhotoViewer).fi
+                                                If fi.FullName.ToLower() = (rs.tag & "").ToString().ToLower() Then
+                                                    CType(item, ucThreeView).tblPanel.Controls.Remove(uc)
+                                                End If
+                                            End If
+                                        Next
+                                    End If
+                                Next
+                            End If
+                        Else
+                            MessageBox.Show(rs.message, "刪除失敗", MessageBoxButtons.OK)
+                        End If
+                    End Sub)
+    End Sub
+
+    Private Sub btnMultiEdit_Click(sender As Object, e As EventArgs) Handles btnMultiEdit.Click
+        If lvFileList.CheckedItems.Count > 0 Then
+            Dim frm As New frmMultiImagePropertyEditor
+            frm.lvFileList = lvFileList
+            If frm.ShowDialog(Me) = DialogResult.OK Then
+
+            End If
+        End If
+    End Sub
+
+    Private Sub UltraButton5_Click(sender As Object, e As EventArgs) Handles UltraButton5.Click
+        Dim frm As New Selectors.frmSelectTreatment
+        Dim heal_detail_no As String = ""
+        Dim heal_part_no As String = ""
+        Dim heal_name As String = ""
+        If frm.ShowDialog(Me) = DialogResult.OK Then
+            If frm.detail_no IsNot Nothing Then
+                heal_detail_no = frm.detail_no.heal_detail_no
+                heal_name = String.Format("{0}/{1}/{2}/{3}", frm.master_no.item_name, frm.item_no.item_name, frm.part_no.item_name, frm.detail_no.detail_name)
+            ElseIf frm.part_no IsNot Nothing Then
+                heal_part_no = String.Format("{0}-{1}", frm.item_no.heal_item_no, frm.part_no.heal_part_no)
+                heal_name = String.Format("{0}/{1}/{2}", frm.master_no.item_name, frm.item_no.item_name, frm.part_no.item_name)
+            ElseIf frm.item_no IsNot Nothing Then
+                heal_detail_no = frm.item_no.heal_item_no
+                heal_name = String.Format("{0}/{1}", frm.master_no.item_name, frm.item_no.item_name)
+            ElseIf frm.master_no IsNot Nothing Then
+                heal_detail_no = frm.master_no.heal_no
+                heal_name = String.Format("{0}", frm.master_no.item_name)
+            End If
+        End If
+        txtHealDetailNo.Text = heal_name
+        If Not String.IsNullOrEmpty(heal_detail_no) Then
+            txtHealDetailNo.Tag = heal_detail_no
+        Else
+            txtHealDetailNo.Tag = Nothing
+        End If
+
+    End Sub
+
+    Private Sub btnClearFilter_Click(sender As Object, e As EventArgs) Handles btnClearFilter.Click
+        txtCustID.Text = String.Empty
+        txtCustID.Tag = Nothing
+        txtCustName.Text = String.Empty
+        txtCustName.Tag = Nothing
+        txtName.Text = String.Empty
+        txtDescription.Text = String.Empty
+        txtDoctor.Text = String.Empty
+        txtDoctor.Tag = Nothing
+        cboPeriod.SelectedIndex = -1
+        dtpPhotoTime.Value = Nothing
+        txtHealDetailNo.Text = Nothing
+        chkProfile.Checked = False
+        chkDisplay.Checked = False
+        dtpIndexDate.Value = Nothing
+    End Sub
+
+    Private Sub chk1x_CheckedChanged(sender As Object, e As EventArgs) Handles chk1x.CheckedChanged
+        If chk1x.Checked Then
+            chk2x.Checked = False
+            chk3x.Checked = False
+
+            Dim uc As New ucOneView()
+            pnlContent.Controls.Clear()
+            uc.tblPanel.Dock = DockStyle.Fill
+            uc.Dock = DockStyle.Fill
+            uc.Width = pnlContent.Width
+            uc.Height = pnlContent.Height
+            uc.Anchor = AnchorStyles.None
+            pnlContent.Controls.Add(uc)
+        End If
+    End Sub
+
+    Private Sub chk2x_CheckedChanged(sender As Object, e As EventArgs) Handles chk2x.CheckedChanged
+        If chk2x.Checked Then
+            chk1x.Checked = False
+            chk3x.Checked = False
+
+            Dim uc As New ucTwoView()
+            pnlContent.Controls.Clear()
+
+            uc.tblPanel.Dock = DockStyle.Fill
+            uc.Dock = DockStyle.Fill
+            uc.Width = pnlContent.Width
+            uc.Height = pnlContent.Height
+            uc.Anchor = AnchorStyles.None
+            pnlContent.Controls.Add(uc)
+        End If
+    End Sub
+
+    Private Sub chk4x_CheckedChanged(sender As Object, e As EventArgs) Handles chk3x.CheckedChanged
+        If chk3x.Checked Then
+            chk1x.Checked = False
+            chk2x.Checked = False
+
+            Dim uc As New ucThreeView
+            pnlContent.Controls.Clear()
+
+            uc.tblPanel.Dock = DockStyle.Fill
+            uc.Dock = DockStyle.Fill
+            uc.Width = pnlContent.Width
+            uc.Height = pnlContent.Height
+            uc.Anchor = AnchorStyles.None
+            pnlContent.Controls.Add(uc)
+        End If
+    End Sub
+End Class

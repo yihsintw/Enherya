@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2005/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSources>
+    <DataSource Name="ogccdenlinylt_sqlexpress_clinic_dbo">
+      <rd:DataSourceID>71da64d1-7fbb-4add-9baa-b54842dd8734</rd:DataSourceID>
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString>Data Source=localhost\sqlexpress;Initial Catalog=clinic;Persist Security Info=True;User ID=clinic_user;Password=clinic$user</ConnectString>
+      </ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <InteractiveHeight>27.7cm</InteractiveHeight>
+  <ReportParameters>
+    <ReportParameter Name="rptDate">
+      <DataType>String</DataType>
+      <Nullable>true</Nullable>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>Report_Parameter_0</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <rd:DrawGrid>true</rd:DrawGrid>
+  <InteractiveWidth>19cm</InteractiveWidth>
+  <rd:GridSpacing>0.03in</rd:GridSpacing>
+  <rd:SnapToGrid>true</rd:SnapToGrid>
+  <RightMargin>1cm</RightMargin>
+  <LeftMargin>1cm</LeftMargin>
+  <BottomMargin>1cm</BottomMargin>
+  <rd:ReportID>042a89b1-8438-4618-886f-2edf34d10200</rd:ReportID>
+  <PageWidth>21cm</PageWidth>
+  <DataSets>
+    <DataSet Name="clinicDataSet_BalanceDailyReport">
+      <Fields>
+        <Field Name="cust_id">
+          <DataField>cust_id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="cust_name">
+          <DataField>cust_name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="create_date">
+          <DataField>create_date</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="payable_amount">
+          <DataField>payable_amount</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="balance">
+          <DataField>balance</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="cash_paidoff">
+          <DataField>cash_paidoff</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="credit_paidoff">
+          <DataField>credit_paidoff</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="cash_payable">
+          <DataField>cash_payable</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="credit_payable">
+          <DataField>credit_payable</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="other_cash">
+          <DataField>other_cash</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="other_credit">
+          <DataField>other_credit</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>ogccdenlinylt_sqlexpress_clinic_dbo</DataSourceName>
+        <CommandType>StoredProcedure</CommandType>
+        <CommandText>dbo.rssp_BalanceDailyReport</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <rd:DataSetInfo>
+        <rd:DataSetName>clinicDataSet</rd:DataSetName>
+        <rd:TableName>BalanceDailyReport</rd:TableName>
+        <rd:TableAdapterName>BalanceDailyReportTableAdapter</rd:TableAdapterName>
+        <rd:TableAdapterFillMethod>Fill</rd:TableAdapterFillMethod>
+        <rd:TableAdapterGetDataMethod>GetData</rd:TableAdapterGetDataMethod>
+      </rd:DataSetInfo>
+    </DataSet>
+    <DataSet Name="clinicDataSet_TotalPayment">
+      <Fields>
+        <Field Name="pkey">
+          <DataField>pkey</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="order_num">
+          <DataField>order_num</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="payment_type">
+          <DataField>payment_type</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="amount">
+          <DataField>amount</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="create_id">
+          <DataField>create_id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="create_date">
+          <DataField>create_date</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>ogccdenlinylt_sqlexpress_clinic_dbo</DataSourceName>
+        <CommandType>StoredProcedure</CommandType>
+        <CommandText>dbo.rssp_getTotalPayment</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <rd:DataSetInfo>
+        <rd:DataSetName>clinicDataSet</rd:DataSetName>
+        <rd:TableName>TotalPayment</rd:TableName>
+        <rd:TableAdapterName>TotalPaymentTableAdapter</rd:TableAdapterName>
+        <rd:TableAdapterFillMethod>Fill</rd:TableAdapterFillMethod>
+        <rd:TableAdapterGetDataMethod>GetData</rd:TableAdapterGetDataMethod>
+      </rd:DataSetInfo>
+    </DataSet>
+    <DataSet Name="clinicDataSet_PayableTotal">
+      <Fields>
+        <Field Name="order_num">
+          <DataField>order_num</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="cust_id">
+          <DataField>cust_id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="payable_amount">
+          <DataField>payable_amount</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="create_date">
+          <DataField>create_date</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="is_paidoff">
+          <DataField>is_paidoff</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>ogccdenlinylt_sqlexpress_clinic_dbo</DataSourceName>
+        <CommandType>StoredProcedure</CommandType>
+        <CommandText>dbo.rssp_getPayableTotal</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <rd:DataSetInfo>
+        <rd:DataSetName>clinicDataSet</rd:DataSetName>
+        <rd:TableName>PayableTotal</rd:TableName>
+        <rd:TableAdapterName>PayableTotalTableAdapter</rd:TableAdapterName>
+        <rd:TableAdapterFillMethod>Fill</rd:TableAdapterFillMethod>
+        <rd:TableAdapterGetDataMethod>GetData</rd:TableAdapterGetDataMethod>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <Code />
+  <Width>19cm</Width>
+  <Body>
+    <ReportItems>
+      <Rectangle Name="rectangle1">
+        <ZIndex>1</ZIndex>
+        <ReportItems>
+          <List Name="list1">
+            <ZIndex>1</ZIndex>
+            <Left>0.03in</Left>
+            <ReportItems>
+              <Subreport Name="subreport2">
+                <Top>0.06in</Top>
+                <ReportName>rptConsult</ReportName>
+                <Width>7.2in</Width>
+                <Left>0.06in</Left>
+                <Height>0.96in</Height>
+              </Subreport>
+            </ReportItems>
+            <Top>0.33in</Top>
+            <Width>7.38in</Width>
+            <Height>1.05in</Height>
+          </List>
+          <Textbox Name="textbox26">
+            <rd:DefaultName>textbox26</rd:DefaultName>
+            <Top>0.07619cm</Top>
+            <Width>9.52381cm</Width>
+            <Style>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Left>0.07619cm</Left>
+            <Height>0.63492cm</Height>
+            <Value>=Parameters!rptDate.Value</Value>
+          </Textbox>
+        </ReportItems>
+        <Top>0.36in</Top>
+        <Style>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+        </Style>
+      </Rectangle>
+      <Subreport Name="subreport1">
+        <ReportName>CompanyHeader</ReportName>
+        <Style>
+          <TextAlign>Center</TextAlign>
+        </Style>
+        <Height>0.3in</Height>
+      </Subreport>
+    </ReportItems>
+    <Height>3.81in</Height>
+  </Body>
+  <Language>zh-TW</Language>
+  <TopMargin>1cm</TopMargin>
+  <PageHeight>29.7cm</PageHeight>
+</Report>

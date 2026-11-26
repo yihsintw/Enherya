@@ -1,0 +1,461 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class frmPhotoSettings
+    Inherits System.Windows.Forms.Form
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
+        Dim Appearance15 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance1 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance3 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmPhotoSettings))
+        Dim Appearance4 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance2 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance5 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance16 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance17 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance11 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance12 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraToolbar1 As Infragistics.Win.UltraWinToolbars.UltraToolbar = New Infragistics.Win.UltraWinToolbars.UltraToolbar("UltraToolbar1")
+        Dim ButtonTool1 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("關閉")
+        Dim ButtonTool2 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("儲存並關閉")
+        Dim ButtonTool3 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("關閉")
+        Dim Appearance13 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim ButtonTool4 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("儲存並關閉")
+        Dim Appearance14 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Me.frmPhotoSettings_Fill_Panel = New Infragistics.Win.Misc.UltraPanel()
+        Me.Panel4 = New System.Windows.Forms.Panel()
+        Me.txtIndexPass = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel4 = New Infragistics.Win.Misc.UltraLabel()
+        Me.txtIndexUser = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel6 = New Infragistics.Win.Misc.UltraLabel()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.UltraButton1 = New Infragistics.Win.Misc.UltraButton()
+        Me.txtIndexedPath = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel2 = New Infragistics.Win.Misc.UltraLabel()
+        Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.txtUnindexPass = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel5 = New Infragistics.Win.Misc.UltraLabel()
+        Me.txtUnindexUser = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel3 = New Infragistics.Win.Misc.UltraLabel()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.btnCustSelect = New Infragistics.Win.Misc.UltraButton()
+        Me.txtUnindexPath = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel1 = New Infragistics.Win.Misc.UltraLabel()
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Left = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.UltraToolbarsManager1 = New Infragistics.Win.UltraWinToolbars.UltraToolbarsManager(Me.components)
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Right = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Top = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Bottom = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.bwLoad = New System.ComponentModel.BackgroundWorker()
+        Me.DirectorySearcher1 = New System.DirectoryServices.DirectorySearcher()
+        Me.bwUpdate = New System.ComponentModel.BackgroundWorker()
+        Me.ErrorProvider1 = New System.Windows.Forms.ErrorProvider(Me.components)
+        Me.frmPhotoSettings_Fill_Panel.ClientArea.SuspendLayout()
+        Me.frmPhotoSettings_Fill_Panel.SuspendLayout()
+        Me.Panel4.SuspendLayout()
+        CType(Me.txtIndexPass, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtIndexUser, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel2.SuspendLayout()
+        CType(Me.txtIndexedPath, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel3.SuspendLayout()
+        CType(Me.txtUnindexPass, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtUnindexUser, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel1.SuspendLayout()
+        CType(Me.txtUnindexPath, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.ErrorProvider1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'frmPhotoSettings_Fill_Panel
+        '
+        '
+        'frmPhotoSettings_Fill_Panel.ClientArea
+        '
+        Me.frmPhotoSettings_Fill_Panel.ClientArea.Controls.Add(Me.Panel4)
+        Me.frmPhotoSettings_Fill_Panel.ClientArea.Controls.Add(Me.Panel2)
+        Me.frmPhotoSettings_Fill_Panel.ClientArea.Controls.Add(Me.Panel3)
+        Me.frmPhotoSettings_Fill_Panel.ClientArea.Controls.Add(Me.Panel1)
+        Me.frmPhotoSettings_Fill_Panel.Cursor = System.Windows.Forms.Cursors.Default
+        Me.frmPhotoSettings_Fill_Panel.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.frmPhotoSettings_Fill_Panel.Location = New System.Drawing.Point(0, 29)
+        Me.frmPhotoSettings_Fill_Panel.Name = "frmPhotoSettings_Fill_Panel"
+        Me.frmPhotoSettings_Fill_Panel.Size = New System.Drawing.Size(498, 145)
+        Me.frmPhotoSettings_Fill_Panel.TabIndex = 0
+        '
+        'Panel4
+        '
+        Me.Panel4.Controls.Add(Me.txtIndexPass)
+        Me.Panel4.Controls.Add(Me.UltraLabel4)
+        Me.Panel4.Controls.Add(Me.txtIndexUser)
+        Me.Panel4.Controls.Add(Me.UltraLabel6)
+        Me.Panel4.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel4.Location = New System.Drawing.Point(0, 99)
+        Me.Panel4.Name = "Panel4"
+        Me.Panel4.Size = New System.Drawing.Size(498, 33)
+        Me.Panel4.TabIndex = 3
+        '
+        'txtIndexPass
+        '
+        Me.txtIndexPass.AutoSize = False
+        Me.txtIndexPass.CausesValidation = False
+        Me.txtIndexPass.Dock = System.Windows.Forms.DockStyle.Left
+        Me.txtIndexPass.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.txtIndexPass.Location = New System.Drawing.Point(386, 0)
+        Me.txtIndexPass.Name = "txtIndexPass"
+        Me.txtIndexPass.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
+        Me.txtIndexPass.Size = New System.Drawing.Size(104, 33)
+        Me.txtIndexPass.TabIndex = 8
+        '
+        'UltraLabel4
+        '
+        Appearance15.TextHAlignAsString = "Right"
+        Appearance15.TextVAlignAsString = "Middle"
+        Me.UltraLabel4.Appearance = Appearance15
+        Me.UltraLabel4.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel4.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.UltraLabel4.Location = New System.Drawing.Point(328, 0)
+        Me.UltraLabel4.Name = "UltraLabel4"
+        Me.UltraLabel4.Size = New System.Drawing.Size(58, 33)
+        Me.UltraLabel4.TabIndex = 7
+        Me.UltraLabel4.Text = "密碼:"
+        '
+        'txtIndexUser
+        '
+        Me.txtIndexUser.AutoSize = False
+        Me.txtIndexUser.CausesValidation = False
+        Me.txtIndexUser.Dock = System.Windows.Forms.DockStyle.Left
+        Me.txtIndexUser.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.txtIndexUser.Location = New System.Drawing.Point(201, 0)
+        Me.txtIndexUser.Name = "txtIndexUser"
+        Me.txtIndexUser.Size = New System.Drawing.Size(127, 33)
+        Me.txtIndexUser.TabIndex = 6
+        '
+        'UltraLabel6
+        '
+        Appearance1.TextHAlignAsString = "Center"
+        Appearance1.TextVAlignAsString = "Middle"
+        Me.UltraLabel6.Appearance = Appearance1
+        Me.UltraLabel6.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel6.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.UltraLabel6.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel6.Name = "UltraLabel6"
+        Me.UltraLabel6.Size = New System.Drawing.Size(201, 33)
+        Me.UltraLabel6.TabIndex = 5
+        Me.UltraLabel6.Text = "已索引磁碟-使用者帳號:"
+        '
+        'Panel2
+        '
+        Me.Panel2.Controls.Add(Me.UltraButton1)
+        Me.Panel2.Controls.Add(Me.txtIndexedPath)
+        Me.Panel2.Controls.Add(Me.UltraLabel2)
+        Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel2.Location = New System.Drawing.Point(0, 66)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(498, 33)
+        Me.Panel2.TabIndex = 1
+        '
+        'UltraButton1
+        '
+        Appearance3.Image = CType(resources.GetObject("Appearance3.Image"), Object)
+        Me.UltraButton1.Appearance = Appearance3
+        Me.UltraButton1.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraButton1.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.UltraButton1.Location = New System.Drawing.Point(463, 0)
+        Me.UltraButton1.Name = "UltraButton1"
+        Me.UltraButton1.Size = New System.Drawing.Size(28, 33)
+        Me.UltraButton1.TabIndex = 5
+        '
+        'txtIndexedPath
+        '
+        Me.txtIndexedPath.AutoSize = False
+        Me.txtIndexedPath.CausesValidation = False
+        Me.txtIndexedPath.Dock = System.Windows.Forms.DockStyle.Left
+        Me.txtIndexedPath.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.txtIndexedPath.Location = New System.Drawing.Point(100, 0)
+        Me.txtIndexedPath.Name = "txtIndexedPath"
+        Me.txtIndexedPath.Size = New System.Drawing.Size(363, 33)
+        Me.txtIndexedPath.TabIndex = 0
+        '
+        'UltraLabel2
+        '
+        Appearance4.TextHAlignAsString = "Center"
+        Appearance4.TextVAlignAsString = "Middle"
+        Me.UltraLabel2.Appearance = Appearance4
+        Me.UltraLabel2.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel2.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.UltraLabel2.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel2.Name = "UltraLabel2"
+        Me.UltraLabel2.Size = New System.Drawing.Size(100, 33)
+        Me.UltraLabel2.TabIndex = 1
+        Me.UltraLabel2.Text = "已索引路徑"
+        '
+        'Panel3
+        '
+        Me.Panel3.Controls.Add(Me.txtUnindexPass)
+        Me.Panel3.Controls.Add(Me.UltraLabel5)
+        Me.Panel3.Controls.Add(Me.txtUnindexUser)
+        Me.Panel3.Controls.Add(Me.UltraLabel3)
+        Me.Panel3.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel3.Location = New System.Drawing.Point(0, 33)
+        Me.Panel3.Name = "Panel3"
+        Me.Panel3.Size = New System.Drawing.Size(498, 33)
+        Me.Panel3.TabIndex = 2
+        '
+        'txtUnindexPass
+        '
+        Me.txtUnindexPass.AutoSize = False
+        Me.txtUnindexPass.CausesValidation = False
+        Me.txtUnindexPass.Dock = System.Windows.Forms.DockStyle.Left
+        Me.txtUnindexPass.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.txtUnindexPass.Location = New System.Drawing.Point(386, 0)
+        Me.txtUnindexPass.Name = "txtUnindexPass"
+        Me.txtUnindexPass.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
+        Me.txtUnindexPass.Size = New System.Drawing.Size(104, 33)
+        Me.txtUnindexPass.TabIndex = 4
+        '
+        'UltraLabel5
+        '
+        Appearance2.TextHAlignAsString = "Right"
+        Appearance2.TextVAlignAsString = "Middle"
+        Me.UltraLabel5.Appearance = Appearance2
+        Me.UltraLabel5.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel5.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.UltraLabel5.Location = New System.Drawing.Point(328, 0)
+        Me.UltraLabel5.Name = "UltraLabel5"
+        Me.UltraLabel5.Size = New System.Drawing.Size(58, 33)
+        Me.UltraLabel5.TabIndex = 3
+        Me.UltraLabel5.Text = "密碼:"
+        '
+        'txtUnindexUser
+        '
+        Me.txtUnindexUser.AutoSize = False
+        Me.txtUnindexUser.CausesValidation = False
+        Me.txtUnindexUser.Dock = System.Windows.Forms.DockStyle.Left
+        Me.txtUnindexUser.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.txtUnindexUser.Location = New System.Drawing.Point(201, 0)
+        Me.txtUnindexUser.Name = "txtUnindexUser"
+        Me.txtUnindexUser.Size = New System.Drawing.Size(127, 33)
+        Me.txtUnindexUser.TabIndex = 2
+        '
+        'UltraLabel3
+        '
+        Appearance5.TextHAlignAsString = "Center"
+        Appearance5.TextVAlignAsString = "Middle"
+        Me.UltraLabel3.Appearance = Appearance5
+        Me.UltraLabel3.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel3.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.UltraLabel3.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel3.Name = "UltraLabel3"
+        Me.UltraLabel3.Size = New System.Drawing.Size(201, 33)
+        Me.UltraLabel3.TabIndex = 1
+        Me.UltraLabel3.Text = "未索引磁碟-使用者帳號:"
+        '
+        'Panel1
+        '
+        Me.Panel1.Controls.Add(Me.btnCustSelect)
+        Me.Panel1.Controls.Add(Me.txtUnindexPath)
+        Me.Panel1.Controls.Add(Me.UltraLabel1)
+        Me.Panel1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(498, 33)
+        Me.Panel1.TabIndex = 0
+        '
+        'btnCustSelect
+        '
+        Appearance16.Image = CType(resources.GetObject("Appearance16.Image"), Object)
+        Me.btnCustSelect.Appearance = Appearance16
+        Me.btnCustSelect.Dock = System.Windows.Forms.DockStyle.Left
+        Me.btnCustSelect.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.btnCustSelect.Location = New System.Drawing.Point(463, 0)
+        Me.btnCustSelect.Name = "btnCustSelect"
+        Me.btnCustSelect.Size = New System.Drawing.Size(28, 33)
+        Me.btnCustSelect.TabIndex = 5
+        '
+        'txtUnindexPath
+        '
+        Me.txtUnindexPath.AutoSize = False
+        Me.txtUnindexPath.CausesValidation = False
+        Me.txtUnindexPath.Dock = System.Windows.Forms.DockStyle.Left
+        Me.txtUnindexPath.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.txtUnindexPath.Location = New System.Drawing.Point(100, 0)
+        Me.txtUnindexPath.Name = "txtUnindexPath"
+        Me.txtUnindexPath.Size = New System.Drawing.Size(363, 33)
+        Me.txtUnindexPath.TabIndex = 0
+        '
+        'UltraLabel1
+        '
+        Appearance17.TextHAlignAsString = "Center"
+        Appearance17.TextVAlignAsString = "Middle"
+        Me.UltraLabel1.Appearance = Appearance17
+        Me.UltraLabel1.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel1.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.UltraLabel1.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel1.Name = "UltraLabel1"
+        Me.UltraLabel1.Size = New System.Drawing.Size(100, 33)
+        Me.UltraLabel1.TabIndex = 1
+        Me.UltraLabel1.Text = "未索引路徑"
+        '
+        '_frmPhotoSettings_Toolbars_Dock_Area_Left
+        '
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Left.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Left.BackColor = System.Drawing.SystemColors.Control
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Left.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Left
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Left.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Left.Location = New System.Drawing.Point(0, 29)
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Left.Name = "_frmPhotoSettings_Toolbars_Dock_Area_Left"
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Left.Size = New System.Drawing.Size(0, 145)
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Left.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'UltraToolbarsManager1
+        '
+        Appearance11.FontData.SizeInPoints = 11.0!
+        Me.UltraToolbarsManager1.Appearance = Appearance11
+        Me.UltraToolbarsManager1.DesignerFlags = 1
+        Me.UltraToolbarsManager1.DockWithinContainer = Me
+        Me.UltraToolbarsManager1.DockWithinContainerBaseType = GetType(System.Windows.Forms.Form)
+        Me.UltraToolbarsManager1.MenuAnimationStyle = Infragistics.Win.UltraWinToolbars.MenuAnimationStyle.Slide
+        Appearance12.FontData.SizeInPoints = 11.0!
+        Me.UltraToolbarsManager1.MenuSettings.Appearance = Appearance12
+        UltraToolbar1.DockedColumn = 0
+        UltraToolbar1.DockedRow = 0
+        UltraToolbar1.NonInheritedTools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool1, ButtonTool2})
+        UltraToolbar1.Text = "UltraToolbar1"
+        Me.UltraToolbarsManager1.Toolbars.AddRange(New Infragistics.Win.UltraWinToolbars.UltraToolbar() {UltraToolbar1})
+        Appearance13.Image = Global.Clinic13.My.Resources.Resources.ExitForm
+        ButtonTool3.SharedPropsInternal.AppearancesSmall.Appearance = Appearance13
+        ButtonTool3.SharedPropsInternal.Caption = "關閉"
+        ButtonTool3.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        Appearance14.Image = CType(resources.GetObject("Appearance14.Image"), Object)
+        ButtonTool4.SharedPropsInternal.AppearancesSmall.Appearance = Appearance14
+        ButtonTool4.SharedPropsInternal.Caption = "儲存並關閉"
+        ButtonTool4.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        Me.UltraToolbarsManager1.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool3, ButtonTool4})
+        '
+        '_frmPhotoSettings_Toolbars_Dock_Area_Right
+        '
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Right.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Right.BackColor = System.Drawing.SystemColors.Control
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Right.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Right
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Right.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Right.Location = New System.Drawing.Point(498, 29)
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Right.Name = "_frmPhotoSettings_Toolbars_Dock_Area_Right"
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Right.Size = New System.Drawing.Size(0, 145)
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Right.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_frmPhotoSettings_Toolbars_Dock_Area_Top
+        '
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Top.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Top.BackColor = System.Drawing.SystemColors.Control
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Top.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Top
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Top.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Top.Location = New System.Drawing.Point(0, 0)
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Top.Name = "_frmPhotoSettings_Toolbars_Dock_Area_Top"
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Top.Size = New System.Drawing.Size(498, 29)
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Top.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_frmPhotoSettings_Toolbars_Dock_Area_Bottom
+        '
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Bottom.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Bottom.BackColor = System.Drawing.SystemColors.Control
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Bottom.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Bottom
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Bottom.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Bottom.Location = New System.Drawing.Point(0, 174)
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Bottom.Name = "_frmPhotoSettings_Toolbars_Dock_Area_Bottom"
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Bottom.Size = New System.Drawing.Size(498, 0)
+        Me._frmPhotoSettings_Toolbars_Dock_Area_Bottom.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'bwLoad
+        '
+        '
+        'DirectorySearcher1
+        '
+        Me.DirectorySearcher1.ClientTimeout = System.TimeSpan.Parse("-00:00:01")
+        Me.DirectorySearcher1.ServerPageTimeLimit = System.TimeSpan.Parse("-00:00:01")
+        Me.DirectorySearcher1.ServerTimeLimit = System.TimeSpan.Parse("-00:00:01")
+        '
+        'bwUpdate
+        '
+        '
+        'ErrorProvider1
+        '
+        Me.ErrorProvider1.ContainerControl = Me
+        '
+        'frmPhotoSettings
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(498, 174)
+        Me.Controls.Add(Me.frmPhotoSettings_Fill_Panel)
+        Me.Controls.Add(Me._frmPhotoSettings_Toolbars_Dock_Area_Left)
+        Me.Controls.Add(Me._frmPhotoSettings_Toolbars_Dock_Area_Right)
+        Me.Controls.Add(Me._frmPhotoSettings_Toolbars_Dock_Area_Bottom)
+        Me.Controls.Add(Me._frmPhotoSettings_Toolbars_Dock_Area_Top)
+        Me.Name = "frmPhotoSettings"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.Text = "設定"
+        Me.frmPhotoSettings_Fill_Panel.ClientArea.ResumeLayout(False)
+        Me.frmPhotoSettings_Fill_Panel.ResumeLayout(False)
+        Me.Panel4.ResumeLayout(False)
+        CType(Me.txtIndexPass, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtIndexUser, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel2.ResumeLayout(False)
+        CType(Me.txtIndexedPath, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel3.ResumeLayout(False)
+        CType(Me.txtUnindexPass, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtUnindexUser, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel1.ResumeLayout(False)
+        CType(Me.txtUnindexPath, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.ErrorProvider1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+
+    End Sub
+    Friend WithEvents UltraToolbarsManager1 As Infragistics.Win.UltraWinToolbars.UltraToolbarsManager
+    Friend WithEvents frmPhotoSettings_Fill_Panel As Infragistics.Win.Misc.UltraPanel
+    Friend WithEvents _frmPhotoSettings_Toolbars_Dock_Area_Left As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmPhotoSettings_Toolbars_Dock_Area_Right As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmPhotoSettings_Toolbars_Dock_Area_Bottom As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmPhotoSettings_Toolbars_Dock_Area_Top As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents Panel1 As System.Windows.Forms.Panel
+    Friend WithEvents txtUnindexPath As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents UltraLabel1 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents Panel2 As System.Windows.Forms.Panel
+    Friend WithEvents UltraButton1 As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents txtIndexedPath As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents UltraLabel2 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents btnCustSelect As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents bwLoad As System.ComponentModel.BackgroundWorker
+    Friend WithEvents DirectorySearcher1 As System.DirectoryServices.DirectorySearcher
+    Friend WithEvents bwUpdate As System.ComponentModel.BackgroundWorker
+    Friend WithEvents ErrorProvider1 As System.Windows.Forms.ErrorProvider
+    Friend WithEvents Panel4 As Panel
+    Friend WithEvents Panel3 As Panel
+    Friend WithEvents txtUnindexPass As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents UltraLabel5 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents txtUnindexUser As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents UltraLabel3 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents txtIndexPass As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents UltraLabel4 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents txtIndexUser As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents UltraLabel6 As Infragistics.Win.Misc.UltraLabel
+End Class

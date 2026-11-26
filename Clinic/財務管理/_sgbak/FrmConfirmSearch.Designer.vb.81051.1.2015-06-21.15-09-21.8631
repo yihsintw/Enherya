@@ -1,0 +1,790 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class FrmConfirmSearch
+    Inherits System.Windows.Forms.Form
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
+        Dim Appearance2 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand1 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("ord010", -1)
+        Dim UltraGridColumn1 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("acc_date")
+        Dim UltraGridColumn2 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("cash")
+        Dim UltraGridColumn3 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("credit")
+        Dim UltraGridColumn4 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("checks")
+        Dim UltraGridColumn5 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("remit")
+        Dim UltraGridColumn6 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("handsheet")
+        Dim UltraGridColumn7 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("refund")
+        Dim Appearance3 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn8 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("third")
+        Dim UltraGridColumn9 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord010_payment")
+        Dim UltraGridColumn10 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("subTotal", 0)
+        Dim SummarySettings1 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, "", "cash", 1, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance4 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings2 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "credit", 2, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance5 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings3 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "checks", 3, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance6 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings4 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "remit", 4, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance7 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings5 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "subTotal", 0, False, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance8 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings6 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "refund", 6, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance9 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance10 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings7 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "handsheet", 5, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "handsheet", 5, True)
+        Dim Appearance11 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings8 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "third", 7, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "third", 7, True)
+        Dim Appearance14 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand2 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("ord010_payment", 0)
+        Dim UltraGridColumn11 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("order_num")
+        Dim UltraGridColumn12 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("cust_name")
+        Dim UltraGridColumn13 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("payment_type")
+        Dim UltraGridColumn14 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("amount")
+        Dim UltraGridColumn15 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("refund_type")
+        Dim Appearance111 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance112 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance113 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance114 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance115 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance116 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance117 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance118 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance120 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance121 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraDataBand1 As Infragistics.Win.UltraWinDataSource.UltraDataBand = New Infragistics.Win.UltraWinDataSource.UltraDataBand("ord010_payment")
+        Dim UltraDataColumn1 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("order_num")
+        Dim UltraDataColumn2 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("cust_name")
+        Dim UltraDataColumn3 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("payment_type")
+        Dim UltraDataColumn4 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("amount")
+        Dim UltraDataColumn5 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("refund_type")
+        Dim UltraDataColumn6 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("acc_date")
+        Dim UltraDataColumn7 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("cash")
+        Dim UltraDataColumn8 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("credit")
+        Dim UltraDataColumn9 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("checks")
+        Dim UltraDataColumn10 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("remit")
+        Dim UltraDataColumn11 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("handsheet")
+        Dim UltraDataColumn12 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("refund")
+        Dim UltraDataColumn13 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("third")
+        Dim Appearance1 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand3 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("ord010", -1)
+        Dim UltraGridColumn16 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("acc_date")
+        Dim UltraGridColumn17 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("cash")
+        Dim UltraGridColumn18 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("credit")
+        Dim UltraGridColumn19 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("checks")
+        Dim UltraGridColumn20 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("remit")
+        Dim UltraGridColumn21 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("handsheet")
+        Dim UltraGridColumn22 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("refund")
+        Dim Appearance15 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn23 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("third")
+        Dim UltraGridColumn24 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord010_payment")
+        Dim UltraGridColumn25 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("subTotal", 0)
+        Dim SummarySettings9 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, "", "cash", 1, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance16 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings10 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "credit", 2, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance17 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings11 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "checks", 3, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance18 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings12 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "remit", 4, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance19 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings13 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "subTotal", 0, False, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance20 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings14 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "refund", 6, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance21 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance22 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings15 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "handsheet", 5, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "handsheet", 5, True)
+        Dim Appearance23 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings16 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "third", 7, True, "ord010", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "third", 7, True)
+        Dim Appearance24 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand4 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("ord010_payment", 0)
+        Dim UltraGridColumn26 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("order_num")
+        Dim UltraGridColumn27 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("cust_name")
+        Dim UltraGridColumn28 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("payment_type")
+        Dim UltraGridColumn29 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("amount")
+        Dim UltraGridColumn30 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("refund_type")
+        Dim Appearance28 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance29 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance30 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance31 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance36 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance37 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance38 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance39 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance41 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance42 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraDataBand2 As Infragistics.Win.UltraWinDataSource.UltraDataBand = New Infragistics.Win.UltraWinDataSource.UltraDataBand("ord010_payment")
+        Dim UltraDataColumn14 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("order_num")
+        Dim UltraDataColumn15 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("cust_name")
+        Dim UltraDataColumn16 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("payment_type")
+        Dim UltraDataColumn17 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("amount")
+        Dim UltraDataColumn18 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("refund_type")
+        Dim UltraDataColumn19 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("acc_date")
+        Dim UltraDataColumn20 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("cash")
+        Dim UltraDataColumn21 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("credit")
+        Dim UltraDataColumn22 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("checks")
+        Dim UltraDataColumn23 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("remit")
+        Dim UltraDataColumn24 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("handsheet")
+        Dim UltraDataColumn25 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("refund")
+        Dim UltraDataColumn26 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("third")
+        Dim Appearance50 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance43 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmConfirmSearch))
+        Dim ValueListItem9 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim ValueListItem10 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim ValueListItem11 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim ValueListItem12 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim ValueListItem13 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim ValueListItem14 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim ValueListItem15 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim ValueListItem16 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim ValueListItem17 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim ValueListItem18 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim ValueListItem19 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim ValueListItem20 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim Appearance59 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraToolbar1 As Infragistics.Win.UltraWinToolbars.UltraToolbar = New Infragistics.Win.UltraWinToolbars.UltraToolbar("MainMenu")
+        Dim ButtonTool1 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuExit")
+        Dim ButtonTool2 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuExit")
+        Dim Appearance44 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim ButtonTool8 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuConsult")
+        Dim Appearance45 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim PopupMenuTool1 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("PopupMenuTool1")
+        Dim ButtonTool6 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuModifyOrder")
+        Dim ButtonTool7 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuExit")
+        Dim ButtonTool4 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuModifyOrder")
+        Dim Appearance46 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim ButtonTool9 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuPrint")
+        Dim ButtonTool12 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuCustInfo")
+        Dim Appearance47 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Me.FrmAppointmentSearch_Fill_Panel = New Infragistics.Win.Misc.UltraPanel()
+        Me.grdReceivable = New Infragistics.Win.UltraWinGrid.UltraGrid()
+        Me.UltraCalcManager1 = New Infragistics.Win.UltraWinCalcManager.UltraCalcManager(Me.components)
+        Me.dsNonTransferred = New Infragistics.Win.UltraWinDataSource.UltraDataSource(Me.components)
+        Me.UltraSplitter1 = New Infragistics.Win.Misc.UltraSplitter()
+        Me.grdTransferred = New Infragistics.Win.UltraWinGrid.UltraGrid()
+        Me.dsTransferred = New Infragistics.Win.UltraWinDataSource.UltraDataSource(Me.components)
+        Me.UltraPanel1 = New Infragistics.Win.Misc.UltraPanel()
+        Me.btnSearch = New Infragistics.Win.Misc.UltraButton()
+        Me.ImageList1 = New System.Windows.Forms.ImageList(Me.components)
+        Me.UltraLabel2 = New Infragistics.Win.Misc.UltraLabel()
+        Me.cbxSearchMonth = New Infragistics.Win.UltraWinEditors.UltraComboEditor()
+        Me.UltraLabel3 = New Infragistics.Win.Misc.UltraLabel()
+        Me.txtSearchYear = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel1 = New Infragistics.Win.Misc.UltraLabel()
+        Me.btnClose = New System.Windows.Forms.Button()
+        Me.UltraPanel2 = New Infragistics.Win.Misc.UltraPanel()
+        Me.UltraLabel8 = New Infragistics.Win.Misc.UltraLabel()
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Left = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.UltraToolbarsManager1 = New Infragistics.Win.UltraWinToolbars.UltraToolbarsManager(Me.components)
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Right = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Top = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Bottom = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.ContextMenuStrip1 = New System.Windows.Forms.ContextMenuStrip(Me.components)
+        Me.bwLoad = New System.ComponentModel.BackgroundWorker()
+        Me.bwLoadItems = New System.ComponentModel.BackgroundWorker()
+        Me.FrmAppointmentSearch_Fill_Panel.ClientArea.SuspendLayout()
+        Me.FrmAppointmentSearch_Fill_Panel.SuspendLayout()
+        CType(Me.grdReceivable, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.UltraCalcManager1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dsNonTransferred, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.grdTransferred, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dsTransferred, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.UltraPanel1.ClientArea.SuspendLayout()
+        Me.UltraPanel1.SuspendLayout()
+        CType(Me.cbxSearchMonth, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtSearchYear, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.UltraPanel2.ClientArea.SuspendLayout()
+        Me.UltraPanel2.SuspendLayout()
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'FrmAppointmentSearch_Fill_Panel
+        '
+        '
+        'FrmAppointmentSearch_Fill_Panel.ClientArea
+        '
+        Me.FrmAppointmentSearch_Fill_Panel.ClientArea.Controls.Add(Me.grdReceivable)
+        Me.FrmAppointmentSearch_Fill_Panel.ClientArea.Controls.Add(Me.UltraSplitter1)
+        Me.FrmAppointmentSearch_Fill_Panel.ClientArea.Controls.Add(Me.grdTransferred)
+        Me.FrmAppointmentSearch_Fill_Panel.ClientArea.Controls.Add(Me.UltraPanel1)
+        Me.FrmAppointmentSearch_Fill_Panel.ClientArea.Controls.Add(Me.btnClose)
+        Me.FrmAppointmentSearch_Fill_Panel.ClientArea.Controls.Add(Me.UltraPanel2)
+        Me.FrmAppointmentSearch_Fill_Panel.Cursor = System.Windows.Forms.Cursors.Default
+        Me.FrmAppointmentSearch_Fill_Panel.Location = New System.Drawing.Point(0, 0)
+        Me.FrmAppointmentSearch_Fill_Panel.Name = "FrmAppointmentSearch_Fill_Panel"
+        Me.FrmAppointmentSearch_Fill_Panel.Size = New System.Drawing.Size(200, 100)
+        Me.FrmAppointmentSearch_Fill_Panel.TabIndex = 1
+        '
+        'grdReceivable
+        '
+        Me.grdReceivable.CalcManager = Me.UltraCalcManager1
+        Me.grdReceivable.DataSource = Me.dsNonTransferred
+        Appearance2.BackColor = System.Drawing.SystemColors.Window
+        Appearance2.BorderColor = System.Drawing.SystemColors.InactiveCaption
+        Me.grdReceivable.DisplayLayout.Appearance = Appearance2
+        UltraGridColumn1.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn1.Header.VisiblePosition = 0
+        UltraGridColumn1.Width = 133
+        UltraGridColumn2.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn2.Header.VisiblePosition = 1
+        UltraGridColumn2.Width = 93
+        UltraGridColumn3.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn3.Header.VisiblePosition = 2
+        UltraGridColumn3.Width = 89
+        UltraGridColumn4.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn4.Header.VisiblePosition = 3
+        UltraGridColumn4.Width = 90
+        UltraGridColumn5.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn5.Header.VisiblePosition = 4
+        UltraGridColumn5.Width = 93
+        UltraGridColumn6.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn6.Header.VisiblePosition = 5
+        Appearance3.ForeColor = System.Drawing.Color.Red
+        UltraGridColumn7.CellAppearance = Appearance3
+        UltraGridColumn7.Header.VisiblePosition = 7
+        UltraGridColumn7.Width = 120
+        UltraGridColumn8.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn8.Header.VisiblePosition = 6
+        UltraGridColumn9.Header.VisiblePosition = 9
+        UltraGridColumn10.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn10.DataType = GetType(Integer)
+        UltraGridColumn10.Formula = "[cash] + [credit] + [checks] + [remit] + [refund] + [handsheet] + [third]"
+        UltraGridColumn10.Header.VisiblePosition = 8
+        UltraGridColumn10.Width = 114
+        UltraGridBand1.Columns.AddRange(New Object() {UltraGridColumn1, UltraGridColumn2, UltraGridColumn3, UltraGridColumn4, UltraGridColumn5, UltraGridColumn6, UltraGridColumn7, UltraGridColumn8, UltraGridColumn9, UltraGridColumn10})
+        UltraGridBand1.Override.CellClickAction = Infragistics.Win.UltraWinGrid.CellClickAction.RowSelect
+        UltraGridBand1.Override.RowSelectors = Infragistics.Win.DefaultableBoolean.[True]
+        UltraGridBand1.Override.SelectTypeRow = Infragistics.Win.UltraWinGrid.SelectType.[Single]
+        SummarySettings1.DisplayFormat = "{0:#,##0}"
+        SummarySettings1.GroupBySummaryValueAppearance = Appearance4
+        SummarySettings2.DisplayFormat = "{0:#,##0}"
+        SummarySettings2.GroupBySummaryValueAppearance = Appearance5
+        SummarySettings3.DisplayFormat = "{0:#,##0}"
+        SummarySettings3.GroupBySummaryValueAppearance = Appearance6
+        SummarySettings4.DisplayFormat = "{0:#,##0}"
+        SummarySettings4.GroupBySummaryValueAppearance = Appearance7
+        SummarySettings5.DisplayFormat = "{0:#,##0}"
+        SummarySettings5.GroupBySummaryValueAppearance = Appearance8
+        Appearance9.ForeColor = System.Drawing.Color.Red
+        SummarySettings6.Appearance = Appearance9
+        SummarySettings6.DisplayFormat = "{0:($#,##0)}"
+        SummarySettings6.GroupBySummaryValueAppearance = Appearance10
+        SummarySettings7.DisplayFormat = "{0:#,##0}"
+        SummarySettings7.GroupBySummaryValueAppearance = Appearance11
+        SummarySettings8.DisplayFormat = "{0:#,##0}"
+        SummarySettings8.GroupBySummaryValueAppearance = Appearance14
+        UltraGridBand1.Summaries.AddRange(New Infragistics.Win.UltraWinGrid.SummarySettings() {SummarySettings1, SummarySettings2, SummarySettings3, SummarySettings4, SummarySettings5, SummarySettings6, SummarySettings7, SummarySettings8})
+        UltraGridColumn11.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn11.Header.VisiblePosition = 0
+        UltraGridColumn12.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn12.Header.VisiblePosition = 1
+        UltraGridColumn13.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn13.Header.VisiblePosition = 2
+        UltraGridColumn14.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn14.Header.VisiblePosition = 3
+        UltraGridColumn15.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn15.Header.VisiblePosition = 4
+        UltraGridBand2.Columns.AddRange(New Object() {UltraGridColumn11, UltraGridColumn12, UltraGridColumn13, UltraGridColumn14, UltraGridColumn15})
+        UltraGridBand2.Override.AllowColSizing = Infragistics.Win.UltraWinGrid.AllowColSizing.Free
+        Me.grdReceivable.DisplayLayout.BandsSerializer.Add(UltraGridBand1)
+        Me.grdReceivable.DisplayLayout.BandsSerializer.Add(UltraGridBand2)
+        Me.grdReceivable.DisplayLayout.BorderStyle = Infragistics.Win.UIElementBorderStyle.Solid
+        Me.grdReceivable.DisplayLayout.CaptionVisible = Infragistics.Win.DefaultableBoolean.[False]
+        Appearance111.BackColor = System.Drawing.SystemColors.ActiveBorder
+        Appearance111.BackColor2 = System.Drawing.SystemColors.ControlDark
+        Appearance111.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Appearance111.BorderColor = System.Drawing.SystemColors.Window
+        Me.grdReceivable.DisplayLayout.GroupByBox.Appearance = Appearance111
+        Appearance112.ForeColor = System.Drawing.SystemColors.GrayText
+        Me.grdReceivable.DisplayLayout.GroupByBox.BandLabelAppearance = Appearance112
+        Me.grdReceivable.DisplayLayout.GroupByBox.BorderStyle = Infragistics.Win.UIElementBorderStyle.Solid
+        Appearance113.BackColor = System.Drawing.SystemColors.ControlLightLight
+        Appearance113.BackColor2 = System.Drawing.SystemColors.Control
+        Appearance113.BackGradientStyle = Infragistics.Win.GradientStyle.Horizontal
+        Appearance113.ForeColor = System.Drawing.SystemColors.GrayText
+        Me.grdReceivable.DisplayLayout.GroupByBox.PromptAppearance = Appearance113
+        Appearance114.BackColor = System.Drawing.SystemColors.Window
+        Appearance114.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.grdReceivable.DisplayLayout.Override.ActiveCellAppearance = Appearance114
+        Appearance115.BackColor = System.Drawing.SystemColors.Highlight
+        Appearance115.ForeColor = System.Drawing.SystemColors.HighlightText
+        Me.grdReceivable.DisplayLayout.Override.ActiveRowAppearance = Appearance115
+        Me.grdReceivable.DisplayLayout.Override.BorderStyleCell = Infragistics.Win.UIElementBorderStyle.Dotted
+        Me.grdReceivable.DisplayLayout.Override.BorderStyleRow = Infragistics.Win.UIElementBorderStyle.Dotted
+        Appearance116.BackColor = System.Drawing.SystemColors.Window
+        Me.grdReceivable.DisplayLayout.Override.CardAreaAppearance = Appearance116
+        Appearance117.BorderColor = System.Drawing.Color.Silver
+        Appearance117.TextTrimming = Infragistics.Win.TextTrimming.EllipsisCharacter
+        Me.grdReceivable.DisplayLayout.Override.CellAppearance = Appearance117
+        Me.grdReceivable.DisplayLayout.Override.CellPadding = 0
+        Appearance118.BackColor = System.Drawing.SystemColors.Control
+        Appearance118.BackColor2 = System.Drawing.SystemColors.ControlDark
+        Appearance118.BackGradientAlignment = Infragistics.Win.GradientAlignment.Element
+        Appearance118.BackGradientStyle = Infragistics.Win.GradientStyle.Horizontal
+        Appearance118.BorderColor = System.Drawing.SystemColors.Window
+        Me.grdReceivable.DisplayLayout.Override.GroupByRowAppearance = Appearance118
+        Me.grdReceivable.DisplayLayout.Override.HeaderStyle = Infragistics.Win.HeaderStyle.WindowsXPCommand
+        Appearance120.BackColor = System.Drawing.SystemColors.Window
+        Appearance120.BorderColor = System.Drawing.Color.Silver
+        Me.grdReceivable.DisplayLayout.Override.RowAppearance = Appearance120
+        Appearance121.BackColor = System.Drawing.SystemColors.ControlLight
+        Me.grdReceivable.DisplayLayout.Override.TemplateAddRowAppearance = Appearance121
+        Me.grdReceivable.Location = New System.Drawing.Point(0, 0)
+        Me.grdReceivable.Name = "grdReceivable"
+        Me.grdReceivable.Size = New System.Drawing.Size(550, 80)
+        Me.grdReceivable.TabIndex = 0
+        Me.grdReceivable.UpdateMode = Infragistics.Win.UltraWinGrid.UpdateMode.OnCellChangeOrLostFocus
+        '
+        'UltraCalcManager1
+        '
+        Me.UltraCalcManager1.ContainingControl = Me
+        '
+        'dsNonTransferred
+        '
+        UltraDataColumn4.DataType = GetType(Integer)
+        UltraDataBand1.Columns.AddRange(New Object() {UltraDataColumn1, UltraDataColumn2, UltraDataColumn3, UltraDataColumn4, UltraDataColumn5})
+        Me.dsNonTransferred.Band.ChildBands.AddRange(New Object() {UltraDataBand1})
+        UltraDataColumn6.DataType = GetType(Date)
+        UltraDataColumn7.DataType = GetType(Integer)
+        UltraDataColumn7.DefaultValue = 0
+        UltraDataColumn8.DataType = GetType(Integer)
+        UltraDataColumn8.DefaultValue = 0
+        UltraDataColumn9.DataType = GetType(Integer)
+        UltraDataColumn9.DefaultValue = 0
+        UltraDataColumn10.DataType = GetType(Integer)
+        UltraDataColumn10.DefaultValue = 0
+        UltraDataColumn11.DataType = GetType(Integer)
+        UltraDataColumn12.DataType = GetType(Integer)
+        UltraDataColumn13.DataType = GetType(Integer)
+        Me.dsNonTransferred.Band.Columns.AddRange(New Object() {UltraDataColumn6, UltraDataColumn7, UltraDataColumn8, UltraDataColumn9, UltraDataColumn10, UltraDataColumn11, UltraDataColumn12, UltraDataColumn13})
+        Me.dsNonTransferred.Band.Key = "ord010"
+        '
+        'UltraSplitter1
+        '
+        Me.UltraSplitter1.BackColor = System.Drawing.SystemColors.Control
+        Me.UltraSplitter1.Location = New System.Drawing.Point(0, 0)
+        Me.UltraSplitter1.Name = "UltraSplitter1"
+        Me.UltraSplitter1.RestoreExtent = 159
+        Me.UltraSplitter1.Size = New System.Drawing.Size(6, 100)
+        Me.UltraSplitter1.TabIndex = 1
+        '
+        'grdTransferred
+        '
+        Me.grdTransferred.CalcManager = Me.UltraCalcManager1
+        Me.grdTransferred.DataSource = Me.dsTransferred
+        Appearance1.BackColor = System.Drawing.SystemColors.Window
+        Appearance1.BorderColor = System.Drawing.SystemColors.InactiveCaption
+        Me.grdTransferred.DisplayLayout.Appearance = Appearance1
+        UltraGridColumn16.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn16.Header.VisiblePosition = 0
+        UltraGridColumn16.Width = 133
+        UltraGridColumn17.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn17.Header.VisiblePosition = 1
+        UltraGridColumn17.Width = 93
+        UltraGridColumn18.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn18.Header.VisiblePosition = 2
+        UltraGridColumn18.Width = 89
+        UltraGridColumn19.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn19.Header.VisiblePosition = 3
+        UltraGridColumn19.Width = 90
+        UltraGridColumn20.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn20.Header.VisiblePosition = 4
+        UltraGridColumn20.Width = 93
+        UltraGridColumn21.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn21.Header.VisiblePosition = 5
+        Appearance15.ForeColor = System.Drawing.Color.Red
+        UltraGridColumn22.CellAppearance = Appearance15
+        UltraGridColumn22.Header.VisiblePosition = 7
+        UltraGridColumn22.Width = 120
+        UltraGridColumn23.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn23.Header.VisiblePosition = 6
+        UltraGridColumn24.Header.VisiblePosition = 9
+        UltraGridColumn25.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn25.DataType = GetType(Integer)
+        UltraGridColumn25.Formula = "[cash] + [credit] + [checks] + [remit] + [refund] + [handsheet] + [third]"
+        UltraGridColumn25.Header.VisiblePosition = 8
+        UltraGridColumn25.Width = 114
+        UltraGridBand3.Columns.AddRange(New Object() {UltraGridColumn16, UltraGridColumn17, UltraGridColumn18, UltraGridColumn19, UltraGridColumn20, UltraGridColumn21, UltraGridColumn22, UltraGridColumn23, UltraGridColumn24, UltraGridColumn25})
+        UltraGridBand3.HeaderVisible = True
+        UltraGridBand3.Override.CellClickAction = Infragistics.Win.UltraWinGrid.CellClickAction.RowSelect
+        UltraGridBand3.Override.RowSelectors = Infragistics.Win.DefaultableBoolean.[True]
+        UltraGridBand3.Override.SelectTypeRow = Infragistics.Win.UltraWinGrid.SelectType.[Single]
+        SummarySettings9.DisplayFormat = "{0:$#,##0}"
+        SummarySettings9.GroupBySummaryValueAppearance = Appearance16
+        SummarySettings10.DisplayFormat = "{0:$#,##0}"
+        SummarySettings10.GroupBySummaryValueAppearance = Appearance17
+        SummarySettings11.DisplayFormat = "{0:$#,##0}"
+        SummarySettings11.GroupBySummaryValueAppearance = Appearance18
+        SummarySettings12.DisplayFormat = "{0:$#,##0}"
+        SummarySettings12.GroupBySummaryValueAppearance = Appearance19
+        SummarySettings13.DisplayFormat = "{0:$#,##0}"
+        SummarySettings13.GroupBySummaryValueAppearance = Appearance20
+        Appearance21.ForeColor = System.Drawing.Color.Red
+        SummarySettings14.Appearance = Appearance21
+        SummarySettings14.DisplayFormat = "{0:($#,##0)}"
+        SummarySettings14.GroupBySummaryValueAppearance = Appearance22
+        SummarySettings15.DisplayFormat = "{0:#,##0}"
+        SummarySettings15.GroupBySummaryValueAppearance = Appearance23
+        SummarySettings16.DisplayFormat = "{0:#,##0}"
+        SummarySettings16.GroupBySummaryValueAppearance = Appearance24
+        UltraGridBand3.Summaries.AddRange(New Infragistics.Win.UltraWinGrid.SummarySettings() {SummarySettings9, SummarySettings10, SummarySettings11, SummarySettings12, SummarySettings13, SummarySettings14, SummarySettings15, SummarySettings16})
+        UltraGridColumn26.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn26.Header.VisiblePosition = 0
+        UltraGridColumn27.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn27.Header.VisiblePosition = 1
+        UltraGridColumn28.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn28.Header.VisiblePosition = 2
+        UltraGridColumn29.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn29.Header.VisiblePosition = 3
+        UltraGridColumn30.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn30.Header.VisiblePosition = 4
+        UltraGridBand4.Columns.AddRange(New Object() {UltraGridColumn26, UltraGridColumn27, UltraGridColumn28, UltraGridColumn29, UltraGridColumn30})
+        UltraGridBand4.Override.AllowColSizing = Infragistics.Win.UltraWinGrid.AllowColSizing.Free
+        Me.grdTransferred.DisplayLayout.BandsSerializer.Add(UltraGridBand3)
+        Me.grdTransferred.DisplayLayout.BandsSerializer.Add(UltraGridBand4)
+        Me.grdTransferred.DisplayLayout.BorderStyle = Infragistics.Win.UIElementBorderStyle.Solid
+        Me.grdTransferred.DisplayLayout.CaptionVisible = Infragistics.Win.DefaultableBoolean.[False]
+        Appearance28.BackColor = System.Drawing.SystemColors.ActiveBorder
+        Appearance28.BackColor2 = System.Drawing.SystemColors.ControlDark
+        Appearance28.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Appearance28.BorderColor = System.Drawing.SystemColors.Window
+        Me.grdTransferred.DisplayLayout.GroupByBox.Appearance = Appearance28
+        Appearance29.ForeColor = System.Drawing.SystemColors.GrayText
+        Me.grdTransferred.DisplayLayout.GroupByBox.BandLabelAppearance = Appearance29
+        Me.grdTransferred.DisplayLayout.GroupByBox.BorderStyle = Infragistics.Win.UIElementBorderStyle.Solid
+        Appearance30.BackColor = System.Drawing.SystemColors.ControlLightLight
+        Appearance30.BackColor2 = System.Drawing.SystemColors.Control
+        Appearance30.BackGradientStyle = Infragistics.Win.GradientStyle.Horizontal
+        Appearance30.ForeColor = System.Drawing.SystemColors.GrayText
+        Me.grdTransferred.DisplayLayout.GroupByBox.PromptAppearance = Appearance30
+        Appearance31.BackColor = System.Drawing.SystemColors.Window
+        Appearance31.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.grdTransferred.DisplayLayout.Override.ActiveCellAppearance = Appearance31
+        Appearance36.BackColor = System.Drawing.SystemColors.Highlight
+        Appearance36.ForeColor = System.Drawing.SystemColors.HighlightText
+        Me.grdTransferred.DisplayLayout.Override.ActiveRowAppearance = Appearance36
+        Me.grdTransferred.DisplayLayout.Override.BorderStyleCell = Infragistics.Win.UIElementBorderStyle.Dotted
+        Me.grdTransferred.DisplayLayout.Override.BorderStyleRow = Infragistics.Win.UIElementBorderStyle.Dotted
+        Appearance37.BackColor = System.Drawing.SystemColors.Window
+        Me.grdTransferred.DisplayLayout.Override.CardAreaAppearance = Appearance37
+        Appearance38.BorderColor = System.Drawing.Color.Silver
+        Appearance38.TextTrimming = Infragistics.Win.TextTrimming.EllipsisCharacter
+        Me.grdTransferred.DisplayLayout.Override.CellAppearance = Appearance38
+        Me.grdTransferred.DisplayLayout.Override.CellPadding = 0
+        Appearance39.BackColor = System.Drawing.SystemColors.Control
+        Appearance39.BackColor2 = System.Drawing.SystemColors.ControlDark
+        Appearance39.BackGradientAlignment = Infragistics.Win.GradientAlignment.Element
+        Appearance39.BackGradientStyle = Infragistics.Win.GradientStyle.Horizontal
+        Appearance39.BorderColor = System.Drawing.SystemColors.Window
+        Me.grdTransferred.DisplayLayout.Override.GroupByRowAppearance = Appearance39
+        Me.grdTransferred.DisplayLayout.Override.HeaderStyle = Infragistics.Win.HeaderStyle.WindowsXPCommand
+        Appearance41.BackColor = System.Drawing.SystemColors.Window
+        Appearance41.BorderColor = System.Drawing.Color.Silver
+        Me.grdTransferred.DisplayLayout.Override.RowAppearance = Appearance41
+        Appearance42.BackColor = System.Drawing.SystemColors.ControlLight
+        Me.grdTransferred.DisplayLayout.Override.TemplateAddRowAppearance = Appearance42
+        Me.grdTransferred.Location = New System.Drawing.Point(0, 0)
+        Me.grdTransferred.Name = "grdTransferred"
+        Me.grdTransferred.Size = New System.Drawing.Size(550, 80)
+        Me.grdTransferred.TabIndex = 2
+        Me.grdTransferred.UpdateMode = Infragistics.Win.UltraWinGrid.UpdateMode.OnCellChangeOrLostFocus
+        '
+        'dsTransferred
+        '
+        UltraDataColumn17.DataType = GetType(Integer)
+        UltraDataBand2.Columns.AddRange(New Object() {UltraDataColumn14, UltraDataColumn15, UltraDataColumn16, UltraDataColumn17, UltraDataColumn18})
+        Me.dsTransferred.Band.ChildBands.AddRange(New Object() {UltraDataBand2})
+        UltraDataColumn19.DataType = GetType(Date)
+        UltraDataColumn20.DataType = GetType(Integer)
+        UltraDataColumn20.DefaultValue = 0
+        UltraDataColumn21.DataType = GetType(Integer)
+        UltraDataColumn21.DefaultValue = 0
+        UltraDataColumn22.DataType = GetType(Integer)
+        UltraDataColumn22.DefaultValue = 0
+        UltraDataColumn23.DataType = GetType(Integer)
+        UltraDataColumn23.DefaultValue = 0
+        UltraDataColumn24.DataType = GetType(Integer)
+        UltraDataColumn25.DataType = GetType(Integer)
+        UltraDataColumn26.DataType = GetType(Integer)
+        Me.dsTransferred.Band.Columns.AddRange(New Object() {UltraDataColumn19, UltraDataColumn20, UltraDataColumn21, UltraDataColumn22, UltraDataColumn23, UltraDataColumn24, UltraDataColumn25, UltraDataColumn26})
+        Me.dsTransferred.Band.Key = "ord010"
+        '
+        'UltraPanel1
+        '
+        Appearance50.BackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.UltraPanel1.Appearance = Appearance50
+        '
+        'UltraPanel1.ClientArea
+        '
+        Me.UltraPanel1.ClientArea.Controls.Add(Me.btnSearch)
+        Me.UltraPanel1.ClientArea.Controls.Add(Me.UltraLabel2)
+        Me.UltraPanel1.ClientArea.Controls.Add(Me.cbxSearchMonth)
+        Me.UltraPanel1.ClientArea.Controls.Add(Me.UltraLabel3)
+        Me.UltraPanel1.ClientArea.Controls.Add(Me.txtSearchYear)
+        Me.UltraPanel1.ClientArea.Controls.Add(Me.UltraLabel1)
+        Me.UltraPanel1.Location = New System.Drawing.Point(0, 0)
+        Me.UltraPanel1.Name = "UltraPanel1"
+        Me.UltraPanel1.Size = New System.Drawing.Size(200, 100)
+        Me.UltraPanel1.TabIndex = 3
+        '
+        'btnSearch
+        '
+        Appearance43.Image = "Refresh.png"
+        Me.btnSearch.Appearance = Appearance43
+        Me.btnSearch.ButtonStyle = Infragistics.Win.UIElementButtonStyle.ButtonSoft
+        Me.btnSearch.ImageList = Me.ImageList1
+        Me.btnSearch.Location = New System.Drawing.Point(0, 0)
+        Me.btnSearch.Name = "btnSearch"
+        Me.btnSearch.Size = New System.Drawing.Size(75, 23)
+        Me.btnSearch.TabIndex = 0
+        '
+        'ImageList1
+        '
+        Me.ImageList1.ImageStream = CType(resources.GetObject("ImageList1.ImageStream"), System.Windows.Forms.ImageListStreamer)
+        Me.ImageList1.TransparentColor = System.Drawing.Color.Transparent
+        Me.ImageList1.Images.SetKeyName(0, "Refresh.png")
+        '
+        'UltraLabel2
+        '
+        Me.UltraLabel2.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel2.Name = "UltraLabel2"
+        Me.UltraLabel2.Size = New System.Drawing.Size(100, 23)
+        Me.UltraLabel2.TabIndex = 1
+        '
+        'cbxSearchMonth
+        '
+        Me.cbxSearchMonth.AutoCompleteMode = Infragistics.Win.AutoCompleteMode.SuggestAppend
+        Me.cbxSearchMonth.AutoSuggestFilterMode = Infragistics.Win.AutoSuggestFilterMode.Contains
+        Me.cbxSearchMonth.DropDownStyle = Infragistics.Win.DropDownStyle.DropDownList
+        ValueListItem9.DataValue = 1
+        ValueListItem10.DataValue = 2
+        ValueListItem11.DataValue = 3
+        ValueListItem12.DataValue = 4
+        ValueListItem13.DataValue = 5
+        ValueListItem14.DataValue = 6
+        ValueListItem15.DataValue = 7
+        ValueListItem16.DataValue = 8
+        ValueListItem17.DataValue = 9
+        ValueListItem18.DataValue = 10
+        ValueListItem19.DataValue = 11
+        ValueListItem20.DataValue = 12
+        Me.cbxSearchMonth.Items.AddRange(New Infragistics.Win.ValueListItem() {ValueListItem9, ValueListItem10, ValueListItem11, ValueListItem12, ValueListItem13, ValueListItem14, ValueListItem15, ValueListItem16, ValueListItem17, ValueListItem18, ValueListItem19, ValueListItem20})
+        Me.cbxSearchMonth.Location = New System.Drawing.Point(0, 0)
+        Me.cbxSearchMonth.Name = "cbxSearchMonth"
+        Me.cbxSearchMonth.Size = New System.Drawing.Size(144, 24)
+        Me.cbxSearchMonth.TabIndex = 2
+        '
+        'UltraLabel3
+        '
+        Me.UltraLabel3.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel3.Name = "UltraLabel3"
+        Me.UltraLabel3.Size = New System.Drawing.Size(100, 23)
+        Me.UltraLabel3.TabIndex = 3
+        '
+        'txtSearchYear
+        '
+        Me.txtSearchYear.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
+        Me.txtSearchYear.Location = New System.Drawing.Point(0, 0)
+        Me.txtSearchYear.Name = "txtSearchYear"
+        Me.txtSearchYear.Size = New System.Drawing.Size(100, 24)
+        Me.txtSearchYear.TabIndex = 4
+        '
+        'UltraLabel1
+        '
+        Me.UltraLabel1.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel1.Name = "UltraLabel1"
+        Me.UltraLabel1.Size = New System.Drawing.Size(100, 23)
+        Me.UltraLabel1.TabIndex = 5
+        '
+        'btnClose
+        '
+        Me.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel
+        Me.btnClose.Location = New System.Drawing.Point(0, 0)
+        Me.btnClose.Name = "btnClose"
+        Me.btnClose.Size = New System.Drawing.Size(75, 23)
+        Me.btnClose.TabIndex = 4
+        Me.btnClose.UseVisualStyleBackColor = True
+        '
+        'UltraPanel2
+        '
+        Appearance59.BackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.UltraPanel2.Appearance = Appearance59
+        '
+        'UltraPanel2.ClientArea
+        '
+        Me.UltraPanel2.ClientArea.Controls.Add(Me.UltraLabel8)
+        Me.UltraPanel2.Location = New System.Drawing.Point(0, 0)
+        Me.UltraPanel2.Name = "UltraPanel2"
+        Me.UltraPanel2.Size = New System.Drawing.Size(200, 100)
+        Me.UltraPanel2.TabIndex = 5
+        '
+        'UltraLabel8
+        '
+        Me.UltraLabel8.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel8.Name = "UltraLabel8"
+        Me.UltraLabel8.Size = New System.Drawing.Size(100, 23)
+        Me.UltraLabel8.TabIndex = 0
+        '
+        '_FrmAppointmentSearch_Toolbars_Dock_Area_Left
+        '
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Left.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Left.BackColor = System.Drawing.Color.FromArgb(CType(CType(191, Byte), Integer), CType(CType(219, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Left.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Left
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Left.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Left.Location = New System.Drawing.Point(0, 28)
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Left.Name = "_FrmAppointmentSearch_Toolbars_Dock_Area_Left"
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Left.Size = New System.Drawing.Size(0, 227)
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Left.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'UltraToolbarsManager1
+        '
+        Me.UltraToolbarsManager1.DesignerFlags = 1
+        Me.UltraToolbarsManager1.DockWithinContainer = Me
+        Me.UltraToolbarsManager1.DockWithinContainerBaseType = GetType(System.Windows.Forms.Form)
+        Me.UltraToolbarsManager1.ShowFullMenusDelay = 500
+        Me.UltraToolbarsManager1.Style = Infragistics.Win.UltraWinToolbars.ToolbarStyle.Office2007
+        UltraToolbar1.DockedColumn = 0
+        UltraToolbar1.DockedRow = 0
+        UltraToolbar1.NonInheritedTools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool1})
+        Me.UltraToolbarsManager1.Toolbars.AddRange(New Infragistics.Win.UltraWinToolbars.UltraToolbar() {UltraToolbar1})
+        Appearance44.Image = Global.Clinic13.My.Resources.Resources.PurpleSquare
+        ButtonTool2.SharedPropsInternal.AppearancesSmall.Appearance = Appearance44
+        ButtonTool2.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        Appearance45.Image = Global.Clinic13.My.Resources.Resources.one_cell_left
+        ButtonTool8.SharedPropsInternal.AppearancesSmall.Appearance = Appearance45
+        ButtonTool8.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        ButtonTool8.SharedPropsInternal.Enabled = False
+        PopupMenuTool1.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool6, ButtonTool7})
+        Appearance46.Image = Global.Clinic13.My.Resources.Resources.TaskDialog
+        ButtonTool4.SharedPropsInternal.AppearancesSmall.Appearance = Appearance46
+        ButtonTool4.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        ButtonTool4.SharedPropsInternal.Enabled = False
+        ButtonTool9.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        ButtonTool9.SharedPropsInternal.Enabled = False
+        Appearance47.Image = Global.Clinic13.My.Resources.Resources.Accountant_Edit
+        ButtonTool12.SharedPropsInternal.AppearancesSmall.Appearance = Appearance47
+        ButtonTool12.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        ButtonTool12.SharedPropsInternal.Enabled = False
+        Me.UltraToolbarsManager1.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool2, ButtonTool8, PopupMenuTool1, ButtonTool4, ButtonTool9, ButtonTool12})
+        '
+        '_FrmAppointmentSearch_Toolbars_Dock_Area_Right
+        '
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Right.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Right.BackColor = System.Drawing.Color.FromArgb(CType(CType(191, Byte), Integer), CType(CType(219, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Right.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Right
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Right.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Right.Location = New System.Drawing.Point(282, 28)
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Right.Name = "_FrmAppointmentSearch_Toolbars_Dock_Area_Right"
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Right.Size = New System.Drawing.Size(0, 227)
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Right.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_FrmAppointmentSearch_Toolbars_Dock_Area_Top
+        '
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Top.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Top.BackColor = System.Drawing.Color.FromArgb(CType(CType(191, Byte), Integer), CType(CType(219, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Top.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Top
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Top.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Top.Location = New System.Drawing.Point(0, 0)
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Top.Name = "_FrmAppointmentSearch_Toolbars_Dock_Area_Top"
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Top.Size = New System.Drawing.Size(282, 28)
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Top.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_FrmAppointmentSearch_Toolbars_Dock_Area_Bottom
+        '
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Bottom.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Bottom.BackColor = System.Drawing.Color.FromArgb(CType(CType(191, Byte), Integer), CType(CType(219, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Bottom.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Bottom
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Bottom.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Bottom.Location = New System.Drawing.Point(0, 255)
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Bottom.Name = "_FrmAppointmentSearch_Toolbars_Dock_Area_Bottom"
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Bottom.Size = New System.Drawing.Size(282, 0)
+        Me._FrmAppointmentSearch_Toolbars_Dock_Area_Bottom.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'ContextMenuStrip1
+        '
+        Me.ContextMenuStrip1.ImageScalingSize = New System.Drawing.Size(20, 20)
+        Me.ContextMenuStrip1.Name = "ContextMenuStrip1"
+        Me.ContextMenuStrip1.Size = New System.Drawing.Size(61, 4)
+        '
+        'bwLoad
+        '
+        '
+        'bwLoadItems
+        '
+        '
+        'FrmConfirmSearch
+        '
+        Me.AcceptButton = Me.btnSearch
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.CancelButton = Me.btnClose
+        Me.ClientSize = New System.Drawing.Size(282, 255)
+        Me.Controls.Add(Me.FrmAppointmentSearch_Fill_Panel)
+        Me.Controls.Add(Me._FrmAppointmentSearch_Toolbars_Dock_Area_Left)
+        Me.Controls.Add(Me._FrmAppointmentSearch_Toolbars_Dock_Area_Right)
+        Me.Controls.Add(Me._FrmAppointmentSearch_Toolbars_Dock_Area_Bottom)
+        Me.Controls.Add(Me._FrmAppointmentSearch_Toolbars_Dock_Area_Top)
+        Me.Name = "FrmConfirmSearch"
+        Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
+        Me.FrmAppointmentSearch_Fill_Panel.ClientArea.ResumeLayout(False)
+        Me.FrmAppointmentSearch_Fill_Panel.ResumeLayout(False)
+        CType(Me.grdReceivable, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.UltraCalcManager1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dsNonTransferred, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.grdTransferred, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dsTransferred, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.UltraPanel1.ClientArea.ResumeLayout(False)
+        Me.UltraPanel1.ClientArea.PerformLayout()
+        Me.UltraPanel1.ResumeLayout(False)
+        CType(Me.cbxSearchMonth, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtSearchYear, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.UltraPanel2.ClientArea.ResumeLayout(False)
+        Me.UltraPanel2.ResumeLayout(False)
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+
+    End Sub
+    Friend WithEvents UltraToolbarsManager1 As Infragistics.Win.UltraWinToolbars.UltraToolbarsManager
+    Friend WithEvents FrmAppointmentSearch_Fill_Panel As Infragistics.Win.Misc.UltraPanel
+    Friend WithEvents _FrmAppointmentSearch_Toolbars_Dock_Area_Left As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _FrmAppointmentSearch_Toolbars_Dock_Area_Right As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _FrmAppointmentSearch_Toolbars_Dock_Area_Top As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _FrmAppointmentSearch_Toolbars_Dock_Area_Bottom As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents UltraPanel1 As Infragistics.Win.Misc.UltraPanel
+    Friend WithEvents UltraLabel1 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents btnSearch As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents ImageList1 As System.Windows.Forms.ImageList
+    Friend WithEvents grdReceivable As Infragistics.Win.UltraWinGrid.UltraGrid
+    Friend WithEvents dsNonTransferred As Infragistics.Win.UltraWinDataSource.UltraDataSource
+    Friend WithEvents btnClose As System.Windows.Forms.Button
+    Friend WithEvents txtSearchYear As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents UltraLabel2 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents UltraCalcManager1 As Infragistics.Win.UltraWinCalcManager.UltraCalcManager
+    Friend WithEvents UltraPanel2 As Infragistics.Win.Misc.UltraPanel
+    Friend WithEvents UltraLabel8 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents ContextMenuStrip1 As System.Windows.Forms.ContextMenuStrip
+    Friend WithEvents cbxSearchMonth As Infragistics.Win.UltraWinEditors.UltraComboEditor
+    Friend WithEvents UltraLabel3 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents bwLoad As System.ComponentModel.BackgroundWorker
+    Friend WithEvents UltraSplitter1 As Infragistics.Win.Misc.UltraSplitter
+    Friend WithEvents grdTransferred As Infragistics.Win.UltraWinGrid.UltraGrid
+    Friend WithEvents dsTransferred As Infragistics.Win.UltraWinDataSource.UltraDataSource
+    Friend WithEvents bwLoadItems As System.ComponentModel.BackgroundWorker
+End Class

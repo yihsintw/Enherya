@@ -1,0 +1,3080 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{64874777-926E-4101-A4F7-09857BE570F6}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>Clinic13.My.MyApplication</StartupObject>
+    <RootNamespace>Clinic13</RootNamespace>
+    <AssemblyName>Clinic13</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <ManifestCertificateThumbprint>10DD996DE2A6E1275B08E07B146502E3172DA0DD</ManifestCertificateThumbprint>
+    <ManifestKeyFile>
+    </ManifestKeyFile>
+    <GenerateManifests>true</GenerateManifests>
+    <TargetZone>LocalIntranet</TargetZone>
+    <ApplicationManifest>My Project\app.manifest</ApplicationManifest>
+    <SignManifests>false</SignManifests>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
+    <SccProjectName>Enherya</SccProjectName>
+    <SccLocalPath>2~9c41c28a-25c3-4a25-98f5-478a6a3f4b45</SccLocalPath>
+    <SccAuxPath>http://75.70.59.97/VaultService</SccAuxPath>
+    <SccProvider>SourceGear Vault Visual Studio 2005 Client:{7BE9CE03-56BF-4682-9C06-78C68B134B30}</SccProvider>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <TargetFrameworkProfile />
+    <PublishUrl>C:\clickonce\Tainan13\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <UpdateUrl>http://192.168.22.12/Enherya13/</UpdateUrl>
+    <SupportUrl>http://192.168.1.77</SupportUrl>
+    <TargetCulture>zh-Hant</TargetCulture>
+    <ProductName>元和雅聯合診所管理系統2013版</ProductName>
+    <PublisherName>元和雅聯合診所</PublisherName>
+    <MinimumRequiredVersion>2.0.0.27</MinimumRequiredVersion>
+    <CreateWebPageOnPublish>true</CreateWebPageOnPublish>
+    <WebPage>publish.htm</WebPage>
+    <ApplicationRevision>63</ApplicationRevision>
+    <ApplicationVersion>2.0.0.63</ApplicationVersion>
+    <UseApplicationTrust>true</UseApplicationTrust>
+    <CreateDesktopShortcut>true</CreateDesktopShortcut>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>Clinic13.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
+    <CodeAnalysisRuleSet>BasicCorrectnessRules.ruleset</CodeAnalysisRuleSet>
+    <RunCodeAnalysis>false</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>Clinic13.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DirectX.Capture, Version=1.0.4043.37626, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External_DLL\DirectX.Capture.dll</HintPath>
+    </Reference>
+    <Reference Include="DShowNET, Version=1.0.0.1, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External_DLL\DShowNET.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=4.4.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.5.0.0\lib\net40\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics4.Shared.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.AppStylistSupport.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinCalcManager.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinChart.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinDataSource.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinDock.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinExplorerBar.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinGrid.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinListBar.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinListView.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinMaskedEdit.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinSchedule.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinTabbedMdi.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinTabControl.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinToolbars.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Infragistics4.Win.UltraWinTree.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics4.Win.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=12.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RbdmsConfig, Version=2.1.0.1, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\external_dll\RbdmsConfig.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization.Formatters.Soap" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="BeautyBase" />
+    <Import Include="BeautyDAL" />
+    <Import Include="Infragistics.Win.UltraWinDataSource" />
+    <Import Include="Infragistics.Win.UltraWinGrid" />
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ApplicationEvents.vb" />
+    <Compile Include="forms\frmBrowser.Designer.vb">
+      <DependentUpon>frmBrowser.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\frmBrowser.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\frm更新版本.Designer.vb">
+      <DependentUpon>frm更新版本.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\frm更新版本.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\frm版本說明.Designer.vb">
+      <DependentUpon>frm版本說明.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\frm版本說明.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\Menu\frm生日提醒選項.Designer.vb">
+      <DependentUpon>frm生日提醒選項.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\Menu\frm生日提醒選項.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportDataSet.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ReportDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="ReportDataSet.vb">
+      <DependentUpon>ReportDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="員工管理\frm程式權限控管.Designer.vb">
+      <DependentUpon>frm程式權限控管.vb</DependentUpon>
+    </Compile>
+    <Compile Include="員工管理\frm程式權限控管.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="員工管理\frmPosPermissionInApp_New.Designer.vb">
+      <DependentUpon>frmPosPermissionInApp_New.vb</DependentUpon>
+    </Compile>
+    <Compile Include="員工管理\frmPosPermissionInApp_New.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="員工管理\frm使用者登入查詢.Designer.vb">
+      <DependentUpon>frm使用者登入查詢.vb</DependentUpon>
+    </Compile>
+    <Compile Include="員工管理\frm使用者登入查詢.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="回報問題\frmEventDetail.Designer.vb">
+      <DependentUpon>frmEventDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="回報問題\frmEventDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="回報問題\frmHelpdesk.Designer.vb">
+      <DependentUpon>frmHelpdesk.vb</DependentUpon>
+    </Compile>
+    <Compile Include="回報問題\frmHelpdesk.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="回報問題\frmNewReply.Designer.vb">
+      <DependentUpon>frmNewReply.vb</DependentUpon>
+    </Compile>
+    <Compile Include="回報問題\frmNewReply.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="回報問題\frmViewImage.Designer.vb">
+      <DependentUpon>frmViewImage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="回報問題\frmViewImage.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="回報問題\ucReply.Designer.vb">
+      <DependentUpon>ucReply.vb</DependentUpon>
+    </Compile>
+    <Compile Include="回報問題\ucReply.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\frm報表檢視權限設定.Designer.vb">
+      <DependentUpon>frm報表檢視權限設定.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\frm報表檢視權限設定.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc潛在客戶諮詢統計表.Designer.vb">
+      <DependentUpon>uc潛在客戶諮詢統計表.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc潛在客戶諮詢統計表.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc潛在客戶到店分析表.Designer.vb">
+      <DependentUpon>uc潛在客戶到店分析表.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc潛在客戶到店分析表.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc當月收款入帳明細.Designer.vb">
+      <DependentUpon>uc當月收款入帳明細.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc當月收款入帳明細.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc手刷單報表.Designer.vb">
+      <DependentUpon>uc手刷單報表.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc手刷單報表.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc新客諮詢統計表.Designer.vb">
+      <DependentUpon>uc新客諮詢統計表.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc新客諮詢統計表.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc新客諮詢成交分析.Designer.vb">
+      <DependentUpon>uc新客諮詢成交分析.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc新客諮詢成交分析.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc手術記錄.Designer.vb">
+      <DependentUpon>uc手術記錄.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc手術記錄.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc公關統計.Designer.vb">
+      <DependentUpon>uc公關統計.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc公關統計.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc贈品統計.Designer.vb">
+      <DependentUpon>uc贈品統計.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc贈品統計.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc保養品耗材庫存明細.Designer.vb">
+      <DependentUpon>uc保養品耗材庫存明細.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc保養品耗材庫存明細.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc保養品耗材領貨明細.Designer.vb">
+      <DependentUpon>uc保養品耗材領貨明細.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc保養品耗材領貨明細.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc月銷售統計.Designer.vb">
+      <DependentUpon>uc月銷售統計.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc月銷售統計.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc當月新增訂單明細.Designer.vb">
+      <DependentUpon>uc當月新增訂單明細.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc當月新增訂單明細.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc當月實收明細.Designer.vb">
+      <DependentUpon>uc當月實收明細.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc當月實收明細.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc保養品銷售價格分析.Designer.vb">
+      <DependentUpon>uc保養品銷售價格分析.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc保養品銷售價格分析.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc療程銷售價格分析.Designer.vb">
+      <DependentUpon>uc療程銷售價格分析.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc療程銷售價格分析.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc保養品銷售清單.Designer.vb">
+      <DependentUpon>uc保養品銷售清單.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc保養品銷售清單.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc新客諮詢來源分析表.Designer.vb">
+      <DependentUpon>uc新客諮詢來源分析表.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc新客諮詢來源分析表.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Yearly\uc年銷售統計.Designer.vb">
+      <DependentUpon>uc年銷售統計.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Yearly\uc年銷售統計.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Yearly\uc年新增訂單實收明細.Designer.vb">
+      <DependentUpon>uc年新增訂單實收明細.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Yearly\uc年新增訂單實收明細.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Daily\uc當日實收明細.Designer.vb">
+      <DependentUpon>uc當日實收明細.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Daily\uc當日實收明細.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\表格列印\frmPrint.Designer.vb">
+      <DependentUpon>frmPrint.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\表格列印\frmPrint.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="報表\表格列印\UserControl\uc調貨單.Designer.vb">
+      <DependentUpon>uc調貨單.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\表格列印\UserControl\uc調貨單.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\潛在客戶來源\frm新客來源清單維護.Designer.vb">
+      <DependentUpon>frm新客來源清單維護.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\潛在客戶來源\frm新客來源清單維護.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\潛在客戶來源\frm匯入客戶來源.Designer.vb">
+      <DependentUpon>frm匯入客戶來源.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\潛在客戶來源\frm匯入客戶來源.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\潛在客戶來源\frm客戶來源表格匯入.Designer.vb">
+      <DependentUpon>frm客戶來源表格匯入.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\潛在客戶來源\frm客戶來源表格匯入.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\潛在客戶來源\frm選取工作表.Designer.vb">
+      <DependentUpon>frm選取工作表.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\潛在客戶來源\frm選取工作表.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="庫存管理\frmInvUpdateBeforeConfirm.Designer.vb">
+      <DependentUpon>frmInvUpdateBeforeConfirm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\frmInvUpdateBeforeConfirm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="採購及收貨\frm採購單價維護.Designer.vb">
+      <DependentUpon>frm採購單價維護.vb</DependentUpon>
+    </Compile>
+    <Compile Include="採購及收貨\frm採購單價維護.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="採購及收貨\frm採購收貨單.Designer.vb">
+      <DependentUpon>frm採購收貨單.vb</DependentUpon>
+    </Compile>
+    <Compile Include="採購及收貨\frm採購收貨單.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="採購及收貨\Process\frm收貨完成回覆系統.Designer.vb">
+      <DependentUpon>frm收貨完成回覆系統.vb</DependentUpon>
+    </Compile>
+    <Compile Include="採購及收貨\Process\frm收貨完成回覆系統.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="獎金管理\frm獎金檢視權限設定.Designer.vb">
+      <DependentUpon>frm獎金檢視權限設定.vb</DependentUpon>
+    </Compile>
+    <Compile Include="獎金管理\frm獎金檢視權限設定.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="獎金管理\Settings\frm重要銷售項目.Designer.vb">
+      <DependentUpon>frm重要銷售項目.vb</DependentUpon>
+    </Compile>
+    <Compile Include="獎金管理\Settings\frm重要銷售項目.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="獎金管理\user_controls\ucSale_v1.Designer.vb">
+      <DependentUpon>ucSale_v1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="獎金管理\user_controls\ucSale_v1.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\訂單審核\Frm訂單審核明細.Designer.vb">
+      <DependentUpon>Frm訂單審核明細.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\訂單審核\Frm訂單審核明細.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\訂單審核\uc訂單審核明細.Designer.vb">
+      <DependentUpon>uc訂單審核明細.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\訂單審核\uc訂單審核明細.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="訂單\UserControls\uc簡式訂單明細.Designer.vb">
+      <DependentUpon>uc簡式訂單明細.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\UserControls\uc簡式訂單明細.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\user_controls\ucPostTreatment.Designer.vb">
+      <DependentUpon>ucPostTreatment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\user_controls\ucPostTreatment.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\user_controls\ucPreTreatment.Designer.vb">
+      <DependentUpon>ucPreTreatment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\user_controls\ucPreTreatment.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\user_controls\ucNewCustConsult.Designer.vb">
+      <DependentUpon>ucNewCustConsult.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\user_controls\ucNewCustConsult.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\user_controls\ucOrdTreatment.Designer.vb">
+      <DependentUpon>ucOrdTreatment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\user_controls\ucOrdTreatment.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\user_controls\ucConsult.Designer.vb">
+      <DependentUpon>ucConsult.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\user_controls\ucConsult.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\FrmAppointmentEditor_Bak.Designer.vb">
+      <DependentUpon>FrmAppointmentEditor_Bak.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\FrmAppointmentEditor_Bak.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\CreationAppointmentFilter.vb" />
+    <Compile Include="預約及排程管理\DrawFilter.vb" />
+    <Compile Include="預約及排程管理\FrmAppointmentConfirm.Designer.vb">
+      <DependentUpon>FrmAppointmentConfirm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\FrmAppointmentConfirm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\frmAppointment_1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\frmAssignSteps.Designer.vb">
+      <DependentUpon>frmAssignSteps.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\frmAssignSteps.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\frmBBS_Editor.Designer.vb">
+      <DependentUpon>frmBBS_Editor.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\frmBBS_Editor.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\frmCheckOut.Designer.vb">
+      <DependentUpon>frmCheckOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\frmCheckOut.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\frmDailyAppointmentDetail.Designer.vb">
+      <DependentUpon>frmDailyAppointmentDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\frmDailyAppointmentDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\frmDailyAppointmentList.Designer.vb">
+      <DependentUpon>frmDailyAppointmentList.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\frmDailyAppointmentList.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\frmDailyAppointmentsGrid.Designer.vb">
+      <DependentUpon>frmDailyAppointmentsGrid.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\frmDailyAppointmentsGrid.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\frmDailyReport.Designer.vb">
+      <DependentUpon>frmDailyReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\frmDailyReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\FrmDutyOffEditor.Designer.vb">
+      <DependentUpon>FrmDutyOffEditor.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\FrmDutyOffEditor.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\frmDutyOff.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\FrmAppointmentSearchEditor.Designer.vb">
+      <DependentUpon>FrmAppointmentSearchEditor.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\FrmAppointmentSearchEditor.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\user_controls\ucDoorTreatment.Designer.vb">
+      <DependentUpon>ucDoorTreatment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\AssignSchedule\user_controls\ucDoorTreatment.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\frmEventColorSetting.Designer.vb">
+      <DependentUpon>frmEventColorSetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\frmEventColorSetting.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\frmFacilities.Designer.vb">
+      <DependentUpon>frmFacilities.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\frmFacilities.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\user_controls\ucCalendar.Designer.vb">
+      <DependentUpon>ucCalendar.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\user_controls\ucCalendar.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\user_controls\ucAppointmentComment.Designer.vb">
+      <DependentUpon>ucAppointmentComment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\user_controls\ucAppointmentComment.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="CapDevice\ChooseCam.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CapDevice\MW.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="clinicDataSet.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>clinicDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="clinicDataSet.vb">
+      <DependentUpon>clinicDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="輔助工具及表單\UserControls\ucProgressBar.Designer.vb">
+      <DependentUpon>ucProgressBar.vb</DependentUpon>
+    </Compile>
+    <Compile Include="輔助工具及表單\UserControls\ucProgressBar.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="庫存管理\frm庫存盤點更新.Designer.vb">
+      <DependentUpon>frm庫存盤點更新.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\frm庫存盤點更新.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="庫存管理\frm庫存查詢.Designer.vb">
+      <DependentUpon>frm庫存查詢.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\frm庫存查詢.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="獎金管理\CommProdConfig.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="獎金管理\frmCommConfig.Designer.vb">
+      <DependentUpon>frmCommConfig.vb</DependentUpon>
+    </Compile>
+    <Compile Include="獎金管理\frmCommConfig.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="獎金管理\frmBonusConfig.Designer.vb">
+      <DependentUpon>frmBonusConfig.vb</DependentUpon>
+    </Compile>
+    <Compile Include="獎金管理\frmBonusConfig.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="獎金管理\frmBonusSetting.Designer.vb">
+      <DependentUpon>frmBonusSetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="獎金管理\frmBonusSetting.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="獎金管理\frmBonusMaintain.Designer.vb">
+      <DependentUpon>frmBonusMaintain.vb</DependentUpon>
+    </Compile>
+    <Compile Include="獎金管理\frmBonusMaintain.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="獎金管理\frmCommViewer.Designer.vb">
+      <DependentUpon>frmCommViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="獎金管理\frmCommViewer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="獎金管理\user_controls\ucTransfer.Designer.vb">
+      <DependentUpon>ucTransfer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="獎金管理\user_controls\ucTransfer.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="獎金管理\user_controls\ucSale.Designer.vb">
+      <DependentUpon>ucSale.vb</DependentUpon>
+    </Compile>
+    <Compile Include="獎金管理\user_controls\ucSale.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="獎金管理\user_controls\ucOperate.Designer.vb">
+      <DependentUpon>ucOperate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="獎金管理\user_controls\ucOperate.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="獎金管理\user_controls\ucCash.Designer.vb">
+      <DependentUpon>ucCash.vb</DependentUpon>
+    </Compile>
+    <Compile Include="獎金管理\user_controls\ucCash.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Common\BaseForm.Designer.vb">
+      <DependentUpon>BaseForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Common\BaseForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\frmAddrGen.Designer.vb">
+      <DependentUpon>frmAddrGen.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Common\frmAddrGen.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\frmCompanyProfile.Designer.vb">
+      <DependentUpon>frmCompanyProfile.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Common\frmCompanyProfile.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\frmBankInfo.Designer.vb">
+      <DependentUpon>frmBankInfo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Common\frmBankInfo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\mduComm.vb" />
+    <Compile Include="客戶管理\Forms\comm_confirm\frmOperateConfig.Designer.vb">
+      <DependentUpon>frmOperateConfig.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\comm_confirm\frmOperateConfig.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\Menu\frmInvCoordMenu.Designer.vb">
+      <DependentUpon>frmInvCoordMenu.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\Menu\frmInvCoordMenu.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="庫存管理\ClaimOperation\frmOrdClaimSearch.Designer.vb">
+      <DependentUpon>frmOrdClaimSearch.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\ClaimOperation\frmOrdClaimSearch.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="庫存管理\frm調貨確認單.Designer.vb">
+      <DependentUpon>frm調貨確認單.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\frm調貨確認單.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="輔助工具及表單\Forms\frmLoadingData.Designer.vb">
+      <DependentUpon>frmLoadingData.vb</DependentUpon>
+    </Compile>
+    <Compile Include="輔助工具及表單\Forms\frmLoadingData.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\frm收款分配.Designer.vb">
+      <DependentUpon>frm收款分配.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\frm收款分配.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\frmOrderUpdate.Designer.vb">
+      <DependentUpon>frmOrderUpdate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\frmOrderUpdate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\frmOrderViewer.Designer.vb">
+      <DependentUpon>frmOrderViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\frmOrderViewer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\FrmCustAnalysis.Designer.vb">
+      <DependentUpon>FrmCustAnalysis.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\FrmCustAnalysis.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\FrmClosingSummary.Designer.vb">
+      <DependentUpon>FrmClosingSummary.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\FrmClosingSummary.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustCatTransfer.Designer.vb">
+      <DependentUpon>frmCustCatTransfer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustCatTransfer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\FrmOrderClosing.Designer.vb">
+      <DependentUpon>FrmOrderClosing.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\FrmOrderClosing.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustUntranReason.Designer.vb">
+      <DependentUpon>frmCustUntranReason.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustUntranReason.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\訂單審核\FrmOrderConfirmSheet.Designer.vb">
+      <DependentUpon>FrmOrderConfirmSheet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\訂單審核\FrmOrderConfirmSheet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\訂單審核\FrmOrderConfirm.Designer.vb">
+      <DependentUpon>FrmOrderConfirm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\訂單審核\FrmOrderConfirm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\FrmCustSvc.Designer.vb">
+      <DependentUpon>FrmCustSvc.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\FrmCustSvc.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustServiceTrace.Designer.vb">
+      <DependentUpon>frmCustServiceTrace.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustServiceTrace.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\FrmCustOrdSearch.Designer.vb">
+      <DependentUpon>FrmCustOrdSearch.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\FrmCustOrdSearch.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\FrmCustSrch.Designer.vb">
+      <DependentUpon>FrmCustSrch.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\FrmCustSrch.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustomerReason.Designer.vb">
+      <DependentUpon>frmCustomerReason.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustomerReason.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustConsultSheet.Designer.vb">
+      <DependentUpon>frmCustConsultSheet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustConsultSheet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\FrmCustomerConsult.Designer.vb">
+      <DependentUpon>FrmCustomerConsult.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\FrmCustomerConsult.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustCategory.Designer.vb">
+      <DependentUpon>frmCustCategory.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustCategory.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\frmOrdPRec.Designer.vb">
+      <DependentUpon>frmOrdPRec.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\frmOrdPRec.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\frmProdOrderDetail.Designer.vb">
+      <DependentUpon>frmProdOrderDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\frmProdOrderDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\FrmProdOrderList.Designer.vb">
+      <DependentUpon>FrmProdOrderList.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\FrmProdOrderList.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmConsultSheet.Designer.vb">
+      <DependentUpon>frmConsultSheet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmConsultSheet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustProfile.Designer.vb">
+      <DependentUpon>frmCustProfile.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustProfile.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\FrmOrderConsult.Designer.vb">
+      <DependentUpon>FrmOrderConsult.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\FrmOrderConsult.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\F11_ExistingCustomer.Designer.vb">
+      <DependentUpon>F11_ExistingCustomer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\F11_ExistingCustomer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\FrmOrderSearch.Designer.vb">
+      <DependentUpon>FrmOrderSearch.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\FrmOrderSearch.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\frmOrderSheet.Designer.vb">
+      <DependentUpon>frmOrderSheet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\frmOrderSheet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustomerSource.Designer.vb">
+      <DependentUpon>frmCustomerSource.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\Forms\frmCustomerSource.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="客戶管理\UserControls\ucChineseDate.Designer.vb">
+      <DependentUpon>ucChineseDate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\UserControls\ucChineseDate.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="員工管理\frmPosition.Designer.vb">
+      <DependentUpon>frmPosition.vb</DependentUpon>
+    </Compile>
+    <Compile Include="員工管理\frmPosition.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="員工管理\frmPosPermissionInApp.Designer.vb">
+      <DependentUpon>frmPosPermissionInApp.vb</DependentUpon>
+    </Compile>
+    <Compile Include="員工管理\frmPosPermissionInApp.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="財務管理\FrmActualSearch.Designer.vb">
+      <DependentUpon>FrmActualSearch.vb</DependentUpon>
+    </Compile>
+    <Compile Include="財務管理\FrmActualSearch.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="財務管理\FrmConfirmSearch.Designer.vb">
+      <DependentUpon>FrmConfirmSearch.vb</DependentUpon>
+    </Compile>
+    <Compile Include="財務管理\FrmConfirmSearch.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="財務管理\FrmReceivableConfirm.Designer.vb">
+      <DependentUpon>FrmReceivableConfirm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="財務管理\FrmReceivableConfirm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Flow\F22_TreatConsult.Designer.vb">
+      <DependentUpon>F22_TreatConsult.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Flow\F22_TreatConsult.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Flow\F23_OrderConfirm.Designer.vb">
+      <DependentUpon>F23_OrderConfirm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Flow\F23_OrderConfirm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Flow\F21_NewCustomer.Designer.vb">
+      <DependentUpon>F21_NewCustomer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Flow\F21_NewCustomer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Flow\Step1.Designer.vb">
+      <DependentUpon>Step1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Flow\Step1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\frmAppointment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\FrmAppointmentEditor.Designer.vb">
+      <DependentUpon>FrmAppointmentEditor.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\FrmAppointmentEditor.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="預約及排程管理\FrmAppointmentSearch.Designer.vb">
+      <DependentUpon>FrmAppointmentSearch.vb</DependentUpon>
+    </Compile>
+    <Compile Include="預約及排程管理\FrmAppointmentSearch.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\Menu\frmClaimOperation.Designer.vb">
+      <DependentUpon>frmClaimOperation.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\Menu\frmClaimOperation.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\Menu\MainMenu2.Designer.vb">
+      <DependentUpon>MainMenu2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\Menu\MainMenu2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\frmCustPhotoLibrary.Designer.vb">
+      <DependentUpon>frmCustPhotoLibrary.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\frmCustPhotoLibrary.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImagesDemo\frmImagDemoViewer.Designer.vb">
+      <DependentUpon>frmImagDemoViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImagesDemo\frmImagDemoViewer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImagesDemo\frmSingleImageViewer.Designer.vb">
+      <DependentUpon>frmSingleImageViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImagesDemo\frmSingleImageViewer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImagesDemo\UserControls\ucDemoOnlyPhotoViewer.Designer.vb">
+      <DependentUpon>ucDemoOnlyPhotoViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImagesDemo\UserControls\ucDemoOnlyPhotoViewer.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImagesDemo\UserControls\ucImageDemo.Designer.vb">
+      <DependentUpon>ucImageDemo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImagesDemo\UserControls\ucImageDemo.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImagesDemo\UserControls\ucImageSetting.Designer.vb">
+      <DependentUpon>ucImageSetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImagesDemo\UserControls\ucImageSetting.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImagesDemo\UserControls\ucCustPhotoViewer.Designer.vb">
+      <DependentUpon>ucCustPhotoViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImagesDemo\UserControls\ucCustPhotoViewer.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\UserControls\ucButtonCustImages.Designer.vb">
+      <DependentUpon>ucButtonCustImages.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImageRepository\UserControls\ucButtonCustImages.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="庫存管理\ClaimOperation\frmOrdClaimOperation.Designer.vb">
+      <DependentUpon>frmOrdClaimOperation.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\ClaimOperation\frmOrdClaimOperation.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="庫存管理\frmProdSaleStat.Designer.vb">
+      <DependentUpon>frmProdSaleStat.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\frmProdSaleStat.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="庫存管理\frmInvSafeStock.Designer.vb">
+      <DependentUpon>frmInvSafeStock.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\frmInvSafeStock.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\frmCombinedHealItems.Designer.vb">
+      <DependentUpon>frmCombinedHealItems.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\frmCombinedHealItems.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\frm醫美師操作記錄.Designer.vb">
+      <DependentUpon>frm醫美師操作記錄.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\Orders\frm醫美師操作記錄.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyDisFat\frmOperateCostLog.Designer.vb">
+      <DependentUpon>frmOperateCostLog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyDisFat\frmOperateCostLog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyDisFat\frmOperateCostSetting.Designer.vb">
+      <DependentUpon>frmOperateCostSetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyDisFat\frmOperateCostSetting.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyDisFat\frmTherapyCostCategorySetting.Designer.vb">
+      <DependentUpon>frmTherapyCostCategorySetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyDisFat\frmTherapyCostCategorySetting.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\UserControls\uc訂單明細.Designer.vb">
+      <DependentUpon>uc訂單明細.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\UserControls\uc訂單明細.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucOrderInfo.Designer.vb">
+      <DependentUpon>ucOrderInfo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucOrderInfo.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\SaleReport\ucSaleCloseDaily.Designer.vb">
+      <DependentUpon>ucSaleCloseDaily.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\SaleReport\ucSaleCloseDaily.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc療程銷售清單.Designer.vb">
+      <DependentUpon>uc療程銷售清單.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Monthly\uc療程銷售清單.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Yearly\uc未付清訂單明細.Designer.vb">
+      <DependentUpon>uc未付清訂單明細.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\UserControls\Yearly\uc未付清訂單明細.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="選單集合\EmployeeSelectWithPosition.Designer.vb">
+      <DependentUpon>EmployeeSelectWithPosition.vb</DependentUpon>
+    </Compile>
+    <Compile Include="選單集合\EmployeeSelectWithPosition.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="選單集合\frmOrderListSelectors.Designer.vb">
+      <DependentUpon>frmOrderListSelectors.vb</DependentUpon>
+    </Compile>
+    <Compile Include="選單集合\frmOrderListSelectors.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="選單集合\frmSelectClaimQty.Designer.vb">
+      <DependentUpon>frmSelectClaimQty.vb</DependentUpon>
+    </Compile>
+    <Compile Include="選單集合\frmSelectClaimQty.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="選單集合\frmSelectSaleItems.Designer.vb">
+      <DependentUpon>frmSelectSaleItems.vb</DependentUpon>
+    </Compile>
+    <Compile Include="選單集合\frmSelectSaleItems.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="選單集合\frmNonOrderCategory.Designer.vb">
+      <DependentUpon>frmNonOrderCategory.vb</DependentUpon>
+    </Compile>
+    <Compile Include="選單集合\frmNonOrderCategory.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="選單集合\frmSelectOrders.Designer.vb">
+      <DependentUpon>frmSelectOrders.vb</DependentUpon>
+    </Compile>
+    <Compile Include="選單集合\frmSelectOrders.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="選單集合\frmSelectPositions.Designer.vb">
+      <DependentUpon>frmSelectPositions.vb</DependentUpon>
+    </Compile>
+    <Compile Include="選單集合\frmSelectPositions.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="選單集合\frmSelectProdItems.Designer.vb">
+      <DependentUpon>frmSelectProdItems.vb</DependentUpon>
+    </Compile>
+    <Compile Include="選單集合\frmSelectProdItems.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="選單集合\frmSelectEmp.Designer.vb">
+      <DependentUpon>frmSelectEmp.vb</DependentUpon>
+    </Compile>
+    <Compile Include="選單集合\frmSelectEmp.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="選單集合\frmSelectCustomer.Designer.vb">
+      <DependentUpon>frmSelectCustomer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="選單集合\frmSelectCustomer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\frmChangePassword.Designer.vb">
+      <DependentUpon>frmChangePassword.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\frmChangePassword.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\frmChangeServer.Designer.vb">
+      <DependentUpon>frmChangeServer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\frmChangeServer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\Menu\SysMenu.Designer.vb">
+      <DependentUpon>SysMenu.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\Menu\SysMenu.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\Menu\MainMenu.Designer.vb">
+      <DependentUpon>MainMenu.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\Menu\MainMenu.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\Menu\Root.Designer.vb">
+      <DependentUpon>Root.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\Menu\Root.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\Menu\CustomerService.Designer.vb">
+      <DependentUpon>CustomerService.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\Menu\CustomerService.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\Menu\mnuSystemMaintain.Designer.vb">
+      <DependentUpon>mnuSystemMaintain.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\Menu\mnuSystemMaintain.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\Menu\frmAdvanceSetting.Designer.vb">
+      <DependentUpon>frmAdvanceSetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\Menu\frmAdvanceSetting.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\Menu\home.Designer.vb">
+      <DependentUpon>home.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\Menu\home.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\login.Designer.vb">
+      <DependentUpon>login.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\login.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\main.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\main.Designer.vb">
+      <DependentUpon>main.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="員工管理\AppPermissionSetting.Designer.vb">
+      <DependentUpon>AppPermissionSetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="員工管理\AppPermissionSetting.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="員工管理\EmpAccountMaintain.Designer.vb">
+      <DependentUpon>EmpAccountMaintain.vb</DependentUpon>
+    </Compile>
+    <Compile Include="員工管理\EmpAccountMaintain.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\settings\Encrypt.Designer.vb">
+      <DependentUpon>Encrypt.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\settings\Encrypt.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucRevenue_StatePeriod.Designer.vb">
+      <DependentUpon>ucRevenue_StatePeriod.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucRevenue_StatePeriod.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucConsumeItemCost_Monthly.Designer.vb">
+      <DependentUpon>ucConsumeItemCost_Monthly.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucConsumeItemCost_Monthly.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucRevenue_Stat_YrPeriod.Designer.vb">
+      <DependentUpon>ucRevenue_Stat_YrPeriod.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucRevenue_Stat_YrPeriod.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucSelfProdCost_Monthly.Designer.vb">
+      <DependentUpon>ucSelfProdCost_Monthly.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucSelfProdCost_Monthly.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucInvoiceList.Designer.vb">
+      <DependentUpon>ucInvoiceList.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucInvoiceList.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucClassSaleDetailMonthly.Designer.vb">
+      <DependentUpon>ucClassSaleDetailMonthly.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucClassSaleDetailMonthly.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucProd_Sale_Monthly.Designer.vb">
+      <DependentUpon>ucProd_Sale_Monthly.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucProd_Sale_Monthly.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucRevenue_Stat_Yr.Designer.vb">
+      <DependentUpon>ucRevenue_Stat_Yr.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucRevenue_Stat_Yr.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucRevenue_State.Designer.vb">
+      <DependentUpon>ucRevenue_State.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucRevenue_State.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucBalanceDailyReport.Designer.vb">
+      <DependentUpon>ucBalanceDailyReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucBalanceDailyReport.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucCashBonus.Designer.vb">
+      <DependentUpon>ucCashBonus.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucCashBonus.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucNewCustomerStat.Designer.vb">
+      <DependentUpon>ucNewCustomerStat.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\Stat\UserControls\ClientReport\ucNewCustomerStat.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="輔助工具及表單\UserControls\ucYearMonth.Designer.vb">
+      <DependentUpon>ucYearMonth.vb</DependentUpon>
+    </Compile>
+    <Compile Include="輔助工具及表單\UserControls\ucYearMonth.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProdMemoDetail.Designer.vb">
+      <DependentUpon>frmProdMemoDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProdMemoDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProdRoot.Designer.vb">
+      <DependentUpon>frmProdRoot.vb</DependentUpon>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProdRoot.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="選單集合\frmSelectTreatment.Designer.vb">
+      <DependentUpon>frmSelectTreatment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="選單集合\frmSelectTreatment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyDisFat\frmTherapyDisfat.Designer.vb">
+      <DependentUpon>frmTherapyDisfat.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyDisFat\frmTherapyDisfat.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyDisFat\frmTherapyDisfatMeasure.Designer.vb">
+      <DependentUpon>frmTherapyDisfatMeasure.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyDisFat\frmTherapyDisfatMeasure.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyDisFat\frmTherapyDisfatDetail.Designer.vb">
+      <DependentUpon>frmTherapyDisfatDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyDisFat\frmTherapyDisfatDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\frmCommentAfterOperate.Designer.vb">
+      <DependentUpon>frmCommentAfterOperate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\frmCommentAfterOperate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyMicro\frmTherapyMicroNew.Designer.vb">
+      <DependentUpon>frmTherapyMicroNew.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyMicro\frmTherapyMicroNew.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyOperate\frmOperateDetail.Designer.vb">
+      <DependentUpon>frmOperateDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyOperate\frmOperateDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyOperate\frmTherapyOperate.Designer.vb">
+      <DependentUpon>frmTherapyOperate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyOperate\frmTherapyOperate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\HealItemSetting.Designer.vb">
+      <DependentUpon>HealItemSetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\HealItemSetting.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\settings\NumGenSys.Designer.vb">
+      <DependentUpon>NumGenSys.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\settings\NumGenSys.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="forms\settings\SystemSetting.Designer.vb">
+      <DependentUpon>SystemSetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="forms\settings\SystemSetting.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\Common\Module1.vb" />
+    <Compile Include="ImageRepository\Forms\AddCam.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\AddImage.Designer.vb">
+      <DependentUpon>AddImage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\AddImage.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\CW.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImageViewer.Designer.vb">
+      <DependentUpon>ImageViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ImageViewer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\VideoViewer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ViewImage.Designer.vb">
+      <DependentUpon>ViewImage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImageRepository\Forms\ViewImage.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\UserControls\ucImageViewer.Designer.vb">
+      <DependentUpon>ucImageViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImageRepository\UserControls\ucImageViewer.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ImageRepository\UserControls\ucImageViewerOnly.Designer.vb">
+      <DependentUpon>ucImageViewerOnly.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ImageRepository\UserControls\ucImageViewerOnly.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="庫存管理\frmInvStockSearch.Designer.vb">
+      <DependentUpon>frmInvStockSearch.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\frmInvStockSearch.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="庫存管理\detail\frmSharedDetail.Designer.vb">
+      <DependentUpon>frmSharedDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\detail\frmSharedDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="庫存管理\detail\frmClaimDetail.Designer.vb">
+      <DependentUpon>frmClaimDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\detail\frmClaimDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="庫存管理\frmClaimBox.Designer.vb">
+      <DependentUpon>frmClaimBox.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\frmClaimBox.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="庫存管理\ClaimOperation\frmInvRetrieving.Designer.vb">
+      <DependentUpon>frmInvRetrieving.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\ClaimOperation\frmInvRetrieving.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="庫存管理\frmInvAudit.Designer.vb">
+      <DependentUpon>frmInvAudit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\frmInvAudit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="庫存管理\detail\frmReceivingDetail.Designer.vb">
+      <DependentUpon>frmReceivingDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="庫存管理\detail\frmReceivingDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="採購及收貨\frmReceiving.Designer.vb">
+      <DependentUpon>frmReceiving.vb</DependentUpon>
+    </Compile>
+    <Compile Include="採購及收貨\frmReceiving.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="採購及收貨\frmItemEditor.Designer.vb">
+      <DependentUpon>frmItemEditor.vb</DependentUpon>
+    </Compile>
+    <Compile Include="採購及收貨\frmItemEditor.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="採購及收貨\frmItemSelect.Designer.vb">
+      <DependentUpon>frmItemSelect.vb</DependentUpon>
+    </Compile>
+    <Compile Include="採購及收貨\frmItemSelect.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="採購及收貨\frmPOSList.Designer.vb">
+      <DependentUpon>frmPOSList.vb</DependentUpon>
+    </Compile>
+    <Compile Include="採購及收貨\frmPOSList.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="採購及收貨\frmPurchaseOrder.Designer.vb">
+      <DependentUpon>frmPurchaseOrder.vb</DependentUpon>
+    </Compile>
+    <Compile Include="採購及收貨\frmPurchaseOrder.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="採購及收貨\frmReceivingEditor.Designer.vb">
+      <DependentUpon>frmReceivingEditor.vb</DependentUpon>
+    </Compile>
+    <Compile Include="採購及收貨\frmReceivingEditor.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="報表\DOC\frmContractInput.Designer.vb">
+      <DependentUpon>frmContractInput.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\DOC\frmContractInput.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="報表\DOC\user_controls\ucDoctorContract.Designer.vb">
+      <DependentUpon>ucDoctorContract.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\DOC\user_controls\ucDoctorContract.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="報表\VP\frmReportList.Designer.vb">
+      <DependentUpon>frmReportList.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\VP\frmReportList.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="報表\ReportViewer.Designer.vb">
+      <DependentUpon>ReportViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="報表\ReportViewer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProdSubCategory.Designer.vb">
+      <DependentUpon>frmProdSubCategory.vb</DependentUpon>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProdSubCategory.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmSupCategory.Designer.vb">
+      <DependentUpon>frmSupCategory.vb</DependentUpon>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmSupCategory.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProdUnit.Designer.vb">
+      <DependentUpon>frmProdUnit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProdUnit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProdCategory.Designer.vb">
+      <DependentUpon>frmProdCategory.vb</DependentUpon>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProdCategory.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProdDetail.Designer.vb">
+      <DependentUpon>frmProdDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProdDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProductList.Designer.vb">
+      <DependentUpon>frmProductList.vb</DependentUpon>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmProductList.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmSupplier.Designer.vb">
+      <DependentUpon>frmSupplier.vb</DependentUpon>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmSupplier.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmSupplierSearch.Designer.vb">
+      <DependentUpon>frmSupplierSearch.vb</DependentUpon>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmSupplierSearch.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmSup_Detail.Designer.vb">
+      <DependentUpon>frmSup_Detail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="供應單及產品建立\frmSup_Detail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\frmPhotoBeforeAfterCompare.Designer.vb">
+      <DependentUpon>frmPhotoBeforeAfterCompare.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\frmPhotoBeforeAfterCompare.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyLaser\frmTherapyLaser.Designer.vb">
+      <DependentUpon>frmTherapyLaser.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyLaser\frmTherapyLaser.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyNiddle\frmTherapyNiddle.Designer.vb">
+      <DependentUpon>frmTherapyNiddle.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyNiddle\frmTherapyNiddle.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\FrmTreatSearch.Designer.vb">
+      <DependentUpon>FrmTreatSearch.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\FrmTreatSearch.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\FrmSignInList.Designer.vb">
+      <DependentUpon>FrmSignInList.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\FrmSignInList.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\forms\frmTreatSuggest.Designer.vb">
+      <DependentUpon>frmTreatSuggest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\frmTreatSuggest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="ReportDataSet.xsc">
+      <DependentUpon>ReportDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="ReportDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>ReportDataSet.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="ReportDataSet.xss">
+      <DependentUpon>ReportDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="Resources\ExitForm.png" />
+    <None Include="Resources\settings.png" />
+    <None Include="Resources\settings1.ico" />
+    <None Include="Resources\settings2.ico" />
+    <Content Include="forms\更新說明.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Resources\Resolved.png" />
+    <None Include="Resources\approval1.png" />
+    <None Include="Resources\clipboard.png" />
+    <None Include="Resources\attachment.png" />
+    <None Include="Resources\Reply.png" />
+    <None Include="Resources\img.png" />
+    <None Include="Resources\SendEmail.png" />
+    <None Include="Resources\track.png" />
+    <None Include="Resources\debug.png" />
+    <None Include="Resources\database-arrow-down-icon.png" />
+    <None Include="Resources\database-arrow-up-icon.png" />
+    <None Include="Resources\ImportData.png" />
+    <None Include="Resources\lens.png" />
+    <None Include="Resources\search.png" />
+    <Content Include="Styles\main.isl">
+      <SubType>Code</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Compile Include="訂單\forms\TherapyNiddle\frmTherapyNursing.Designer.vb">
+      <DependentUpon>frmTherapyNursing.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\forms\TherapyNiddle\frmTherapyNursing.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucOrderViewer.Designer.vb">
+      <DependentUpon>ucOrderViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucOrderViewer.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucViewHealMaster.Designer.vb">
+      <DependentUpon>ucViewHealMaster.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucViewHealMaster.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucTreatAgreement.Designer.vb">
+      <DependentUpon>ucTreatAgreement.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucTreatAgreement.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucTreatmentSuggest.Designer.vb">
+      <DependentUpon>ucTreatmentSuggest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucTreatmentSuggest.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucViewHealDetail.Designer.vb">
+      <DependentUpon>ucViewHealDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucViewHealDetail.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="輔助工具及表單\UserControls\Navigator.Designer.vb">
+      <DependentUpon>Navigator.vb</DependentUpon>
+    </Compile>
+    <Compile Include="輔助工具及表單\UserControls\Navigator.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucHealDetail.Designer.vb">
+      <DependentUpon>ucHealDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucHealDetail.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucHealDetail_ins.Designer.vb">
+      <DependentUpon>ucHealDetail_ins.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucHealDetail_ins.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucHealItem.Designer.vb">
+      <DependentUpon>ucHealItem.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucHealItem.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucHealItem_ins.Designer.vb">
+      <DependentUpon>ucHealItem_ins.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucHealItem_ins.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucHealMaster.Designer.vb">
+      <DependentUpon>ucHealMaster.vb</DependentUpon>
+    </Compile>
+    <Compile Include="訂單\UserControls\ucHealMaster.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="輔助工具及表單\UserControls\TimeComboBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="客戶管理\UserControls\ucCustomer.Designer.vb">
+      <DependentUpon>ucCustomer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="客戶管理\UserControls\ucCustomer.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <None Include="Resources\客戶來源表.xlsx" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="forms\frmBrowser.resx">
+      <DependentUpon>frmBrowser.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\frm更新版本.resx">
+      <DependentUpon>frm更新版本.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\frm版本說明.resx">
+      <DependentUpon>frm版本說明.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\Menu\frm生日提醒選項.resx">
+      <DependentUpon>frm生日提醒選項.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="員工管理\frm程式權限控管.resx">
+      <DependentUpon>frm程式權限控管.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="員工管理\frmPosPermissionInApp_New.resx">
+      <DependentUpon>frmPosPermissionInApp_New.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="員工管理\frm使用者登入查詢.resx">
+      <DependentUpon>frm使用者登入查詢.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="回報問題\frmEventDetail.resx">
+      <DependentUpon>frmEventDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="回報問題\frmHelpdesk.resx">
+      <DependentUpon>frmHelpdesk.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="回報問題\frmNewReply.resx">
+      <DependentUpon>frmNewReply.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="回報問題\frmViewImage.resx">
+      <DependentUpon>frmViewImage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="回報問題\ucReply.resx">
+      <DependentUpon>ucReply.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\frm報表檢視權限設定.resx">
+      <DependentUpon>frm報表檢視權限設定.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\潛在客戶諮詢統計表.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\潛在客戶到店分析表.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\當月收款入帳明細.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\手刷單報表.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\新客諮詢來源分析表.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\新客諮詢統計表.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\新客諮詢成交分析.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\手術記錄.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\公關統計.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\贈品統計.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\保養品耗材庫存明細.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\保養品耗材領貨明細.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\月銷售統計依分類.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\月銷售統計依療程.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\當月新增訂單明細.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\當月實收明細.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\保養品銷售價格分析.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\療程銷售價格分析.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\保養品銷售清單.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Yearly\年銷售統計依療程.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Yearly\年銷售統計依分類.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Yearly\年新增訂單實收明細.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Daily\當日實收明細.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc潛在客戶諮詢統計表.resx">
+      <DependentUpon>uc潛在客戶諮詢統計表.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc潛在客戶到店分析表.resx">
+      <DependentUpon>uc潛在客戶到店分析表.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc當月收款入帳明細.resx">
+      <DependentUpon>uc當月收款入帳明細.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc手刷單報表.resx">
+      <DependentUpon>uc手刷單報表.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc新客諮詢統計表.resx">
+      <DependentUpon>uc新客諮詢統計表.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc新客諮詢成交分析.resx">
+      <DependentUpon>uc新客諮詢成交分析.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc手術記錄.resx">
+      <DependentUpon>uc手術記錄.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc公關統計.resx">
+      <DependentUpon>uc公關統計.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc贈品統計.resx">
+      <DependentUpon>uc贈品統計.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc保養品耗材庫存明細.resx">
+      <DependentUpon>uc保養品耗材庫存明細.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc保養品耗材領貨明細.resx">
+      <DependentUpon>uc保養品耗材領貨明細.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc月銷售統計.resx">
+      <DependentUpon>uc月銷售統計.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc當月新增訂單明細.resx">
+      <DependentUpon>uc當月新增訂單明細.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc當月實收明細.resx">
+      <DependentUpon>uc當月實收明細.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc保養品銷售價格分析.resx">
+      <DependentUpon>uc保養品銷售價格分析.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc療程銷售價格分析.resx">
+      <DependentUpon>uc療程銷售價格分析.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc保養品銷售清單.resx">
+      <DependentUpon>uc保養品銷售清單.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc新客諮詢來源分析表.resx">
+      <DependentUpon>uc新客諮詢來源分析表.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Yearly\uc年銷售統計.resx">
+      <DependentUpon>uc年銷售統計.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Yearly\uc年新增訂單實收明細.resx">
+      <DependentUpon>uc年新增訂單實收明細.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Daily\uc當日實收明細.resx">
+      <DependentUpon>uc當日實收明細.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\表格列印\frmPrint.resx">
+      <DependentUpon>frmPrint.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\表格列印\RDLC\調貨單.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\表格列印\UserControl\uc調貨單.resx">
+      <DependentUpon>uc調貨單.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\潛在客戶來源\frm新客來源清單維護.resx">
+      <DependentUpon>frm新客來源清單維護.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\潛在客戶來源\frm匯入客戶來源.resx">
+      <DependentUpon>frm匯入客戶來源.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\潛在客戶來源\frm客戶來源表格匯入.resx">
+      <DependentUpon>frm客戶來源表格匯入.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\潛在客戶來源\frm選取工作表.resx">
+      <DependentUpon>frm選取工作表.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\frmInvUpdateBeforeConfirm.resx">
+      <DependentUpon>frmInvUpdateBeforeConfirm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="採購及收貨\frm採購單價維護.resx">
+      <DependentUpon>frm採購單價維護.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="採購及收貨\frm採購收貨單.resx">
+      <DependentUpon>frm採購收貨單.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="採購及收貨\Process\frm收貨完成回覆系統.resx">
+      <DependentUpon>frm收貨完成回覆系統.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="獎金管理\frm獎金檢視權限設定.resx">
+      <DependentUpon>frm獎金檢視權限設定.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="獎金管理\Settings\frm重要銷售項目.resx">
+      <DependentUpon>frm重要銷售項目.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="獎金管理\user_controls\ucSale_v1.resx">
+      <DependentUpon>ucSale_v1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\訂單審核\Frm訂單審核明細.resx">
+      <DependentUpon>Frm訂單審核明細.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\訂單審核\uc訂單審核明細.resx">
+      <DependentUpon>uc訂單審核明細.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\UserControls\uc簡式訂單明細.resx">
+      <DependentUpon>uc簡式訂單明細.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\AssignSchedule\user_controls\ucPostTreatment.resx">
+      <DependentUpon>ucPostTreatment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\AssignSchedule\user_controls\ucPreTreatment.resx">
+      <DependentUpon>ucPreTreatment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\AssignSchedule\user_controls\ucNewCustConsult.resx">
+      <DependentUpon>ucNewCustConsult.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\AssignSchedule\user_controls\ucOrdTreatment.resx">
+      <DependentUpon>ucOrdTreatment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\AssignSchedule\user_controls\ucConsult.resx">
+      <DependentUpon>ucConsult.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\AssignSchedule\user_controls\ucDoorTreatment.resx">
+      <DependentUpon>ucDoorTreatment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\FrmAppointmentEditor_Bak.resx">
+      <DependentUpon>FrmAppointmentEditor_Bak.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\FrmAppointmentConfirm.resx">
+      <DependentUpon>FrmAppointmentConfirm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\frmAppointment_1.resx">
+      <DependentUpon>frmAppointment_1.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\AssignSchedule\frmAssignSteps.resx">
+      <DependentUpon>frmAssignSteps.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\frmBBS_Editor.resx">
+      <DependentUpon>frmBBS_Editor.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\frmCheckOut.resx">
+      <DependentUpon>frmCheckOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\frmDailyAppointmentDetail.resx">
+      <DependentUpon>frmDailyAppointmentDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\frmDailyAppointmentList.resx">
+      <DependentUpon>frmDailyAppointmentList.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\frmDailyAppointmentsGrid.resx">
+      <DependentUpon>frmDailyAppointmentsGrid.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\frmDailyReport.resx">
+      <DependentUpon>frmDailyReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\FrmDutyOffEditor.resx">
+      <DependentUpon>FrmDutyOffEditor.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\frmDutyOff.resx">
+      <DependentUpon>frmDutyOff.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\FrmAppointmentSearchEditor.resx">
+      <DependentUpon>FrmAppointmentSearchEditor.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\frmEventColorSetting.resx">
+      <DependentUpon>frmEventColorSetting.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\frmFacilities.resx">
+      <DependentUpon>frmFacilities.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\user_controls\ucCalendar.resx">
+      <DependentUpon>ucCalendar.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\user_controls\ucAppointmentComment.resx">
+      <DependentUpon>ucAppointmentComment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CapDevice\ChooseCam.resx">
+      <DependentUpon>ChooseCam.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CapDevice\MW.resx">
+      <DependentUpon>MW.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="獎金管理\frmCommConfig.resx">
+      <DependentUpon>frmCommConfig.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="獎金管理\frmBonusConfig.resx">
+      <DependentUpon>frmBonusConfig.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="獎金管理\frmBonusSetting.resx">
+      <DependentUpon>frmBonusSetting.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="獎金管理\frmBonusMaintain.resx">
+      <DependentUpon>frmBonusMaintain.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="獎金管理\frmCommViewer.resx">
+      <DependentUpon>frmCommViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="獎金管理\user_controls\ucTransfer.resx">
+      <DependentUpon>ucTransfer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="獎金管理\user_controls\ucSale.resx">
+      <DependentUpon>ucSale.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="獎金管理\user_controls\ucOperate.resx">
+      <DependentUpon>ucOperate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="獎金管理\user_controls\ucCash.resx">
+      <DependentUpon>ucCash.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\frmAddrGen.resx">
+      <DependentUpon>frmAddrGen.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\frmCompanyProfile.resx">
+      <DependentUpon>frmCompanyProfile.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\frmBankInfo.resx">
+      <DependentUpon>frmBankInfo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="輔助工具及表單\UserControls\ucProgressBar.resx">
+      <DependentUpon>ucProgressBar.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\comm_confirm\frmOperateConfig.resx">
+      <DependentUpon>frmOperateConfig.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\Menu\frmInvCoordMenu.resx">
+      <DependentUpon>frmInvCoordMenu.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\ClaimOperation\frmOrdClaimSearch.resx">
+      <DependentUpon>frmOrdClaimSearch.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\frm庫存盤點更新.resx">
+      <DependentUpon>frm庫存盤點更新.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\frm庫存查詢.resx">
+      <DependentUpon>frm庫存查詢.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\frm調貨確認單.resx">
+      <DependentUpon>frm調貨確認單.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="輔助工具及表單\Forms\frmLoadingData.resx">
+      <DependentUpon>frmLoadingData.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\frm收款分配.resx">
+      <DependentUpon>frm收款分配.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\frmOrderUpdate.resx">
+      <DependentUpon>frmOrderUpdate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\frmOrderViewer.resx">
+      <DependentUpon>frmOrderViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\FrmCustAnalysis.resx">
+      <DependentUpon>FrmCustAnalysis.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\FrmClosingSummary.resx">
+      <DependentUpon>FrmClosingSummary.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\frmCustCatTransfer.resx">
+      <DependentUpon>frmCustCatTransfer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\FrmOrderClosing.resx">
+      <DependentUpon>FrmOrderClosing.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\frmCustUntranReason.resx">
+      <DependentUpon>frmCustUntranReason.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\訂單審核\FrmOrderConfirmSheet.resx">
+      <DependentUpon>FrmOrderConfirmSheet.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\訂單審核\FrmOrderConfirm.resx">
+      <DependentUpon>FrmOrderConfirm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\FrmCustSvc.resx">
+      <DependentUpon>FrmCustSvc.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\frmCustServiceTrace.resx">
+      <DependentUpon>frmCustServiceTrace.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\FrmCustOrdSearch.resx">
+      <DependentUpon>FrmCustOrdSearch.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\FrmCustSrch.resx">
+      <DependentUpon>FrmCustSrch.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\frmCustomerReason.resx">
+      <DependentUpon>frmCustomerReason.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\frmCustConsultSheet.resx">
+      <DependentUpon>frmCustConsultSheet.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\FrmCustomerConsult.resx">
+      <DependentUpon>FrmCustomerConsult.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\frmCustCategory.resx">
+      <DependentUpon>frmCustCategory.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\frmOrdPRec.resx">
+      <DependentUpon>frmOrdPRec.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\frmProdOrderDetail.resx">
+      <DependentUpon>frmProdOrderDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\FrmProdOrderList.resx">
+      <DependentUpon>FrmProdOrderList.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\frmConsultSheet.resx">
+      <DependentUpon>frmConsultSheet.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\frmCustProfile.resx">
+      <DependentUpon>frmCustProfile.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\FrmOrderConsult.resx">
+      <DependentUpon>FrmOrderConsult.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\F11_ExistingCustomer.resx">
+      <DependentUpon>F11_ExistingCustomer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\FrmOrderSearch.resx">
+      <DependentUpon>FrmOrderSearch.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\frmOrderSheet.resx">
+      <DependentUpon>frmOrderSheet.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\Forms\frmCustomerSource.resx">
+      <DependentUpon>frmCustomerSource.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\UserControls\ucChineseDate.resx">
+      <DependentUpon>ucChineseDate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="員工管理\frmPosition.resx">
+      <DependentUpon>frmPosition.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="員工管理\frmPosPermissionInApp.resx">
+      <DependentUpon>frmPosPermissionInApp.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="財務管理\FrmActualSearch.resx">
+      <DependentUpon>FrmActualSearch.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="財務管理\FrmConfirmSearch.resx">
+      <DependentUpon>FrmConfirmSearch.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="財務管理\FrmReceivableConfirm.resx">
+      <DependentUpon>FrmReceivableConfirm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Flow\F22_TreatConsult.resx">
+      <DependentUpon>F22_TreatConsult.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Flow\F23_OrderConfirm.resx">
+      <DependentUpon>F23_OrderConfirm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Flow\F21_NewCustomer.resx">
+      <DependentUpon>F21_NewCustomer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Flow\Step1.resx">
+      <DependentUpon>Step1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\frmAppointment.resx">
+      <DependentUpon>frmAppointment.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\FrmAppointmentEditor.resx">
+      <DependentUpon>FrmAppointmentEditor.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="預約及排程管理\FrmAppointmentSearch.resx">
+      <DependentUpon>FrmAppointmentSearch.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\Menu\frmClaimOperation.resx">
+      <DependentUpon>frmClaimOperation.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\Menu\MainMenu2.resx">
+      <DependentUpon>MainMenu2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\Forms\frmCustPhotoLibrary.resx">
+      <DependentUpon>frmCustPhotoLibrary.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\Forms\ImagesDemo\frmImagDemoViewer.resx">
+      <DependentUpon>frmImagDemoViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\Forms\ImagesDemo\frmSingleImageViewer.resx">
+      <DependentUpon>frmSingleImageViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\Forms\ImagesDemo\UserControls\ucDemoOnlyPhotoViewer.resx">
+      <DependentUpon>ucDemoOnlyPhotoViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\Forms\ImagesDemo\UserControls\ucImageDemo.resx">
+      <DependentUpon>ucImageDemo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\Forms\ImagesDemo\UserControls\ucImageSetting.resx">
+      <DependentUpon>ucImageSetting.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\Forms\ImagesDemo\UserControls\ucCustPhotoViewer.resx">
+      <DependentUpon>ucCustPhotoViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\UserControls\ucButtonCustImages.resx">
+      <DependentUpon>ucButtonCustImages.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\ClaimOperation\frmOrdClaimOperation.resx">
+      <DependentUpon>frmOrdClaimOperation.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\frmProdSaleStat.resx">
+      <DependentUpon>frmProdSaleStat.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\frmInvSafeStock.resx">
+      <DependentUpon>frmInvSafeStock.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\licenses.licx" />
+    <EmbeddedResource Include="訂單\forms\frmCombinedHealItems.resx">
+      <DependentUpon>frmCombinedHealItems.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\Orders\frm醫美師操作記錄.resx">
+      <DependentUpon>frm醫美師操作記錄.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\TherapyDisFat\frmOperateCostLog.resx">
+      <DependentUpon>frmOperateCostLog.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\TherapyDisFat\frmOperateCostSetting.resx">
+      <DependentUpon>frmOperateCostSetting.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\TherapyDisFat\frmTherapyCostCategorySetting.resx">
+      <DependentUpon>frmTherapyCostCategorySetting.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\UserControls\uc訂單明細.resx">
+      <DependentUpon>uc訂單明細.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\UserControls\ucOrderInfo.resx">
+      <DependentUpon>ucOrderInfo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\OrderItemsNew.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Monthly\療程銷售清單.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\RDLC\Daily\未付清訂單明細.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\UserControls\SaleReport\ucSaleCloseDaily.resx">
+      <DependentUpon>ucSaleCloseDaily.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Monthly\uc療程銷售清單.resx">
+      <DependentUpon>uc療程銷售清單.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\UserControls\Yearly\uc未付清訂單明細.resx">
+      <DependentUpon>uc未付清訂單明細.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="選單集合\EmployeeSelectWithPosition.resx">
+      <DependentUpon>EmployeeSelectWithPosition.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="選單集合\frmOrderListSelectors.resx">
+      <DependentUpon>frmOrderListSelectors.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="選單集合\frmSelectClaimQty.resx">
+      <DependentUpon>frmSelectClaimQty.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="選單集合\frmSelectSaleItems.resx">
+      <DependentUpon>frmSelectSaleItems.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="選單集合\frmNonOrderCategory.resx">
+      <DependentUpon>frmNonOrderCategory.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="選單集合\frmSelectOrders.resx">
+      <DependentUpon>frmSelectOrders.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="選單集合\frmSelectPositions.resx">
+      <DependentUpon>frmSelectPositions.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="選單集合\frmSelectProdItems.resx">
+      <DependentUpon>frmSelectProdItems.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="選單集合\frmSelectEmp.resx">
+      <DependentUpon>frmSelectEmp.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="選單集合\frmSelectCustomer.resx">
+      <DependentUpon>frmSelectCustomer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\frmChangePassword.resx">
+      <DependentUpon>frmChangePassword.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\frmChangeServer.resx">
+      <DependentUpon>frmChangeServer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\login.zh-TW.resx">
+      <DependentUpon>login.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\Menu\SysMenu.resx">
+      <DependentUpon>SysMenu.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\Menu\MainMenu.resx">
+      <DependentUpon>MainMenu.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\Menu\Root.resx">
+      <DependentUpon>Root.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\Menu\CustomerService.resx">
+      <DependentUpon>CustomerService.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\Menu\mnuSystemMaintain.resx">
+      <DependentUpon>mnuSystemMaintain.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\Menu\frmAdvanceSetting.resx">
+      <DependentUpon>frmAdvanceSetting.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\Menu\home.resx">
+      <DependentUpon>home.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\login.resx">
+      <DependentUpon>login.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\main.resx">
+      <DependentUpon>main.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="員工管理\AppPermissionSetting.resx">
+      <DependentUpon>AppPermissionSetting.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="員工管理\EmpAccountMaintain.resx">
+      <DependentUpon>EmpAccountMaintain.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\settings\Encrypt.resx">
+      <DependentUpon>Encrypt.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\ProdItems.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\ProdOrder_Payment.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\ProdOrderList.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptRevenueState_frame.rdlc" />
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptRevenueState_Period.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptConsumeItemCostMonthly.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptRevenueStatYr_frame.rdlc" />
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptRevenueStatYr_Period.rdlc" />
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptSelfProdCostMonthly.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptInvoiceList.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptClassSaleDetailMonthly.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptProdSaleMonthly.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptRevenueStatYr.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptRevenueState.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptBalanceDailyReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptCashBonus.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\RDLC\backup\rptNewCustomer.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\UserControls\ClientReport\ucRevenue_StatePeriod.resx">
+      <DependentUpon>ucRevenue_StatePeriod.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\UserControls\ClientReport\ucConsumeItemCost_Monthly.resx">
+      <DependentUpon>ucConsumeItemCost_Monthly.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\UserControls\ClientReport\ucRevenue_Stat_YrPeriod.resx">
+      <DependentUpon>ucRevenue_Stat_YrPeriod.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\UserControls\ClientReport\ucSelfProdCost_Monthly.resx">
+      <DependentUpon>ucSelfProdCost_Monthly.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\UserControls\ClientReport\ucInvoiceList.resx">
+      <DependentUpon>ucInvoiceList.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\UserControls\ClientReport\ucClassSaleDetailMonthly.resx">
+      <DependentUpon>ucClassSaleDetailMonthly.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\UserControls\ClientReport\ucProd_Sale_Monthly.resx">
+      <DependentUpon>ucProd_Sale_Monthly.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\UserControls\ClientReport\ucRevenue_Stat_Yr.resx">
+      <DependentUpon>ucRevenue_Stat_Yr.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\UserControls\ClientReport\ucRevenue_State.resx">
+      <DependentUpon>ucRevenue_State.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\UserControls\ClientReport\ucBalanceDailyReport.resx">
+      <DependentUpon>ucBalanceDailyReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\UserControls\ClientReport\ucCashBonus.resx">
+      <DependentUpon>ucCashBonus.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\Stat\UserControls\ClientReport\ucNewCustomerStat.resx">
+      <DependentUpon>ucNewCustomerStat.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="輔助工具及表單\UserControls\ucYearMonth.resx">
+      <DependentUpon>ucYearMonth.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="供應單及產品建立\frmProdMemoDetail.resx">
+      <DependentUpon>frmProdMemoDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="供應單及產品建立\frmProdRoot.resx">
+      <DependentUpon>frmProdRoot.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="選單集合\frmSelectTreatment.resx">
+      <DependentUpon>frmSelectTreatment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\TherapyDisFat\frmTherapyDisfat.resx">
+      <DependentUpon>frmTherapyDisfat.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\TherapyDisFat\frmTherapyDisfatMeasure.resx">
+      <DependentUpon>frmTherapyDisfatMeasure.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\TherapyDisFat\frmTherapyDisfatDetail.resx">
+      <DependentUpon>frmTherapyDisfatDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\frmCommentAfterOperate.resx">
+      <DependentUpon>frmCommentAfterOperate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\TherapyMicro\frmTherapyMicroNew.resx">
+      <DependentUpon>frmTherapyMicroNew.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\TherapyOperate\frmOperateDetail.resx">
+      <DependentUpon>frmOperateDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\TherapyOperate\frmTherapyOperate.resx">
+      <DependentUpon>frmTherapyOperate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\HealItemSetting.resx">
+      <DependentUpon>HealItemSetting.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\settings\NumGenSys.resx">
+      <DependentUpon>NumGenSys.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="forms\settings\SystemSetting.resx">
+      <DependentUpon>SystemSetting.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\Forms\AddCam.resx">
+      <DependentUpon>AddCam.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\Forms\AddImage.resx">
+      <DependentUpon>AddImage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\Forms\CW.resx">
+      <DependentUpon>CW.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\Forms\ImageViewer.resx">
+      <DependentUpon>ImageViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\Forms\VideoViewer.resx">
+      <DependentUpon>VideoViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\Forms\ViewImage.resx">
+      <DependentUpon>ViewImage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\UserControls\ucImageViewer.resx">
+      <DependentUpon>ucImageViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageRepository\UserControls\ucImageViewerOnly.resx">
+      <DependentUpon>ucImageViewerOnly.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\frmInvStockSearch.resx">
+      <DependentUpon>frmInvStockSearch.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\detail\frmSharedDetail.resx">
+      <DependentUpon>frmSharedDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\detail\frmClaimDetail.resx">
+      <DependentUpon>frmClaimDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\frmClaimBox.resx">
+      <DependentUpon>frmClaimBox.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\ClaimOperation\frmInvRetrieving.resx">
+      <DependentUpon>frmInvRetrieving.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\frmInvAudit.resx">
+      <DependentUpon>frmInvAudit.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="庫存管理\detail\frmReceivingDetail.resx">
+      <DependentUpon>frmReceivingDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="採購及收貨\frmReceiving.resx">
+      <DependentUpon>frmReceiving.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="採購及收貨\frmItemEditor.resx">
+      <DependentUpon>frmItemEditor.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="採購及收貨\frmItemSelect.resx">
+      <DependentUpon>frmItemSelect.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="採購及收貨\frmPOSList.resx">
+      <DependentUpon>frmPOSList.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="採購及收貨\frmPurchaseOrder.resx">
+      <DependentUpon>frmPurchaseOrder.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="採購及收貨\frmReceivingEditor.resx">
+      <DependentUpon>frmReceivingEditor.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\VP\frmReportList.resx">
+      <DependentUpon>frmReportList.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\CompanyHeader.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\ProdOrder_Items.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\ProdOrder.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\InventoryAudit.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\Rec_Items.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\Receiving.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\OrderPayment.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\OrderItems.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\OrderAgreement.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\pos_items.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\RDLC\PurchaseOrder.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="報表\ReportViewer.resx">
+      <DependentUpon>ReportViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="供應單及產品建立\frmProdSubCategory.resx">
+      <DependentUpon>frmProdSubCategory.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="供應單及產品建立\frmSupCategory.resx">
+      <DependentUpon>frmSupCategory.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="供應單及產品建立\frmProdUnit.resx">
+      <DependentUpon>frmProdUnit.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="供應單及產品建立\frmProdCategory.resx">
+      <DependentUpon>frmProdCategory.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="供應單及產品建立\frmProdDetail.resx">
+      <DependentUpon>frmProdDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="供應單及產品建立\frmProductList.resx">
+      <DependentUpon>frmProductList.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="供應單及產品建立\frmSupplier.resx">
+      <DependentUpon>frmSupplier.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="供應單及產品建立\frmSupplierSearch.resx">
+      <DependentUpon>frmSupplierSearch.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="供應單及產品建立\frmSup_Detail.resx">
+      <DependentUpon>frmSup_Detail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\frmPhotoBeforeAfterCompare.resx">
+      <DependentUpon>frmPhotoBeforeAfterCompare.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\TherapyLaser\frmTherapyLaser.resx">
+      <DependentUpon>frmTherapyLaser.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\TherapyNiddle\frmTherapyNiddle.resx">
+      <DependentUpon>frmTherapyNiddle.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\FrmTreatSearch.resx">
+      <DependentUpon>FrmTreatSearch.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\FrmSignInList.resx">
+      <DependentUpon>FrmSignInList.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\frmTreatSuggest.resx">
+      <DependentUpon>frmTreatSuggest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\forms\TherapyNiddle\frmTherapyNursing.resx">
+      <DependentUpon>frmTherapyNursing.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\UserControls\ucOrderViewer.resx">
+      <DependentUpon>ucOrderViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\UserControls\ucViewHealMaster.resx">
+      <DependentUpon>ucViewHealMaster.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\UserControls\ucTreatAgreement.resx">
+      <DependentUpon>ucTreatAgreement.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\UserControls\ucTreatmentSuggest.resx">
+      <DependentUpon>ucTreatmentSuggest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\UserControls\ucViewHealDetail.resx">
+      <DependentUpon>ucViewHealDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="輔助工具及表單\UserControls\Navigator.resx">
+      <DependentUpon>Navigator.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\UserControls\ucHealDetail.resx">
+      <DependentUpon>ucHealDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\UserControls\ucHealDetail_ins.resx">
+      <DependentUpon>ucHealDetail_ins.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\UserControls\ucHealItem.resx">
+      <DependentUpon>ucHealItem.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\UserControls\ucHealItem_ins.resx">
+      <DependentUpon>ucHealItem_ins.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="訂單\UserControls\ucHealMaster.resx">
+      <DependentUpon>ucHealMaster.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="客戶管理\UserControls\ucCustomer.resx">
+      <DependentUpon>ucCustomer.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="images\logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\no_picture.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="clinicDataSet.xsc">
+      <DependentUpon>clinicDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="clinicDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>clinicDataSet.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="clinicDataSet.xss">
+      <DependentUpon>clinicDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="Enherya_1_TemporaryKey.pfx" />
+    <None Include="Enherya_2_TemporaryKey.pfx" />
+    <None Include="Enherya_TemporaryKey.pfx" />
+    <None Include="images\no_picture.gif" />
+    <None Include="images\bg_main.png" />
+    <None Include="My Project\app.manifest" />
+    <Content Include="報表\DOC\employee_bonus.doc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="報表\DOC\doctor_contract.doc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Resources\Save.bmp" />
+    <None Include="Resources\Delete.bmp" />
+    <None Include="Resources\PurpleSquare.bmp" />
+    <None Include="Resources\one_cell_left.png" />
+    <None Include="Resources\TaskDialog.png" />
+    <None Include="Resources\cloth1.jpg" />
+    <None Include="Resources\FabricPurple.jpg" />
+    <None Include="Resources\wood1.jpg" />
+    <None Include="Resources\19403941.jpg" />
+    <None Include="Resources\Undo.bmp" />
+    <None Include="Resources\info.png" />
+    <None Include="Resources\selectionIndicator.bmp" />
+    <None Include="Resources\schedule.bmp" />
+    <None Include="Resources\Print.bmp" />
+    <None Include="Resources\add.bmp" />
+    <None Include="Resources\folder.png" />
+    <None Include="Resources\zoom_32x32.png" />
+    <None Include="Resources\zoom_16x16.png" />
+    <Content Include="logo.ico" />
+    <None Include="Resources\1940394.jpg" />
+    <None Include="Resources\046.gif" />
+    <None Include="Resources\Delivery Man Check.png" />
+    <None Include="Resources\sil-male.png" />
+    <None Include="Resources\Accountant Edit.png" />
+    <None Include="Resources\handpoint.png" />
+    <None Include="Resources\camera2.png" />
+    <None Include="Resources\no_picture.gif" />
+    <None Include="Resources\camera3.png" />
+    <None Include="Resources\search.bmp" />
+    <None Include="Resources\money.bmp" />
+    <Content Include="Styles\IG.isl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="scripts\rssp_reports.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="scripts\update.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Styles\menu_button.isl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Styles\black.isl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Styles\BlackStyleSet.isl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Styles\FlatNature.isl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Styles\Ocean_blue3_pill.isl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Styles\Red_No_pill.isl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Styles\TheBlues.isl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Common\user_controls\" />
+    <Folder Include="報表\Stat\RDLC\salary\" />
+    <Folder Include="報表\Stat\UserControls\VP\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BeautyBase\BeautyBase.vbproj">
+      <Project>{b4cea5e7-ad72-4af9-8edf-b316ab5d5215}</Project>
+      <Name>BeautyBase</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\BeautyDAL\BeautyDAL.vbproj">
+      <Project>{4bd1dfd7-af7d-4459-b727-439b20dd555c}</Project>
+      <Name>BeautyDAL</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PublishFile Include="Infragistics2.Win.UltraWinListBar.v11.2.xml">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Auto</PublishState>
+      <IncludeHash>False</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Infragistics2.Win.UltraWinListView.v11.2.xml">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Auto</PublishState>
+      <IncludeHash>False</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Infragistics2.Win.UltraWinMaskedEdit.v11.2.xml">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Auto</PublishState>
+      <IncludeHash>False</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Infragistics2.Win.UltraWinSchedule.v11.2.xml">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Auto</PublishState>
+      <IncludeHash>False</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Infragistics2.Win.UltraWinStatusBar.v11.2">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Infragistics4.Win.UltraWinStatusBar.v11.2">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Infragistics4.Win.UltraWinTree.v11.2">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Microsoft.ReportViewer.Common">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Microsoft.ReportViewer.DataVisualization">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Microsoft.ReportViewer.ProcessingObjectModel">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Microsoft.SqlServer.Types">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="VBIDE">
+      <Guid>{0002E157-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>5</VersionMajor>
+      <VersionMinor>3</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <Private>True</Private>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

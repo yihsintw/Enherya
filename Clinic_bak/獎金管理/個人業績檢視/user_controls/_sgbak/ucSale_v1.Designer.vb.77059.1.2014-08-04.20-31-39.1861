@@ -1,0 +1,1442 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class ucSale_v1
+    Inherits System.Windows.Forms.UserControl
+
+    'UserControl overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
+        Dim Appearance1 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraDataBand1 As Infragistics.Win.UltraWinDataSource.UltraDataBand = New Infragistics.Win.UltraWinDataSource.UltraDataBand("detail")
+        Dim UltraDataColumn1 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_no")
+        Dim UltraDataColumn2 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_name")
+        Dim UltraDataColumn3 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("real_receiving")
+        Dim UltraDataColumn4 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("perc")
+        Dim UltraDataColumn5 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("bonus")
+        Dim UltraDataColumn6 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("payment_date")
+        Dim UltraDataColumn7 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("cust_name")
+        Dim UltraDataColumn8 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("order_num")
+        Dim UltraDataColumn9 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("real_receiving")
+        Dim UltraDataColumn10 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("perc")
+        Dim UltraDataColumn11 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("bonus")
+        Dim UltraDataColumn12 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("btypeName")
+        Dim UltraDataColumn13 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("ord_real_receiving")
+        Dim UltraDataColumn14 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("divided_count")
+        Dim UltraDataColumn15 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("total_bonus")
+        Dim UltraDataBand2 As Infragistics.Win.UltraWinDataSource.UltraDataBand = New Infragistics.Win.UltraWinDataSource.UltraDataBand("payments")
+        Dim UltraDataColumn16 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("payment_type")
+        Dim UltraDataColumn17 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("payment")
+        Dim UltraDataColumn18 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("create_date")
+        Dim UltraDataColumn19 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("create_name")
+        Dim UltraDataColumn20 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("booked_date")
+        Dim UltraDataColumn21 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("is_shared_payment")
+        Dim UltraDataBand3 As Infragistics.Win.UltraWinDataSource.UltraDataBand = New Infragistics.Win.UltraWinDataSource.UltraDataBand("detail")
+        Dim UltraDataColumn22 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_no")
+        Dim UltraDataColumn23 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_name")
+        Dim UltraDataColumn24 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("shared_payment")
+        Dim UltraDataColumn25 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("perc_ord")
+        Dim UltraDataColumn26 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("amt_aft_ord")
+        Dim UltraDataColumn27 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("perc_item")
+        Dim UltraDataColumn28 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("amt_aft_item")
+        Dim UltraDataColumn29 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("perc_adj")
+        Dim UltraDataColumn30 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("amt_aft_adj")
+        Dim UltraDataColumn31 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("has_tsf")
+        Dim UltraDataColumn32 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("perc_tsf")
+        Dim UltraDataColumn33 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("amt_aft_tsf")
+        Dim UltraDataColumn34 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("payment_date")
+        Dim UltraDataColumn35 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("cust_name")
+        Dim UltraDataColumn36 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("order_num")
+        Dim UltraDataColumn37 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("ord_sale")
+        Dim UltraDataColumn38 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("payment")
+        Dim UltraDataColumn39 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("reviewed")
+        Dim UltraDataColumn40 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("booked")
+        Dim UltraDataColumn41 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("shared_payment")
+        Dim UltraDataColumn42 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("perc_ord")
+        Dim UltraDataColumn43 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("amt_aft_ord")
+        Dim UltraDataColumn44 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("amt_aft_item")
+        Dim UltraDataColumn45 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("amt_aft_adj")
+        Dim UltraDataColumn46 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("divided_count")
+        Dim UltraDataColumn47 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("total_bonus")
+        Dim UltraDataColumn48 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("referral_name")
+        Dim UltraDataColumn49 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("amt_aft_tsf")
+        Dim Appearance124 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand1 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("transferList", -1)
+        Dim UltraGridColumn37 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("payment_date")
+        Dim UltraGridColumn38 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("cust_name")
+        Dim UltraGridColumn39 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("order_num")
+        Dim UltraGridColumn40 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord_sale")
+        Dim Appearance87 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance88 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn41 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("payment")
+        Dim Appearance89 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance90 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn42 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("reviewed")
+        Dim Appearance91 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance92 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn43 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("booked")
+        Dim Appearance93 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn44 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("shared_payment")
+        Dim Appearance94 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance95 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn45 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("perc_ord")
+        Dim Appearance96 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance97 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn46 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("amt_aft_ord")
+        Dim Appearance98 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance99 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn47 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("amt_aft_item")
+        Dim Appearance100 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance101 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn48 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("amt_aft_adj")
+        Dim Appearance102 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance103 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn49 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("divided_count")
+        Dim Appearance104 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance105 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn50 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("total_bonus")
+        Dim Appearance106 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance107 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn51 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("referral_name")
+        Dim UltraGridColumn52 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("amt_aft_tsf")
+        Dim Appearance108 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance109 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn53 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("payments")
+        Dim UltraGridColumn54 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("detail")
+        Dim SummarySettings1 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "amt_aft_item", 10, True, "transferList", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "amt_aft_item", 10, True)
+        Dim Appearance110 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance111 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings2 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "amt_aft_ord", 9, True, "transferList", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "amt_aft_ord", 9, True)
+        Dim Appearance112 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance113 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings3 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "ord_sale", 3, True, "transferList", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "ord_sale", 3, True)
+        Dim Appearance114 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance115 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings4 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "shared_payment", 7, True, "transferList", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance116 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance117 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings5 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "payment", 4, True, "transferList", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance118 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance119 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings6 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "amt_aft_tsf", 15, True, "transferList", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "amt_aft_tsf", 15, True)
+        Dim Appearance120 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance121 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings7 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "amt_aft_adj", 11, True, "transferList", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "amt_aft_adj", 11, True)
+        Dim Appearance122 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance123 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand2 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("payments", 0)
+        Dim UltraGridColumn55 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("payment_type")
+        Dim UltraGridColumn56 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("payment")
+        Dim Appearance125 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance126 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn57 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("create_date")
+        Dim UltraGridColumn58 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("create_name")
+        Dim UltraGridColumn59 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("booked_date")
+        Dim UltraGridColumn60 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("is_shared_payment")
+        Dim Appearance127 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings8 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "payment", 1, True, "payments", 1, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance128 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance129 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand3 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("detail", 0)
+        Dim UltraGridColumn61 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_no")
+        Dim UltraGridColumn62 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_name")
+        Dim UltraGridColumn63 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("shared_payment")
+        Dim Appearance130 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance131 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn64 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("perc_ord")
+        Dim Appearance132 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance133 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn65 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("amt_aft_ord")
+        Dim Appearance134 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance135 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn66 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("perc_item")
+        Dim Appearance136 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance137 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn67 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("amt_aft_item")
+        Dim Appearance138 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance139 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn68 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("perc_adj")
+        Dim Appearance140 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance141 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn69 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("amt_aft_adj")
+        Dim Appearance142 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance148 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn70 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("has_tsf")
+        Dim Appearance149 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn71 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("perc_tsf")
+        Dim Appearance150 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance151 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn72 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("amt_aft_tsf")
+        Dim Appearance152 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance153 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings9 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "shared_payment", 2, True, "detail", 2, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance154 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance155 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings10 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "amt_aft_ord", 4, True, "detail", 2, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance156 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance157 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings11 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "amt_aft_item", 6, True, "detail", 2, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance158 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance159 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings12 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "amt_aft_tsf", 11, True, "detail", 2, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "amt_aft_tsf", 11, True)
+        Dim Appearance160 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance161 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings13 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "amt_aft_adj", 8, True, "detail", 2, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "amt_aft_adj", 8, True)
+        Dim Appearance162 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance170 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance143 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance144 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance145 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance146 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance147 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance55 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand4 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("transferList", -1)
+        Dim UltraGridColumn73 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("payment_date")
+        Dim UltraGridColumn74 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("cust_name")
+        Dim UltraGridColumn75 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("order_num")
+        Dim UltraGridColumn76 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("real_receiving")
+        Dim Appearance171 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance172 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn77 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("perc")
+        Dim Appearance173 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance174 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn78 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("bonus")
+        Dim Appearance175 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance176 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn79 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("btypeName")
+        Dim UltraGridColumn80 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord_real_receiving")
+        Dim Appearance177 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance178 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn81 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("divided_count")
+        Dim Appearance179 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance180 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn82 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("total_bonus")
+        Dim Appearance181 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance182 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn83 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("position")
+        Dim Appearance183 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance184 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn84 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("btype")
+        Dim UltraGridColumn85 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("emp_name")
+        Dim Appearance185 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance186 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn86 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("detail")
+        Dim Appearance187 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance188 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings14 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "bonus", 5, True, "transferList", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance189 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance190 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings15 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "total_bonus", 9, True, "transferList", 0, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, Nothing, -1, False)
+        Dim Appearance191 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance192 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand5 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("detail", 0)
+        Dim UltraGridColumn87 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("payment_date", -1, Nothing, 0, Infragistics.Win.UltraWinGrid.SortIndicator.Ascending, False)
+        Dim UltraGridColumn88 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("cust_name")
+        Dim UltraGridColumn89 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("order_num")
+        Dim UltraGridColumn90 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("sale_price")
+        Dim Appearance193 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance194 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn91 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord_real_receiving")
+        Dim Appearance195 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance196 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn92 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("item_real_receiving")
+        Dim Appearance197 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance198 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn93 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("perc")
+        Dim Appearance199 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance200 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn94 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("calc_real_receiving")
+        Dim Appearance201 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance202 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings16 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "calc_real_receiving", 7, True, "detail", 1, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "calc_real_receiving", 7, True)
+        Dim Appearance203 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance204 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings17 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "item_real_receiving", 5, True, "detail", 1, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "item_real_receiving", 5, True)
+        Dim Appearance205 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance206 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings18 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "ord_real_receiving", 4, True, "detail", 1, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "ord_real_receiving", 4, True)
+        Dim Appearance207 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance208 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim SummarySettings19 As Infragistics.Win.UltraWinGrid.SummarySettings = New Infragistics.Win.UltraWinGrid.SummarySettings("", Infragistics.Win.UltraWinGrid.SummaryType.Sum, Nothing, "sale_price", 3, True, "detail", 1, Infragistics.Win.UltraWinGrid.SummaryPosition.UseSummaryPositionColumn, "sale_price", 3, True)
+        Dim Appearance209 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance210 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance56 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance57 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance58 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance59 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance60 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraDataBand4 As Infragistics.Win.UltraWinDataSource.UltraDataBand = New Infragistics.Win.UltraWinDataSource.UltraDataBand("detail")
+        Dim UltraDataColumn50 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("payment_date")
+        Dim UltraDataColumn51 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("cust_name")
+        Dim UltraDataColumn52 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("order_num")
+        Dim UltraDataColumn53 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("sale_price")
+        Dim UltraDataColumn54 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("ord_real_receiving")
+        Dim UltraDataColumn55 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("item_real_receiving")
+        Dim UltraDataColumn56 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("perc")
+        Dim UltraDataColumn57 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("calc_real_receiving")
+        Dim UltraDataColumn58 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("payment_date")
+        Dim UltraDataColumn59 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("cust_name")
+        Dim UltraDataColumn60 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("order_num")
+        Dim UltraDataColumn61 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("real_receiving")
+        Dim UltraDataColumn62 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("perc")
+        Dim UltraDataColumn63 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("bonus")
+        Dim UltraDataColumn64 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("btypeName")
+        Dim UltraDataColumn65 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("ord_real_receiving")
+        Dim UltraDataColumn66 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("divided_count")
+        Dim UltraDataColumn67 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("total_bonus")
+        Dim UltraDataColumn68 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("position")
+        Dim UltraDataColumn69 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("btype")
+        Dim UltraDataColumn70 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("emp_name")
+        Dim Appearance24 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance22 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance163 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance28 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance25 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance164 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance29 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance27 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance166 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance167 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance168 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance169 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance165 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance26 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance23 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.UltraLabel1 = New Infragistics.Win.Misc.UltraLabel()
+        Me.dsBeauty = New Infragistics.Win.UltraWinDataSource.UltraDataSource(Me.components)
+        Me.dsConsultant = New Infragistics.Win.UltraWinDataSource.UltraDataSource(Me.components)
+        Me.grdConsultant = New Infragistics.Win.UltraWinGrid.UltraGrid()
+        Me.pnlManager = New System.Windows.Forms.Panel()
+        Me.grdManager = New Infragistics.Win.UltraWinGrid.UltraGrid()
+        Me.dsManager = New Infragistics.Win.UltraWinDataSource.UltraDataSource(Me.components)
+        Me.pnlSaleManager = New System.Windows.Forms.Panel()
+        Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.txtManagerBonus = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel6 = New Infragistics.Win.Misc.UltraLabel()
+        Me.txtSB = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel8 = New Infragistics.Win.Misc.UltraLabel()
+        Me.txtSB_Perc = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel9 = New Infragistics.Win.Misc.UltraLabel()
+        Me.txtBeautyBonus = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel4 = New Infragistics.Win.Misc.UltraLabel()
+        Me.txtSC = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel7 = New Infragistics.Win.Misc.UltraLabel()
+        Me.txtSC_Perc = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel5 = New Infragistics.Win.Misc.UltraLabel()
+        Me.txtConsultantBonus = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel3 = New Infragistics.Win.Misc.UltraLabel()
+        Me.UltraLabel2 = New Infragistics.Win.Misc.UltraLabel()
+        Me.bwLoadItem = New System.ComponentModel.BackgroundWorker()
+        Me.Panel1.SuspendLayout()
+        CType(Me.dsBeauty, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dsConsultant, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.grdConsultant, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlManager.SuspendLayout()
+        CType(Me.grdManager, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dsManager, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlSaleManager.SuspendLayout()
+        Me.Panel3.SuspendLayout()
+        CType(Me.txtManagerBonus, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtSB, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtSB_Perc, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtBeautyBonus, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtSC, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtSC_Perc, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.txtConsultantBonus, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'Panel1
+        '
+        Me.Panel1.Controls.Add(Me.UltraLabel1)
+        Me.Panel1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(1083, 30)
+        Me.Panel1.TabIndex = 0
+        '
+        'UltraLabel1
+        '
+        Appearance1.TextVAlignAsString = "Middle"
+        Me.UltraLabel1.Appearance = Appearance1
+        Me.UltraLabel1.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel1.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.UltraLabel1.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel1.Name = "UltraLabel1"
+        Me.UltraLabel1.Size = New System.Drawing.Size(100, 30)
+        Me.UltraLabel1.TabIndex = 1
+        Me.UltraLabel1.Text = "績效獎金"
+        '
+        'dsBeauty
+        '
+        UltraDataColumn3.DataType = GetType(Integer)
+        UltraDataColumn4.DataType = GetType(Double)
+        UltraDataColumn5.DataType = GetType(Integer)
+        UltraDataBand1.Columns.AddRange(New Object() {UltraDataColumn1, UltraDataColumn2, UltraDataColumn3, UltraDataColumn4, UltraDataColumn5})
+        Me.dsBeauty.Band.ChildBands.AddRange(New Object() {UltraDataBand1})
+        UltraDataColumn6.DataType = GetType(Date)
+        UltraDataColumn9.DataType = GetType(Integer)
+        UltraDataColumn10.DataType = GetType(Double)
+        UltraDataColumn11.DataType = GetType(Integer)
+        UltraDataColumn11.DefaultValue = 0
+        UltraDataColumn13.DataType = GetType(Integer)
+        UltraDataColumn14.DataType = GetType(Integer)
+        UltraDataColumn15.DataType = GetType(Integer)
+        Me.dsBeauty.Band.Columns.AddRange(New Object() {UltraDataColumn6, UltraDataColumn7, UltraDataColumn8, UltraDataColumn9, UltraDataColumn10, UltraDataColumn11, UltraDataColumn12, UltraDataColumn13, UltraDataColumn14, UltraDataColumn15})
+        Me.dsBeauty.Band.Key = "transferList"
+        '
+        'dsConsultant
+        '
+        UltraDataColumn17.DataType = GetType(Integer)
+        UltraDataColumn21.DataType = GetType(Boolean)
+        UltraDataBand2.Columns.AddRange(New Object() {UltraDataColumn16, UltraDataColumn17, UltraDataColumn18, UltraDataColumn19, UltraDataColumn20, UltraDataColumn21})
+        UltraDataColumn24.DataType = GetType(Integer)
+        UltraDataColumn25.DataType = GetType(Double)
+        UltraDataColumn26.DataType = GetType(Integer)
+        UltraDataColumn27.DataType = GetType(Double)
+        UltraDataColumn28.DataType = GetType(Integer)
+        UltraDataColumn29.DataType = GetType(Double)
+        UltraDataColumn30.DataType = GetType(Integer)
+        UltraDataColumn31.DataType = GetType(Boolean)
+        UltraDataColumn32.DataType = GetType(Double)
+        UltraDataColumn33.DataType = GetType(Integer)
+        UltraDataBand3.Columns.AddRange(New Object() {UltraDataColumn22, UltraDataColumn23, UltraDataColumn24, UltraDataColumn25, UltraDataColumn26, UltraDataColumn27, UltraDataColumn28, UltraDataColumn29, UltraDataColumn30, UltraDataColumn31, UltraDataColumn32, UltraDataColumn33})
+        Me.dsConsultant.Band.ChildBands.AddRange(New Object() {UltraDataBand2, UltraDataBand3})
+        UltraDataColumn34.DataType = GetType(Date)
+        UltraDataColumn37.DataType = GetType(Integer)
+        UltraDataColumn38.DataType = GetType(Integer)
+        UltraDataColumn39.DataType = GetType(Boolean)
+        UltraDataColumn40.DataType = GetType(Boolean)
+        UltraDataColumn41.DataType = GetType(Integer)
+        UltraDataColumn42.DataType = GetType(Double)
+        UltraDataColumn43.DataType = GetType(Integer)
+        UltraDataColumn44.DataType = GetType(Integer)
+        UltraDataColumn44.DefaultValue = 0
+        UltraDataColumn45.DataType = GetType(Integer)
+        UltraDataColumn46.DataType = GetType(Integer)
+        UltraDataColumn47.DataType = GetType(Integer)
+        UltraDataColumn49.DataType = GetType(Integer)
+        Me.dsConsultant.Band.Columns.AddRange(New Object() {UltraDataColumn34, UltraDataColumn35, UltraDataColumn36, UltraDataColumn37, UltraDataColumn38, UltraDataColumn39, UltraDataColumn40, UltraDataColumn41, UltraDataColumn42, UltraDataColumn43, UltraDataColumn44, UltraDataColumn45, UltraDataColumn46, UltraDataColumn47, UltraDataColumn48, UltraDataColumn49})
+        Me.dsConsultant.Band.Key = "transferList"
+        '
+        'grdConsultant
+        '
+        Me.grdConsultant.DataSource = Me.dsConsultant
+        Appearance124.BackColor = System.Drawing.Color.White
+        Appearance124.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(233, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(199, Byte), Integer))
+        Appearance124.BackGradientStyle = Infragistics.Win.GradientStyle.ForwardDiagonal
+        Appearance124.TextHAlignAsString = "Left"
+        Me.grdConsultant.DisplayLayout.Appearance = Appearance124
+        UltraGridColumn37.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn37.Header.Caption = "實收日期"
+        UltraGridColumn37.Header.VisiblePosition = 0
+        UltraGridColumn37.RowLayoutColumnInfo.OriginX = 0
+        UltraGridColumn37.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn37.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn37.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn37.Width = 124
+        UltraGridColumn38.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn38.Header.Caption = "客戶姓名"
+        UltraGridColumn38.Header.VisiblePosition = 1
+        UltraGridColumn38.RowLayoutColumnInfo.OriginX = 2
+        UltraGridColumn38.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn38.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn38.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn38.Width = 87
+        UltraGridColumn39.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn39.Header.Caption = "訂單號碼"
+        UltraGridColumn39.Header.VisiblePosition = 2
+        UltraGridColumn39.RowLayoutColumnInfo.OriginX = 4
+        UltraGridColumn39.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn39.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn39.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn39.Width = 125
+        UltraGridColumn40.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance87.TextHAlignAsString = "Right"
+        UltraGridColumn40.CellAppearance = Appearance87
+        UltraGridColumn40.Format = "#,##0"
+        Appearance88.TextHAlignAsString = "Right"
+        UltraGridColumn40.Header.Appearance = Appearance88
+        UltraGridColumn40.Header.Caption = "銷售金額"
+        UltraGridColumn40.Header.VisiblePosition = 11
+        UltraGridColumn40.RowLayoutColumnInfo.OriginX = 6
+        UltraGridColumn40.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn40.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(87, 0)
+        UltraGridColumn40.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn40.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn41.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance89.TextHAlignAsString = "Right"
+        UltraGridColumn41.CellAppearance = Appearance89
+        UltraGridColumn41.Format = "#,##0"
+        Appearance90.TextHAlignAsString = "Right"
+        UltraGridColumn41.Header.Appearance = Appearance90
+        UltraGridColumn41.Header.Caption = "實收金額"
+        UltraGridColumn41.Header.VisiblePosition = 3
+        UltraGridColumn41.RowLayoutColumnInfo.OriginX = 12
+        UltraGridColumn41.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn41.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn41.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn42.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance91.TextHAlignAsString = "Center"
+        UltraGridColumn42.CellAppearance = Appearance91
+        Appearance92.TextHAlignAsString = "Center"
+        UltraGridColumn42.Header.Appearance = Appearance92
+        UltraGridColumn42.Header.Caption = "審核"
+        UltraGridColumn42.Header.VisiblePosition = 12
+        UltraGridColumn42.RowLayoutColumnInfo.OriginX = 8
+        UltraGridColumn42.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn42.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(45, 0)
+        UltraGridColumn42.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn42.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn43.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance93.TextHAlignAsString = "Center"
+        UltraGridColumn43.Header.Appearance = Appearance93
+        UltraGridColumn43.Header.Caption = "入帳"
+        UltraGridColumn43.Header.VisiblePosition = 9
+        UltraGridColumn43.RowLayoutColumnInfo.OriginX = 10
+        UltraGridColumn43.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn43.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(40, 0)
+        UltraGridColumn43.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn43.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn44.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance94.TextHAlignAsString = "Right"
+        UltraGridColumn44.CellAppearance = Appearance94
+        UltraGridColumn44.Format = "#,##0"
+        Appearance95.TextHAlignAsString = "Right"
+        UltraGridColumn44.Header.Appearance = Appearance95
+        UltraGridColumn44.Header.Caption = "收款分配"
+        UltraGridColumn44.Header.VisiblePosition = 10
+        UltraGridColumn44.RowLayoutColumnInfo.OriginX = 14
+        UltraGridColumn44.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn44.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(87, 0)
+        UltraGridColumn44.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn44.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn45.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance96.TextHAlignAsString = "Right"
+        UltraGridColumn45.CellAppearance = Appearance96
+        UltraGridColumn45.Format = "0.##%"
+        Appearance97.TextHAlignAsString = "Right"
+        UltraGridColumn45.Header.Appearance = Appearance97
+        UltraGridColumn45.Header.Caption = "訂單分享"
+        UltraGridColumn45.Header.VisiblePosition = 7
+        UltraGridColumn45.RowLayoutColumnInfo.OriginX = 16
+        UltraGridColumn45.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn45.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(66, 0)
+        UltraGridColumn45.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn45.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn45.Width = 54
+        UltraGridColumn46.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance98.TextHAlignAsString = "Right"
+        UltraGridColumn46.CellAppearance = Appearance98
+        UltraGridColumn46.Format = "#,##0"
+        Appearance99.TextHAlignAsString = "Right"
+        UltraGridColumn46.Header.Appearance = Appearance99
+        UltraGridColumn46.Header.Caption = "分攤收款分配"
+        UltraGridColumn46.Header.VisiblePosition = 5
+        UltraGridColumn46.RowLayoutColumnInfo.OriginX = 18
+        UltraGridColumn46.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn46.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn46.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn46.Width = 100
+        UltraGridColumn47.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance100.TextHAlignAsString = "Right"
+        UltraGridColumn47.CellAppearance = Appearance100
+        UltraGridColumn47.Format = "#,##0"
+        Appearance101.TextHAlignAsString = "Right"
+        UltraGridColumn47.Header.Appearance = Appearance101
+        UltraGridColumn47.Header.Caption = "認列業績"
+        UltraGridColumn47.Header.VisiblePosition = 8
+        UltraGridColumn47.RowLayoutColumnInfo.OriginX = 20
+        UltraGridColumn47.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn47.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(113, 0)
+        UltraGridColumn47.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn47.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn47.Width = 91
+        UltraGridColumn48.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance102.TextHAlignAsString = "Right"
+        UltraGridColumn48.CellAppearance = Appearance102
+        UltraGridColumn48.Formula = "#,##0"
+        Appearance103.TextHAlignAsString = "Right"
+        UltraGridColumn48.Header.Appearance = Appearance103
+        UltraGridColumn48.Header.Caption = "調整認列業績"
+        UltraGridColumn48.Header.VisiblePosition = 15
+        UltraGridColumn48.RowLayoutColumnInfo.OriginX = 22
+        UltraGridColumn48.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn48.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(97, 0)
+        UltraGridColumn48.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn48.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn49.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance104.TextHAlignAsString = "Right"
+        UltraGridColumn49.CellAppearance = Appearance104
+        UltraGridColumn49.Format = "#,##0"
+        Appearance105.TextHAlignAsString = "Right"
+        UltraGridColumn49.Header.Appearance = Appearance105
+        UltraGridColumn49.Header.Caption = "分攤人數"
+        UltraGridColumn49.Header.VisiblePosition = 4
+        UltraGridColumn49.Hidden = True
+        UltraGridColumn49.Width = 69
+        UltraGridColumn50.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance106.TextHAlignAsString = "Right"
+        UltraGridColumn50.CellAppearance = Appearance106
+        UltraGridColumn50.Format = "#,##0"
+        Appearance107.TextHAlignAsString = "Right"
+        UltraGridColumn50.Header.Appearance = Appearance107
+        UltraGridColumn50.Header.Caption = "獎金(Gross)"
+        UltraGridColumn50.Header.VisiblePosition = 6
+        UltraGridColumn50.Hidden = True
+        UltraGridColumn50.RowLayoutColumnInfo.OriginX = 12
+        UltraGridColumn50.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn50.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn50.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn51.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn51.Header.Caption = "轉介人員"
+        UltraGridColumn51.Header.VisiblePosition = 13
+        UltraGridColumn51.RowLayoutColumnInfo.OriginX = 24
+        UltraGridColumn51.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn51.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(73, 0)
+        UltraGridColumn51.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn51.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn52.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance108.TextHAlignAsString = "Right"
+        UltraGridColumn52.CellAppearance = Appearance108
+        UltraGridColumn52.Format = "#,##0"
+        Appearance109.TextHAlignAsString = "Right"
+        UltraGridColumn52.Header.Appearance = Appearance109
+        UltraGridColumn52.Header.Caption = "轉介金額"
+        UltraGridColumn52.Header.VisiblePosition = 14
+        UltraGridColumn52.RowLayoutColumnInfo.OriginX = 26
+        UltraGridColumn52.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn52.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn52.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn53.Header.VisiblePosition = 17
+        UltraGridColumn54.Header.VisiblePosition = 16
+        UltraGridBand1.Columns.AddRange(New Object() {UltraGridColumn37, UltraGridColumn38, UltraGridColumn39, UltraGridColumn40, UltraGridColumn41, UltraGridColumn42, UltraGridColumn43, UltraGridColumn44, UltraGridColumn45, UltraGridColumn46, UltraGridColumn47, UltraGridColumn48, UltraGridColumn49, UltraGridColumn50, UltraGridColumn51, UltraGridColumn52, UltraGridColumn53, UltraGridColumn54})
+        UltraGridBand1.Header.Caption = "醫美師"
+        UltraGridBand1.Override.CellClickAction = Infragistics.Win.UltraWinGrid.CellClickAction.RowSelect
+        UltraGridBand1.Override.RowSelectors = Infragistics.Win.DefaultableBoolean.[True]
+        UltraGridBand1.Override.SelectTypeRow = Infragistics.Win.UltraWinGrid.SelectType.[Single]
+        UltraGridBand1.Override.SummaryDisplayArea = Infragistics.Win.UltraWinGrid.SummaryDisplayAreas.Bottom
+        UltraGridBand1.RowLayoutStyle = Infragistics.Win.UltraWinGrid.RowLayoutStyle.ColumnLayout
+        Appearance110.TextHAlignAsString = "Right"
+        SummarySettings1.Appearance = Appearance110
+        SummarySettings1.DisplayFormat = "{0:#,##0}"
+        Appearance111.TextHAlignAsString = "Right"
+        SummarySettings1.GroupBySummaryValueAppearance = Appearance111
+        Appearance112.TextHAlignAsString = "Right"
+        SummarySettings2.Appearance = Appearance112
+        SummarySettings2.DisplayFormat = "{0:#,##0}"
+        Appearance113.TextHAlignAsString = "Right"
+        SummarySettings2.GroupBySummaryValueAppearance = Appearance113
+        Appearance114.TextHAlignAsString = "Right"
+        SummarySettings3.Appearance = Appearance114
+        SummarySettings3.DisplayFormat = "{0:#,##0}"
+        Appearance115.TextHAlignAsString = "Right"
+        SummarySettings3.GroupBySummaryValueAppearance = Appearance115
+        Appearance116.TextHAlignAsString = "Right"
+        SummarySettings4.Appearance = Appearance116
+        SummarySettings4.DisplayFormat = "{0:#,##0}"
+        Appearance117.TextHAlignAsString = "Right"
+        SummarySettings4.GroupBySummaryValueAppearance = Appearance117
+        Appearance118.TextHAlignAsString = "Right"
+        SummarySettings5.Appearance = Appearance118
+        SummarySettings5.DisplayFormat = "{0:#,##0}"
+        Appearance119.TextHAlignAsString = "Right"
+        SummarySettings5.GroupBySummaryValueAppearance = Appearance119
+        Appearance120.TextHAlignAsString = "Right"
+        SummarySettings6.Appearance = Appearance120
+        SummarySettings6.DisplayFormat = "{0:#,##0}"
+        Appearance121.TextHAlignAsString = "Right"
+        SummarySettings6.GroupBySummaryValueAppearance = Appearance121
+        Appearance122.TextHAlignAsString = "Right"
+        SummarySettings7.Appearance = Appearance122
+        SummarySettings7.DisplayFormat = "{0:#,##0}"
+        Appearance123.TextHAlignAsString = "Right"
+        SummarySettings7.GroupBySummaryValueAppearance = Appearance123
+        UltraGridBand1.Summaries.AddRange(New Infragistics.Win.UltraWinGrid.SummarySettings() {SummarySettings1, SummarySettings2, SummarySettings3, SummarySettings4, SummarySettings5, SummarySettings6, SummarySettings7})
+        UltraGridBand1.SummaryFooterCaption = "金額小計"
+        UltraGridColumn55.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn55.Header.Caption = "收款類型"
+        UltraGridColumn55.Header.VisiblePosition = 1
+        UltraGridColumn56.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance125.TextHAlignAsString = "Right"
+        UltraGridColumn56.CellAppearance = Appearance125
+        UltraGridColumn56.Format = "#,##0"
+        Appearance126.TextHAlignAsString = "Right"
+        UltraGridColumn56.Header.Appearance = Appearance126
+        UltraGridColumn56.Header.Caption = "收款金額"
+        UltraGridColumn56.Header.VisiblePosition = 2
+        UltraGridColumn56.Width = 100
+        UltraGridColumn57.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn57.Header.Caption = "收款日期"
+        UltraGridColumn57.Header.VisiblePosition = 0
+        UltraGridColumn58.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn58.Header.Caption = "收款人員"
+        UltraGridColumn58.Header.VisiblePosition = 3
+        UltraGridColumn59.Header.Caption = "入帳日期"
+        UltraGridColumn59.Header.VisiblePosition = 4
+        Appearance127.TextHAlignAsString = "Center"
+        UltraGridColumn60.Header.Appearance = Appearance127
+        UltraGridColumn60.Header.Caption = "收款分配"
+        UltraGridColumn60.Header.VisiblePosition = 5
+        UltraGridBand2.Columns.AddRange(New Object() {UltraGridColumn55, UltraGridColumn56, UltraGridColumn57, UltraGridColumn58, UltraGridColumn59, UltraGridColumn60})
+        Appearance128.TextHAlignAsString = "Right"
+        SummarySettings8.Appearance = Appearance128
+        SummarySettings8.DisplayFormat = "{0:#,##0}"
+        SummarySettings8.GroupBySummaryValueAppearance = Appearance129
+        UltraGridBand2.Summaries.AddRange(New Infragistics.Win.UltraWinGrid.SummarySettings() {SummarySettings8})
+        UltraGridBand2.SummaryFooterCaption = "金額小計:"
+        UltraGridColumn61.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn61.Header.Caption = "療程/產品代碼"
+        UltraGridColumn61.Header.VisiblePosition = 0
+        UltraGridColumn61.Width = 105
+        UltraGridColumn62.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn62.Header.Caption = "療程/產品名稱"
+        UltraGridColumn62.Header.VisiblePosition = 1
+        UltraGridColumn62.Width = 202
+        UltraGridColumn63.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance130.TextHAlignAsString = "Right"
+        UltraGridColumn63.CellAppearance = Appearance130
+        UltraGridColumn63.Format = "#,##0"
+        Appearance131.TextHAlignAsString = "Right"
+        UltraGridColumn63.Header.Appearance = Appearance131
+        UltraGridColumn63.Header.Caption = "收款分配"
+        UltraGridColumn63.Header.VisiblePosition = 2
+        UltraGridColumn63.Width = 113
+        UltraGridColumn64.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance132.TextHAlignAsString = "Right"
+        UltraGridColumn64.CellAppearance = Appearance132
+        UltraGridColumn64.Format = "0.##%"
+        Appearance133.TextHAlignAsString = "Right"
+        UltraGridColumn64.Header.Appearance = Appearance133
+        UltraGridColumn64.Header.Caption = "訂單分享"
+        UltraGridColumn64.Header.VisiblePosition = 3
+        UltraGridColumn65.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance134.TextHAlignAsString = "Right"
+        UltraGridColumn65.CellAppearance = Appearance134
+        UltraGridColumn65.Format = "#,##0"
+        Appearance135.TextHAlignAsString = "Right"
+        UltraGridColumn65.Header.Appearance = Appearance135
+        UltraGridColumn65.Header.Caption = "分攤收款分配"
+        UltraGridColumn65.Header.VisiblePosition = 4
+        UltraGridColumn66.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance136.TextHAlignAsString = "Right"
+        UltraGridColumn66.CellAppearance = Appearance136
+        UltraGridColumn66.Format = "0.##%"
+        Appearance137.TextHAlignAsString = "Right"
+        UltraGridColumn66.Header.Appearance = Appearance137
+        UltraGridColumn66.Header.Caption = "認列%"
+        UltraGridColumn66.Header.VisiblePosition = 5
+        UltraGridColumn66.Width = 63
+        UltraGridColumn67.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance138.TextHAlignAsString = "Right"
+        UltraGridColumn67.CellAppearance = Appearance138
+        UltraGridColumn67.Format = "#,##0"
+        Appearance139.TextHAlignAsString = "Right"
+        UltraGridColumn67.Header.Appearance = Appearance139
+        UltraGridColumn67.Header.Caption = "認列業績"
+        UltraGridColumn67.Header.VisiblePosition = 6
+        UltraGridColumn67.Width = 118
+        UltraGridColumn68.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance140.TextHAlignAsString = "Right"
+        UltraGridColumn68.CellAppearance = Appearance140
+        UltraGridColumn68.Format = "0.##%"
+        Appearance141.TextHAlignAsString = "Right"
+        UltraGridColumn68.Header.Appearance = Appearance141
+        UltraGridColumn68.Header.Caption = "調整%"
+        UltraGridColumn68.Header.VisiblePosition = 7
+        UltraGridColumn68.Width = 57
+        UltraGridColumn69.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance142.TextHAlignAsString = "Right"
+        UltraGridColumn69.CellAppearance = Appearance142
+        Appearance148.TextHAlignAsString = "Right"
+        UltraGridColumn69.Header.Appearance = Appearance148
+        UltraGridColumn69.Header.Caption = "調整認列業績"
+        UltraGridColumn69.Header.VisiblePosition = 8
+        UltraGridColumn69.Width = 95
+        UltraGridColumn70.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance149.TextHAlignAsString = "Center"
+        UltraGridColumn70.Header.Appearance = Appearance149
+        UltraGridColumn70.Header.Caption = "轉介"
+        UltraGridColumn70.Header.VisiblePosition = 9
+        UltraGridColumn71.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance150.TextHAlignAsString = "Right"
+        UltraGridColumn71.CellAppearance = Appearance150
+        UltraGridColumn71.Format = "0.##%"
+        Appearance151.TextHAlignAsString = "Right"
+        UltraGridColumn71.Header.Appearance = Appearance151
+        UltraGridColumn71.Header.Caption = "轉介%"
+        UltraGridColumn71.Header.VisiblePosition = 10
+        UltraGridColumn72.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance152.TextHAlignAsString = "Right"
+        UltraGridColumn72.CellAppearance = Appearance152
+        UltraGridColumn72.Format = "#,##0"
+        Appearance153.TextHAlignAsString = "Right"
+        UltraGridColumn72.Header.Appearance = Appearance153
+        UltraGridColumn72.Header.Caption = "轉介金額"
+        UltraGridColumn72.Header.VisiblePosition = 11
+        UltraGridBand3.Columns.AddRange(New Object() {UltraGridColumn61, UltraGridColumn62, UltraGridColumn63, UltraGridColumn64, UltraGridColumn65, UltraGridColumn66, UltraGridColumn67, UltraGridColumn68, UltraGridColumn69, UltraGridColumn70, UltraGridColumn71, UltraGridColumn72})
+        UltraGridBand3.Override.AllowColSizing = Infragistics.Win.UltraWinGrid.AllowColSizing.Free
+        Appearance154.TextHAlignAsString = "Right"
+        SummarySettings9.Appearance = Appearance154
+        SummarySettings9.DisplayFormat = "{0:#,##0}"
+        SummarySettings9.GroupBySummaryValueAppearance = Appearance155
+        Appearance156.TextHAlignAsString = "Right"
+        SummarySettings10.Appearance = Appearance156
+        SummarySettings10.DisplayFormat = "{0:#,##0}"
+        SummarySettings10.GroupBySummaryValueAppearance = Appearance157
+        Appearance158.TextHAlignAsString = "Right"
+        SummarySettings11.Appearance = Appearance158
+        SummarySettings11.DisplayFormat = "{0:#,##0}"
+        SummarySettings11.GroupBySummaryValueAppearance = Appearance159
+        Appearance160.TextHAlignAsString = "Right"
+        SummarySettings12.Appearance = Appearance160
+        SummarySettings12.DisplayFormat = "{0:#,##0}"
+        SummarySettings12.GroupBySummaryValueAppearance = Appearance161
+        Appearance162.TextHAlignAsString = "Right"
+        SummarySettings13.Appearance = Appearance162
+        SummarySettings13.DisplayFormat = "{0:#,##0}"
+        SummarySettings13.GroupBySummaryValueAppearance = Appearance170
+        UltraGridBand3.Summaries.AddRange(New Infragistics.Win.UltraWinGrid.SummarySettings() {SummarySettings9, SummarySettings10, SummarySettings11, SummarySettings12, SummarySettings13})
+        UltraGridBand3.SummaryFooterCaption = "訂單[order_num] 小計:"
+        Me.grdConsultant.DisplayLayout.BandsSerializer.Add(UltraGridBand1)
+        Me.grdConsultant.DisplayLayout.BandsSerializer.Add(UltraGridBand2)
+        Me.grdConsultant.DisplayLayout.BandsSerializer.Add(UltraGridBand3)
+        Me.grdConsultant.DisplayLayout.InterBandSpacing = 10
+        Appearance143.BackColor = System.Drawing.Color.Transparent
+        Me.grdConsultant.DisplayLayout.Override.CardAreaAppearance = Appearance143
+        Appearance144.BackColor = System.Drawing.Color.FromArgb(CType(CType(233, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(199, Byte), Integer))
+        Appearance144.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Appearance144.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Appearance144.ForeColor = System.Drawing.Color.Black
+        Appearance144.TextHAlignAsString = "Left"
+        Appearance144.ThemedElementAlpha = Infragistics.Win.Alpha.Transparent
+        Me.grdConsultant.DisplayLayout.Override.HeaderAppearance = Appearance144
+        Appearance145.BorderColor = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Me.grdConsultant.DisplayLayout.Override.RowAppearance = Appearance145
+        Appearance146.BackColor = System.Drawing.Color.FromArgb(CType(CType(233, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(199, Byte), Integer))
+        Appearance146.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Appearance146.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Me.grdConsultant.DisplayLayout.Override.RowSelectorAppearance = Appearance146
+        Me.grdConsultant.DisplayLayout.Override.RowSelectorWidth = 12
+        Me.grdConsultant.DisplayLayout.Override.RowSpacingBefore = 2
+        Appearance147.BackColor = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Appearance147.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(233, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(199, Byte), Integer))
+        Appearance147.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Appearance147.ForeColor = System.Drawing.Color.Black
+        Me.grdConsultant.DisplayLayout.Override.SelectedRowAppearance = Appearance147
+        Me.grdConsultant.DisplayLayout.RowConnectorColor = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Me.grdConsultant.DisplayLayout.RowConnectorStyle = Infragistics.Win.UltraWinGrid.RowConnectorStyle.Solid
+        Me.grdConsultant.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.grdConsultant.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.grdConsultant.Location = New System.Drawing.Point(0, 30)
+        Me.grdConsultant.Name = "grdConsultant"
+        Me.grdConsultant.Size = New System.Drawing.Size(1083, 281)
+        Me.grdConsultant.TabIndex = 6
+        '
+        'pnlManager
+        '
+        Me.pnlManager.Controls.Add(Me.grdManager)
+        Me.pnlManager.Controls.Add(Me.pnlSaleManager)
+        Me.pnlManager.Location = New System.Drawing.Point(0, 30)
+        Me.pnlManager.Name = "pnlManager"
+        Me.pnlManager.Size = New System.Drawing.Size(1083, 243)
+        Me.pnlManager.TabIndex = 7
+        Me.pnlManager.Visible = False
+        '
+        'grdManager
+        '
+        Me.grdManager.DataSource = Me.dsManager
+        Appearance55.BackColor = System.Drawing.Color.White
+        Appearance55.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(233, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(199, Byte), Integer))
+        Appearance55.BackGradientStyle = Infragistics.Win.GradientStyle.ForwardDiagonal
+        Me.grdManager.DisplayLayout.Appearance = Appearance55
+        UltraGridColumn73.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn73.Header.Caption = "實收日期"
+        UltraGridColumn73.Header.VisiblePosition = 0
+        UltraGridColumn73.RowLayoutColumnInfo.OriginX = 2
+        UltraGridColumn73.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn73.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn73.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn73.Width = 124
+        UltraGridColumn74.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn74.Header.Caption = "客戶姓名"
+        UltraGridColumn74.Header.VisiblePosition = 1
+        UltraGridColumn74.Hidden = True
+        UltraGridColumn74.RowLayoutColumnInfo.OriginX = 4
+        UltraGridColumn74.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn74.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn74.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn74.Width = 87
+        UltraGridColumn75.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn75.Header.Caption = "訂單號碼"
+        UltraGridColumn75.Header.VisiblePosition = 2
+        UltraGridColumn75.Hidden = True
+        UltraGridColumn75.RowLayoutColumnInfo.OriginX = 6
+        UltraGridColumn75.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn75.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn75.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn75.Width = 125
+        UltraGridColumn76.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance171.TextHAlignAsString = "Right"
+        UltraGridColumn76.CellAppearance = Appearance171
+        UltraGridColumn76.Format = "$#,##0"
+        Appearance172.TextHAlignAsString = "Right"
+        UltraGridColumn76.Header.Appearance = Appearance172
+        UltraGridColumn76.Header.Caption = "實收(加權)"
+        UltraGridColumn76.Header.VisiblePosition = 6
+        UltraGridColumn76.Hidden = True
+        UltraGridColumn76.RowLayoutColumnInfo.OriginX = 14
+        UltraGridColumn76.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn76.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn76.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn76.Width = 100
+        UltraGridColumn77.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance173.TextHAlignAsString = "Right"
+        UltraGridColumn77.CellAppearance = Appearance173
+        UltraGridColumn77.Format = "0.##%"
+        Appearance174.TextHAlignAsString = "Right"
+        UltraGridColumn77.Header.Appearance = Appearance174
+        UltraGridColumn77.Header.Caption = "獎金%"
+        UltraGridColumn77.Header.VisiblePosition = 8
+        UltraGridColumn77.Hidden = True
+        UltraGridColumn77.RowLayoutColumnInfo.OriginX = 18
+        UltraGridColumn77.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn77.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn77.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn77.Width = 54
+        UltraGridColumn78.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance175.TextHAlignAsString = "Right"
+        UltraGridColumn78.CellAppearance = Appearance175
+        UltraGridColumn78.Format = "$#,##0"
+        Appearance176.TextHAlignAsString = "Right"
+        UltraGridColumn78.Header.Appearance = Appearance176
+        UltraGridColumn78.Header.Caption = "認列獎金"
+        UltraGridColumn78.Header.VisiblePosition = 9
+        UltraGridColumn78.RowLayoutColumnInfo.OriginX = 20
+        UltraGridColumn78.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn78.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(93, 0)
+        UltraGridColumn78.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn78.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn78.Width = 91
+        UltraGridColumn79.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn79.Header.Caption = "類型"
+        UltraGridColumn79.Header.VisiblePosition = 5
+        UltraGridColumn79.Hidden = True
+        UltraGridColumn79.RowLayoutColumnInfo.OriginX = 12
+        UltraGridColumn79.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn79.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn79.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn79.Width = 61
+        UltraGridColumn80.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance177.TextHAlignAsString = "Right"
+        UltraGridColumn80.CellAppearance = Appearance177
+        UltraGridColumn80.Format = "$#,##0"
+        Appearance178.TextHAlignAsString = "Right"
+        UltraGridColumn80.Header.Appearance = Appearance178
+        UltraGridColumn80.Header.Caption = "訂單實收金額"
+        UltraGridColumn80.Header.VisiblePosition = 3
+        UltraGridColumn80.Hidden = True
+        UltraGridColumn80.RowLayoutColumnInfo.OriginX = 8
+        UltraGridColumn80.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn80.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn80.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn81.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance179.TextHAlignAsString = "Right"
+        UltraGridColumn81.CellAppearance = Appearance179
+        Appearance180.TextHAlignAsString = "Right"
+        UltraGridColumn81.Header.Appearance = Appearance180
+        UltraGridColumn81.Header.Caption = "分攤人數"
+        UltraGridColumn81.Header.VisiblePosition = 4
+        UltraGridColumn81.Hidden = True
+        UltraGridColumn81.RowLayoutColumnInfo.OriginX = 10
+        UltraGridColumn81.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn81.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn81.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn81.Width = 69
+        UltraGridColumn82.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance181.TextHAlignAsString = "Right"
+        UltraGridColumn82.CellAppearance = Appearance181
+        UltraGridColumn82.Format = "$#,##0"
+        Appearance182.TextHAlignAsString = "Right"
+        UltraGridColumn82.Header.Appearance = Appearance182
+        UltraGridColumn82.Header.Caption = "認列實收金額"
+        UltraGridColumn82.Header.VisiblePosition = 7
+        UltraGridColumn82.RowLayoutColumnInfo.OriginX = 16
+        UltraGridColumn82.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn82.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn82.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn83.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance183.TextHAlignAsString = "Left"
+        UltraGridColumn83.CellAppearance = Appearance183
+        Appearance184.TextHAlignAsString = "Left"
+        UltraGridColumn83.Header.Appearance = Appearance184
+        UltraGridColumn83.Header.Caption = "職稱"
+        UltraGridColumn83.Header.VisiblePosition = 10
+        UltraGridColumn83.RowLayoutColumnInfo.OriginX = 0
+        UltraGridColumn83.RowLayoutColumnInfo.OriginY = 0
+        UltraGridColumn83.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(85, 0)
+        UltraGridColumn83.RowLayoutColumnInfo.SpanX = 2
+        UltraGridColumn83.RowLayoutColumnInfo.SpanY = 2
+        UltraGridColumn84.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn84.Header.VisiblePosition = 11
+        UltraGridColumn84.Hidden = True
+        UltraGridColumn85.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance185.TextHAlignAsString = "Left"
+        UltraGridColumn85.CellAppearance = Appearance185
+        Appearance186.TextHAlignAsString = "Left"
+        UltraGridColumn85.Header.Appearance = Appearance186
+        UltraGridColumn85.Header.Caption = "員工姓名"
+        UltraGridColumn85.Header.VisiblePosition = 12
+        UltraGridColumn86.Header.VisiblePosition = 13
+        UltraGridBand4.Columns.AddRange(New Object() {UltraGridColumn73, UltraGridColumn74, UltraGridColumn75, UltraGridColumn76, UltraGridColumn77, UltraGridColumn78, UltraGridColumn79, UltraGridColumn80, UltraGridColumn81, UltraGridColumn82, UltraGridColumn83, UltraGridColumn84, UltraGridColumn85, UltraGridColumn86})
+        UltraGridBand4.Header.Caption = "醫美師"
+        Appearance187.FontData.SizeInPoints = 10.0!
+        UltraGridBand4.Override.CellAppearance = Appearance187
+        UltraGridBand4.Override.CellClickAction = Infragistics.Win.UltraWinGrid.CellClickAction.RowSelect
+        Appearance188.FontData.SizeInPoints = 10.0!
+        UltraGridBand4.Override.HeaderAppearance = Appearance188
+        UltraGridBand4.Override.RowSelectors = Infragistics.Win.DefaultableBoolean.[True]
+        UltraGridBand4.Override.SelectTypeRow = Infragistics.Win.UltraWinGrid.SelectType.[Single]
+        UltraGridBand4.Override.SummaryDisplayArea = Infragistics.Win.UltraWinGrid.SummaryDisplayAreas.Bottom
+        UltraGridBand4.RowLayoutStyle = Infragistics.Win.UltraWinGrid.RowLayoutStyle.ColumnLayout
+        Appearance189.TextHAlignAsString = "Right"
+        SummarySettings14.Appearance = Appearance189
+        SummarySettings14.DisplayFormat = "{0:#,##0}"
+        SummarySettings14.GroupBySummaryValueAppearance = Appearance190
+        Appearance191.TextHAlignAsString = "Right"
+        SummarySettings15.Appearance = Appearance191
+        SummarySettings15.DisplayFormat = "{0:#,##0}"
+        SummarySettings15.GroupBySummaryValueAppearance = Appearance192
+        UltraGridBand4.Summaries.AddRange(New Infragistics.Win.UltraWinGrid.SummarySettings() {SummarySettings14, SummarySettings15})
+        UltraGridBand4.SummaryFooterCaption = "認列金額實收小計"
+        UltraGridColumn87.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn87.Header.Caption = "實收日期"
+        UltraGridColumn87.Header.VisiblePosition = 0
+        UltraGridColumn88.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn88.Header.Caption = "客戶姓名"
+        UltraGridColumn88.Header.VisiblePosition = 1
+        UltraGridColumn89.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn89.Header.Caption = "訂單號碼"
+        UltraGridColumn89.Header.VisiblePosition = 2
+        UltraGridColumn90.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance193.TextHAlignAsString = "Right"
+        UltraGridColumn90.CellAppearance = Appearance193
+        UltraGridColumn90.Format = "#,##0"
+        Appearance194.TextHAlignAsString = "Right"
+        UltraGridColumn90.Header.Appearance = Appearance194
+        UltraGridColumn90.Header.Caption = "訂單金額"
+        UltraGridColumn90.Header.VisiblePosition = 4
+        UltraGridColumn91.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance195.TextHAlignAsString = "Right"
+        UltraGridColumn91.CellAppearance = Appearance195
+        UltraGridColumn91.Format = "#,##0"
+        Appearance196.TextHAlignAsString = "Right"
+        UltraGridColumn91.Header.Appearance = Appearance196
+        UltraGridColumn91.Header.Caption = "實收金額"
+        UltraGridColumn91.Header.VisiblePosition = 3
+        UltraGridColumn92.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance197.TextHAlignAsString = "Right"
+        UltraGridColumn92.CellAppearance = Appearance197
+        UltraGridColumn92.Format = "#,##0"
+        Appearance198.TextHAlignAsString = "Right"
+        UltraGridColumn92.Header.Appearance = Appearance198
+        UltraGridColumn92.Header.Caption = "分攤實收金額"
+        UltraGridColumn92.Header.VisiblePosition = 5
+        UltraGridColumn93.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance199.TextHAlignAsString = "Right"
+        UltraGridColumn93.CellAppearance = Appearance199
+        UltraGridColumn93.Format = "0%"
+        Appearance200.TextHAlignAsString = "Right"
+        UltraGridColumn93.Header.Appearance = Appearance200
+        UltraGridColumn93.Header.Caption = "分攤%"
+        UltraGridColumn93.Header.VisiblePosition = 6
+        UltraGridColumn94.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance201.TextHAlignAsString = "Right"
+        UltraGridColumn94.CellAppearance = Appearance201
+        UltraGridColumn94.Format = "#,##0"
+        Appearance202.TextHAlignAsString = "Right"
+        UltraGridColumn94.Header.Appearance = Appearance202
+        UltraGridColumn94.Header.Caption = "認列實收金額"
+        UltraGridColumn94.Header.VisiblePosition = 7
+        UltraGridBand5.Columns.AddRange(New Object() {UltraGridColumn87, UltraGridColumn88, UltraGridColumn89, UltraGridColumn90, UltraGridColumn91, UltraGridColumn92, UltraGridColumn93, UltraGridColumn94})
+        UltraGridBand5.Override.AllowColSizing = Infragistics.Win.UltraWinGrid.AllowColSizing.Free
+        Appearance203.TextHAlignAsString = "Right"
+        SummarySettings16.Appearance = Appearance203
+        SummarySettings16.DisplayFormat = "{0:#,##0}"
+        SummarySettings16.GroupBySummaryValueAppearance = Appearance204
+        Appearance205.TextHAlignAsString = "Right"
+        SummarySettings17.Appearance = Appearance205
+        SummarySettings17.DisplayFormat = "{0:#,##0}"
+        SummarySettings17.GroupBySummaryValueAppearance = Appearance206
+        Appearance207.TextHAlignAsString = "Right"
+        SummarySettings18.Appearance = Appearance207
+        SummarySettings18.DisplayFormat = "{0:#,##0}"
+        SummarySettings18.GroupBySummaryValueAppearance = Appearance208
+        Appearance209.TextHAlignAsString = "Right"
+        SummarySettings19.Appearance = Appearance209
+        SummarySettings19.DisplayFormat = "{0:#,##0}"
+        SummarySettings19.GroupBySummaryValueAppearance = Appearance210
+        UltraGridBand5.Summaries.AddRange(New Infragistics.Win.UltraWinGrid.SummarySettings() {SummarySettings16, SummarySettings17, SummarySettings18, SummarySettings19})
+        UltraGridBand5.SummaryFooterCaption = "小計"
+        Me.grdManager.DisplayLayout.BandsSerializer.Add(UltraGridBand4)
+        Me.grdManager.DisplayLayout.BandsSerializer.Add(UltraGridBand5)
+        Me.grdManager.DisplayLayout.InterBandSpacing = 10
+        Me.grdManager.DisplayLayout.MaxColScrollRegions = 1
+        Me.grdManager.DisplayLayout.MaxRowScrollRegions = 1
+        Appearance56.BackColor = System.Drawing.Color.Transparent
+        Me.grdManager.DisplayLayout.Override.CardAreaAppearance = Appearance56
+        Me.grdManager.DisplayLayout.Override.CellClickAction = Infragistics.Win.UltraWinGrid.CellClickAction.EditAndSelectText
+        Appearance57.BackColor = System.Drawing.Color.FromArgb(CType(CType(233, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(199, Byte), Integer))
+        Appearance57.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Appearance57.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Appearance57.ForeColor = System.Drawing.Color.Black
+        Appearance57.TextHAlignAsString = "Left"
+        Appearance57.ThemedElementAlpha = Infragistics.Win.Alpha.Transparent
+        Me.grdManager.DisplayLayout.Override.HeaderAppearance = Appearance57
+        Me.grdManager.DisplayLayout.Override.HeaderClickAction = Infragistics.Win.UltraWinGrid.HeaderClickAction.SortMulti
+        Appearance58.BorderColor = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Me.grdManager.DisplayLayout.Override.RowAppearance = Appearance58
+        Appearance59.BackColor = System.Drawing.Color.FromArgb(CType(CType(233, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(199, Byte), Integer))
+        Appearance59.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Appearance59.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Me.grdManager.DisplayLayout.Override.RowSelectorAppearance = Appearance59
+        Me.grdManager.DisplayLayout.Override.RowSelectorWidth = 12
+        Me.grdManager.DisplayLayout.Override.RowSpacingBefore = 2
+        Appearance60.BackColor = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Appearance60.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(233, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(199, Byte), Integer))
+        Appearance60.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Appearance60.ForeColor = System.Drawing.Color.Black
+        Me.grdManager.DisplayLayout.Override.SelectedRowAppearance = Appearance60
+        Me.grdManager.DisplayLayout.RowConnectorColor = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Me.grdManager.DisplayLayout.RowConnectorStyle = Infragistics.Win.UltraWinGrid.RowConnectorStyle.Solid
+        Me.grdManager.DisplayLayout.ScrollBounds = Infragistics.Win.UltraWinGrid.ScrollBounds.ScrollToFill
+        Me.grdManager.DisplayLayout.ScrollStyle = Infragistics.Win.UltraWinGrid.ScrollStyle.Immediate
+        Me.grdManager.DisplayLayout.ViewStyleBand = Infragistics.Win.UltraWinGrid.ViewStyleBand.OutlookGroupBy
+        Me.grdManager.Location = New System.Drawing.Point(0, 48)
+        Me.grdManager.Name = "grdManager"
+        Me.grdManager.Size = New System.Drawing.Size(1083, 195)
+        Me.grdManager.TabIndex = 7
+        '
+        'dsManager
+        '
+        UltraDataColumn53.DataType = GetType(Integer)
+        UltraDataColumn54.DataType = GetType(Integer)
+        UltraDataColumn55.DataType = GetType(Integer)
+        UltraDataColumn56.DefaultValue = "0"
+        UltraDataColumn57.DataType = GetType(Integer)
+        UltraDataBand4.Columns.AddRange(New Object() {UltraDataColumn50, UltraDataColumn51, UltraDataColumn52, UltraDataColumn53, UltraDataColumn54, UltraDataColumn55, UltraDataColumn56, UltraDataColumn57})
+        Me.dsManager.Band.ChildBands.AddRange(New Object() {UltraDataBand4})
+        UltraDataColumn58.DataType = GetType(Date)
+        UltraDataColumn61.DataType = GetType(Integer)
+        UltraDataColumn62.DataType = GetType(Double)
+        UltraDataColumn63.DataType = GetType(Integer)
+        UltraDataColumn63.DefaultValue = 0
+        UltraDataColumn65.DataType = GetType(Integer)
+        UltraDataColumn66.DataType = GetType(Integer)
+        UltraDataColumn67.DataType = GetType(Integer)
+        Me.dsManager.Band.Columns.AddRange(New Object() {UltraDataColumn58, UltraDataColumn59, UltraDataColumn60, UltraDataColumn61, UltraDataColumn62, UltraDataColumn63, UltraDataColumn64, UltraDataColumn65, UltraDataColumn66, UltraDataColumn67, UltraDataColumn68, UltraDataColumn69, UltraDataColumn70})
+        Me.dsManager.Band.Key = "transferList"
+        '
+        'pnlSaleManager
+        '
+        Me.pnlSaleManager.Controls.Add(Me.Panel3)
+        Me.pnlSaleManager.Controls.Add(Me.UltraLabel2)
+        Me.pnlSaleManager.Dock = System.Windows.Forms.DockStyle.Top
+        Me.pnlSaleManager.Location = New System.Drawing.Point(0, 0)
+        Me.pnlSaleManager.Name = "pnlSaleManager"
+        Me.pnlSaleManager.Size = New System.Drawing.Size(1083, 48)
+        Me.pnlSaleManager.TabIndex = 6
+        '
+        'Panel3
+        '
+        Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(204, Byte), Integer))
+        Me.Panel3.Controls.Add(Me.txtManagerBonus)
+        Me.Panel3.Controls.Add(Me.UltraLabel6)
+        Me.Panel3.Controls.Add(Me.txtSB)
+        Me.Panel3.Controls.Add(Me.UltraLabel8)
+        Me.Panel3.Controls.Add(Me.txtSB_Perc)
+        Me.Panel3.Controls.Add(Me.UltraLabel9)
+        Me.Panel3.Controls.Add(Me.txtBeautyBonus)
+        Me.Panel3.Controls.Add(Me.UltraLabel4)
+        Me.Panel3.Controls.Add(Me.txtSC)
+        Me.Panel3.Controls.Add(Me.UltraLabel7)
+        Me.Panel3.Controls.Add(Me.txtSC_Perc)
+        Me.Panel3.Controls.Add(Me.UltraLabel5)
+        Me.Panel3.Controls.Add(Me.txtConsultantBonus)
+        Me.Panel3.Controls.Add(Me.UltraLabel3)
+        Me.Panel3.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.Panel3.Location = New System.Drawing.Point(0, 23)
+        Me.Panel3.Name = "Panel3"
+        Me.Panel3.Size = New System.Drawing.Size(1083, 25)
+        Me.Panel3.TabIndex = 1
+        '
+        'txtManagerBonus
+        '
+        Appearance24.TextHAlignAsString = "Right"
+        Me.txtManagerBonus.Appearance = Appearance24
+        Me.txtManagerBonus.AutoSize = False
+        Me.txtManagerBonus.Dock = System.Windows.Forms.DockStyle.Left
+        Me.txtManagerBonus.Location = New System.Drawing.Point(708, 0)
+        Me.txtManagerBonus.Name = "txtManagerBonus"
+        Me.txtManagerBonus.ReadOnly = True
+        Me.txtManagerBonus.Size = New System.Drawing.Size(80, 25)
+        Me.txtManagerBonus.TabIndex = 7
+        Me.txtManagerBonus.Text = "0"
+        '
+        'UltraLabel6
+        '
+        Appearance22.TextHAlignAsString = "Center"
+        Appearance22.TextVAlignAsString = "Middle"
+        Me.UltraLabel6.Appearance = Appearance22
+        Me.UltraLabel6.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel6.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
+        Me.UltraLabel6.Location = New System.Drawing.Point(648, 0)
+        Me.UltraLabel6.Name = "UltraLabel6"
+        Me.UltraLabel6.Size = New System.Drawing.Size(60, 25)
+        Me.UltraLabel6.TabIndex = 6
+        Me.UltraLabel6.Text = ", 合計:"
+        '
+        'txtSB
+        '
+        Appearance163.TextHAlignAsString = "Right"
+        Me.txtSB.Appearance = Appearance163
+        Me.txtSB.AutoSize = False
+        Me.txtSB.Dock = System.Windows.Forms.DockStyle.Left
+        Me.txtSB.Location = New System.Drawing.Point(580, 0)
+        Me.txtSB.Name = "txtSB"
+        Me.txtSB.ReadOnly = True
+        Me.txtSB.Size = New System.Drawing.Size(68, 25)
+        Me.txtSB.TabIndex = 14
+        Me.txtSB.Text = "0"
+        '
+        'UltraLabel8
+        '
+        Appearance28.TextHAlignAsString = "Center"
+        Appearance28.TextVAlignAsString = "Middle"
+        Me.UltraLabel8.Appearance = Appearance28
+        Me.UltraLabel8.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel8.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
+        Me.UltraLabel8.Location = New System.Drawing.Point(555, 0)
+        Me.UltraLabel8.Name = "UltraLabel8"
+        Me.UltraLabel8.Size = New System.Drawing.Size(25, 25)
+        Me.UltraLabel8.TabIndex = 13
+        Me.UltraLabel8.Text = "="
+        '
+        'txtSB_Perc
+        '
+        Appearance25.TextHAlignAsString = "Right"
+        Me.txtSB_Perc.Appearance = Appearance25
+        Me.txtSB_Perc.AutoSize = False
+        Me.txtSB_Perc.Dock = System.Windows.Forms.DockStyle.Left
+        Me.txtSB_Perc.Location = New System.Drawing.Point(515, 0)
+        Me.txtSB_Perc.Name = "txtSB_Perc"
+        Me.txtSB_Perc.ReadOnly = True
+        Me.txtSB_Perc.Size = New System.Drawing.Size(40, 25)
+        Me.txtSB_Perc.TabIndex = 12
+        Me.txtSB_Perc.Text = "0"
+        '
+        'UltraLabel9
+        '
+        Appearance164.TextHAlignAsString = "Center"
+        Appearance164.TextVAlignAsString = "Middle"
+        Me.UltraLabel9.Appearance = Appearance164
+        Me.UltraLabel9.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel9.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
+        Me.UltraLabel9.Location = New System.Drawing.Point(490, 0)
+        Me.UltraLabel9.Name = "UltraLabel9"
+        Me.UltraLabel9.Size = New System.Drawing.Size(25, 25)
+        Me.UltraLabel9.TabIndex = 11
+        Me.UltraLabel9.Text = "x"
+        '
+        'txtBeautyBonus
+        '
+        Appearance29.TextHAlignAsString = "Right"
+        Me.txtBeautyBonus.Appearance = Appearance29
+        Me.txtBeautyBonus.AutoSize = False
+        Me.txtBeautyBonus.Dock = System.Windows.Forms.DockStyle.Left
+        Me.txtBeautyBonus.Location = New System.Drawing.Point(410, 0)
+        Me.txtBeautyBonus.Name = "txtBeautyBonus"
+        Me.txtBeautyBonus.ReadOnly = True
+        Me.txtBeautyBonus.Size = New System.Drawing.Size(80, 25)
+        Me.txtBeautyBonus.TabIndex = 4
+        Me.txtBeautyBonus.Text = "0"
+        '
+        'UltraLabel4
+        '
+        Appearance27.TextHAlignAsString = "Right"
+        Appearance27.TextVAlignAsString = "Middle"
+        Me.UltraLabel4.Appearance = Appearance27
+        Me.UltraLabel4.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel4.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
+        Me.UltraLabel4.Location = New System.Drawing.Point(326, 0)
+        Me.UltraLabel4.Name = "UltraLabel4"
+        Me.UltraLabel4.Size = New System.Drawing.Size(84, 25)
+        Me.UltraLabel4.TabIndex = 3
+        Me.UltraLabel4.Text = "醫美師獎金:"
+        '
+        'txtSC
+        '
+        Appearance166.TextHAlignAsString = "Right"
+        Me.txtSC.Appearance = Appearance166
+        Me.txtSC.AutoSize = False
+        Me.txtSC.Dock = System.Windows.Forms.DockStyle.Left
+        Me.txtSC.Location = New System.Drawing.Point(258, 0)
+        Me.txtSC.Name = "txtSC"
+        Me.txtSC.ReadOnly = True
+        Me.txtSC.Size = New System.Drawing.Size(68, 25)
+        Me.txtSC.TabIndex = 10
+        Me.txtSC.Text = "0"
+        '
+        'UltraLabel7
+        '
+        Appearance167.TextHAlignAsString = "Center"
+        Appearance167.TextVAlignAsString = "Middle"
+        Me.UltraLabel7.Appearance = Appearance167
+        Me.UltraLabel7.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel7.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
+        Me.UltraLabel7.Location = New System.Drawing.Point(233, 0)
+        Me.UltraLabel7.Name = "UltraLabel7"
+        Me.UltraLabel7.Size = New System.Drawing.Size(25, 25)
+        Me.UltraLabel7.TabIndex = 9
+        Me.UltraLabel7.Text = "="
+        '
+        'txtSC_Perc
+        '
+        Appearance168.TextHAlignAsString = "Right"
+        Me.txtSC_Perc.Appearance = Appearance168
+        Me.txtSC_Perc.AutoSize = False
+        Me.txtSC_Perc.Dock = System.Windows.Forms.DockStyle.Left
+        Me.txtSC_Perc.Location = New System.Drawing.Point(193, 0)
+        Me.txtSC_Perc.Name = "txtSC_Perc"
+        Me.txtSC_Perc.ReadOnly = True
+        Me.txtSC_Perc.Size = New System.Drawing.Size(40, 25)
+        Me.txtSC_Perc.TabIndex = 8
+        Me.txtSC_Perc.Text = "0"
+        '
+        'UltraLabel5
+        '
+        Appearance169.TextHAlignAsString = "Center"
+        Appearance169.TextVAlignAsString = "Middle"
+        Me.UltraLabel5.Appearance = Appearance169
+        Me.UltraLabel5.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel5.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
+        Me.UltraLabel5.Location = New System.Drawing.Point(168, 0)
+        Me.UltraLabel5.Name = "UltraLabel5"
+        Me.UltraLabel5.Size = New System.Drawing.Size(25, 25)
+        Me.UltraLabel5.TabIndex = 5
+        Me.UltraLabel5.Text = "x"
+        '
+        'txtConsultantBonus
+        '
+        Appearance165.TextHAlignAsString = "Right"
+        Me.txtConsultantBonus.Appearance = Appearance165
+        Me.txtConsultantBonus.AutoSize = False
+        Me.txtConsultantBonus.Dock = System.Windows.Forms.DockStyle.Left
+        Me.txtConsultantBonus.Location = New System.Drawing.Point(100, 0)
+        Me.txtConsultantBonus.Name = "txtConsultantBonus"
+        Me.txtConsultantBonus.ReadOnly = True
+        Me.txtConsultantBonus.Size = New System.Drawing.Size(68, 25)
+        Me.txtConsultantBonus.TabIndex = 2
+        Me.txtConsultantBonus.Text = "0"
+        '
+        'UltraLabel3
+        '
+        Appearance26.TextHAlignAsString = "Right"
+        Appearance26.TextVAlignAsString = "Middle"
+        Me.UltraLabel3.Appearance = Appearance26
+        Me.UltraLabel3.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel3.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
+        Me.UltraLabel3.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel3.Name = "UltraLabel3"
+        Me.UltraLabel3.Size = New System.Drawing.Size(100, 25)
+        Me.UltraLabel3.TabIndex = 1
+        Me.UltraLabel3.Text = "諮詢師獎金:"
+        '
+        'UltraLabel2
+        '
+        Appearance23.TextVAlignAsString = "Middle"
+        Me.UltraLabel2.Appearance = Appearance23
+        Me.UltraLabel2.Dock = System.Windows.Forms.DockStyle.Top
+        Me.UltraLabel2.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
+        Me.UltraLabel2.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel2.Name = "UltraLabel2"
+        Me.UltraLabel2.Size = New System.Drawing.Size(1083, 23)
+        Me.UltraLabel2.TabIndex = 0
+        Me.UltraLabel2.Text = "經理"
+        '
+        'bwLoadItem
+        '
+        '
+        'ucSale_v1
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.AutoScroll = True
+        Me.Controls.Add(Me.grdConsultant)
+        Me.Controls.Add(Me.pnlManager)
+        Me.Controls.Add(Me.Panel1)
+        Me.Name = "ucSale_v1"
+        Me.Size = New System.Drawing.Size(1083, 311)
+        Me.Panel1.ResumeLayout(False)
+        CType(Me.dsBeauty, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dsConsultant, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.grdConsultant, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlManager.ResumeLayout(False)
+        CType(Me.grdManager, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dsManager, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlSaleManager.ResumeLayout(False)
+        Me.Panel3.ResumeLayout(False)
+        CType(Me.txtManagerBonus, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtSB, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtSB_Perc, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtBeautyBonus, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtSC, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtSC_Perc, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.txtConsultantBonus, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+
+    End Sub
+    Friend WithEvents Panel1 As System.Windows.Forms.Panel
+    Friend WithEvents UltraLabel1 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents dsBeauty As Infragistics.Win.UltraWinDataSource.UltraDataSource
+    Friend WithEvents dsConsultant As Infragistics.Win.UltraWinDataSource.UltraDataSource
+    Friend WithEvents grdConsultant As Infragistics.Win.UltraWinGrid.UltraGrid
+    Friend WithEvents pnlManager As System.Windows.Forms.Panel
+    Friend WithEvents pnlSaleManager As System.Windows.Forms.Panel
+    Friend WithEvents UltraLabel2 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents Panel3 As System.Windows.Forms.Panel
+    Friend WithEvents UltraLabel3 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents txtConsultantBonus As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents txtBeautyBonus As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents UltraLabel4 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents UltraLabel5 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents UltraLabel6 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents txtManagerBonus As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents dsManager As Infragistics.Win.UltraWinDataSource.UltraDataSource
+    Friend WithEvents txtSC As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents UltraLabel7 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents txtSC_Perc As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents txtSB As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents UltraLabel8 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents txtSB_Perc As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents UltraLabel9 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents grdManager As Infragistics.Win.UltraWinGrid.UltraGrid
+    Friend WithEvents bwLoadItem As System.ComponentModel.BackgroundWorker
+
+End Class

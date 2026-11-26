@@ -1,0 +1,350 @@
+﻿Imports BeautyBase
+Imports Infragistics.Win.UltraWinGrid
+Imports Infragistics.Win.UltraWinCalcManager
+Imports System.ComponentModel
+
+Public Class frm總表業績檢視
+    Private _UseDefaultSetting As Boolean
+    ''' <summary>
+    ''' 是否採用後台設定(預設轉介金額設定)
+    ''' </summary>
+    ''' <value></value>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Property UseDefaultSetting() As Boolean
+        Get
+            Return _UseDefaultSetting
+        End Get
+        Set(ByVal value As Boolean)
+            _UseDefaultSetting = value
+        End Set
+    End Property
+
+    Private _comm_perm As List(Of comm_permission)
+    Public Property CommPermissions() As List(Of comm_permission)
+        Get
+            Return _comm_perm
+        End Get
+        Set(ByVal value As List(Of comm_permission))
+            _comm_perm = value
+        End Set
+    End Property
+
+    Private _pComm As Commission.Base.PersonalCommission
+    Public Property pComm() As Commission.Base.PersonalCommission
+        Get
+            Return _pComm
+        End Get
+        Set(ByVal value As Commission.Base.PersonalCommission)
+            _pComm = value
+        End Set
+    End Property
+
+    Private Sub frmCommStat_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+        InitValues()
+    End Sub
+
+    Dim pb As New frmLoadingData
+    Sub InitValues()
+        'bonusTabs.Tabs(0).Visible = False
+        'bonusTabs.Tabs(1).Visible = False
+        'bonusTabs.Tabs(2).Visible = False
+
+        pb.ShowLoadingBar("初始化中 ...")
+        bwInitLoad.RunWorkerAsync()
+
+        Dim svrDate = Factory.ServerDateTime
+        Dim MonthList As New List(Of LookupString)
+        MonthList.Add(New LookupString With {.code = svrDate.ToString("yyyyMM"), .descr = svrDate.ToString("yyyy年MM月")})
+        Dim valueMonth = svrDate.AddMonths(-1)
+        MonthList.Add(New LookupString With {.code = valueMonth.ToString("yyyyMM"), .descr = valueMonth.ToString("yyyy年MM月")})
+        valueMonth = svrDate.AddMonths(-2)
+        MonthList.Add(New LookupString With {.code = valueMonth.ToString("yyyyMM"), .descr = valueMonth.ToString("yyyy年MM月")})
+        cboMonth.DataSource = MonthList
+        cboMonth.DisplayMember = "descr"
+        cboMonth.ValueMember = "code"
+        cboMonth.SelectedIndex = 0
+
+        'Dim calcSettings As CalcSettings
+        'calcSettings = UltraCalcManager1.GetCalcSettings(txtCashTotal)
+        'calcSettings.Alias = "CashTotal"
+        'calcSettings.PropertyName = "Text"
+        'calcSettings.Formula = "sum( [//grdItems/Band 0/TotalPrice] ) + sum( [//grdProdList/ord020_items/balance] )"
+
+        'calcSettings = UltraCalcManager1.GetCalcSettings(txtOperateTotal)
+        'calcSettings.Alias = "OperateTotal"
+        'calcSettings.PropertyName = "Text"
+
+        'calcSettings = UltraCalcManager1.GetCalcSettings(txtSaleTotal)
+        'calcSettings.Alias = "SaleTotal"
+        'calcSettings.PropertyName = "Text"
+
+        'calcSettings = UltraCalcManager1.GetCalcSettings(txtTransferTotal)
+        'calcSettings.Alias = "TransferTotal"
+        'calcSettings.PropertyName = "Text"
+
+        'calcSettings = UltraCalcManager1.GetCalcSettings(txtBonusTotal)
+        'calcSettings.Alias = "BonusTotal"
+        'calcSettings.PropertyName = "Text"
+        'calcSettings.Formula = " [//CashTotal] + [//OperateTotal] + [//SaleTotal] + [//TransferTotal]"
+    End Sub
+
+    Private Sub UltraToolbarsManager1_ToolClick(ByVal sender As System.Object, ByVal e As Infragistics.Win.UltraWinToolbars.ToolClickEventArgs) Handles UltraToolbarsManager1.ToolClick
+        Select Case e.Tool.Key
+            Case "mnuClose"
+                Me.Close()
+            Case "列印"
+                Dim frmPrint As frm總表列印 = Nothing
+                Select Case bonusTabs.ActiveTab.Key
+                    Case "SummReport"
+                        frmPrint = New frm總表列印(frm總表列印.enuReportType.業績總表)
+                    Case "Referral_System"
+                        frmPrint = New frm總表列印(frm總表列印.enuReportType.轉介_電腦)
+                    Case "Referral_Setting"
+                        frmPrint = New frm總表列印(frm總表列印.enuReportType.轉介_修正)
+                    Case "CriticalItem1"
+                        frmPrint = New frm總表列印(frm總表列印.enuReportType.重要銷售項目_1)
+                    Case "CriticalItem2"
+                        frmPrint = New frm總表列印(frm總表列印.enuReportType.重要銷售項目_2)
+                End Select
+                If frmPrint IsNot Nothing Then
+                    frmPrint.ShowDialog(Me)
+                End If
+        End Select
+    End Sub
+
+    Private Sub cboEmp_SelectionChangeCommitted(ByVal sender As System.Object, ByVal e As System.EventArgs)
+
+    End Sub
+
+    Private _Yr As Integer
+    Public Property Yr() As Integer
+        Get
+            Return _Yr
+        End Get
+        Set(ByVal value As Integer)
+            _Yr = value
+        End Set
+    End Property
+    Private _Mon As Integer
+    Public Property Mon() As Integer
+        Get
+            Return _Mon
+        End Get
+        Set(ByVal value As Integer)
+            _Mon = value
+        End Set
+    End Property
+
+    Sub LoadCommission()
+        Dim emp_id As String = "" 'cboEmp.Value
+        Dim selValue As String = cboMonth.Value
+        Yr = selValue.Substring(0, 4)
+        Mon = selValue.Substring(4, 2)
+        'Select Case stype
+        '    Case "C"
+        '        Yr = Date.Today.Year
+        '        Mon = Date.Today.Month
+        '    Case "P"
+        '        Yr = Date.Today.AddMonths(-1).Year
+        '        Mon = Date.Today.AddMonths(-1).Month
+        'End Select
+        Dim dic As New Dictionary(Of String, Object)
+        dic.Add("emp_id", emp_id)
+        dic.Add("yr", Yr)
+        dic.Add("mn", Mon)
+
+        pBar.ShowProgressBar()
+        pb.ShowLoadingBar("資料載入中 ...")
+        If Not bwLoadPComm.IsBusy Then
+            bwLoadPComm.RunWorkerAsync(dic)
+        End If
+
+    End Sub
+
+    Private Sub bwLoadPComm_DoWork(ByVal sender As Object, ByVal e As System.ComponentModel.DoWorkEventArgs) Handles bwLoadPComm.DoWork
+        Dim dic As Dictionary(Of String, Object) = e.Argument
+        Dim emp_id As String = dic("emp_id")
+        Dim yr As Integer = dic("yr")
+        Dim mn As Integer = dic("mn")
+        pComm = Commission.Base.CalcTool.LoadComm(yr, mn)
+        pComm.LoadSummReport()
+    End Sub
+
+    Private Sub bwLoadPComm_RunWorkerCompleted(ByVal sender As Object, ByVal e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwLoadPComm.RunWorkerCompleted
+        BeginInvoke(Sub()
+                        LoadBonus()
+                        pBar.HideProgressBar()
+                        pb.Hide()
+                        UltraToolbarsManager1.Tools("列印").SharedProps.Enabled = True
+                    End Sub)
+    End Sub
+
+    Sub LoadOperateBonus(ByVal bonus As Integer)
+        'txtOperateTotal.Text = bonus
+    End Sub
+
+    Sub LoadBonus()
+        TabSummReport.Controls.Clear()
+        TabReferralSystem.Controls.Clear()
+        TabReferralSettings.Controls.Clear()
+        TabCriticalItem1.Controls.Clear()
+        TabCriticalItem2.Controls.Clear()
+        TabSummReport.Controls.Clear()
+
+
+        Dim SaleList = pComm.GetSummSaleList
+        Dim ConfigList = pComm.GetConfigList
+        Dim BonusConfigList = pComm.GetBonusConfigList
+        Dim CashList = pComm.GetSummCashCommissionList
+        Dim TransferList = pComm.GetSummTransferList
+        Dim ManagerList = pComm.GetManagerList
+        Dim ConsultantList = pComm.GetConsultantList
+        'CriticalItem1
+        Dim criticalItemList1 = pComm.GetSummCriticalItem1List(1)
+        Dim ucCriticalItem1 As New ucSummCriticalItem_1
+        ucCriticalItem1.Yr = Yr
+        ucCriticalItem1.Mon = Mon
+        ucCriticalItem1.CriticalItemList = criticalItemList1
+        ucCriticalItem1.Dock = DockStyle.Fill
+
+        TabCriticalItem1.Controls.Add(ucCriticalItem1)
+        ucCriticalItem1.LoadData()
+
+        'CriticalItem2
+        Dim criticalItemList2 = pComm.GetSummCriticalItem1List(2)
+        Dim ucCriticalItem2 As New ucSummCriticalItem_2
+        ucCriticalItem2.Yr = Yr
+        ucCriticalItem2.Mon = Mon
+        ucCriticalItem2.CriticalItemList = criticalItemList2
+        ucCriticalItem2.Dock = DockStyle.Fill
+
+        TabCriticalItem2.Controls.Add(ucCriticalItem2)
+        ucCriticalItem2.LoadData()
+
+        '轉介修正
+        Dim SummTransferAmountList = pComm.GetSummTransferAmountList()
+        Dim SummTransferMonth = pComm.GetSummTransferMonth
+        If SummTransferMonth IsNot Nothing Then
+            If SummTransferMonth.enabled Then
+                bonusTabs.Tabs(2).Appearance.ForeColor = Color.Red
+                bonusTabs.Tabs(2).Appearance.FontData.Bold = Infragistics.Win.DefaultableBoolean.True
+            Else
+                bonusTabs.Tabs(2).Appearance.ForeColor = Color.Black
+                bonusTabs.Tabs(2).Appearance.FontData.Bold = Infragistics.Win.DefaultableBoolean.False
+            End If
+        Else
+            bonusTabs.Tabs(2).Appearance.ForeColor = Color.Black
+            bonusTabs.Tabs(2).Appearance.FontData.Bold = Infragistics.Win.DefaultableBoolean.False
+        End If
+
+        Dim ucTransfer As New uc轉介修正
+        ucTransfer.Yr = Yr
+        ucTransfer.Mon = Mon
+        ucTransfer.TransferAmountList = SummTransferAmountList
+        ucTransfer.Dock = DockStyle.Fill
+        TabReferralSettings.Controls.Add(ucTransfer)
+        ucTransfer.LoadData()
+
+        '轉介電腦
+        Dim SummTranserList = SaleList.Where(Function(p) p.has_tsf.HasValue AndAlso p.has_tsf = True).ToList
+        Dim ucTransfer1 As New uc轉介電腦
+        ucTransfer1.Yr = Yr
+        ucTransfer1.Mon = Mon
+        ucTransfer1.SummTranserList = SummTranserList
+        ucTransfer1.Dock = DockStyle.Fill
+
+        TabReferralSystem.Controls.Add(ucTransfer1)
+        ucTransfer1.LoadData()
+
+        '總表
+        Dim SummSaleList = SaleList.ToList
+        Dim ucSale As New uc業績獎金總表
+        ucSale.Yr = Yr
+        ucSale.Mon = Mon
+        ucSale.SaleList = SummSaleList
+        ucSale.ConfigList = ConfigList
+        ucSale.BonusConfigList = BonusConfigList
+        ucSale.CriticalItemList1 = criticalItemList1
+        ucSale.CriticalItemList2 = criticalItemList2
+        ucSale.CashList = CashList
+        ucSale.TransferList = TransferList
+        ucSale.ManagerList = ManagerList
+        ucSale.ConsultantList = ConsultantList
+
+        ucSale.TransferMonth = SummTransferMonth
+        ucSale.SummTransferAmountList = SummTransferAmountList
+
+        ucSale.Dock = DockStyle.Fill
+        TabSummReport.Controls.Add(ucSale)
+        ucSale.LoadData()
+    End Sub
+
+    Sub GetSaleBonusOnLoaded(ByVal bonus As Integer)
+        'txtSaleTotal.Text = bonus
+    End Sub
+
+    Private Sub bwInitLoad_DoWork(ByVal sender As Object, ByVal e As System.ComponentModel.DoWorkEventArgs) Handles bwInitLoad.DoWork
+        e.Result = Emp.GetAllEmployees()
+        Dim emp_id As String = CurrentUser.instance.LoginInfo.emp_id
+        CommPermissions = CommFactory.Get獎金檢視權限(emp_id)
+    End Sub
+
+    Private Sub bwInitLoad_RunWorkerCompleted(ByVal sender As Object, ByVal e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwInitLoad.RunWorkerCompleted
+        Dim empList = e.Result
+        BeginInvoke(Sub()
+                        BackToMain_InitLoad(empList)
+                    End Sub)
+    End Sub
+    Delegate Sub deleInitLoadAsync(ByVal empList As List(Of BeautyDAL.empp010))
+
+    Sub BackToMain_InitLoad(ByVal empList As List(Of BeautyDAL.empp010))
+        Dim filterList As List(Of BeautyDAL.empp010)
+        Dim posList() As String = {"經理", "系統管理員"}
+        Dim emp_id As String = CurrentUser.instance.LoginInfo.emp_id
+        filterList = empList.Where(Function(p) CommPermissions.Where(Function(pp) pp.audit_emp_id = p.emp_id).Any OrElse p.emp_id = emp_id).ToList
+
+        'cboEmp.DataSource = filterList
+        'cboEmp.DisplayMember = "AccountFullName"
+        'cboEmp.ValueMember = "emp_id"
+
+        'cboEmp.Value = emp_id ' "admin" '"瑛偵" 'CurrentUser.instance.LoginInfo.emp_id
+        'cboEmp_SelectionChangeCommitted(Nothing, Nothing)
+        pb.Hide()
+    End Sub
+
+    Private Sub cboMonth_SelectionChangeCommitted(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cboMonth.SelectionChangeCommitted
+        'LoadCommission()
+    End Sub
+
+    Private Sub UltraTabSharedControlsPage1_Paint(ByVal sender As System.Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles UltraTabSharedControlsPage1.Paint
+
+    End Sub
+
+    Private Sub UltraTabControl1_SelectedTabChanged(ByVal sender As System.Object, ByVal e As Infragistics.Win.UltraWinTabControl.SelectedTabChangedEventArgs) Handles bonusTabs.SelectedTabChanged
+
+    End Sub
+
+    Private Sub btnFind_Click(sender As Object, e As EventArgs) Handles btnFind.Click
+        Dim strEmpName As String = "", strPos As String = ""
+        LoadCommission()
+    End Sub
+
+    Public Sub New()
+
+        ' This call is required by the designer.
+        InitializeComponent()
+
+        ' Add any initialization after the InitializeComponent() call.
+
+    End Sub
+
+    Private Sub frm總表業績檢視_Closing(sender As Object, e As CancelEventArgs) Handles Me.Closing
+        bwInitLoad = Nothing
+        bwLoadPComm = Nothing
+        If pb IsNot Nothing Then
+            pb.Dispose()
+            pb = Nothing
+        End If
+    End Sub
+End Class

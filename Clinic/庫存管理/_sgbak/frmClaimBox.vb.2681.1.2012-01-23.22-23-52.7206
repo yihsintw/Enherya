@@ -1,0 +1,254 @@
+﻿Imports BeautyBase
+Imports BeautyDAL
+Imports Infragistics.Win.UltraWinGrid
+Imports Infragistics.Win.UltraWinToolTip
+Imports Infragistics.Win.UltraWinEditors
+
+Public Class frmClaimBox
+    Enum enuPriceMode
+        Member
+        Nonmember
+        Staff
+        PR
+    End Enum
+
+    Private _priceMode As enuPriceMode = enuPriceMode.Member
+    Public Property PriceMode() As enuPriceMode
+        Get
+            Return _priceMode
+        End Get
+        Set(ByVal value As enuPriceMode)
+            _priceMode = value
+        End Set
+    End Property
+
+    Enum enuFormMode
+        Claim
+        StockSearch
+    End Enum
+    Private _formMode As enuFormMode = enuFormMode.Claim
+    Public Property FormMode() As enuFormMode
+        Get
+            Return _formMode
+        End Get
+        Set(ByVal value As enuFormMode)
+            _formMode = value
+        End Set
+    End Property
+
+
+    Private _orderObj As ord020_item
+    Public Property orderObj() As ord020_item
+        Get
+            Return _orderObj
+        End Get
+        Set(ByVal value As ord020_item)
+            _orderObj = value
+        End Set
+    End Property
+
+    Private _dr As UltraGridRow
+    Public Property gRow() As UltraGridRow
+        Get
+            Return _dr
+        End Get
+        Set(ByVal value As UltraGridRow)
+            _dr = value
+        End Set
+    End Property
+
+    Private Sub txtQty_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles txtQty.Click
+        txtQty.SelectAll()
+    End Sub
+
+    Private Sub frmClaimBox_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        Me.Text = String.Format("領貨單 [{0}]", gRow.GetCellValue("prod_no"))
+        txtProdNo.Text = gRow.GetCellValue("prod_no")
+        txtProdName.Text = gRow.GetCellValue("prod_name") & ""
+        txtProdSpec.Text = gRow.GetCellValue("prod_spec") & ""
+        txtUnit.Text = gRow.GetCellValue("prod_unit") & ""
+        txtQty.Text = 1
+        cbxClaimType.Value = "S"
+        cbxPriceType.Value = "M"
+
+        If gRow.GetCellValue("sale_price") IsNot DBNull.Value Then
+            txtSalePrice.Text = gRow.GetCellValue("sale_price")
+        End If
+
+        If gRow.GetCellValue("price_non") IsNot DBNull.Value Then
+            txtPriceNon.Text = gRow.GetCellValue("price_non")
+        End If
+
+        If gRow.GetCellValue("price_staff") IsNot DBNull.Value Then
+            txtPriceNon.Text = gRow.GetCellValue("price_staff")
+        End If
+        If PriceMode = enuPriceMode.Staff Then
+            pnlStaffPrice.Visible = True
+        Else
+            pnlStaffPrice.Visible = False
+        End If
+
+        txtComment.Text = gRow.GetCellValue("comment") & ""
+
+        orderObj = Nothing
+        If Not String.IsNullOrEmpty(gRow.GetCellValue("img_id") & "") Then
+            btnImage.Visible = True
+        Else
+            btnImage.Visible = False
+        End If
+
+        Select Case FormMode
+            Case enuFormMode.Claim
+                chkShared.Visible = True
+            Case enuFormMode.StockSearch
+                chkShared.Visible = False
+        End Select
+
+        UltraToolTipManager1.SetUltraToolTip(btnImage, New UltraToolTipInfo With {.ToolTipText = "檢示產品圖示"})
+    End Sub
+
+    Private Sub txtQty_ValueChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles txtQty.ValueChanged
+        Dim qty As Integer
+        If Integer.TryParse(txtQty.Text, qty) Then
+            Dim in_stock As Integer = gRow.GetCellValue("in_stock")
+            If qty > in_stock Then
+                txtQty.Value = 1
+                MessageBox.Show(String.Format("領出數量[{0}] 不可大於目前庫存數量 [{1}]", qty.ToString(), in_stock.ToString()), "系統提示")
+            End If
+        End If
+    End Sub
+
+    Private Sub btnClose_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnClose.Click
+        Me.DialogResult = Windows.Forms.DialogResult.Cancel
+    End Sub
+
+    Private Sub btnClaim_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnClaim.Click
+        Select Case FormMode
+            Case enuFormMode.Claim
+                Dim inv As New Inv010
+                inv.pkey = Guid.NewGuid
+                inv.status = "R"
+                inv.prod_no = gRow.GetCellValue("prod_no") & ""
+                inv.prod_name = gRow.GetCellValue("prod_name") & ""
+                inv.prod_spec = gRow.GetCellValue("prod_spec") & ""
+                inv.prod_unit = gRow.GetCellValue("prod_unit") & ""
+                inv.qty = txtQty.Text
+                inv.create_date = DateTime.Now()
+                inv.create_id = CurrentUser.instance.LoginInfo.emp_id
+
+                inv.claim_type = cbxClaimType.Value
+                inv.order_type = "S2" ' cbxOrderType.Value
+                inv.order_num = txtOrderNum.Value
+
+                Dim rs As ReturnStatus = InvFactory.RetrieveItems(inv)
+                If rs.IsSuccess Then
+                    If chkShared.Checked Then
+                        Dim invShared As New inv_shared_item
+                        invShared.pkey = Guid.NewGuid
+                        invShared.prod_no = inv.prod_no
+                        invShared.prod_name = inv.prod_name
+                        invShared.prod_spec = inv.prod_spec
+                        invShared.prod_unit = inv.prod_unit
+                        invShared.qty = inv.qty
+                        invShared.is_closed = False
+                        invShared.create_date = DateTime.Now()
+                        invShared.create_id = CurrentUser.instance.LoginInfo.emp_id
+                        invShared.pkey_inv = inv.pkey
+                        invShared.comment = "領料"
+                        rs = InvFactory.AddSharedItems(invShared)
+                        If Not rs.IsSuccess Then
+                            InvFactory.DeleteInv010(inv)
+                            Factory.ShowBalloonTip("新增公用產品存取失敗" & vbCrLf & "原因:" & rs.message, "新增公用產品失敗")
+                            Exit Sub
+                        End If
+                    End If
+                    Factory.ShowBalloonTip(String.Format("{0} [{1}] 已領出" & vbCrLf & "領出數量: {2}" & vbCrLf & "是否為公用產品: {3}", inv.prod_name, inv.prod_no, inv.qty, IIf(chkShared.Checked, "是", "否")))
+                    Me.DialogResult = Windows.Forms.DialogResult.OK
+                Else
+                    Factory.ShowBalloonTip("領料存取失敗" & vbCrLf & "原因:" & rs.message, "更新失敗")
+                End If
+            Case enuFormMode.StockSearch
+                orderObj = New ord020_item
+                orderObj.pkey = Guid.NewGuid
+                orderObj.prod_no = gRow.Cells("prod_no").Text
+                orderObj.prod_name = gRow.Cells("prod_name").Text
+                orderObj.prod_spec = gRow.Cells("prod_spec").Text
+                orderObj.prod_unit = gRow.Cells("prod_unit").Text
+                orderObj.qty = txtQty.Text
+
+                orderObj.sale_type = cbxClaimType.Value
+
+                orderObj.price_type = cbxPriceType.Value
+                Select Case cbxPriceType.Value
+                    Case "M"
+                        PriceMode = enuPriceMode.Member
+                    Case "N"
+                        PriceMode = enuPriceMode.Nonmember
+                    Case "S"
+                        PriceMode = enuPriceMode.Staff
+                    Case "P"
+                        PriceMode = enuPriceMode.PR
+                End Select
+                Dim unitPrice As Double
+                Select Case PriceMode
+                    Case enuPriceMode.Member
+                        If Not Double.TryParse(txtSalePrice.Text, unitPrice) Then
+                            MessageBox.Show("此產品尚未設定會員銷售價格", "系統警告")
+                            Exit Sub
+                        End If
+                    Case enuPriceMode.Nonmember
+                        If Not Double.TryParse(txtPriceNon.Text, unitPrice) Then
+                            MessageBox.Show("此產品尚未設定[非]會員銷售價格", "系統警告")
+                            Exit Sub
+                        End If
+                    Case enuPriceMode.Staff
+                        If Not Double.TryParse(txtPriceStaff.Text, unitPrice) Then
+                            MessageBox.Show("此產品尚未設定員工價格", "系統警告")
+                            Exit Sub
+                        End If
+                    Case enuPriceMode.PR
+                        unitPrice = 0
+                End Select
+
+                orderObj.unit_price = unitPrice
+                orderObj.img_id = gRow.GetCellValue("img_id") & ""
+                DialogResult = Windows.Forms.DialogResult.OK
+        End Select
+
+
+    End Sub
+
+    Private Sub btnImage_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnImage.Click
+        Dim img_id As String = gRow.GetCellValue("img_id")
+
+        Dim frm As New ViewImage()
+        frm.ImageObj = image_repository.GetImage_Repository(img_id)
+        frm.ShowDialog(Me)
+    End Sub
+
+    Private Sub cbxClaimType_ValueChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cbxClaimType.ValueChanged
+        'If cbxClaimType.Value = "銷售" Then
+        '    cbxOrderType.Value = "S2"
+        'Else
+        '    cbxOrderType.Value = "N1"
+        'End If
+    End Sub
+
+    Private Sub cbxClaimType_SelectionChangeCommitted(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cbxClaimType.SelectionChangeCommitted
+        Select Case cbxClaimType.Value
+            Case "P", "F"
+                cbxPriceType.Value = "P"
+            Case "E"
+                cbxPriceType.Value = "S"
+            Case Else
+                cbxPriceType.Value = "M"
+        End Select
+    End Sub
+
+    Private Sub txtPriceStaff_Enter(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles txtPriceStaff.Enter _
+     , txtPriceNon.Enter, txtSalePrice.Enter
+        CType(sender, UltraTextEditor).Focus()
+        CType(sender, UltraTextEditor).SelectAll()
+
+    End Sub
+End Class

@@ -1,0 +1,230 @@
+﻿Public Class frm諮詢師業績獎金計算W
+
+    Public Property SaleList() As List(Of sp_getComm_SummSaleWResult)
+
+    Public Property AnesthesiaCostList As New List(Of sp_GetCommAnesthesiaCostResult)
+
+    Public Property TransferOrders() As List(Of sp_getComm_SummSaleWResult)
+
+    Private _emp_id As String
+    Public Property emp_id() As String
+        Get
+            Return _emp_id
+        End Get
+        Set(ByVal value As String)
+            _emp_id = value
+        End Set
+    End Property
+
+    Private _OperationAdjustAmount As List(Of comm_operation_adjust_amount)
+    Public Property OperationAdjustAmount() As List(Of comm_operation_adjust_amount)
+        Get
+            Return _OperationAdjustAmount
+        End Get
+        Set(ByVal value As List(Of comm_operation_adjust_amount))
+            _OperationAdjustAmount = value
+        End Set
+    End Property
+
+    Private _emp_name As String
+    Public Property emp_name() As String
+        Get
+            Return _emp_name
+        End Get
+        Set(ByVal value As String)
+            _emp_name = value
+        End Set
+    End Property
+
+    Private _comm_year As Integer
+    Public Property comm_year() As Integer
+        Get
+            Return _comm_year
+        End Get
+        Set(ByVal value As Integer)
+            _comm_year = value
+        End Set
+    End Property
+
+    Private _ManagerBonusList As List(Of comm_group_manager)
+    Public Property ManagerBonusList() As List(Of comm_group_manager)
+        Get
+            Return _ManagerBonusList
+        End Get
+        Set(ByVal value As List(Of comm_group_manager))
+            _ManagerBonusList = value
+        End Set
+    End Property
+
+    Private _Gratio As comm_group_number_ratio
+    Public Property GRatio() As comm_group_number_ratio
+        Get
+            Return _Gratio
+        End Get
+        Set(ByVal value As comm_group_number_ratio)
+            _Gratio = value
+        End Set
+    End Property
+
+    Private _comm_month As Integer
+    Public Property comm_month() As Integer
+        Get
+            Return _comm_month
+        End Get
+        Set(ByVal value As Integer)
+            _comm_month = value
+        End Set
+    End Property
+
+    Private _BonusList As List(Of comm_group_manager)
+    Public Property BonusList() As List(Of comm_group_manager)
+        Get
+            Return _BonusList
+        End Get
+        Set(ByVal value As List(Of comm_group_manager))
+            _BonusList = value
+        End Set
+    End Property
+
+    Private _GroupMembers As List(Of comm_group_member)
+    Public Property GroupMembers() As List(Of comm_group_member)
+        Get
+            Return _GroupMembers
+        End Get
+        Set(ByVal value As List(Of comm_group_member))
+            _GroupMembers = value
+        End Set
+    End Property
+    Private _GroupRatios As List(Of comm_group_number_ratio)
+    Public Property GroupRatios() As List(Of comm_group_number_ratio)
+        Get
+            Return _GroupRatios
+        End Get
+        Set(ByVal value As List(Of comm_group_number_ratio))
+            _GroupRatios = value
+        End Set
+    End Property
+
+    Private _bonus As Integer
+    Public Property bonus() As Integer
+        Get
+            Return _bonus
+        End Get
+        Set(ByVal value As Integer)
+            _bonus = value
+        End Set
+    End Property
+    Private _performance As Integer
+    Public Property performance() As Integer
+        Get
+            Return _performance
+        End Get
+        Set(ByVal value As Integer)
+            _performance = value
+        End Set
+    End Property
+
+    Private Sub frm店經理業績獎金計算_PreviewKeyDown(sender As Object, e As PreviewKeyDownEventArgs) Handles Me.PreviewKeyDown
+
+    End Sub
+
+
+    Private Sub UltraToolbarsManager1_ToolClick(sender As Object, e As Infragistics.Win.UltraWinToolbars.ToolClickEventArgs) Handles UltraToolbarsManager1.ToolClick
+        Select Case e.Tool.Key
+            Case "關閉"
+                Me.Close()
+        End Select
+    End Sub
+
+
+    Private Sub frm店經理業績獎金計算_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        InitLoad()
+    End Sub
+
+    Sub InitLoad()
+        'lblManagerName.Text = emp_name
+        dsClinicMembers.Rows.Clear()
+        dsClinicMembers.Rows.SetCount(1)
+        Dim gr = grdMember.Rows(0)
+        Dim dr As UltraDataRow = gr.ListObject
+        dr.SetCellValue("emp_name", emp_name)
+        dr.SetCellValue("net_perf", GRatio.TotalNetPerf)
+        dr.SetCellValue("ratio", GRatio.ratio)
+        dr.SetCellValue("bonus", GRatio.bonus)
+
+
+        dr.GetChildRows("member").Clear()
+        dr.GetChildRows("member").SetCount(GroupMembers.Count)
+        For i As Integer = 0 To GroupMembers.Count - 1
+            Dim grr = gr.ChildBands("member").Rows(i)
+            Dim drr As UltraDataRow = grr.ListObject
+            Dim dc As comm_group_member = GroupMembers(i)
+            Dim empId As String = dc.emp_id
+            Dim empName As String = dc.emp_name
+            drr.SetCellValue("emp_name", empName)
+            Dim lst = SaleList.Where(Function(p) p.emp_id = empId).ToList
+
+            Dim amt_aft_ord = lst.Sum(Function(p) p.amt_aft_ord)
+            Dim amt_aft_item_weights As Integer = lst.Sum(Function(p) p.amt_aft_item * p.ratio_weights)
+
+            drr.SetCellValue("amt_aft_ord", amt_aft_ord)
+            drr.SetCellValue("amt_aft_item", amt_aft_item_weights)
+
+            '調整認列業績
+            Dim amt_aft_adj_weights = lst.Sum(Function(p) p.amt_aft_adj * p.ratio_weights)
+            drr.SetCellValue("amt_aft_adj", amt_aft_adj_weights)
+            '轉介獎金
+            Dim transfer_amount_weights = TransferOrders.Where(Function(p) p.emp_id = empId).Sum(Function(p) p.referral_amount_update * p.ratio_weights)
+            drr.SetCellValue("amt_aft_tsf", transfer_amount_weights)
+            '手術調整
+            Dim op_adj = OperationAdjustAmount.Where(Function(p) p.emp_id = empId).Sum(Function(p) p.op_adj_amount)
+            drr.SetCellValue("op_adj", op_adj)
+            '麻醉成本
+            Dim anesthesia_cost = AnesthesiaCostList.Where(Function(p) p.emp_id = empId).Sum(Function(p) p.cost_aft_item)
+            drr.SetCellValue("anesthesia_cost", anesthesia_cost)
+
+            Dim balance As Integer = amt_aft_item_weights + amt_aft_adj_weights - transfer_amount_weights + op_adj - anesthesia_cost
+            drr.SetCellValue("balance", balance)
+
+            grr.Update()
+        Next
+        gr.Update()
+        gr.ExpandAll()
+
+
+
+
+
+        dsGroupRatios.Rows.Clear()
+        dsGroupRatios.Rows.SetCount(GroupRatios.Count)
+        Dim bonus As Integer = 0
+        For i As Integer = 0 To GroupRatios.Count - 1
+            gr = grdGroupRatio.Rows(i)
+            dr = gr.ListObject
+            Dim dc As comm_group_number_ratio = GroupRatios(i)
+            dr.SetCellValue("amount_level", dc.AmountLevelDisplay)
+            dr.SetCellValue("ratio", dc.ratio)
+            If GRatio IsNot Nothing Then
+
+                bonus = GRatio.bonus
+                Dim total_perf = GRatio.TotalNetPerf
+                If GRatio.amount_level = dc.amount_level _
+                     AndAlso GRatio.operator = dc.operator Then
+                    dr.SetCellValue("performance", total_perf)
+                    gr.Appearance.BackColor = Drawing.Color.FromArgb(255, 255, 224, 224)
+                    dr.SetCellValue("bonus", bonus)
+                End If
+            End If
+            gr.Update()
+        Next
+        'lblBonus.Text = bonus
+        'lblTotalPerformance.Text = total_perf.ToString("#,##0")
+    End Sub
+
+    Private Sub frm店經理業績獎金計算_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
+        Select Case e.KeyCode
+            Case Keys.Escape
+                Me.Close()
+        End Select
+    End Sub
+End Class

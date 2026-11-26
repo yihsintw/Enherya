@@ -1,0 +1,69 @@
+﻿Imports BeautyBase
+Imports BeautyDAL
+Namespace Selectors
+    Public Class EmployeeSelectWithPosition
+
+        Private _positionList As List(Of String)
+        Public Property positionList() As List(Of String)
+            Get
+                Return _positionList
+            End Get
+            Set(ByVal value As List(Of String))
+                _positionList = value
+            End Set
+        End Property
+
+        Private _returnRow As empp010
+        Public Property returnRow() As empp010
+            Get
+                Return _returnRow
+            End Get
+            Set(ByVal value As empp010)
+                _returnRow = value
+            End Set
+        End Property
+
+        Private Sub EmployeeSelectWithPosition_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+            InitLoad()
+        End Sub
+
+        Sub InitLoad()
+            If positionList Is Nothing OrElse positionList.Count = 0 Then
+                positionList = Factory.GetPositions.Select(Function(p) p.position).ToList
+            End If
+
+            If positionList IsNot Nothing AndAlso positionList.Count > 0 Then
+                Dim strPosition As String = ""
+                strPosition = String.Join(" / ", positionList.ToArray())
+                lblPositionList.Text = strPosition
+            End If
+            Dim empList = Emp.GetEmpsByPosIDs(positionList)
+            dsEmpList.Rows.SetCount(empList.Count)
+            For i As Integer = 0 To empList.Count - 1
+                Dim dr = grdEmpList.Rows(i)
+                dr.Tag = empList(i)
+
+                dr.Cells("emp_name").Value = empList(i).emp_name
+                dr.Cells("emp_id").Value = empList(i).emp_id
+                dr.Cells("position_id").Value = CType(empList(i).Tag, sec_Position).position_id
+                dr.Cells("position").Value = CType(empList(i).Tag, sec_Position).position
+                dr.Cells("email").Value = empList(i).email
+
+                dr.Update()
+            Next
+        End Sub
+
+        Private Sub btnClose_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnClose.Click
+            DialogResult = Windows.Forms.DialogResult.Cancel
+        End Sub
+
+        Private Sub grdEmpList_DoubleClickRow(ByVal sender As Object, ByVal e As Infragistics.Win.UltraWinGrid.DoubleClickRowEventArgs) Handles grdEmpList.DoubleClickRow
+            If grdEmpList.ActiveRow IsNot Nothing Then
+                returnRow = grdEmpList.ActiveRow.Tag
+                DialogResult = Windows.Forms.DialogResult.OK
+            End If
+        End Sub
+    End Class
+
+
+End Namespace

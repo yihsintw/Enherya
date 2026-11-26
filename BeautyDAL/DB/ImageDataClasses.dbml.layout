@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 10.625" name="ImageDataClasses">
+  <DataContextMoniker Name="/ImageDataClassesDataContext" />
+  <nestedChildShapes>
+    <classShape Id="9b8eef23-5e4b-4f29-b0c2-879a913b39dd" absoluteBounds="0.75, 1.25, 2, 1.1710636567076043">
+      <DataClassMoniker Name="/ImageDataClassesDataContext/img_prop_type" />
+      <nestedChildShapes>
+        <elementListCompartment Id="287310b6-aaea-40d1-aa48-6d14af90a66d" absoluteBounds="0.765, 1.71, 1.97, 0.61106365670760464" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ad703014-9e69-48d6-9188-8819ac382fba" absoluteBounds="1.375, 3, 2, 1.171063656707604">
+      <DataClassMoniker Name="/ImageDataClassesDataContext/img_config" />
+      <nestedChildShapes>
+        <elementListCompartment Id="51095c2d-4c8d-42f8-b42a-6f9f5340bf29" absoluteBounds="1.39, 3.46, 1.97, 0.61106365670760464" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a2c804cb-98c0-435e-951b-ce6fe51b83d3" isExpanded="false" absoluteBounds="4.25, 3.5, 2, 0.45">
+      <DataClassMoniker Name="/ImageDataClassesDataContext/img_toc" />
+      <nestedChildShapes>
+        <elementListCompartment Id="148a29b3-0f9a-4eee-8a1b-ae2a63a45b45" absoluteBounds="4.265, 3.96, 1.97, 2.6543172920743624" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="13f5eaad-4854-4efe-8b3e-e4360231fd1f" isExpanded="false" absoluteBounds="3.125, 0.5, 2, 0.45">
+      <DataClassMoniker Name="/ImageDataClassesDataContext/img_prop_name" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e83f6923-8cc6-478e-a26d-bf1e3dfc648b" absoluteBounds="3.14, 0.96, 1.97, 0.98256431768337872" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="02703d93-40a2-4c8c-a0ef-53ff3ed27c18" isExpanded="false" absoluteBounds="4.375, 2.25, 2, 0.45">
+      <DataClassMoniker Name="/ImageDataClassesDataContext/img_prop_val" />
+      <nestedChildShapes>
+        <elementListCompartment Id="cd99f194-c7ea-4dfd-a1d2-2ad5a00c7d5a" absoluteBounds="4.39, 2.71, 1.97, 1.354064978659153" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 1.25); (3.125 : 0.95)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ImageDataClassesDataContext/img_prop_type/img_prop_type_img_prop_name" />
+      <nodes>
+        <classShapeMoniker Id="9b8eef23-5e4b-4f29-b0c2-879a913b39dd" />
+        <classShapeMoniker Id="13f5eaad-4854-4efe-8b3e-e4360231fd1f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.3125 : 3.5); (5.3125 : 2.7)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ImageDataClassesDataContext/img_toc/img_toc_img_prop_val" />
+      <nodes>
+        <classShapeMoniker Id="a2c804cb-98c0-435e-951b-ce6fe51b83d3" />
+        <classShapeMoniker Id="02703d93-40a2-4c8c-a0ef-53ff3ed27c18" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="0abd2154-3d14-42c3-8657-cdc06f777a2e" isExpanded="false" absoluteBounds="1.375, 5, 2, 0.45">
+      <DataClassMoniker Name="/ImageDataClassesDataContext/img_unindex_db" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2c30b963-e4ec-4af1-be60-faea97738904" absoluteBounds="1.39, 5.46, 1.97, 1.9113159701228141" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="3b1f2bde-7dd3-46af-be59-63a7e704369e" absoluteBounds="4.375, 4.5, 2, 5.8148219189047808">
+      <DataClassMoniker Name="/ImageDataClassesDataContext/v_img_toc" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f4ab62a6-5747-45d8-8477-c2981e0268f0" absoluteBounds="4.39, 4.96, 1.9700000000000003, 5.2548219189047816" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

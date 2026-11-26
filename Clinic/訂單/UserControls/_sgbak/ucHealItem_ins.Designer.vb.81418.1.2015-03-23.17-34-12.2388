@@ -1,0 +1,284 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class ucHealItem_ins
+    Inherits System.Windows.Forms.UserControl
+
+    'UserControl overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
+        Me.txtHealNo = New System.Windows.Forms.TextBox()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.txtHealItemNo = New System.Windows.Forms.TextBox()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.cbxTherapyClass = New Infragistics.Win.UltraWinEditors.UltraComboEditor()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.txtItemName = New System.Windows.Forms.TextBox()
+        Me.pnlPhoto = New System.Windows.Forms.Panel()
+        Me.txtDescription = New System.Windows.Forms.TextBox()
+        Me.Splitter1 = New System.Windows.Forms.Splitter()
+        Me.txtInstruction = New System.Windows.Forms.TextBox()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.btnUpdate = New System.Windows.Forms.Button()
+        Me.ErrorProvider1 = New System.Windows.Forms.ErrorProvider(Me.components)
+        Me.Panel1.SuspendLayout()
+        Me.Panel3.SuspendLayout()
+        CType(Me.cbxTherapyClass, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel2.SuspendLayout()
+        CType(Me.ErrorProvider1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'txtHealNo
+        '
+        Me.txtHealNo.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
+        Me.txtHealNo.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
+        Me.txtHealNo.Font = New System.Drawing.Font("MingLiU", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.txtHealNo.Location = New System.Drawing.Point(112, 17)
+        Me.txtHealNo.Name = "txtHealNo"
+        Me.txtHealNo.ReadOnly = True
+        Me.txtHealNo.Size = New System.Drawing.Size(100, 25)
+        Me.txtHealNo.TabIndex = 3
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("MingLiU", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.Label1.Location = New System.Drawing.Point(3, 22)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(103, 15)
+        Me.Label1.TabIndex = 1
+        Me.Label1.Text = "療程項目代碼"
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("MingLiU", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.Label2.Location = New System.Drawing.Point(3, 60)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(103, 15)
+        Me.Label2.TabIndex = 1
+        Me.Label2.Text = "療程細項代碼"
+        '
+        'txtHealItemNo
+        '
+        Me.txtHealItemNo.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
+        Me.txtHealItemNo.Font = New System.Drawing.Font("MingLiU", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.txtHealItemNo.Location = New System.Drawing.Point(112, 55)
+        Me.txtHealItemNo.Name = "txtHealItemNo"
+        Me.txtHealItemNo.ReadOnly = True
+        Me.txtHealItemNo.Size = New System.Drawing.Size(52, 25)
+        Me.txtHealItemNo.TabIndex = 4
+        Me.txtHealItemNo.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.Font = New System.Drawing.Font("MingLiU", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.Label3.Location = New System.Drawing.Point(3, 95)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(103, 15)
+        Me.Label3.TabIndex = 1
+        Me.Label3.Text = "療程細項名稱"
+        '
+        'Label4
+        '
+        Me.Label4.AutoSize = True
+        Me.Label4.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Label4.Font = New System.Drawing.Font("MingLiU", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.Label4.Location = New System.Drawing.Point(0, 170)
+        Me.Label4.Name = "Label4"
+        Me.Label4.Size = New System.Drawing.Size(151, 15)
+        Me.Label4.TabIndex = 1
+        Me.Label4.Text = "項目簡介及功能描述"
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Label5.Font = New System.Drawing.Font("MingLiU", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.Label5.Location = New System.Drawing.Point(0, 369)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(119, 15)
+        Me.Label5.TabIndex = 1
+        Me.Label5.Text = "使用方法及建議"
+        '
+        'Panel1
+        '
+        Me.Panel1.Controls.Add(Me.Panel3)
+        Me.Panel1.Controls.Add(Me.pnlPhoto)
+        Me.Panel1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(682, 170)
+        Me.Panel1.TabIndex = 0
+        '
+        'Panel3
+        '
+        Me.Panel3.Controls.Add(Me.Label1)
+        Me.Panel3.Controls.Add(Me.cbxTherapyClass)
+        Me.Panel3.Controls.Add(Me.Label2)
+        Me.Panel3.Controls.Add(Me.Label3)
+        Me.Panel3.Controls.Add(Me.Label6)
+        Me.Panel3.Controls.Add(Me.txtHealNo)
+        Me.Panel3.Controls.Add(Me.txtHealItemNo)
+        Me.Panel3.Controls.Add(Me.txtItemName)
+        Me.Panel3.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.Panel3.Location = New System.Drawing.Point(0, 0)
+        Me.Panel3.Name = "Panel3"
+        Me.Panel3.Size = New System.Drawing.Size(413, 170)
+        Me.Panel3.TabIndex = 6
+        '
+        'cbxTherapyClass
+        '
+        Me.cbxTherapyClass.DropDownStyle = Infragistics.Win.DropDownStyle.DropDownList
+        Me.cbxTherapyClass.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.cbxTherapyClass.Location = New System.Drawing.Point(112, 123)
+        Me.cbxTherapyClass.Name = "cbxTherapyClass"
+        Me.cbxTherapyClass.Size = New System.Drawing.Size(117, 26)
+        Me.cbxTherapyClass.TabIndex = 1
+        '
+        'Label6
+        '
+        Me.Label6.AutoSize = True
+        Me.Label6.Font = New System.Drawing.Font("MingLiU", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.Label6.Location = New System.Drawing.Point(35, 129)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(71, 15)
+        Me.Label6.TabIndex = 1
+        Me.Label6.Text = "項目歸類"
+        '
+        'txtItemName
+        '
+        Me.txtItemName.Font = New System.Drawing.Font("MingLiU", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.txtItemName.Location = New System.Drawing.Point(112, 90)
+        Me.txtItemName.Name = "txtItemName"
+        Me.txtItemName.Size = New System.Drawing.Size(117, 25)
+        Me.txtItemName.TabIndex = 0
+        '
+        'pnlPhoto
+        '
+        Me.pnlPhoto.Dock = System.Windows.Forms.DockStyle.Right
+        Me.pnlPhoto.Location = New System.Drawing.Point(413, 0)
+        Me.pnlPhoto.Name = "pnlPhoto"
+        Me.pnlPhoto.Size = New System.Drawing.Size(269, 170)
+        Me.pnlPhoto.TabIndex = 5
+        '
+        'txtDescription
+        '
+        Me.txtDescription.Dock = System.Windows.Forms.DockStyle.Top
+        Me.txtDescription.Font = New System.Drawing.Font("MingLiU", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.txtDescription.Location = New System.Drawing.Point(0, 185)
+        Me.txtDescription.Multiline = True
+        Me.txtDescription.Name = "txtDescription"
+        Me.txtDescription.Size = New System.Drawing.Size(682, 178)
+        Me.txtDescription.TabIndex = 0
+        '
+        'Splitter1
+        '
+        Me.Splitter1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Splitter1.Location = New System.Drawing.Point(0, 363)
+        Me.Splitter1.Name = "Splitter1"
+        Me.Splitter1.Size = New System.Drawing.Size(682, 6)
+        Me.Splitter1.TabIndex = 3
+        Me.Splitter1.TabStop = False
+        '
+        'txtInstruction
+        '
+        Me.txtInstruction.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.txtInstruction.Font = New System.Drawing.Font("MingLiU", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.txtInstruction.Location = New System.Drawing.Point(0, 384)
+        Me.txtInstruction.Multiline = True
+        Me.txtInstruction.Name = "txtInstruction"
+        Me.txtInstruction.Size = New System.Drawing.Size(682, 121)
+        Me.txtInstruction.TabIndex = 1
+        '
+        'Panel2
+        '
+        Me.Panel2.Controls.Add(Me.btnUpdate)
+        Me.Panel2.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.Panel2.Location = New System.Drawing.Point(0, 505)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(682, 31)
+        Me.Panel2.TabIndex = 9
+        '
+        'btnUpdate
+        '
+        Me.btnUpdate.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.btnUpdate.Enabled = False
+        Me.btnUpdate.Location = New System.Drawing.Point(0, 0)
+        Me.btnUpdate.Name = "btnUpdate"
+        Me.btnUpdate.Size = New System.Drawing.Size(682, 31)
+        Me.btnUpdate.TabIndex = 0
+        Me.btnUpdate.Text = "新增目前資料"
+        Me.btnUpdate.UseVisualStyleBackColor = True
+        '
+        'ErrorProvider1
+        '
+        Me.ErrorProvider1.ContainerControl = Me
+        '
+        'ucHealItem_ins
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.BackColor = System.Drawing.SystemColors.Info
+        Me.Controls.Add(Me.txtInstruction)
+        Me.Controls.Add(Me.Panel2)
+        Me.Controls.Add(Me.Label5)
+        Me.Controls.Add(Me.Splitter1)
+        Me.Controls.Add(Me.txtDescription)
+        Me.Controls.Add(Me.Label4)
+        Me.Controls.Add(Me.Panel1)
+        Me.Name = "ucHealItem_ins"
+        Me.Size = New System.Drawing.Size(682, 536)
+        Me.Panel1.ResumeLayout(False)
+        Me.Panel3.ResumeLayout(False)
+        Me.Panel3.PerformLayout()
+        CType(Me.cbxTherapyClass, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel2.ResumeLayout(False)
+        CType(Me.ErrorProvider1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+        Me.PerformLayout()
+
+    End Sub
+    Friend WithEvents txtHealNo As System.Windows.Forms.TextBox
+    Friend WithEvents Label1 As System.Windows.Forms.Label
+    Friend WithEvents Label2 As System.Windows.Forms.Label
+    Friend WithEvents txtHealItemNo As System.Windows.Forms.TextBox
+    Friend WithEvents Label3 As System.Windows.Forms.Label
+    Friend WithEvents Label4 As System.Windows.Forms.Label
+    Friend WithEvents Label5 As System.Windows.Forms.Label
+    Friend WithEvents Panel1 As System.Windows.Forms.Panel
+    Friend WithEvents txtItemName As System.Windows.Forms.TextBox
+    Friend WithEvents txtDescription As System.Windows.Forms.TextBox
+    Friend WithEvents Splitter1 As System.Windows.Forms.Splitter
+    Friend WithEvents txtInstruction As System.Windows.Forms.TextBox
+    Friend WithEvents Panel2 As System.Windows.Forms.Panel
+    Friend WithEvents btnUpdate As System.Windows.Forms.Button
+    Friend WithEvents ErrorProvider1 As System.Windows.Forms.ErrorProvider
+    Friend WithEvents pnlPhoto As System.Windows.Forms.Panel
+    Friend WithEvents Label6 As System.Windows.Forms.Label
+    Friend WithEvents cbxTherapyClass As Infragistics.Win.UltraWinEditors.UltraComboEditor
+    Friend WithEvents Panel3 As System.Windows.Forms.Panel
+
+End Class

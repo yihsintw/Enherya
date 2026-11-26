@@ -1,0 +1,29 @@
+﻿Public Class frmLoadingData
+    Sub New()
+
+        ' This call is required by the designer.
+        InitializeComponent()
+
+        ' Add any initialization after the InitializeComponent() call.
+
+        pb.ShowProgressBar()
+    End Sub
+    Private Sub frmLoadingData_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+    End Sub
+
+
+
+    Public Sub ShowLoadingBar(Optional msg As String = "資料載入中 ...")
+        If InvokeRequired Then
+            BeginInvoke(Sub()
+                            Me.Text = msg
+                            Me.Show()
+                        End Sub)
+        Else
+            Me.Text = msg
+            Me.Show()
+        End If
+    End Sub
+
+End Class

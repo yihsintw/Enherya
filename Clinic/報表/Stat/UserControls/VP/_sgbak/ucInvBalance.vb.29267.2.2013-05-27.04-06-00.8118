@@ -1,0 +1,276 @@
+﻿Imports Microsoft.Reporting.WinForms
+Imports BeautyDAL
+Imports BeautyBase
+Imports BeautyBase.Factory
+
+
+Public Class ucInvBalance
+    Enum enuFormName
+        ucRevenue_State
+    End Enum
+
+    Private _yr As Integer
+    Public Property yr() As Integer
+        Get
+            Return _yr
+        End Get
+        Set(ByVal value As Integer)
+            _yr = value
+        End Set
+    End Property
+    Private _mon As Integer
+    Public Property mon() As Integer
+        Get
+            Return _mon
+        End Get
+        Set(ByVal value As Integer)
+            _mon = value
+        End Set
+    End Property
+
+    Private _formName As enuFormName
+    Public Property formName() As enuFormName
+        Get
+            Return _formName
+        End Get
+        Set(ByVal value As enuFormName)
+            _formName = value
+        End Set
+    End Property
+
+    Private _header_name As String
+    Public Property headerName() As String
+        Get
+            Return _header_name
+        End Get
+        Set(ByVal value As String)
+            _header_name = value
+        End Set
+    End Property
+
+
+    Private _dateFrom As Date
+    Public Property dateFrom() As Date
+        Get
+            Return _dateFrom
+        End Get
+        Set(ByVal value As Date)
+            _dateFrom = value
+        End Set
+    End Property
+
+    Private _dateEnd As Date
+    Public Property dateEnd() As Date
+        Get
+            Return _dateEnd
+        End Get
+        Set(ByVal value As Date)
+            _dateEnd = value
+        End Set
+    End Property
+
+    Private _ItemRoots As List(Of item_root)
+    Public Property ItemRoots() As List(Of item_root)
+        Get
+            Return _ItemRoots
+        End Get
+        Set(ByVal value As List(Of item_root))
+            _ItemRoots = value
+        End Set
+    End Property
+    Private _SubCats As List(Of prod_sub_category)
+    Public Property SubCats() As List(Of prod_sub_category)
+        Get
+            Return _SubCats
+        End Get
+        Set(ByVal value As List(Of prod_sub_category))
+            _SubCats = value
+        End Set
+    End Property
+
+    Private _InvList As List(Of sp_get_inv_listResult)
+    Public Property InvList() As List(Of sp_get_inv_listResult)
+        Get
+            Return _InvList
+        End Get
+        Set(ByVal value As List(Of sp_get_inv_listResult))
+            _InvList = value
+        End Set
+    End Property
+
+
+    Sub New()
+
+        ' This call is required by the Windows Form Designer.
+        InitializeComponent()
+
+        ' Add any initialization after the InitializeComponent() call.
+    End Sub
+
+    Sub InitLoad()
+        ucDate.Year = DateTime.Today.Year
+        ucDate.Month = DateTime.Today.Month
+
+        ItemRoots = RptFactory.instance.GetItemRoots("P")
+        Dim RootList = ItemRoots.ToList
+        RootList.Insert(0, New item_root With {.pkey_root = Guid.Empty, .item_name = "全部"})
+
+        'SubCats = RptFactory.instance.GetProdSubCats()
+
+        cboRoot.DataSource = RootList
+        cboRoot.DisplayMember = "item_name"
+        cboRoot.ValueMember = "pkey_root"
+        Dim CatList As New List(Of prod_sub_category)
+
+        CatList.Insert(0, New prod_sub_category With {.pkey_sub_cat = Guid.Empty, .prod_sub_cat = "全部"})
+        cboSubCat.DataSource = CatList
+        cboSubCat.DisplayMember = "prod_sub_cat"
+        cboSubCat.ValueMember = "pkey_sub_cat"
+
+        cboRoot.SelectedIndex = 0
+
+        Dim BranchList = Factory.GetBranchCompanies()
+        BranchList.Insert(0, New company_branch With {.company_id = 0, .company_name = "全部"})
+        cboBranch.DataSource = BranchList
+        cboBranch.DisplayMember = "company_name"
+        cboBranch.ValueMember = "company_id"
+        cboBranch.SelectedIndex = 0
+
+        yr = ucDate.Year
+        mon = ucDate.Month
+        InvList = InvFactory.GetInvList(yr, mon)
+    End Sub
+
+    Private Sub ReportViewer_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+        InitLoad()
+
+        Dim eResource As System.Reflection.Assembly = Reflection.Assembly.GetEntryAssembly()
+        Dim proj_name As String = eResource.GetName().Name.ToString()
+        Dim eResourceName As String = ""
+        Dim rds As ReportDataSource = Nothing
+
+        ReportViewer1.ProcessingMode = ProcessingMode.Local
+        AddHandler ReportViewer1.LocalReport.SubreportProcessing, AddressOf subReportProcessing
+
+        btnFind.PerformClick()
+    End Sub
+
+    Private Sub btnFind_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnFind.Click
+        ReportViewer1.Reset()
+        ReportViewer1.LocalReport.DataSources.Clear()
+
+        Dim eResource As System.Reflection.Assembly = Reflection.Assembly.GetEntryAssembly()
+        Dim proj_name As String = eResource.GetName().Name.ToString()
+        Dim eResourceName As String = ""
+
+        'ReportViewer1.LocalReport.DataSources.Clear()
+        Dim company_id As Integer = cboBranch.Value
+        Dim ReportFile As String = ""
+        Dim rptName As String = ""
+        If company_id = 0 Then
+            ReportFile = "庫存餘額報表_全.rdlc"
+            rptName = "庫存餘額報表 (全)"
+        Else
+            ReportFile = "庫存餘額報表.rdlc"
+            Select Case company_id
+                Case 1
+                    rptName = String.Format("{0}庫存餘額報表", "台北元和雅")
+                Case 2
+                    rptName = String.Format("{0}庫存餘額報表", "高雄元和雅")
+                Case 3
+                    rptName = String.Format("{0}庫存餘額報表", "台南元和雅")
+                Case 101
+                    rptName = String.Format("{0}庫存餘額報表", "媛緹美物流")
+            End Select
+        End If
+
+        '主報表
+        eResourceName = String.Format("{0}.{1}", proj_name, ReportFile)
+        ReportViewer1.LocalReport.LoadReportDefinition(Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+        If company_id > 0 Then
+            ReportViewer1.LocalReport.SetParameters(New ReportParameter() {New ReportParameter("ReportName", rptName)})
+        End If
+
+        If ucDate.Year <> yr OrElse ucDate.Month <> mon Then
+            yr = ucDate.Year
+            mon = ucDate.Month
+            InvList = InvFactory.GetInvList(yr, mon)
+        End If
+
+        Dim rds As ReportDataSource = Nothing
+        Dim lst = InvList.ToList
+        If cboRoot.Value <> Guid.Empty Then
+            Dim root_name As String = cboRoot.Text
+            lst = lst.Where(Function(p) p.root_name = root_name).ToList
+        End If
+        If cboSubCat.Value <> Guid.Empty Then
+            Dim cat_name As String = cboSubCat.Text
+            lst = lst.Where(Function(p) p.cat_name = cat_name).ToList
+        End If
+        If lst.Count = 0 Then
+            lst.Add(New sp_get_inv_listResult)
+        End If
+
+        For Each item In lst
+            Select Case company_id
+                Case 1
+                    item.end_qty = item.end_qty1
+                    item.end_cost = item.end_cost1
+                Case 2
+                    item.end_qty = item.end_qty2
+                    item.end_cost = item.end_cost2
+                Case 3
+                    item.end_qty = item.end_qty3
+                    item.end_cost = item.end_cost3
+                Case Else
+            End Select
+        Next
+
+        rds = New ReportDataSource("InvBalance", lst)
+
+        ReportViewer1.LocalReport.DataSources.Add(rds)
+
+        ReportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.PrintLayout)
+        ReportViewer1.ZoomMode = ZoomMode.PageWidth
+
+        Me.ReportViewer1.RefreshReport()
+    End Sub
+
+
+    Private Sub cboRoot_SelectionChangeCommitted(sender As Object, e As EventArgs) Handles cboRoot.SelectionChangeCommitted
+        If SubCats Is Nothing Then
+            SubCats = RptFactory.instance.GetProdSubCats()
+        End If
+        Dim pkey_root As Guid = cboRoot.Value
+        Dim CatList As New List(Of prod_sub_category)
+        If pkey_root <> Guid.Empty Then
+            CatList = SubCats.Where(Function(p) p.pkey_root.HasValue AndAlso p.pkey_root = pkey_root).ToList
+        End If
+        CatList.Insert(0, New prod_sub_category With {.pkey_sub_cat = Guid.Empty, .prod_sub_cat = "全部"})
+        cboSubCat.DataSource = CatList
+        cboSubCat.DisplayMember = "prod_sub_cat"
+        cboSubCat.ValueMember = "pkey_sub_cat"
+        cboSubCat.SelectedIndex = 0
+    End Sub
+
+    Dim strConn As String = RbdmsConfig.Config.GetItems("clinicConnectionString")
+    Sub subReportProcessing(ByVal sender As Object, ByVal e As SubreportProcessingEventArgs)
+        'Dim db As New BeautyDAL.BeautyClassesDataContext(strConn)
+        'Dim qry As Object = Nothing
+        ''clinicDataSet_ord010_it
+
+        'For Each sourceName In e.DataSourceNames
+        '    Select Case sourceName
+        '        Case "clinicDataSet_company"
+        '            qry = BeautyBase.Factory.GetCompany
+        '            If qry.count > 0 Then
+        '                CType(qry(0), BeautyDAL.company).report_name = headerName
+        '            End If
+        '    End Select
+        '    Dim rds As ReportDataSource = New ReportDataSource(sourceName, qry)
+        '    e.DataSources.Add(rds)
+        'Next
+
+    End Sub
+End Class

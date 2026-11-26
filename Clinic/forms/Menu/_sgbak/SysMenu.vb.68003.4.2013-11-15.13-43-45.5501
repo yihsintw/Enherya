@@ -1,0 +1,341 @@
+﻿Imports BeautyBase
+Imports DirectX.Capture
+
+Public Class SysMenu
+
+    Private Sub home_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        WindowState = FormWindowState.Normal
+        Me.StartPosition = FormStartPosition.CenterScreen
+        SetControlsStatus()
+    End Sub
+
+    Sub SetControlsStatus()
+        '系統管理者以上等級
+        '預約系統
+        'btnStart.Enabled = AppPermissions.instance.HasPermission("REG")
+        '療程管理系統
+        'btnManagement.Enabled = AppPermissions.instance.HasPermission("PRE")
+    End Sub
+
+    Private Sub btnEmpAccMaintain_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
+        Dim EmpAccount As New EmpAccountMaintain
+        EmpAccount.MdiParent = Me.MdiParent
+        EmpAccount.Show()
+        Me.Close()
+    End Sub
+
+    Private Sub btnLogOut_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
+        My.Forms.main.mnuLogout.PerformClick()
+    End Sub
+
+    Private Sub btnAdvanceTools_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
+        For Each item In My.Forms.main.MdiChildren
+            item.Close()
+        Next
+        My.Forms.frmAdvanceSetting.MdiParent = My.Forms.main
+        My.Forms.frmAdvanceSetting.Show()
+    End Sub
+
+    Private Sub Button4_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
+
+    End Sub
+
+    Private Sub btnExit_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
+        Application.Exit()
+    End Sub
+
+    Private Sub Button5_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
+        Dim frm As New SystemSetting
+        frm.ShowDialog()
+    End Sub
+
+    Private Sub btnCustomerService_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
+        For Each item In My.Forms.main.MdiChildren
+            item.Close()
+        Next
+        My.Forms.CustomerService.MdiParent = My.Forms.main
+        My.Forms.CustomerService.Show()
+    End Sub
+
+    Private Sub btnStart_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
+        My.Forms.F11_ExistingCustomer.currentFormMode = Factory.enuFormMode.Create
+        NavigateToForm(My.Forms.F11_ExistingCustomer)
+    End Sub
+
+    Private Sub btnManagement_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
+        NavigateToForm(My.Forms.home)
+    End Sub
+
+    Private Sub btnExit_Click_1(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnExit.Click
+        Application.Exit()
+    End Sub
+
+    Private Sub btnLogout_Click_1(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnLogout.Click
+        My.Forms.main.mnuLogout.PerformClick()
+    End Sub
+
+
+    Private Sub btnPrevious_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnPrevious.Click
+        NavigateToForm(My.Forms.Root)
+    End Sub
+
+    Private Sub btnAccountMaintain_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnAccountMaintain.Click
+        Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission("Emp")
+        If Not perm.enable_access Then
+            Factory.AccessDeny()
+            Exit Sub
+        End If
+
+        For Each item In My.Forms.main.MdiChildren
+            item.Close()
+        Next
+        Dim frm As New EmpAccountMaintain
+        AddHandler frm.FormClosed, AddressOf My.Forms.main.OnAccountMaintain_FormClosed
+        AddHandler frm.onSendMessage, AddressOf My.Forms.main.onSendMessage
+        frm.MdiParent = My.Forms.main
+        frm.Show()
+    End Sub
+
+    Private Sub btnImageRepository_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnImageRepository.Click
+        Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission("Img")
+        If Not perm.enable_access Then
+            Factory.AccessDeny()
+            Exit Sub
+        End If
+
+        For Each item In My.Forms.main.MdiChildren
+            item.Close()
+        Next
+        Dim frm As New ImageViewer
+        AddHandler frm.FormClosed, AddressOf My.Forms.main.OnImageBrowser_FormClosed
+
+        frm.MdiParent = My.Forms.main
+        frm.Show()
+    End Sub
+
+    Private Sub btnEnc_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnEnc.Click
+        Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission("Enc")
+        If Not perm.enable_access Then
+            Factory.AccessDeny()
+            Exit Sub
+        End If
+
+        Dim frm As New Encrypt
+        frm.ShowDialog(Me)
+    End Sub
+
+    Private Sub btnProgramControl_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnProgramControl.Click
+        Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission("PrgCtrl")
+        If Not perm.enable_access Then
+            Factory.AccessDeny()
+            Exit Sub
+        End If
+
+        'My.Forms.main.mnuAppPermissions.PerformClick()
+        Dim frm As New frmPosPermissionInApp_New
+        frm.ShowDialog(Me)
+        'frm.MdiParent = My.Forms.main
+        'frm.Show()
+    End Sub
+
+
+    Private Sub btnAutoNumGen_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnAutoNumGen.Click
+        Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission("NumGen")
+        If Not perm.enable_access Then
+            Factory.AccessDeny()
+            Exit Sub
+        End If
+
+        Dim frm As New NumGenSys
+        frm.ShowDialog(Me)
+    End Sub
+
+    Private Sub btnMaterialCostSetting_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnTherapyCostSetting.Click
+        main.OpenApp("CurePrice")
+        'Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission("CurePrice")
+        'If Not perm.enable_access Then
+        '    Factory.AccessDeny()
+        '    Exit Sub
+        'End If
+
+        'Dim frm As New HealItemSetting
+        'AddHandler frm.OnSendMessage, AddressOf onSendMessage
+        'frm.ShowDialog(Me)
+    End Sub
+
+    Sub OnSendMessage(ByVal msg As String, ByVal title As String)
+        MessageBox.Show(msg, title)
+    End Sub
+
+    Private Sub btnCAMSetting_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnCAMSetting.Click
+        Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission("CamSet")
+        If Not perm.enable_access Then
+            Factory.AccessDeny()
+            Exit Sub
+        End If
+
+        Dim Dispositivos As Filters
+        Try
+            Dispositivos = New Filters
+            Dim selectCam As New ChooseCam
+            If selectCam.ShowDialog(My.Forms.main) = Windows.Forms.DialogResult.OK Then
+
+            End If
+        Catch ex As Exception
+            MessageBox.Show(ex.Message, "系統警告")
+        End Try
+    End Sub
+
+    Private Sub btnCustomerCategory_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnCustomerCategory.Click
+        Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission("CustCat")
+        If Not perm.enable_access Then
+            Factory.AccessDeny()
+            Exit Sub
+        End If
+
+        Dim frm As New frmCustCategory
+        If frm.ShowDialog(Me) = DialogResult.OK Then
+
+        End If
+    End Sub
+
+    Private Sub btnComapnyProfile_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnComapnyProfile.Click
+        Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission("CompSet")
+        If Not perm.enable_access Then
+            Factory.AccessDeny()
+            Exit Sub
+        End If
+
+        Dim frm As New frmCompanyProfile
+        frm.ShowDialog(Me)
+    End Sub
+
+    Private Sub btnPositionSetting_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnPositionSetting.Click
+        Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission("PosSet")
+        If Not perm.enable_access Then
+            Factory.AccessDeny()
+            Exit Sub
+        End If
+
+        Dim frm As New frmPosition
+        frm.ShowDialog(Me)
+    End Sub
+
+    Private Sub btnTreatBasicSetting_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
+        Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission("")
+        If Not perm.enable_access Then
+            Factory.AccessDeny()
+            Exit Sub
+        End If
+    End Sub
+
+    Private Sub btnFacilitySetting_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
+        Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission("")
+        If Not perm.enable_access Then
+            Factory.AccessDeny()
+            Exit Sub
+        End If
+    End Sub
+
+    Private Sub btnBonusCalc_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnBonusCalc.Click
+        main.OpenApp("CommConfig")
+    End Sub
+
+    Private Sub btnPerfCalc_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
+        main.OpenApp("BonusCalc")
+    End Sub
+
+    Private Sub UltraButton20_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles UltraButton20.Click
+        If Not Emp.Permission("BankInfo", Emp.enuPermissionType.enable_access, True) Then
+            Exit Sub
+        End If
+        Dim frm As New frmBankInfo
+        frm.ShowDialog()
+    End Sub
+
+    Private Sub UltraButton1_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles UltraButton1.Click
+        'If Not Emp.Permission("BankInfo", Emp.enuPermissionType.enable_access, True) Then
+        '    Exit Sub
+        'End If
+        Dim frm As New selectors.frmNonOrderCategory
+        frm.FormMode = selectors.frmNonOrderCategory.enuFormMode.Modify
+        frm.ShowDialog()
+    End Sub
+
+    Private Sub btnFacilitySetting_Click_1(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnFacilitySetting.Click
+        If Not Emp.Permission("RootSet", Emp.enuPermissionType.enable_access, True) Then
+            Exit Sub
+        End If
+
+        Dim frm As New frmProdRoot
+        frm.SelectType = frmProdRoot.enuSelectType.ProdItem
+        frm.FormMode = frmProdRoot.enuFormMode.ModifyMode
+        frm.ShowDialog()
+    End Sub
+
+    Private Sub btnTreatBasicSetting_Click_1(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnTreatBasicSetting.Click
+        If Not Emp.Permission("SubCatSet", Emp.enuPermissionType.enable_access, True) Then
+            Exit Sub
+        End If
+
+        Dim frm As New frmProdSubCategory
+        frm.ShowDialog()
+        'If frm.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        'Dim qry = frm.CatObj.Where(Function(p) p.deleted = False).ToList
+        'qry.Insert(0, New BeautyDAL.prod_sub_category With {.prod_sub_cat = "無", .pkey_sub_cat = Nothing})
+        'cbxProdSubCat.DataSource = qry
+        'cbxProdSubCat.DisplayMember = "prod_sub_cat"
+        'cbxProdSubCat.ValueMember = "pkey_sub_cat"
+        'End If
+    End Sub
+
+    Private Sub UltraButton2_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles UltraButton2.Click
+        If Not Emp.Permission("PTypeSet", Emp.enuPermissionType.enable_access, True) Then
+            Exit Sub
+        End If
+
+        Dim frm As New frmProdCategory
+        frm.ShowDialog()
+    End Sub
+
+    Private Sub UltraButton28_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles UltraButton28.Click
+        Dim frm As New frmEventColorSetting
+        frm.ShowDialog()
+    End Sub
+
+    Private Sub UltraButton3_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles UltraButton3.Click
+        Dim frm As New frmFacilities
+        frm.ShowDialog()
+    End Sub
+
+    Private Sub UltraButton5_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles UltraButton5.Click
+        If Not Emp.Permission("OpCostCat", Emp.enuPermissionType.enable_access, True) Then
+            Exit Sub
+        End If
+
+        Dim frm As New frmTherapyCostCategorySetting
+        frm.ShowDialog(Me)
+    End Sub
+
+    Private Sub UltraButton4_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles UltraButton4.Click
+        'If Not Emp.Permission("OpCostCat", Emp.enuPermissionType.enable_access, True) Then
+        '    Exit Sub
+        'End If
+
+        Dim frm As New frmOperateCostSetting
+        frm.ShowDialog(Me)
+    End Sub
+
+    Private Sub UltraButton6_Click(sender As Object, e As EventArgs) Handles UltraButton6.Click
+        Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission("BPApproval")
+        If Not perm.enable_access Then
+            Factory.AccessDeny()
+            Exit Sub
+        End If
+
+        MessageBox.Show("此功能暫時關閉", "系統提示", MessageBoxButtons.OK)
+        'Dim frm As New frmPosPermissionInApp
+        'frm.ShowDialog(Me)
+        
+    End Sub
+End Class

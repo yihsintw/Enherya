@@ -1,0 +1,74 @@
+﻿Imports BeautyBase
+Imports BeautyDAL
+
+Public Class frmAssignSteps
+#Region "Properties"
+
+    Private _event_name As String
+    Public Property event_name() As String
+        Get
+            Return _event_name
+        End Get
+        Set(ByVal value As String)
+            _event_name = value
+        End Set
+    End Property
+#End Region
+    Private Sub UltraToolbarsManager1_ToolClick(ByVal sender As System.Object, ByVal e As Infragistics.Win.UltraWinToolbars.ToolClickEventArgs) Handles UltraToolbarsManager1.ToolClick
+        Select Case e.Tool.Key
+            Case "mnuClose"
+                DialogResult = Windows.Forms.DialogResult.Cancel
+        End Select
+    End Sub
+
+    Private Sub frmAssignSteps_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+        LoadEvents()
+    End Sub
+
+    Sub LoadEvents()
+        Dim lst = ScheduleFactory.GetAppointmentEvents()
+        cbxEvent.DataSource = lst
+        cbxEvent.DisplayMember = "event_name"
+        cbxEvent.ValueMember = "event_name"
+    End Sub
+
+    Private Sub cbxEvent_SelectionChangeCommitted(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cbxEvent.SelectionChangeCommitted
+        event_name = cbxEvent.Value
+        Dim uc As UserControl = Nothing
+        pnlContent.Controls.Clear()
+        Select Case event_name
+            Case "術前護理"
+                uc = New ucPreTreatment
+                CType(uc, ucPreTreatment).event_name = event_name
+                uc.Name = "ucPreTreatment"
+            Case "術後護理"
+                uc = New ucPostTreatment
+                CType(uc, ucPostTreatment).event_name = event_name
+                uc.Name = "ucPostTreatment"
+            Case "回診"
+                uc = New ucDoorTreatment
+                CType(uc, ucDoorTreatment).event_name = event_name
+                uc.Name = "ucDoorTreatment"
+            Case "舊客諮詢"
+                uc = New ucConsult
+                CType(uc, ucConsult).event_name = event_name
+                uc.Name = "ucConsult"
+            Case "新客諮詢"
+                uc = New ucNewCustConsult
+                CType(uc, ucNewCustConsult).event_name = event_name
+                uc.Name = "ucNewCustConsult"
+            Case "療程"
+                uc = New ucOrdTreatment
+                CType(uc, ucOrdTreatment).event_name = event_name
+                uc.Name = "ucTreatment"
+        End Select
+        Me.Text = String.Format("{0}預約", event_name)
+
+        If uc IsNot Nothing Then
+            uc.Dock = DockStyle.Fill
+            pnlContent.Controls.Add(uc)
+        End If
+    End Sub
+
+
+End Class

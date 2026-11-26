@@ -1,0 +1,776 @@
+﻿Imports Infragistics.Win.UltraWinCalcManager
+
+Public Class frm收款分配
+    Private _IsDataDirty As Boolean = False
+    Public Property IsDataDirty() As Boolean
+        Get
+            Return _IsDataDirty
+        End Get
+        Set(ByVal value As Boolean)
+            _IsDataDirty = value
+        End Set
+    End Property
+
+    Private _SharedPaymentHistory As List(Of ord_SharedPayment)
+    Public Property SharedPaymentHistory() As List(Of ord_SharedPayment)
+        Get
+            Return _SharedPaymentHistory
+        End Get
+        Set(ByVal value As List(Of ord_SharedPayment))
+            _SharedPaymentHistory = value
+        End Set
+    End Property
+
+    Private _OrderNum As String
+    Public Property OrderNum() As String
+        Get
+            Return _OrderNum
+        End Get
+        Set(ByVal value As String)
+            _OrderNum = value
+        End Set
+    End Property
+
+    Private Sub UltraToolbarsManager1_ToolClick(sender As Object, e As Infragistics.Win.UltraWinToolbars.ToolClickEventArgs) Handles UltraToolbarsManager1.ToolClick
+        Select Case e.Tool.Key
+            Case "關閉"
+                Me.Close()
+            Case "儲存並關閉"
+                grdItems.PerformAction(UltraGridAction.ExitEditMode)
+                grdProdList.PerformAction(UltraGridAction.ExitEditMode)
+                For Each item In SharedPayments
+                    Dim pkey = item.pkey
+                    Dim availablepayment = item.payment
+                    Dim total_sharedpayment = SharedPaymentLogs.Where(Function(p) p.pkey_shared_payment = pkey).Select(Function(p) p.shared_payment).ToList.Sum()
+                    If availablepayment <> total_sharedpayment Then
+                        Dim balance As Integer = availablepayment - total_sharedpayment
+                        If balance <> 0 Then
+                            If balance > 0 Then
+                                MessageBox.Show(String.Format("尚有剩餘可分配金額 [{0}]", balance), "系統提示", MessageBoxButtons.OK)
+                            Else
+                                Dim Payment = availablepayment
+                                Dim SharedPayment As Integer = total_sharedpayment
+                                MessageBox.Show(String.Format("各項目分配的金額加總 [{0}]" & vbCrLf & "已超過可分配的收款金額 [{1}]", SharedPayment, Payment), "系統提示", MessageBoxButtons.OK)
+                            End If
+                            Exit Sub
+                        End If
+                        Exit Sub
+                    End If
+                Next
+
+                For Each item In SharedPayments
+                    Dim pkey_sharedpayment As Guid = item.pkey
+                    Dim lst = SharedPaymentLogs.Where(Function(p) p.pkey_shared_payment = pkey_sharedpayment).ToList
+                    Dim SharedHeal = lst.Where(Function(p) p.item_type = "H").Select(Function(p) p.shared_payment).ToList.Sum
+                    Dim SharedBody = lst.Where(Function(p) p.item_type = "P").Select(Function(p) p.shared_payment).ToList.Sum
+                    item.heal_shared_payment = SharedHeal
+                    item.prod_shared_payment = SharedBody
+                Next
+                For Each item In orderItems
+                    Dim item_pkey As Guid = item.pkey
+                    Dim TotalSharedPayment = SharedPaymentLogs.Where(Function(p) p.item_key = item_pkey).Select(Function(p) p.shared_payment).ToList.Sum()
+                    item.shared_payment = item.sharing_payment + TotalSharedPayment
+                Next
+
+                For Each item In prodItems
+                    Dim item_pkey As Guid = item.pkey
+                    Dim TotalSharedPayment = SharedPaymentLogs.Where(Function(p) p.item_key = item_pkey).Select(Function(p) p.shared_payment).ToList.Sum()
+                    item.shared_payment = item.sharing_payment + TotalSharedPayment
+                Next
+
+                pb.ShowLoadingBar("更新資料中 ...")
+                bwUpdate.RunWorkerAsync()
+        End Select
+    End Sub
+
+    Private Sub frm收款分配_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
+        If IsDataDirty Then
+            If MessageBox.Show(String.Format("你的資料尚未儲存" & vbCrLf & "你確定要捨棄資料且離開 [{0}] 嗎?", Me.Text), "系統警告", MessageBoxButtons.OKCancel) = Windows.Forms.DialogResult.Cancel Then
+                e.Cancel = True
+                Exit Sub
+            End If
+        End If
+
+        orderHeader = Nothing
+        orderItems = Nothing
+        prodItems = Nothing
+        orderPayments = Nothing
+    End Sub
+
+    Private Sub frm收款分配_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        UltraToolbarsManager1.Tools("儲存並關閉").SharedProps.Enabled = False
+        LoadOrderInfo()
+    End Sub
+
+    Public Sub New(orderNum As String)
+
+        ' This call is required by the designer.
+        InitializeComponent()
+
+        ' Add any initialization after the InitializeComponent() call.
+        Me.OrderNum = orderNum
+    End Sub
+
+    Private Sub LoadGrdItems()
+
+        LoadHealItems()
+        LoadBodyItems()
+
+        grdPayments.DisplayLayout.Override.AllowDelete = Infragistics.Win.DefaultableBoolean.False
+        grdItems.DisplayLayout.Override.AllowDelete = Infragistics.Win.DefaultableBoolean.False
+        grdProdList.DisplayLayout.Override.AllowDelete = Infragistics.Win.DefaultableBoolean.False
+    End Sub
+
+    Sub LoadPayments()
+        dsPayment.Rows.SetCount(orderPayments.Count)
+        If grdPayments.Rows.Count > 0 Then
+            For i As Integer = 0 To orderPayments.Count - 1
+                Dim gr = grdPayments.Rows(i)
+                Dim dr As UltraDataRow = gr.ListObject
+                gr.Tag = orderPayments(i)
+                dr.Tag = orderPayments(i)
+
+                gr.Cells("pkey").Value = orderPayments(i).pkey
+                gr.Cells("order_num").Value = orderPayments(i).order_num
+                gr.Cells("payment_type").Value = orderPayments(i).payment_type
+                gr.Cells("amount").Value = orderPayments(i).amount
+                gr.Cells("create_id").Value = orderPayments(i).create_id
+                gr.Cells("create_date").Value = orderPayments(i).create_date
+                gr.Cells("payment_descr").Value = orderPayments(i).payment_descr
+                gr.Cells("create_name").Value = orderPayments(i).create_name
+                gr.Cells("invoice_type").Value = orderPayments(i).invoice_type
+                gr.Cells("invoice_no").Value = orderPayments(i).invoice_no
+                gr.Cells("route_num").Value = orderPayments(i).route_num
+                gr.Cells("bank_name").Value = orderPayments(i).bank_name
+                gr.Cells("refund_type").Value = orderPayments(i).refund_type_name
+                gr.Cells("is_shared").Value = orderPayments(i).IsSharedPayment
+                gr.Update()
+            Next
+        End If
+    End Sub
+
+    Private Sub LoadHealItems()
+        dsHealItems.Rows.Clear()
+        Dim lst = orderItems.Where(Function(p) Not p.ckey.HasValue AndAlso p.RecordState <> BaseBeauty.enuRecordState.Deleted).ToList()
+        dsHealItems.Rows.SetCount(lst.Count)
+        For i As Integer = 0 To lst.Count - 1
+            Dim gr As UltraGridRow = grdItems.Rows(i) '.Band.AddNew
+            gr.Tag = lst(i)
+            Dim dr As UltraDataRow = gr.ListObject
+            gr.Tag = lst(i)
+
+            With lst(i)
+                gr.Cells("pkey").Value = .pkey
+                gr.Cells("ord_pkey").Value = .ord_pkey
+                gr.Cells("heal_detail_no").Value = .heal_detail_no
+                gr.Cells("master_name").Value = .master_name
+                gr.Cells("item_name").Value = .item_name
+                gr.Cells("detail_name").Value = .detail_full_name ' .detail_name
+                gr.Cells("sale_method").Value = .sale_method
+                gr.Cells("sale_count").Value = .sale_count
+                gr.Cells("sale_price").Value = .sale_price
+                gr.Cells("method_code").Value = .method_code
+                gr.Cells("discount").Value = .discount
+                If .qty.HasValue Then
+                    gr.Cells("qty").Value = .qty
+                End If
+                gr.Cells("sale_type").Value = .sale_type_name
+                If .base_price.HasValue Then
+                    gr.Cells("base_price").Value = .base_price
+                End If
+                If Not .shared_payment.HasValue Then
+                    .shared_payment = 0
+                End If
+
+                gr.Cells("sharing_payment").Value = .sharing_payment
+
+               
+
+                If .defined_price.HasValue Then
+                    gr.Cells("defined_price").Value = .defined_price
+                End If
+                If grdAvailablePayment.Selected.Rows.Count > 0 Then
+                    Dim pkey_sharedpayment = CType(grdAvailablePayment.Selected.Rows(0).Tag, ord_SharedPayment).pkey
+                    Dim obj = SharedPaymentLogs.Where(Function(p) p.item_key = .pkey AndAlso p.pkey_shared_payment = pkey_sharedpayment).FirstOrDefault
+                    If obj IsNot Nothing Then
+                        gr.Cells("shared_payment").Tag = obj
+                        gr.Cells("shared_payment").Value = obj.shared_payment
+                    End If
+                    gr.Cells("shared_payment").Activation = Activation.AllowEdit
+                    gr.Cells("shared_payment").Appearance.BackColor = Drawing.Color.FromArgb(255, 204, 255, 204)
+                Else
+                    gr.Cells("shared_payment").Appearance.BackColor = Color.Transparent
+                    gr.Cells("shared_payment").Activation = Activation.NoEdit
+                End If
+
+                If .sharing_payment = .sale_price Then
+                    gr.Cells("shared_payment").Appearance.BackColor = Color.Transparent
+                    gr.Cells("shared_payment").Activation = Activation.NoEdit
+                End If
+            End With
+            gr.Update()
+        Next
+    End Sub
+
+    Private Sub LoadBodyItems()
+        Dim lst = prodItems.Where(Function(p) p.RecordState <> BaseBeauty.enuRecordState.Deleted)
+        dsBodyItems.Rows.Clear()
+        dsBodyItems.Rows.SetCount(lst.Count)
+        For i As Integer = 0 To lst.Count - 1
+            Dim gr As UltraGridRow = grdProdList.Rows(i) '.Band.AddNew()  'grdItems.Rows(i) '.Band.AddNew
+            gr.Tag = lst(i)
+            Dim dr As UltraDataRow = gr.ListObject
+            dr.Tag = lst(i)
+            With lst(i)
+                gr.Cells("pkey").Value = .pkey
+                gr.Cells("orderP_num").Value = .orderP_num
+                gr.Cells("prod_no").Value = .prod_no
+                gr.Cells("prod_name").Value = .prod_name
+                gr.Cells("prod_spec").Value = .prod_spec
+                gr.Cells("prod_unit").Value = .prod_unit
+
+                gr.Cells("qty").Value = .qty
+                gr.Cells("unit_price").Value = .unit_price
+                If Not .defined_price.HasValue Then
+                    .defined_price = 0
+                End If
+                gr.Cells("defined_price").Value = .defined_price
+                If String.IsNullOrEmpty(.sale_type_name) Then
+                    Dim qrySaleType = LookupFactory.GetSaleTypes(.sale_type).FirstOrDefault
+                    If qrySaleType IsNot Nothing Then
+                        .sale_type_name = qrySaleType.type_name
+                    End If
+                End If
+                gr.Cells("sale_type").Value = .sale_type_name
+                gr.Cells("sale_price").Value = .sale_price
+                If Not .base_price.HasValue Then
+                    .base_price = 0
+                End If
+                gr.Cells("base_price").Value = .base_price * .qty
+
+                If Not .shared_payment.HasValue Then
+                    .shared_payment = 0
+                End If
+                'gr.Cells("shared_payment").Value = .shared_payment
+                gr.Cells("sharing_payment").Value = .sharing_payment
+
+                gr.Cells("qty_acceptable").Value = .qty_acceptable
+                gr.Cells("qty_claimed").Value = .qty_claimed
+                gr.Cells("qty_balance").Value = .qty_balance
+                gr.Cells("qty_stock").Value = .qty_stock
+
+                If grdAvailablePayment.Selected.Rows.Count > 0 Then
+                    Dim pkey_sharedpayment = CType(grdAvailablePayment.Selected.Rows(0).Tag, ord_SharedPayment).pkey
+                    Dim obj = SharedPaymentLogs.Where(Function(p) p.item_key = .pkey AndAlso p.pkey_shared_payment = pkey_sharedpayment).FirstOrDefault
+                    If obj IsNot Nothing Then
+                        gr.Cells("shared_payment").Tag = obj
+                        gr.Cells("shared_payment").Value = obj.shared_payment
+                    End If
+                    gr.Cells("shared_payment").Activation = Activation.AllowEdit
+                    gr.Cells("shared_payment").Appearance.BackColor = Drawing.Color.FromArgb(255, 204, 255, 204)
+                Else
+                    gr.Cells("shared_payment").Appearance.BackColor = Color.Transparent
+                    gr.Cells("shared_payment").Activation = Activation.NoEdit
+                End If
+
+                If .sharing_payment = .sale_price Then
+                    gr.Cells("shared_payment").Appearance.BackColor = Color.Transparent
+                    gr.Cells("shared_payment").Activation = Activation.NoEdit
+                End If
+            End With
+            gr.Update()
+        Next
+    End Sub
+
+    Dim pb As New frmLoadingData
+    Sub LoadOrderInfo()
+        pb.ShowLoadingBar("訂單查詢中 ..")
+        bwLoadOrderHeader.RunWorkerAsync()
+        'bwLoadOrder.RunWorkerAsync()
+    End Sub
+
+    Sub BindingControls()
+        txtSalePrice.DataBindings.Clear()
+        txtOrderNum.DataBindings.Clear()
+
+        txtSalePrice.DataBindings.Add("text", orderHeader, "payable_amount")
+        txtOrderNum.DataBindings.Add("text", orderHeader, "order_num")
+    End Sub
+
+    Private Sub bwLoadOrderHeader_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoadOrderHeader.DoWork
+        orderHeader = OrderFactory.GetOrderByOrderNum(OrderNum)
+    End Sub
+
+    Private Sub bwLoadOrderHeader_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwLoadOrderHeader.RunWorkerCompleted
+        BeginInvoke(Sub()
+                        pb.Hide()
+                        BindingControls()
+                        pb.ShowLoadingBar()
+                        bwLoadOrder.RunWorkerAsync()
+                    End Sub)
+    End Sub
+
+    Private Sub bwLoadOrder_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoadOrder.DoWork
+        orderItems = OrderFactory.GetOrderItemsByOrderPkey(orderHeader.pkey)
+        orderPayments = OrderFactory.GetOrderPaymentsByOrderNum(OrderNum)
+        prodItems = OrderFactory.GetProdOrderItems(OrderNum)
+        SharedPaymentHistory = OrderFactory.Get收款分配歷史記錄(OrderNum)
+
+        For Each item In orderItems
+            If Not item.shared_payment.HasValue Then
+                item.shared_payment = 0
+            End If
+            item.sharing_payment = item.shared_payment
+            'item.shared_payment = 0
+        Next
+
+        For Each item In prodItems
+            If Not item.shared_payment.HasValue Then
+                item.shared_payment = 0
+            End If
+            item.sharing_payment = item.shared_payment
+            'item.shared_payment = 0
+        Next
+
+        Dim qryAvail = orderPayments.Where(Function(p) p.IsSharedPayment = False).ToList
+        Dim qry = qryAvail.Select(Function(p) p.create_date.Value.ToString("yyyy/MM")).ToList.Distinct
+
+        SharedPayments = New List(Of ord_SharedPayment)
+        SharedPaymentLogs = New List(Of ord_SharedPayment_Log)
+
+        For Each item In qry
+            Dim yr As Integer = item.Split("/")(0)
+            Dim mon As Integer = item.Split("/")(1)
+
+            Dim obj As New ord_SharedPayment
+            Dim pkey_SharedPayment = Guid.NewGuid
+            obj.pkey = pkey_SharedPayment
+            obj.payment_year = yr
+            obj.payment_month = mon
+            Dim qryMon = qryAvail.Where(Function(p) p.create_date.Value.Year = yr AndAlso p.create_date.Value.Month = mon).ToList
+            Dim payment = qryMon.Select(Function(p) p.amount).ToList.Sum
+            For Each paymentMon In qryMon
+                paymentMon.pkey_SharedPayment = pkey_SharedPayment
+            Next
+            obj.payment = payment
+            obj.order_num = OrderNum
+            obj.sale_price = orderHeader.payable_amount
+            obj.create_name = CurrentUser.instance.LoginInfo.emp_name
+            obj.create_date = DateTime.Now
+            SharedPayments.Add(obj)
+
+
+            For Each heal In orderItems
+                Dim log As New ord_SharedPayment_Log
+                log.pkey = Guid.NewGuid
+                log.pkey_shared_payment = pkey_SharedPayment
+                log.item_type = "H"
+                log.order_num = OrderNum
+                log.item_key = heal.pkey
+                log.prod_no = heal.heal_detail_no
+                log.prod_name = heal.full_name
+                log.sale_price = heal.sale_price
+                log.shared_payment = 0
+                If Not heal.shared_payment.HasValue Then
+                    heal.shared_payment = 0
+                End If
+                log.sharing_payment = heal.shared_payment
+                log.create_date = obj.create_date
+                log.create_name = obj.create_name
+                SharedPaymentLogs.Add(log)
+            Next
+
+            For Each prod In prodItems
+                Dim log As New ord_SharedPayment_Log
+                log.pkey = Guid.NewGuid
+                log.pkey_shared_payment = pkey_SharedPayment
+                log.item_type = "P"
+                log.order_num = OrderNum
+                log.item_key = prod.pkey
+                log.prod_no = prod.prod_no
+                log.prod_name = prod.full_name
+                log.sale_price = prod.sale_price
+                log.shared_payment = 0
+                If Not prod.shared_payment.HasValue Then
+                    prod.shared_payment = 0
+                End If
+                log.sharing_payment = prod.shared_payment
+                log.create_date = obj.create_date
+                log.create_name = obj.create_name
+                SharedPaymentLogs.Add(log)
+            Next
+        Next
+    End Sub
+
+    Private _SharedPayments As List(Of ord_SharedPayment)
+    Public Property SharedPayments() As List(Of ord_SharedPayment)
+        Get
+            Return _SharedPayments
+        End Get
+        Set(ByVal value As List(Of ord_SharedPayment))
+            _SharedPayments = value
+        End Set
+    End Property
+
+    Private _SharedPaymentLogs As List(Of ord_SharedPayment_Log)
+    Public Property SharedPaymentLogs() As List(Of ord_SharedPayment_Log)
+        Get
+            Return _SharedPaymentLogs
+        End Get
+        Set(ByVal value As List(Of ord_SharedPayment_Log))
+            _SharedPaymentLogs = value
+        End Set
+    End Property
+
+    Sub OnPropertyChanged(sender As Object, e As System.ComponentModel.PropertyChangedEventArgs)
+        IsDataDirty = True
+        UltraToolbarsManager1.Tools("儲存並關閉").SharedProps.Enabled = True
+        Select Case Trim(e.PropertyName & "").ToLower
+            Case "shared_paymnet"
+                
+        End Select
+    End Sub
+
+    Private Sub bwLoadOrder_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwLoadOrder.RunWorkerCompleted
+        BeginInvoke(Sub()
+                        LoadDataBackToMain()
+                    End Sub)
+    End Sub
+
+    Sub LoadGridSharedPaymentHistory()
+        dsSharedPaymentHistory.Rows.Clear()
+        dsSharedPaymentHistory.Rows.SetCount(SharedPaymentHistory.Count)
+        For i As Integer = 0 To SharedPaymentHistory.Count - 1
+            Dim gr = grdPaymentHistory.Rows(i)
+            Dim dr As UltraDataRow = gr.ListObject
+            gr.Tag = SharedPaymentHistory(i)
+            dr.Tag = SharedPaymentHistory(i)
+            gr.Cells("shared_payment").Value = SharedPaymentHistory(i).payment
+            gr.Cells("update_date").Value = SharedPaymentHistory(i).create_date
+
+            If SharedPaymentHistory(i).payment_year.HasValue AndAlso SharedPaymentHistory(i).payment_month.HasValue Then
+                gr.Cells("payment_month").Value = String.Format("{0}/{1}", SharedPaymentHistory(i).payment_year.ToString, SharedPaymentHistory(i).payment_month.Value.ToString().PadLeft(2, "0"))
+                Dim yr As Integer = SharedPaymentHistory(i).payment_year.Value
+                Dim mon As Integer = SharedPaymentHistory(i).payment_month.Value
+                If yr <> DateTime.Today.Year OrElse mon <> DateTime.Today.Month Then
+                    gr.Cells("btnRemove").Hidden = True
+                End If
+            End If
+
+
+            gr.Update()
+        Next
+    End Sub
+
+    Private Sub LoadDataBackToMain()
+        Try
+            LoadPayments()
+            LoadavaiableSharedPayment()
+            LoadGridSharedPaymentHistory()
+
+            BindingCalManager()
+
+            For Each item In orderItems
+                AddHandler item.PropertyChanged, AddressOf OnPropertyChanged
+            Next
+            For Each item In prodItems
+                AddHandler item.PropertyChanged, AddressOf OnPropertyChanged
+            Next
+        Catch ex As Exception
+            MessageBox.Show(ex.Message, "系統載入錯誤", MessageBoxButtons.OK)
+        Finally
+            pb.Hide()
+        End Try
+    End Sub
+
+    Sub LoadavaiableSharedPayment()
+        dsAvailablePayment.Rows.SetCount(SharedPayments.Count)
+        For i As Integer = 0 To SharedPayments.Count - 1
+            Dim gr = grdAvailablePayment.Rows(i)
+            Dim dr As UltraDataRow = gr.ListObject
+            gr.Tag = SharedPayments(i)
+            dr.Tag = SharedPayments(i)
+            gr.Cells("payment_year").Value = SharedPayments(i).payment_year
+            gr.Cells("payment_month").Value = SharedPayments(i).payment_month
+            gr.Cells("payment").Value = SharedPayments(i).payment
+            gr.Cells("shared_payment").Value = 0
+            gr.Cells("completed").Value = False
+            gr.Cells("payment_ym").Value = String.Format("{0}/{1}", SharedPayments(i).payment_year, SharedPayments(i).payment_month.Value.ToString().PadLeft(2, "0"))
+
+            gr.Update()
+        Next
+
+        If SharedPayments.Count > 0 Then
+            grdAvailablePayment.Rows(0).Selected = True
+        Else
+            LoadGrdItems()
+        End If
+    End Sub
+
+    Sub BindingCalManager()
+        Dim calcSettings As CalcSettings
+        calcSettings = UltraCalcManager1.GetCalcSettings(txtSalePrice)
+        calcSettings.Alias = "SalePrice"
+        calcSettings.PropertyName = "Text"
+        'calcSettings.Formula = "sum( [//grdPayments/Band 0/amount] )"
+
+        calcSettings = UltraCalcManager1.GetCalcSettings(txtPayment)
+        calcSettings.Alias = "Payment"
+        calcSettings.PropertyName = "Text"
+        calcSettings.Formula = "sum( [//grdPayments/Band 0/amount] )"
+
+        calcSettings = UltraCalcManager1.GetCalcSettings(txtSharedPayment)
+        calcSettings.Alias = "SharedPayment"
+        calcSettings.PropertyName = "Text"
+        calcSettings.Formula = "sum( [//grdItems/healItems/shared_payment]) + sum( [//grdProdList/ord020_items/shared_payment])"
+
+        calcSettings = UltraCalcManager1.GetCalcSettings(txtSharingPayment)
+        calcSettings.Alias = "SharingPayment"
+        calcSettings.PropertyName = "Text"
+        'calcSettings.Formula = "[//Payment] "
+
+        calcSettings = UltraCalcManager1.GetCalcSettings(txtSharedHeal)
+        calcSettings.Alias = "SharedHeal"
+        calcSettings.PropertyName = "Text"
+        calcSettings.Formula = "sum( [//grdItems/healItems/shared_payment])"
+
+        calcSettings = UltraCalcManager1.GetCalcSettings(txtSharedBody)
+        calcSettings.Alias = "SharedBody"
+        calcSettings.PropertyName = "Text"
+        calcSettings.Formula = "sum( [//grdProdList/ord020_items/shared_payment])"
+
+        calcSettings = UltraCalcManager1.GetCalcSettings(txtBalance)
+        calcSettings.Alias = "SharedBalance"
+        calcSettings.PropertyName = "Text"
+        calcSettings.Formula = "[//SharingPayment] - ([//SharedHeal] + [//SharedBody] )"
+    End Sub
+
+    Private Sub grdItems_AfterCellUpdate(sender As Object, e As CellEventArgs) Handles grdItems.AfterCellUpdate
+        Select Case e.Cell.Column.Key
+            Case "shared_payment"
+                CType(e.Cell.Row.Tag, ord010_item).shared_payment = e.Cell.Value
+                CType(e.Cell.Tag, ord_SharedPayment_Log).shared_payment = e.Cell.Value
+
+                Dim pkey_shared_payment = CType(e.Cell.Tag, ord_SharedPayment_Log).pkey_shared_payment
+                Dim sharedpaymentObj = SharedPayments.Where(Function(p) p.pkey = pkey_shared_payment).FirstOrDefault
+                Dim AvailPayment = sharedpaymentObj.payment
+                Dim TotalSharedPayment As Integer = SharedPaymentLogs.Where(Function(p) p.pkey_shared_payment = pkey_shared_payment).Select(Function(p) p.shared_payment).ToList.Sum()
+                Dim IsCompleted As Boolean = False
+                If TotalSharedPayment = AvailPayment Then
+                    IsCompleted = True
+                End If
+
+                Dim grAvailSharedPayment = grdAvailablePayment.Rows.Where(Function(p) CType(p.Tag, ord_SharedPayment).pkey = pkey_shared_payment).FirstOrDefault
+                If grAvailSharedPayment IsNot Nothing Then
+                    grAvailSharedPayment.Cells("shared_payment").Value = TotalSharedPayment
+                End If
+                Dim gr = grdAvailablePayment.Rows.Where(Function(p) CType(p.Tag, ord_SharedPayment).pkey = pkey_shared_payment).FirstOrDefault
+                gr.Cells("completed").Value = IsCompleted
+                Dim qryPay = grdPayments.Rows.Where(Function(p) CType(p.Tag, ord010_payment).pkey_SharedPayment = pkey_shared_payment).ToList
+                For Each p In qryPay
+                    p.Cells("is_shared").Value = IsCompleted
+                    CType(p.Tag, ord010_payment).IsSharedPayment = IsCompleted
+                    p.Update()
+                Next
+
+                gr.Update()
+
+                Dim item_pkey As Guid = CType(e.Cell.Row.Tag, ord010_item).pkey
+                Dim total_shared_payment = SharedPaymentLogs.Where(Function(p) p.item_key = item_pkey).Select(Function(p) p.shared_payment).ToList.Sum()
+                e.Cell.Row.Cells("total_shared_payment").Value = total_shared_payment
+                e.Cell.Row.Update()
+        End Select
+    End Sub
+
+    Private Sub grdProdList_AfterCellUpdate(sender As Object, e As CellEventArgs) Handles grdProdList.AfterCellUpdate
+        Select Case e.Cell.Column.Key
+            Case "shared_payment"
+                CType(e.Cell.Row.Tag, ord020_item).shared_payment = e.Cell.Value
+                CType(e.Cell.Tag, ord_SharedPayment_Log).shared_payment = e.Cell.Value
+
+                Dim pkey_shared_payment = CType(e.Cell.Tag, ord_SharedPayment_Log).pkey_shared_payment
+                Dim sharedpaymentObj = SharedPayments.Where(Function(p) p.pkey = pkey_shared_payment).FirstOrDefault
+                Dim AvailPayment = sharedpaymentObj.payment
+                Dim TotalSharedPayment As Integer = SharedPaymentLogs.Where(Function(p) p.pkey_shared_payment = pkey_shared_payment).Select(Function(p) p.shared_payment).ToList.Sum()
+                Dim IsCompleted As Boolean = False
+                If TotalSharedPayment = AvailPayment Then
+                    IsCompleted = True
+                End If
+
+                Dim grAvailSharedPayment = grdAvailablePayment.Rows.Where(Function(p) CType(p.Tag, ord_SharedPayment).pkey = pkey_shared_payment).FirstOrDefault
+                If grAvailSharedPayment IsNot Nothing Then
+                    grAvailSharedPayment.Cells("shared_payment").Value = TotalSharedPayment
+                End If
+
+                Dim gr = grdAvailablePayment.Rows.Where(Function(p) CType(p.Tag, ord_SharedPayment).pkey = pkey_shared_payment).FirstOrDefault
+                gr.Cells("completed").Value = IsCompleted
+                Dim qryPay = grdPayments.Rows.Where(Function(p) CType(p.Tag, ord010_payment).pkey_SharedPayment.HasValue AndAlso CType(p.Tag, ord010_payment).pkey_SharedPayment = pkey_shared_payment).ToList
+                For Each p In qryPay
+                    p.Cells("is_shared").Value = IsCompleted
+                    CType(p.Tag, ord010_payment).IsSharedPayment = IsCompleted
+                    p.Update()
+                Next
+                gr.Update()
+
+                Dim item_pkey As Guid = CType(e.Cell.Row.Tag, ord020_item).pkey
+                Dim total_shared_payment = SharedPaymentLogs.Where(Function(p) p.item_key = item_pkey).Select(Function(p) p.shared_payment).ToList.Sum()
+                e.Cell.Row.Cells("total_shared_payment").Value = total_shared_payment
+                e.Cell.Row.Update()
+
+        End Select
+    End Sub
+
+    Private Sub grdItems_AfterEnterEditMode(sender As Object, e As EventArgs) Handles grdItems.AfterEnterEditMode
+        CType(sender, UltraGrid).ActiveCell.SelectAll()
+    End Sub
+
+    Private Sub grdProdList_AfterEnterEditMode(sender As Object, e As EventArgs) Handles grdProdList.AfterEnterEditMode
+        CType(sender, UltraGrid).ActiveCell.SelectAll()
+    End Sub
+
+    Private Sub grdItems_BeforeCellUpdate(sender As Object, e As BeforeCellUpdateEventArgs) Handles grdItems.BeforeCellUpdate
+        Select Case e.Cell.Column.Key
+            Case "shared_payment"
+                If Not String.IsNullOrEmpty(e.NewValue) Then
+                    Dim Pkey_SelectedSharedPayment = CType(grdAvailablePayment.Selected.Rows(0).Tag, ord_SharedPayment).pkey
+                    Dim dc As ord010_item = e.Cell.Row.Tag
+                    Dim shared_payment = e.NewValue
+                    '目前療程已分配的收款
+                    Dim sharing_payment As Integer = CType(e.Cell.Row.Tag, ord010_item).sharing_payment
+                    Dim logs = SharedPaymentLogs.Where(Function(p) p.item_key = dc.pkey AndAlso p.pkey_shared_payment <> Pkey_SelectedSharedPayment).ToList
+                    '非目前已選取療程已分配的收款
+                    Dim OtherSharedPayment As Integer = logs.Select(Function(p) p.shared_payment).ToList.Sum()
+                    '所以已分配的收款
+                    Dim TotalSharedPayment As Integer = OtherSharedPayment + sharing_payment + shared_payment
+                    Dim sale_price = CType(e.Cell.Row.Tag, ord010_item).sale_price
+                    If TotalSharedPayment > sale_price Then
+                        MessageBox.Show(String.Format("分配金額[{0}] 不得超過銷售金額[{1}]", TotalSharedPayment, sale_price), "系統提示", MessageBoxButtons.OK)
+                        e.Cancel = True
+                    End If
+                End If
+                
+        End Select
+    End Sub
+
+    Private Sub grdItems_KeyDown(sender As Object, e As KeyEventArgs) Handles grdItems.KeyDown
+        If e.KeyCode = Keys.Tab Then
+            If grdItems.ActiveRow.Index = grdItems.Rows.Count - 1 Then
+                If grdItems.Rows.Count > 0 Then
+                    grdItems.Rows(0).Cells("shared_payment").Activated = True
+                    grdItems.PerformAction(UltraGridAction.EnterEditMode)
+                    e.Handled = True
+                End If
+            End If
+
+        End If
+    End Sub
+
+    Private Sub grdProdList_BeforeCellUpdate(sender As Object, e As BeforeCellUpdateEventArgs) Handles grdProdList.BeforeCellUpdate
+        Select Case e.Cell.Column.Key
+            Case "shared_payment"
+                If Not String.IsNullOrEmpty(e.NewValue) Then
+                    Dim shared_payment = e.NewValue
+                    Dim sale_price = CType(e.Cell.Row.Tag, ord020_item).sale_price
+                    If shared_payment > sale_price Then
+                        MessageBox.Show(String.Format("分配金額[{0}] 不得超過銷售金額[{1}]", shared_payment, sale_price), "系統提示", MessageBoxButtons.OK)
+                        e.Cancel = True
+                    End If
+                End If
+        End Select
+    End Sub
+
+    Private Sub grdProdList_KeyDown(sender As Object, e As KeyEventArgs) Handles grdProdList.KeyDown
+        If e.KeyCode = Keys.Tab Then
+            If grdProdList.ActiveRow.Index = grdProdList.Rows.Count - 1 Then
+                If grdProdList.Rows.Count > 0 Then
+                    grdProdList.Rows(0).Cells("shared_payment").Activated = True
+                    grdProdList.PerformAction(UltraGridAction.EnterEditMode)
+                    e.Handled = True
+                End If
+            End If
+
+        End If
+    End Sub
+
+    Private Sub bwUpdate_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwUpdate.DoWork
+        e.Result = OrderFactory.UpdateSharedPayments(orderItems, prodItems, orderPayments, SharedPayments, SharedPaymentLogs)
+    End Sub
+
+    Private Sub bwUpdate_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwUpdate.RunWorkerCompleted
+        BeginInvoke(Sub()
+                        Try
+                            Dim rs As ReturnStatus = e.Result
+                            If rs.IsSuccess Then
+                                Factory.ShowBalloonTip("收款分配更新成功")
+                                IsDataDirty = False
+                                Me.Close()
+                            Else
+                                Factory.ShowBalloonTip(rs.message, "收款分配更新錯誤")
+                            End If
+                        Catch ex As Exception
+                        Finally
+                            pb.Hide()
+                        End Try
+                    End Sub)
+    End Sub
+
+    Private Sub grdAvailablePayment_AfterSelectChange(sender As Object, e As AfterSelectChangeEventArgs) Handles grdAvailablePayment.AfterSelectChange
+        If orderItems Is Nothing OrElse prodItems Is Nothing Then
+            Exit Sub
+        End If
+        If grdAvailablePayment.Selected.Rows.Count > 0 Then
+            Dim dc As ord_SharedPayment = grdAvailablePayment.Selected.Rows(0).Tag
+
+            txtSharingPayment.Value = dc.payment
+            LoadGrdItems()
+        End If
+    End Sub
+
+    Private Sub grdAvailablePayment_BeforeSelectChange(sender As Object, e As BeforeSelectChangeEventArgs) Handles grdAvailablePayment.BeforeSelectChange
+        grdItems.PerformAction(UltraGridAction.ExitEditMode)
+        grdProdList.PerformAction(UltraGridAction.ExitEditMode)
+    End Sub
+
+    Private Sub grdPaymentHistory_BeforeRowsDeleted(sender As Object, e As BeforeRowsDeletedEventArgs) Handles grdPaymentHistory.BeforeRowsDeleted
+        
+    End Sub
+
+    Private Sub grdPaymentHistory_ClickCellButton(sender As Object, e As CellEventArgs) Handles grdPaymentHistory.ClickCellButton
+        Select Case e.Cell.Column.Key
+            Case "btnRemove"
+                If MessageBox.Show("確定移除此筆分配?", "系統警告", MessageBoxButtons.OKCancel) = Windows.Forms.DialogResult.Cancel Then
+                    Exit Sub
+                End If
+                Dim pkey_shared_payment = CType(e.Cell.Row.Tag, ord_SharedPayment).pkey
+                pb.ShowLoadingBar("正在刪除歷史記錄")
+                bwDeleteHistory.RunWorkerAsync(pkey_shared_payment)
+        End Select
+    End Sub
+
+    Private Sub bwDeleteHistory_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwDeleteHistory.DoWork
+        Dim pkey_shared_payment As Guid = e.Argument
+        e.Result = OrderFactory.Delete收款分配歷史記錄(pkey_shared_payment)
+        
+    End Sub
+
+    Private Sub bwDeleteHistory_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwDeleteHistory.RunWorkerCompleted
+        If InvokeRequired Then
+            BeginInvoke(Sub()
+                            DeleteHistory_BackToMain(e.Result)
+                        End Sub)
+        Else
+            DeleteHistory_BackToMain(e.Result)
+        End If
+    End Sub
+
+    Sub DeleteHistory_BackToMain(rs As ReturnStatus)
+        pb.Hide()
+        If Not rs.IsSuccess Then
+            Factory.ShowBalloonTip(rs.message, "移除失敗")
+        Else
+            LoadOrderInfo()
+        End If
+    End Sub
+
+
+End Class

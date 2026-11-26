@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="clinic" Class="OrderFilterClassesDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=localhost;Initial Catalog=clinic;Persist Security Info=True;User ID=clinic_user" SettingsObjectName="BeautyDAL.My.MySettings" SettingsPropertyName="clinicConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.OrderFilter_Name" Member="OrderFilter_Names">
+    <Type Name="OrderFilter_Name">
+      <Column Name="FilterNameID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FilterName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="FilterDescription" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="CreateUser" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdateUser" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="UpdateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ActionUser" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ActionDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="OrderFilter_Name_OrderFilter_OrderNumber" Member="OrderFilter_OrderNumbers" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_OrderNumber" />
+      <Association Name="OrderFilter_Name_OrderFilter_PaymentType" Member="OrderFilter_PaymentTypes" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_PaymentType" />
+      <Association Name="OrderFilter_Name_OrderFilter_Receipt" Member="OrderFilter_Receipts" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Receipt" />
+      <Association Name="OrderFilter_Name_OrderFilter_HealItem" Member="OrderFilter_HealItems" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_HealItem" />
+      <Association Name="OrderFilter_Name_OrderFilter_Exception" Member="OrderFilter_Exceptions" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Exception" />
+      <Association Name="OrderFilter_Name_OrderFilter_Cust_CustID" Member="OrderFilter_Cust_CustIDs" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Cust_CustID" />
+      <Association Name="OrderFilter_Name_OrderFilter_Cust_Receipt" Member="OrderFilter_Cust_Receipts" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Cust_Receipt" />
+      <Association Name="OrderFilter_Name_OrderFilter_Cust_HealItem" Member="OrderFilter_Cust_HealItems" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Cust_HealItem" />
+      <Association Name="OrderFilter_Name_OrderFilter_Cust_PaymentType" Member="OrderFilter_Cust_PaymentTypes" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Cust_PaymentType" />
+      <Association Name="OrderFilter_Name_OrderFilter_ExCash" Member="OrderFilter_ExCashes" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_ExCash" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrderFilter_OrderNumber" Member="OrderFilter_OrderNumbers">
+    <Type Name="OrderFilter_OrderNumber">
+      <Column Name="OrderNumberID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FilterNameID" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="order_num" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Association Name="OrderFilter_Name_OrderFilter_OrderNumber" Member="OrderFilter_Name" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Name" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrderFilter_PaymentType" Member="OrderFilter_PaymentTypes">
+    <Type Name="OrderFilter_PaymentType">
+      <Column Name="PaymentID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FilterNameID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="payment_type" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Association Name="OrderFilter_Name_OrderFilter_PaymentType" Member="OrderFilter_Name" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Name" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrderFilter_Receipt" Member="OrderFilter_Receipts">
+    <Type Name="OrderFilter_Receipt">
+      <Column Name="ReceiptID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FilterNameID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="ReceiptType" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Association Name="OrderFilter_Name_OrderFilter_Receipt" Member="OrderFilter_Name" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Name" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrderFilter_HealItem" Member="OrderFilter_HealItems">
+    <Type Name="OrderFilter_HealItem">
+      <Column Name="HealItemID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FilterNameID" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="heal_item_no" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="heal_no" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="HasRecordLog" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Association Name="OrderFilter_Name_OrderFilter_HealItem" Member="OrderFilter_Name" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Name" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrderFilter_Exception" Member="OrderFilter_Exceptions">
+    <Type Name="OrderFilter_Exception">
+      <Column Name="ExceptionID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FilterNameID" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="order_num" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Association Name="OrderFilter_Name_OrderFilter_Exception" Member="OrderFilter_Name" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Name" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrderFilter_Cust_CustID" Member="OrderFilter_Cust_CustIDs">
+    <Type Name="OrderFilter_Cust_CustID">
+      <Column Name="CustID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FilterNameID" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="cust_id" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Association Name="OrderFilter_Name_OrderFilter_Cust_CustID" Member="OrderFilter_Name" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Name" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrderFilter_Cust_Receipt" Member="OrderFilter_Cust_Receipts">
+    <Type Name="OrderFilter_Cust_Receipt">
+      <Column Name="ReceiptID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FilterNameID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="ReceiptType" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Association Name="OrderFilter_Name_OrderFilter_Cust_Receipt" Member="OrderFilter_Name" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Name" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrderFilter_Cust_HealItem" Member="OrderFilter_Cust_HealItems">
+    <Type Name="OrderFilter_Cust_HealItem">
+      <Column Name="HealItemID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FilterNameID" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="heal_item_no" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="heal_no" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Association Name="OrderFilter_Name_OrderFilter_Cust_HealItem" Member="OrderFilter_Name" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Name" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrderFilter_Cust_PaymentType" Member="OrderFilter_Cust_PaymentTypes">
+    <Type Name="OrderFilter_Cust_PaymentType">
+      <Column Name="PaymentID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FilterNameID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="payment_type" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Association Name="OrderFilter_Name_OrderFilter_Cust_PaymentType" Member="OrderFilter_Name" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Name" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.v_order_payment" Member="v_order_payments">
+    <Type Name="v_order_payment">
+      <Column Name="order_date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="order_num" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="cust_id" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="cust_name" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="sale_price" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="payment_date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="payment" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="payment_type" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="payment_type_descr" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="create_id" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="create_user" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrderFilter_ExCash" Member="OrderFilter_ExCashes">
+    <Type Name="OrderFilter_ExCash">
+      <Column Name="ExCashID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FilterNameID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="order_num" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Association Name="OrderFilter_Name_OrderFilter_ExCash" Member="OrderFilter_Name" ThisKey="FilterNameID" OtherKey="FilterNameID" Type="OrderFilter_Name" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.v_OrderFilter_Receipt" Member="v_OrderFilter_Receipts">
+    <Type Name="v_OrderFilter_Receipt">
+      <Column Name="pkey" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="order_num" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="cust_id" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="photoshot_compare" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="phone_afterservice" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="memo" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="create_id" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="is_paidoff" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="is_closed" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="is_active" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="before_therapy" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="after_therapy" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="is_approved" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="comm_type" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="perc_comm" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="commission" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="auditor" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="is_force_closed" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="force_closed_emp_id" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="force_closed_date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="force_unclosed_emp_id" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="force_unclosed_date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="closed_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="closed_emp_id" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="deposit" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="lead_days" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="update_id" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="update_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="is_transferred" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="transfer_store" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="base_price_status" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="base_price_approve_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="base_price_approve_name" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="audit_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="cust_name" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="create_user" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="HasSpecialItem" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="HasSheetClaim" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="HasReceiptClaim" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="HasSecretGarden" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="payment" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="sale_price" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="order_date" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.v_order" Member="v_order_lists">
+    <Type Name="v_order_list">
+      <Column Name="pkey" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="order_num" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="cust_id" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="photoshot_compare" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="phone_afterservice" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="comment_noservice" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="sale_price" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="memo" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="create_id" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="order_date" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="is_paidoff" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="is_closed" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="is_active" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="before_therapy" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="after_therapy" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="is_approved" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="comm_type" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="perc_comm" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="commission" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="auditor" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="is_force_closed" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="force_closed_emp_id" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="force_closed_date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="force_unclosed_emp_id" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="force_unclosed_date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="closed_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="closed_emp_id" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="deposit" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="lead_days" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="update_id" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="update_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="is_transferred" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="transfer_store" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="base_price_status" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="base_price_approve_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="base_price_approve_name" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="audit_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="cust_name" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="create_user" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="payment" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="secret_garden" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Function Name="dbo.sp_OrderFilter_Display_Payment" Method="sp_OrderFilter_Display_Payment">
+    <Parameter Name="FilterNameID" Parameter="filterNameID" Type="System.Guid" DbType="UniqueIdentifier" />
+    <Parameter Name="Yr" Parameter="yr" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Mn" Parameter="mn" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_OrderFilter_Display_PaymentResult">
+      <Column Name="order_date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="order_num" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="cust_id" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="cust_name" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="sale_price" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="payment_date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="payment" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="payment_type" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="payment_type_descr" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="create_id" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="create_user" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="comment" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="cash" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="credit" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="checks" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="remit" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="refund" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="handsheet" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="third" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="agency" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ex_cash" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_OrderFilter_Display" Method="sp_OrderFilter_Display">
+    <Parameter Name="FilterNameID" Parameter="filterNameID" Type="System.Guid" DbType="UniqueIdentifier" />
+    <Parameter Name="Yr" Parameter="yr" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Mn" Parameter="mn" Type="System.Int32" DbType="Int" />
+    <Parameter Name="DateType" Parameter="dateType" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="sp_OrderFilter_DisplayResult">
+      <Column Name="order_num" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="order_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="cust_name" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="sale_price" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="payment" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="create_user" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="comment" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="month_payment" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="cash" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="credit" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="checks" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="remit" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="refund" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="handsheet" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="third" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="agency" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ex_cash" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="amount_ex_cash" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+</Database>

@@ -1,0 +1,295 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class uc轉介修正
+    Inherits System.Windows.Forms.UserControl
+
+    'UserControl overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
+        Dim Appearance217 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand1 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("Band 0", -1)
+        Dim UltraGridColumn1 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("emp_name")
+        Dim Appearance1 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance3 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn2 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("amount")
+        Dim Appearance4 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance5 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance224 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance225 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance231 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance232 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraDataColumn1 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("emp_name")
+        Dim UltraDataColumn2 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("amount")
+        Dim Appearance233 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance230 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance2 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance221 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Me.pnlSummTransfer = New System.Windows.Forms.Panel()
+        Me.Panel9 = New System.Windows.Forms.Panel()
+        Me.grdSummTransfer = New Infragistics.Win.UltraWinGrid.UltraGrid()
+        Me.dsSummTransfer = New Infragistics.Win.UltraWinDataSource.UltraDataSource(Me.components)
+        Me.Panel16 = New System.Windows.Forms.Panel()
+        Me.Panel5 = New System.Windows.Forms.Panel()
+        Me.UltraLabel10 = New Infragistics.Win.Misc.UltraLabel()
+        Me.Panel7 = New System.Windows.Forms.Panel()
+        Me.Panel17 = New System.Windows.Forms.Panel()
+        Me.txtSummTotalTransfer = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel11 = New Infragistics.Win.Misc.UltraLabel()
+        Me.Panel13 = New System.Windows.Forms.Panel()
+        Me.UltraLabel3 = New Infragistics.Win.Misc.UltraLabel()
+        Me.Panel4 = New System.Windows.Forms.Panel()
+        Me.Panel6 = New System.Windows.Forms.Panel()
+        Me.pnlSummTransfer.SuspendLayout()
+        Me.Panel9.SuspendLayout()
+        CType(Me.grdSummTransfer, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dsSummTransfer, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel16.SuspendLayout()
+        Me.Panel7.SuspendLayout()
+        Me.Panel17.SuspendLayout()
+        CType(Me.txtSummTotalTransfer, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel13.SuspendLayout()
+        Me.Panel4.SuspendLayout()
+        Me.SuspendLayout()
+        '
+        'pnlSummTransfer
+        '
+        Me.pnlSummTransfer.Controls.Add(Me.Panel9)
+        Me.pnlSummTransfer.Controls.Add(Me.Panel7)
+        Me.pnlSummTransfer.Controls.Add(Me.Panel4)
+        Me.pnlSummTransfer.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.pnlSummTransfer.Location = New System.Drawing.Point(0, 0)
+        Me.pnlSummTransfer.Name = "pnlSummTransfer"
+        Me.pnlSummTransfer.Size = New System.Drawing.Size(653, 368)
+        Me.pnlSummTransfer.TabIndex = 1
+        '
+        'Panel9
+        '
+        Me.Panel9.Controls.Add(Me.grdSummTransfer)
+        Me.Panel9.Controls.Add(Me.Panel16)
+        Me.Panel9.Dock = System.Windows.Forms.DockStyle.Left
+        Me.Panel9.Location = New System.Drawing.Point(193, 25)
+        Me.Panel9.Name = "Panel9"
+        Me.Panel9.Size = New System.Drawing.Size(271, 343)
+        Me.Panel9.TabIndex = 5
+        '
+        'grdSummTransfer
+        '
+        Me.grdSummTransfer.DataSource = Me.dsSummTransfer
+        Appearance217.BackColor = System.Drawing.Color.White
+        Me.grdSummTransfer.DisplayLayout.Appearance = Appearance217
+        UltraGridColumn1.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance1.TextHAlignAsString = "Center"
+        UltraGridColumn1.CellAppearance = Appearance1
+        Appearance3.TextHAlignAsString = "Center"
+        UltraGridColumn1.Header.Appearance = Appearance3
+        UltraGridColumn1.Header.Caption = "姓名"
+        UltraGridColumn1.Header.VisiblePosition = 0
+        UltraGridColumn1.Width = 99
+        UltraGridColumn2.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance4.TextHAlignAsString = "Right"
+        UltraGridColumn2.CellAppearance = Appearance4
+        UltraGridColumn2.Format = "#,##0"
+        Appearance5.TextHAlignAsString = "Right"
+        UltraGridColumn2.Header.Appearance = Appearance5
+        UltraGridColumn2.Header.Caption = "金額"
+        UltraGridColumn2.Header.VisiblePosition = 1
+        UltraGridColumn2.Width = 97
+        UltraGridBand1.Columns.AddRange(New Object() {UltraGridColumn1, UltraGridColumn2})
+        Me.grdSummTransfer.DisplayLayout.BandsSerializer.Add(UltraGridBand1)
+        Appearance224.BackColor = System.Drawing.Color.Transparent
+        Me.grdSummTransfer.DisplayLayout.Override.CardAreaAppearance = Appearance224
+        Appearance225.BackColor = System.Drawing.Color.FromArgb(CType(CType(175, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(130, Byte), Integer))
+        Appearance225.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(99, Byte), Integer), CType(CType(122, Byte), Integer), CType(CType(68, Byte), Integer))
+        Appearance225.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Appearance225.FontData.BoldAsString = "True"
+        Appearance225.FontData.Name = "Arial"
+        Appearance225.FontData.SizeInPoints = 10.0!
+        Appearance225.ForeColor = System.Drawing.Color.White
+        Appearance225.ThemedElementAlpha = Infragistics.Win.Alpha.Transparent
+        Me.grdSummTransfer.DisplayLayout.Override.HeaderAppearance = Appearance225
+        Appearance231.BackColor = System.Drawing.Color.FromArgb(CType(CType(175, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(130, Byte), Integer))
+        Appearance231.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(99, Byte), Integer), CType(CType(122, Byte), Integer), CType(CType(68, Byte), Integer))
+        Appearance231.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Me.grdSummTransfer.DisplayLayout.Override.RowSelectorAppearance = Appearance231
+        Appearance232.BackColor = System.Drawing.Color.FromArgb(CType(CType(251, Byte), Integer), CType(CType(230, Byte), Integer), CType(CType(148, Byte), Integer))
+        Appearance232.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(149, Byte), Integer), CType(CType(21, Byte), Integer))
+        Appearance232.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Me.grdSummTransfer.DisplayLayout.Override.SelectedRowAppearance = Appearance232
+        Me.grdSummTransfer.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.grdSummTransfer.Location = New System.Drawing.Point(0, 25)
+        Me.grdSummTransfer.Name = "grdSummTransfer"
+        Me.grdSummTransfer.Size = New System.Drawing.Size(271, 318)
+        Me.grdSummTransfer.TabIndex = 6
+        '
+        'dsSummTransfer
+        '
+        UltraDataColumn2.DataType = GetType(Integer)
+        Me.dsSummTransfer.Band.Columns.AddRange(New Object() {UltraDataColumn1, UltraDataColumn2})
+        '
+        'Panel16
+        '
+        Me.Panel16.Controls.Add(Me.Panel5)
+        Me.Panel16.Controls.Add(Me.UltraLabel10)
+        Me.Panel16.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel16.Location = New System.Drawing.Point(0, 0)
+        Me.Panel16.Name = "Panel16"
+        Me.Panel16.Size = New System.Drawing.Size(271, 25)
+        Me.Panel16.TabIndex = 5
+        '
+        'Panel5
+        '
+        Me.Panel5.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel5.Location = New System.Drawing.Point(100, 0)
+        Me.Panel5.Name = "Panel5"
+        Me.Panel5.Size = New System.Drawing.Size(171, 26)
+        Me.Panel5.TabIndex = 5
+        '
+        'UltraLabel10
+        '
+        Appearance233.BackColor = System.Drawing.Color.Khaki
+        Appearance233.TextVAlignAsString = "Middle"
+        Me.UltraLabel10.Appearance = Appearance233
+        Me.UltraLabel10.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel10.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel10.Name = "UltraLabel10"
+        Me.UltraLabel10.Size = New System.Drawing.Size(100, 25)
+        Me.UltraLabel10.TabIndex = 1
+        Me.UltraLabel10.Text = "員工轉介獎金"
+        '
+        'Panel7
+        '
+        Me.Panel7.Controls.Add(Me.Panel17)
+        Me.Panel7.Controls.Add(Me.Panel13)
+        Me.Panel7.Dock = System.Windows.Forms.DockStyle.Left
+        Me.Panel7.Location = New System.Drawing.Point(0, 25)
+        Me.Panel7.Name = "Panel7"
+        Me.Panel7.Size = New System.Drawing.Size(193, 343)
+        Me.Panel7.TabIndex = 4
+        '
+        'Panel17
+        '
+        Me.Panel17.Controls.Add(Me.txtSummTotalTransfer)
+        Me.Panel17.Controls.Add(Me.UltraLabel11)
+        Me.Panel17.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel17.Location = New System.Drawing.Point(0, 25)
+        Me.Panel17.Name = "Panel17"
+        Me.Panel17.Size = New System.Drawing.Size(193, 25)
+        Me.Panel17.TabIndex = 3
+        '
+        'txtSummTotalTransfer
+        '
+        Appearance230.TextHAlignAsString = "Right"
+        Me.txtSummTotalTransfer.Appearance = Appearance230
+        Me.txtSummTotalTransfer.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.txtSummTotalTransfer.Location = New System.Drawing.Point(100, 0)
+        Me.txtSummTotalTransfer.Name = "txtSummTotalTransfer"
+        Me.txtSummTotalTransfer.ReadOnly = True
+        Me.txtSummTotalTransfer.Size = New System.Drawing.Size(93, 21)
+        Me.txtSummTotalTransfer.TabIndex = 4
+        Me.txtSummTotalTransfer.Text = "0"
+        '
+        'UltraLabel11
+        '
+        Appearance2.TextHAlignAsString = "Right"
+        Appearance2.TextVAlignAsString = "Middle"
+        Me.UltraLabel11.Appearance = Appearance2
+        Me.UltraLabel11.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel11.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel11.Name = "UltraLabel11"
+        Me.UltraLabel11.Size = New System.Drawing.Size(100, 25)
+        Me.UltraLabel11.TabIndex = 1
+        Me.UltraLabel11.Text = "金額:"
+        '
+        'Panel13
+        '
+        Me.Panel13.Controls.Add(Me.UltraLabel3)
+        Me.Panel13.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel13.Location = New System.Drawing.Point(0, 0)
+        Me.Panel13.Name = "Panel13"
+        Me.Panel13.Size = New System.Drawing.Size(193, 25)
+        Me.Panel13.TabIndex = 2
+        '
+        'UltraLabel3
+        '
+        Appearance221.BackColor = System.Drawing.Color.Khaki
+        Appearance221.TextVAlignAsString = "Middle"
+        Me.UltraLabel3.Appearance = Appearance221
+        Me.UltraLabel3.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel3.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel3.Name = "UltraLabel3"
+        Me.UltraLabel3.Size = New System.Drawing.Size(100, 25)
+        Me.UltraLabel3.TabIndex = 1
+        Me.UltraLabel3.Text = "轉介總獎金"
+        '
+        'Panel4
+        '
+        Me.Panel4.Controls.Add(Me.Panel6)
+        Me.Panel4.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel4.Location = New System.Drawing.Point(0, 0)
+        Me.Panel4.Name = "Panel4"
+        Me.Panel4.Size = New System.Drawing.Size(653, 25)
+        Me.Panel4.TabIndex = 3
+        '
+        'Panel6
+        '
+        Me.Panel6.Dock = System.Windows.Forms.DockStyle.Left
+        Me.Panel6.Location = New System.Drawing.Point(0, 0)
+        Me.Panel6.Name = "Panel6"
+        Me.Panel6.Size = New System.Drawing.Size(93, 25)
+        Me.Panel6.TabIndex = 1
+        '
+        'uc轉介修正
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.Controls.Add(Me.pnlSummTransfer)
+        Me.Name = "uc轉介修正"
+        Me.Size = New System.Drawing.Size(653, 368)
+        Me.pnlSummTransfer.ResumeLayout(False)
+        Me.Panel9.ResumeLayout(False)
+        CType(Me.grdSummTransfer, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dsSummTransfer, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel16.ResumeLayout(False)
+        Me.Panel7.ResumeLayout(False)
+        Me.Panel17.ResumeLayout(False)
+        Me.Panel17.PerformLayout()
+        CType(Me.txtSummTotalTransfer, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel13.ResumeLayout(False)
+        Me.Panel4.ResumeLayout(False)
+        Me.ResumeLayout(False)
+
+    End Sub
+    Friend WithEvents pnlSummTransfer As System.Windows.Forms.Panel
+    Friend WithEvents Panel9 As System.Windows.Forms.Panel
+    Friend WithEvents grdSummTransfer As Infragistics.Win.UltraWinGrid.UltraGrid
+    Friend WithEvents Panel16 As System.Windows.Forms.Panel
+    Friend WithEvents Panel5 As System.Windows.Forms.Panel
+    Friend WithEvents UltraLabel10 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents Panel7 As System.Windows.Forms.Panel
+    Friend WithEvents Panel17 As System.Windows.Forms.Panel
+    Friend WithEvents txtSummTotalTransfer As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents UltraLabel11 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents Panel13 As System.Windows.Forms.Panel
+    Friend WithEvents UltraLabel3 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents Panel4 As System.Windows.Forms.Panel
+    Friend WithEvents Panel6 As System.Windows.Forms.Panel
+    Friend WithEvents dsSummTransfer As Infragistics.Win.UltraWinDataSource.UltraDataSource
+
+End Class

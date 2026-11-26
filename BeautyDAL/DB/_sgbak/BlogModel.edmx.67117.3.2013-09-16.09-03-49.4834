@@ -1,0 +1,372 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BlogModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2008" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="BlogModelStoreContainer">
+          <EntitySet Name="Attach" EntityType="BlogModel.Store.Attach" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="BlogEvent" EntityType="BlogModel.Store.BlogEvent" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="BlogReply" EntityType="BlogModel.Store.BlogReply" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="EventType" EntityType="BlogModel.Store.EventType" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="ReplyAttach" EntityType="BlogModel.Store.ReplyAttach" store:Type="Tables" Schema="dbo" />
+          <AssociationSet Name="FK_Attach_Event" Association="BlogModel.Store.FK_Attach_Event">
+            <End Role="BlogEvent" EntitySet="BlogEvent" />
+            <End Role="Attach" EntitySet="Attach" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BlogEvent_EventType" Association="BlogModel.Store.FK_BlogEvent_EventType">
+            <End Role="EventType" EntitySet="EventType" />
+            <End Role="BlogEvent" EntitySet="BlogEvent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BlogReply_BlogEvent" Association="BlogModel.Store.FK_BlogReply_BlogEvent">
+            <End Role="BlogEvent" EntitySet="BlogEvent" />
+            <End Role="BlogReply" EntitySet="BlogReply" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ReplyAttach_BlogReply" Association="BlogModel.Store.FK_ReplyAttach_BlogReply">
+            <End Role="BlogReply" EntitySet="BlogReply" />
+            <End Role="ReplyAttach" EntitySet="ReplyAttach" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Attach">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="EventId" Type="int" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="50" />
+          <Property Name="ExtName" Type="nvarchar" MaxLength="10" />
+          <Property Name="Data" Type="binary" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="BlogEvent">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="nvarchar" Nullable="false" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="CreateName" Type="nvarchar" MaxLength="10" />
+          <Property Name="CompanyId" Type="int" />
+          <Property Name="CompanyName" Type="nvarchar" MaxLength="20" />
+          <Property Name="Resolved" Type="bit" Nullable="false" />
+          <Property Name="ResolvedDate" Type="datetime" />
+          <Property Name="ContactEmail" Type="varchar" MaxLength="100" />
+          <Property Name="ContactPhone" Type="varchar" MaxLength="20" />
+          <Property Name="EventTypeId" Type="varchar" MaxLength="10" />
+          <Property Name="Handled" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BlogReply">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="BlogEventId" Type="int" />
+          <Property Name="Reply" Type="nvarchar" />
+          <Property Name="Replier" Type="nvarchar" MaxLength="10" />
+          <Property Name="ReplyDate" Type="datetime" />
+          <Property Name="Resolved" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EventType">
+          <Key>
+            <PropertyRef Name="EventTypeId" />
+          </Key>
+          <Property Name="EventTypeId" Type="varchar" Nullable="false" MaxLength="10" />
+          <Property Name="EventTypeName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ReplyAttach">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="ReplyId" Type="int" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="50" />
+          <Property Name="ExtName" Type="nvarchar" MaxLength="10" />
+          <Property Name="Data" Type="binary" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_Attach_Event">
+          <End Role="BlogEvent" Type="BlogModel.Store.BlogEvent" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Attach" Type="BlogModel.Store.Attach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BlogEvent">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Attach">
+              <PropertyRef Name="EventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BlogEvent_EventType">
+          <End Role="EventType" Type="BlogModel.Store.EventType" Multiplicity="0..1" />
+          <End Role="BlogEvent" Type="BlogModel.Store.BlogEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EventType">
+              <PropertyRef Name="EventTypeId" />
+            </Principal>
+            <Dependent Role="BlogEvent">
+              <PropertyRef Name="EventTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BlogReply_BlogEvent">
+          <End Role="BlogEvent" Type="BlogModel.Store.BlogEvent" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="BlogReply" Type="BlogModel.Store.BlogReply" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BlogEvent">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="BlogReply">
+              <PropertyRef Name="BlogEventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ReplyAttach_BlogReply">
+          <End Role="BlogReply" Type="BlogModel.Store.BlogReply" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ReplyAttach" Type="BlogModel.Store.ReplyAttach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BlogReply">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ReplyAttach">
+              <PropertyRef Name="ReplyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BlogModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="BlogEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Attaches" EntityType="BlogModel.Attach" />
+          <EntitySet Name="BlogEvents" EntityType="BlogModel.BlogEvent" />
+          <AssociationSet Name="FK_Attach_Event1" Association="BlogModel.FK_Attach_Event1">
+            <End Role="BlogEvent" EntitySet="BlogEvents" />
+            <End Role="Attach" EntitySet="Attaches" />
+          </AssociationSet>
+          <EntitySet Name="BlogReplies" EntityType="BlogModel.BlogReply" />
+          <AssociationSet Name="FK_BlogReply_BlogEvent" Association="BlogModel.FK_BlogReply_BlogEvent">
+            <End Role="BlogEvent" EntitySet="BlogEvents" />
+            <End Role="BlogReply" EntitySet="BlogReplies" />
+          </AssociationSet>
+          <EntitySet Name="ReplyAttaches" EntityType="BlogModel.ReplyAttach" />
+          <AssociationSet Name="FK_ReplyAttach_BlogReply" Association="BlogModel.FK_ReplyAttach_BlogReply">
+            <End Role="BlogReply" EntitySet="BlogReplies" />
+            <End Role="ReplyAttach" EntitySet="ReplyAttaches" />
+          </AssociationSet>
+          <EntitySet Name="EventTypes" EntityType="BlogModel.EventType" />
+          <AssociationSet Name="FK_BlogEvent_EventType" Association="BlogModel.FK_BlogEvent_EventType">
+            <End Role="EventType" EntitySet="EventTypes" />
+            <End Role="BlogEvent" EntitySet="BlogEvents" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Attach">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EventId" Type="Int32" />
+          <Property Name="FileName" Type="String" MaxLength="50" Unicode="true" FixedLength="false" />
+          <Property Name="ExtName" Type="String" MaxLength="10" Unicode="true" FixedLength="false" />
+          <Property Name="Data" Type="Binary" MaxLength="50" FixedLength="true" />
+          <NavigationProperty Name="BlogEvent" Relationship="BlogModel.FK_Attach_Event1" FromRole="Attach" ToRole="BlogEvent" />
+        </EntityType>
+        <EntityType Name="BlogEvent">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Type="Int32" Name="Id" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="Description" MaxLength="4000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Type="DateTime" Name="CreateDate" Precision="3" Nullable="false" />
+          <Property Type="String" Name="CreateName" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Type="Int32" Name="CompanyId" />
+          <Property Type="String" Name="CompanyName" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Attaches" Relationship="BlogModel.FK_Attach_Event1" FromRole="BlogEvent" ToRole="Attach" />
+          <Property Type="Boolean" Name="Resolved" Nullable="false" />
+          <NavigationProperty Name="BlogReplies" Relationship="BlogModel.FK_BlogReply_BlogEvent" FromRole="BlogEvent" ToRole="BlogReply" />
+          <Property Type="DateTime" Name="ResolvedDate" Precision="3" />
+          <Property Type="String" Name="ContactEmail" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ContactPhone" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EventTypeId" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="EventType" Relationship="BlogModel.FK_BlogEvent_EventType" FromRole="BlogEvent" ToRole="EventType" />
+          <Property Type="Boolean" Name="Handled" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Attach_Event1">
+          <End Type="BlogModel.BlogEvent" Role="BlogEvent" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="BlogModel.Attach" Role="Attach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BlogEvent">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Attach">
+              <PropertyRef Name="EventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="BlogReply">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Type="Int32" Name="Id" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="BlogEventId" />
+          <NavigationProperty Name="BlogEvent" Relationship="BlogModel.FK_BlogReply_BlogEvent" FromRole="BlogReply" ToRole="BlogEvent" />
+          <Property Type="String" Name="Reply" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="Replier" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Type="DateTime" Name="ReplyDate" Precision="3" />
+          <Property Type="Boolean" Name="Resolved" Nullable="false" />
+          <NavigationProperty Name="ReplyAttaches" Relationship="BlogModel.FK_ReplyAttach_BlogReply" FromRole="BlogReply" ToRole="ReplyAttach" />
+        </EntityType>
+        <Association Name="FK_BlogReply_BlogEvent">
+          <End Type="BlogModel.BlogEvent" Role="BlogEvent" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="BlogModel.BlogReply" Role="BlogReply" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BlogEvent">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="BlogReply">
+              <PropertyRef Name="BlogEventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ReplyAttach">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Type="Int32" Name="Id" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ReplyId" />
+          <Property Type="String" Name="FileName" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="ExtName" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Type="Binary" Name="Data" MaxLength="50" FixedLength="true" />
+          <NavigationProperty Name="BlogReply" Relationship="BlogModel.FK_ReplyAttach_BlogReply" FromRole="ReplyAttach" ToRole="BlogReply" />
+        </EntityType>
+        <Association Name="FK_ReplyAttach_BlogReply">
+          <End Type="BlogModel.BlogReply" Role="BlogReply" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="BlogModel.ReplyAttach" Role="ReplyAttach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BlogReply">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ReplyAttach">
+              <PropertyRef Name="ReplyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="EventType">
+          <Key>
+            <PropertyRef Name="EventTypeId" />
+          </Key>
+          <Property Type="String" Name="EventTypeId" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="BlogEvents" Relationship="BlogModel.FK_BlogEvent_EventType" FromRole="EventType" ToRole="BlogEvent" />
+          <Property Type="String" Name="EventTypeName" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_BlogEvent_EventType">
+          <End Type="BlogModel.EventType" Role="EventType" Multiplicity="0..1" />
+          <End Type="BlogModel.BlogEvent" Role="BlogEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EventType">
+              <PropertyRef Name="EventTypeId" />
+            </Principal>
+            <Dependent Role="BlogEvent">
+              <PropertyRef Name="EventTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BlogModelStoreContainer" CdmEntityContainer="BlogEntities">
+          <EntitySetMapping Name="Attaches">
+            <EntityTypeMapping TypeName="BlogModel.Attach">
+              <MappingFragment StoreEntitySet="Attach">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="EventId" ColumnName="EventId" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="ExtName" ColumnName="ExtName" />
+                <ScalarProperty Name="Data" ColumnName="Data" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BlogEvents">
+            <EntityTypeMapping TypeName="BlogModel.BlogEvent">
+              <MappingFragment StoreEntitySet="BlogEvent">
+                <ScalarProperty Name="Handled" ColumnName="Handled" />
+                <ScalarProperty Name="EventTypeId" ColumnName="EventTypeId" />
+                <ScalarProperty Name="ContactPhone" ColumnName="ContactPhone" />
+                <ScalarProperty Name="ContactEmail" ColumnName="ContactEmail" />
+                <ScalarProperty Name="ResolvedDate" ColumnName="ResolvedDate" />
+                <ScalarProperty Name="Resolved" ColumnName="Resolved" />
+                <ScalarProperty Name="CompanyName" ColumnName="CompanyName" />
+                <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+                <ScalarProperty Name="CreateName" ColumnName="CreateName" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BlogReplies">
+            <EntityTypeMapping TypeName="BlogModel.BlogReply">
+              <MappingFragment StoreEntitySet="BlogReply">
+                <ScalarProperty Name="Resolved" ColumnName="Resolved" />
+                <ScalarProperty Name="ReplyDate" ColumnName="ReplyDate" />
+                <ScalarProperty Name="Replier" ColumnName="Replier" />
+                <ScalarProperty Name="Reply" ColumnName="Reply" />
+                <ScalarProperty Name="BlogEventId" ColumnName="BlogEventId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReplyAttaches">
+            <EntityTypeMapping TypeName="BlogModel.ReplyAttach">
+              <MappingFragment StoreEntitySet="ReplyAttach">
+                <ScalarProperty Name="Data" ColumnName="Data" />
+                <ScalarProperty Name="ExtName" ColumnName="ExtName" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="ReplyId" ColumnName="ReplyId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EventTypes">
+            <EntityTypeMapping TypeName="BlogModel.EventType">
+              <MappingFragment StoreEntitySet="EventType">
+                <ScalarProperty Name="EventTypeName" ColumnName="EventTypeName" />
+                <ScalarProperty Name="EventTypeId" ColumnName="EventTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

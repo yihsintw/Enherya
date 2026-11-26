@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="eDoc" Class="eDocDataClassesDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.113;Initial Catalog=eDoc;Persist Security Info=True;User ID=clinic_user" SettingsObjectName="BeautyDAL.My.MySettings" SettingsPropertyName="eDocConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.ElecDoc" Member="ElecDocs">
+    <Type Name="ElecDoc">
+      <Column Name="PKey" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FileName" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="FileType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FileDescription" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="FileSize" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="DateUpdate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="UserUpdate" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Data" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="FormNum" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.FormDocs" Member="FormDocs">
+    <Type Name="FormDoc">
+      <Column Name="Pkey" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FormNum" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="FormName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PkeyDoc" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FormType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TreatDocLink" Member="TreatDocLinks">
+    <Type Name="TreatDocLink">
+      <Column Name="Pkey" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="heal_detail_no" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="FormNum" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="FormName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="PkeyDoc" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SortItem" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FormType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.MedEdu" Member="MedEdus">
+    <Type Name="MedEdu">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ExecDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CustId" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="CustName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="heal_detail_no" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="ItemName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="DocId" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DocName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DocId2" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DocName2" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreateUser" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.MedEdu_Forms" Member="MedEdu_Forms">
+    <Type Name="MedEdu_Form">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="MedEduId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PkeyDoc" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FormNum" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="FormName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FormType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FormData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="UrlAddress" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="SortItem" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsRead" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ReadTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.AppFormFieldNameMapping" Member="AppFormFieldNameMappings">
+    <Type Name="AppFormFieldNameMapping">
+      <Column Name="AppFieldName" Type="System.String" DbType="NVarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FormFieldName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="IsDisabled" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PortraitRightOrd010" Member="PortraitRightOrd010s">
+    <Type Name="PortraitRightOrd010">
+      <Column Name="PortraitRightOrd010Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PortraitRightId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="order_num" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="CreateUser" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="PortraitRight_PortraitRightOrd010" Member="PortraitRight" ThisKey="PortraitRightId" OtherKey="PortraitRightId" Type="PortraitRight" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WebUpload" Member="WebUploads">
+    <Type Name="WebUpload">
+      <Column Name="WebUploadId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CreateUser" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="IsCompleted" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CompletedTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="FileName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="FileExtension" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="Data" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Status" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PortraitRightAttachment" Member="PortraitRightAttachments">
+    <Type Name="PortraitRightAttachment">
+      <Column Name="PortraitRightAttachmentId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PortraitRightId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FileName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="FileExtension" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="Data" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX) NOT NULL" CanBeNull="false" UpdateCheck="Never" />
+      <Column Name="CreateUser" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="Status" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Association Name="PortraitRight_PortraitRightAttachment" Member="PortraitRight" ThisKey="PortraitRightId" OtherKey="PortraitRightId" Type="PortraitRight" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PortraitRightProcedureType" Member="PortraitRightProcedureTypes">
+    <Type Name="PortraitRightProcedureType">
+      <Column Name="PortraitRightProcedureTypeId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProcedureTypeName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="ProcedureTypeDescription" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="CreateUser" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdateUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpdateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsEnabled" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PortraitRight" Member="PortraitRights">
+    <Type Name="PortraitRight">
+      <Column Name="PortraitRightId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PortraitRightSystemNumber" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="CustomerId" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="CustomerName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="PortraitRightType" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="ProcedureTypeName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="PortraitRightNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CreateUser" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdateUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpdateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CancellationDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="PortraitRight_PortraitRightOrd010" Member="PortraitRightOrd010s" ThisKey="PortraitRightId" OtherKey="PortraitRightId" Type="PortraitRightOrd010" />
+      <Association Name="PortraitRight_PortraitRightAttachment" Member="PortraitRightAttachments" ThisKey="PortraitRightId" OtherKey="PortraitRightId" Type="PortraitRightAttachment" />
+    </Type>
+  </Table>
+  <Function Name="dbo.sp_GetFieldNameMapping" Method="sp_GetFieldNameMapping">
+    <Parameter Name="custId" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="healDetailNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="docId1" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="docId2" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="sp_GetFieldNameMappingResult">
+      <Column Name="AppFieldName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="FormFieldName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="IsDisabled" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="FormFieldValue" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_FindPortraitRight" Method="sp_FindPortraitRight">
+    <Parameter Name="OrderDateFrom" Parameter="orderDateFrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="OrderDateTo" Parameter="orderDateTo" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="DoctorId" Parameter="doctorId" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="OrderCreateId" Parameter="orderCreateId" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="PortraitRightType" Parameter="portraitRightType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="sOrderNumber" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="ProcedureTypeName" Parameter="procedureTypeName" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="HealDetailNo" Parameter="healDetailNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="CustomerId" Parameter="customerId" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="DisplayAll" Parameter="displayAll" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="sp_FindPortraitRightResult">
+      <Column Name="PortraitRightId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PortraitRightSystemNumber" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="ProcedureTypeName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CustomerId" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="PortraitRightType" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="PortraitRightNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreateUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="UpdateUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpdateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="AttachmentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OrderNum" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="PortraitRightCreateUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="PortraitRightCreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="OrderDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="OrderCreateName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DoctorNames" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="LastProcedureDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CancellationDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

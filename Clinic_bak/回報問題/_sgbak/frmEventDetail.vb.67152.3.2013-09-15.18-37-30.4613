@@ -1,0 +1,78 @@
+﻿Imports BeautyDAL
+Imports BeautyBase
+
+Public Class frmEventDetail
+    Enum enuFormMode
+        AddNewEvent
+        DisplayEvent
+    End Enum
+
+    Private _FormMode As enuFormMode
+    Public Property FormMode() As enuFormMode
+        Get
+            Return _FormMode
+        End Get
+        Set(ByVal value As enuFormMode)
+            _FormMode = value
+        End Set
+    End Property
+
+    Sub New(FrmMode As enuFormMode)
+        InitializeComponent()
+        Me.FormMode = FrmMode
+    End Sub
+
+    Private _EventInstance As BlogEvent
+    Public Property EventHeader As BlogEvent
+        Get
+            Return _EventInstance
+        End Get
+        Set(ByVal value As BlogEvent)
+            _EventInstance = value
+        End Set
+    End Property
+
+
+    Private Sub UltraToolbarsManager1_ToolClick(sender As Object, e As Infragistics.Win.UltraWinToolbars.ToolClickEventArgs) Handles UltraToolbarsManager1.ToolClick
+        Select Case e.Tool.Key
+            Case "關閉"
+                Me.Close()
+            Case "新增事件"
+        End Select
+    End Sub
+
+    Private Sub frmEventDetail_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Select Case FormMode
+            Case enuFormMode.AddNewEvent
+                UltraToolbarsManager1.Tools("新增事件").SharedProps.Visible = True
+                Me.Text = "新增事件"
+                EventHeader = New BlogEvent
+                EventHeader.CreateName = CurrentUser.instance.LoginInfo.emp_name
+                EventHeader.CompanyName = SysInfo.CompanyInfo.store_name
+                EventHeader.CompanyId = SysInfo.CompanyInfo.store_id
+                EventHeader.CreateDate = DateTime.Now
+
+            Case enuFormMode.DisplayEvent
+                UltraToolbarsManager1.Tools("新增事件").SharedProps.Visible = False
+                Dim status As String = ""
+                status = EventHeader.Status
+                Dim strTitle As String = String.Format("事件 [{0}], 建立人員: {1}, 建立時間: {2}, 狀態: {3}", EventHeader.Id.ToString(), EventHeader.CreateName, EventHeader.CreateDate, status)
+
+                Me.Text = strTitle
+        End Select
+
+        BindingData()
+    End Sub
+
+    Sub BindingData()
+        lblCreateName.DataBindings.Add("Text", EventHeader, "CreateName", True, DataSourceUpdateMode.OnPropertyChanged)
+        lblCreateDate.DataBindings.Add("Text", EventHeader, "CreateDate", True, DataSourceUpdateMode.OnPropertyChanged)
+        lblStoreName.DataBindings.Add("Text", EventHeader, "CompanyName", True, DataSourceUpdateMode.OnPropertyChanged)
+        lblStatus.DataBindings.Add("Text", EventHeader, "Status", True)
+
+    End Sub
+
+    Private Sub UltraLabel4_Click(sender As Object, e As EventArgs) Handles UltraLabel4.Click
+
+    End Sub
+End Class

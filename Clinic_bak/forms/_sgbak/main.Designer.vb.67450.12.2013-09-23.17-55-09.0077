@@ -1,0 +1,339 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class main
+    Inherits System.Windows.Forms.Form
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(main))
+        Dim Appearance1 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim ButtonTool1 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("ButtonTool1")
+        Dim RibbonTab1 As Infragistics.Win.UltraWinToolbars.RibbonTab = New Infragistics.Win.UltraWinToolbars.RibbonTab("ribbon1")
+        Dim RibbonGroup1 As Infragistics.Win.UltraWinToolbars.RibbonGroup = New Infragistics.Win.UltraWinToolbars.RibbonGroup("ribbonGroup1")
+        Dim ButtonTool3 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuExit")
+        Dim UltraToolbar1 As Infragistics.Win.UltraWinToolbars.UltraToolbar = New Infragistics.Win.UltraWinToolbars.UltraToolbar("UltraToolbar1")
+        Dim PopupMenuTool2 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuFiles")
+        Dim PopupMenuTool3 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuView")
+        Dim PopupMenuTool4 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuTools")
+        Dim PopupMenuTool7 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuApps")
+        Dim PopupMenuTool9 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuWindows")
+        Dim ButtonTool13 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("版本更新說明")
+        Dim ButtonTool18 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("回報問題")
+        Dim ButtonTool4 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuExit")
+        Dim PopupMenuTool1 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuFiles")
+        Dim ButtonTool6 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuLogout")
+        Dim ButtonTool5 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuExit")
+        Dim TaskPaneTool2 As Infragistics.Win.UltraWinToolbars.TaskPaneTool = New Infragistics.Win.UltraWinToolbars.TaskPaneTool("mnuExits")
+        Dim ButtonTool2 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("ButtonTool1")
+        Dim ButtonTool7 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuLogout")
+        Dim PopupMenuTool5 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuView")
+        Dim ButtonTool8 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuMain")
+        Dim ButtonTool9 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuMostTop")
+        Dim PopupMenuTool6 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuTools")
+        Dim ButtonTool12 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuChangePassword")
+        Dim ButtonTool10 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuMain")
+        Dim ButtonTool11 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuMostTop")
+        Dim ButtonTool14 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuChangePassword")
+        Dim ButtonTool15 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuUpdateDatabase")
+        Dim ButtonTool17 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuBonusCalc")
+        Dim PopupMenuTool8 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuApps")
+        Dim PopupMenuTool10 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuWindows")
+        Dim ButtonTool16 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("版本更新說明")
+        Dim ButtonTool19 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("回報問題")
+        Dim Appearance12 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
+        Me.檔案FToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.mnuLogout = New System.Windows.Forms.ToolStripMenuItem()
+        Me.mnuExit = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.mnuTop = New System.Windows.Forms.ToolStripMenuItem()
+        Me.mnuHome = New System.Windows.Forms.ToolStripMenuItem()
+        Me.mnuTools = New System.Windows.Forms.ToolStripMenuItem()
+        Me.mnuChangePassword = New System.Windows.Forms.ToolStripMenuItem()
+        Me.mnuDatabaseUpdate = New System.Windows.Forms.ToolStripMenuItem()
+        Me.mnuBonusCalc = New System.Windows.Forms.ToolStripMenuItem()
+        Me.EnheryaNotifier = New System.Windows.Forms.NotifyIcon(Me.components)
+        Me.NotifyIconContextMenuStrip = New System.Windows.Forms.ContextMenuStrip(Me.components)
+        Me.cmnuLogout = New System.Windows.Forms.ToolStripMenuItem()
+        Me.xmnuExit = New System.Windows.Forms.ToolStripMenuItem()
+        Me._main_Toolbars_Dock_Area_Left = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.UltraToolbarsManager1 = New Infragistics.Win.UltraWinToolbars.UltraToolbarsManager(Me.components)
+        Me._main_Toolbars_Dock_Area_Right = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._main_Toolbars_Dock_Area_Top = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._main_Toolbars_Dock_Area_Bottom = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.bwLoadMenu = New System.ComponentModel.BackgroundWorker()
+        Me.bwInitLoad = New System.ComponentModel.BackgroundWorker()
+        Me.MenuStrip1.SuspendLayout()
+        Me.NotifyIconContextMenuStrip.SuspendLayout()
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'MenuStrip1
+        '
+        Me.MenuStrip1.Dock = System.Windows.Forms.DockStyle.None
+        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.檔案FToolStripMenuItem, Me.ToolStripMenuItem1, Me.mnuTools})
+        Me.MenuStrip1.Location = New System.Drawing.Point(9, 24)
+        Me.MenuStrip1.Name = "MenuStrip1"
+        Me.MenuStrip1.Size = New System.Drawing.Size(190, 24)
+        Me.MenuStrip1.TabIndex = 0
+        Me.MenuStrip1.Text = "MenuStrip1"
+        Me.MenuStrip1.Visible = False
+        '
+        '檔案FToolStripMenuItem
+        '
+        Me.檔案FToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.mnuLogout, Me.mnuExit})
+        Me.檔案FToolStripMenuItem.Name = "檔案FToolStripMenuItem"
+        Me.檔案FToolStripMenuItem.Size = New System.Drawing.Size(60, 20)
+        Me.檔案FToolStripMenuItem.Text = "檔案 [&F]"
+        '
+        'mnuLogout
+        '
+        Me.mnuLogout.Name = "mnuLogout"
+        Me.mnuLogout.Size = New System.Drawing.Size(138, 22)
+        Me.mnuLogout.Text = "登出 [&O]"
+        '
+        'mnuExit
+        '
+        Me.mnuExit.Name = "mnuExit"
+        Me.mnuExit.Size = New System.Drawing.Size(138, 22)
+        Me.mnuExit.Text = "離開系統 [&x]"
+        '
+        'ToolStripMenuItem1
+        '
+        Me.ToolStripMenuItem1.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.mnuTop, Me.mnuHome})
+        Me.ToolStripMenuItem1.Name = "ToolStripMenuItem1"
+        Me.ToolStripMenuItem1.Size = New System.Drawing.Size(61, 20)
+        Me.ToolStripMenuItem1.Text = "檢視 [&V]"
+        '
+        'mnuTop
+        '
+        Me.mnuTop.Checked = True
+        Me.mnuTop.CheckOnClick = True
+        Me.mnuTop.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.mnuTop.Name = "mnuTop"
+        Me.mnuTop.Size = New System.Drawing.Size(188, 22)
+        Me.mnuTop.Text = "系統保持在最上層 [&T]"
+        '
+        'mnuHome
+        '
+        Me.mnuHome.Name = "mnuHome"
+        Me.mnuHome.Size = New System.Drawing.Size(188, 22)
+        Me.mnuHome.Text = "主頁 [&H]"
+        '
+        'mnuTools
+        '
+        Me.mnuTools.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.mnuChangePassword, Me.mnuDatabaseUpdate, Me.mnuBonusCalc})
+        Me.mnuTools.Name = "mnuTools"
+        Me.mnuTools.ShortcutKeys = CType((System.Windows.Forms.Keys.Alt Or System.Windows.Forms.Keys.T), System.Windows.Forms.Keys)
+        Me.mnuTools.Size = New System.Drawing.Size(61, 20)
+        Me.mnuTools.Text = "工具 [&T]"
+        '
+        'mnuChangePassword
+        '
+        Me.mnuChangePassword.Name = "mnuChangePassword"
+        Me.mnuChangePassword.Size = New System.Drawing.Size(153, 22)
+        Me.mnuChangePassword.Text = "變更密碼 [&C]"
+        '
+        'mnuDatabaseUpdate
+        '
+        Me.mnuDatabaseUpdate.Name = "mnuDatabaseUpdate"
+        Me.mnuDatabaseUpdate.Size = New System.Drawing.Size(153, 22)
+        Me.mnuDatabaseUpdate.Text = "資料庫更新 [&U]"
+        '
+        'mnuBonusCalc
+        '
+        Me.mnuBonusCalc.Name = "mnuBonusCalc"
+        Me.mnuBonusCalc.Size = New System.Drawing.Size(153, 22)
+        Me.mnuBonusCalc.Text = "獎金試算"
+        '
+        'EnheryaNotifier
+        '
+        Me.EnheryaNotifier.ContextMenuStrip = Me.NotifyIconContextMenuStrip
+        Me.EnheryaNotifier.Icon = CType(resources.GetObject("EnheryaNotifier.Icon"), System.Drawing.Icon)
+        Me.EnheryaNotifier.Text = "元和雅管理系統"
+        Me.EnheryaNotifier.Visible = True
+        '
+        'NotifyIconContextMenuStrip
+        '
+        Me.NotifyIconContextMenuStrip.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.cmnuLogout, Me.xmnuExit})
+        Me.NotifyIconContextMenuStrip.Name = "NotifyIconContextMenuStrip"
+        Me.NotifyIconContextMenuStrip.Size = New System.Drawing.Size(99, 48)
+        '
+        'cmnuLogout
+        '
+        Me.cmnuLogout.Name = "cmnuLogout"
+        Me.cmnuLogout.Size = New System.Drawing.Size(98, 22)
+        Me.cmnuLogout.Text = "登出"
+        '
+        'xmnuExit
+        '
+        Me.xmnuExit.Name = "xmnuExit"
+        Me.xmnuExit.Size = New System.Drawing.Size(98, 22)
+        Me.xmnuExit.Text = "離開"
+        '
+        '_main_Toolbars_Dock_Area_Left
+        '
+        Me._main_Toolbars_Dock_Area_Left.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._main_Toolbars_Dock_Area_Left.BackColor = System.Drawing.SystemColors.Info
+        Me._main_Toolbars_Dock_Area_Left.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Left
+        Me._main_Toolbars_Dock_Area_Left.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._main_Toolbars_Dock_Area_Left.Location = New System.Drawing.Point(0, 29)
+        Me._main_Toolbars_Dock_Area_Left.Name = "_main_Toolbars_Dock_Area_Left"
+        Me._main_Toolbars_Dock_Area_Left.Size = New System.Drawing.Size(0, 308)
+        Me._main_Toolbars_Dock_Area_Left.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'UltraToolbarsManager1
+        '
+        Appearance1.FontData.SizeInPoints = 11.0!
+        Me.UltraToolbarsManager1.Appearance = Appearance1
+        Me.UltraToolbarsManager1.DesignerFlags = 1
+        Me.UltraToolbarsManager1.DockWithinContainer = Me
+        Me.UltraToolbarsManager1.DockWithinContainerBaseType = GetType(System.Windows.Forms.Form)
+        Me.UltraToolbarsManager1.MiniToolbar.NonInheritedTools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool1})
+        RibbonTab1.Caption = "ribbon1"
+        RibbonGroup1.Caption = "ribbonGroup1"
+        RibbonGroup1.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool3})
+        RibbonTab1.Groups.AddRange(New Infragistics.Win.UltraWinToolbars.RibbonGroup() {RibbonGroup1})
+        Me.UltraToolbarsManager1.Ribbon.NonInheritedRibbonTabs.AddRange(New Infragistics.Win.UltraWinToolbars.RibbonTab() {RibbonTab1})
+        Me.UltraToolbarsManager1.ShowFullMenusDelay = 500
+        UltraToolbar1.DockedColumn = 0
+        UltraToolbar1.DockedRow = 0
+        UltraToolbar1.IsMainMenuBar = True
+        UltraToolbar1.NonInheritedTools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {PopupMenuTool2, PopupMenuTool3, PopupMenuTool4, PopupMenuTool7, PopupMenuTool9, ButtonTool13, ButtonTool18})
+        UltraToolbar1.Text = "工具列 - 主菜單"
+        Me.UltraToolbarsManager1.Toolbars.AddRange(New Infragistics.Win.UltraWinToolbars.UltraToolbar() {UltraToolbar1})
+        ButtonTool4.SharedPropsInternal.Caption = "離開系統 [&x]"
+        PopupMenuTool1.SharedPropsInternal.Caption = "檔案 [&F]"
+        PopupMenuTool1.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool6, ButtonTool5})
+        TaskPaneTool2.SharedPropsInternal.Caption = "離開"
+        ButtonTool2.SharedPropsInternal.Caption = "ButtonTool1"
+        ButtonTool2.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.TextOnlyAlways
+        ButtonTool7.SharedPropsInternal.Caption = "登出 [&O]"
+        PopupMenuTool5.SharedPropsInternal.Caption = "檢視 [&V]"
+        PopupMenuTool5.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool8, ButtonTool9})
+        PopupMenuTool6.SharedPropsInternal.Caption = "工具 [&T]"
+        PopupMenuTool6.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool12})
+        ButtonTool10.SharedPropsInternal.Caption = "主頁"
+        ButtonTool11.SharedPropsInternal.Caption = "程式保持在最上層"
+        ButtonTool14.SharedPropsInternal.Caption = "變更密碼"
+        ButtonTool15.SharedPropsInternal.Caption = "更新資料庫"
+        ButtonTool17.SharedPropsInternal.Caption = "獎金試算"
+        PopupMenuTool8.SharedPropsInternal.Caption = "程式集 [&A]"
+        PopupMenuTool10.SharedPropsInternal.Caption = "視窗 [&W]"
+        ButtonTool16.SharedPropsInternal.Caption = "[&D]版本更新說明"
+        ButtonTool16.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.TextOnlyAlways
+        Appearance12.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
+        ButtonTool19.SharedPropsInternal.AppearancesSmall.Appearance = Appearance12
+        ButtonTool19.SharedPropsInternal.Caption = "[&R]回報問題"
+        ButtonTool19.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.TextOnlyAlways
+        Me.UltraToolbarsManager1.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool4, PopupMenuTool1, TaskPaneTool2, ButtonTool2, ButtonTool7, PopupMenuTool5, PopupMenuTool6, ButtonTool10, ButtonTool11, ButtonTool14, ButtonTool15, ButtonTool17, PopupMenuTool8, PopupMenuTool10, ButtonTool16, ButtonTool19})
+        '
+        '_main_Toolbars_Dock_Area_Right
+        '
+        Me._main_Toolbars_Dock_Area_Right.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._main_Toolbars_Dock_Area_Right.BackColor = System.Drawing.SystemColors.Info
+        Me._main_Toolbars_Dock_Area_Right.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Right
+        Me._main_Toolbars_Dock_Area_Right.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._main_Toolbars_Dock_Area_Right.Location = New System.Drawing.Point(862, 29)
+        Me._main_Toolbars_Dock_Area_Right.Name = "_main_Toolbars_Dock_Area_Right"
+        Me._main_Toolbars_Dock_Area_Right.Size = New System.Drawing.Size(0, 308)
+        Me._main_Toolbars_Dock_Area_Right.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_main_Toolbars_Dock_Area_Top
+        '
+        Me._main_Toolbars_Dock_Area_Top.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._main_Toolbars_Dock_Area_Top.BackColor = System.Drawing.SystemColors.Info
+        Me._main_Toolbars_Dock_Area_Top.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Top
+        Me._main_Toolbars_Dock_Area_Top.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._main_Toolbars_Dock_Area_Top.Location = New System.Drawing.Point(0, 0)
+        Me._main_Toolbars_Dock_Area_Top.Name = "_main_Toolbars_Dock_Area_Top"
+        Me._main_Toolbars_Dock_Area_Top.Size = New System.Drawing.Size(862, 29)
+        Me._main_Toolbars_Dock_Area_Top.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_main_Toolbars_Dock_Area_Bottom
+        '
+        Me._main_Toolbars_Dock_Area_Bottom.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._main_Toolbars_Dock_Area_Bottom.BackColor = System.Drawing.SystemColors.Info
+        Me._main_Toolbars_Dock_Area_Bottom.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Bottom
+        Me._main_Toolbars_Dock_Area_Bottom.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._main_Toolbars_Dock_Area_Bottom.Location = New System.Drawing.Point(0, 337)
+        Me._main_Toolbars_Dock_Area_Bottom.Name = "_main_Toolbars_Dock_Area_Bottom"
+        Me._main_Toolbars_Dock_Area_Bottom.Size = New System.Drawing.Size(862, 0)
+        Me._main_Toolbars_Dock_Area_Bottom.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'bwLoadMenu
+        '
+        '
+        'bwInitLoad
+        '
+        '
+        'main
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.BackColor = System.Drawing.SystemColors.Info
+        Me.BackgroundImage = Global.Clinic13.My.Resources.Resources.bg_main
+        Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom
+        Me.ClientSize = New System.Drawing.Size(862, 337)
+        Me.Controls.Add(Me.MenuStrip1)
+        Me.Controls.Add(Me._main_Toolbars_Dock_Area_Left)
+        Me.Controls.Add(Me._main_Toolbars_Dock_Area_Right)
+        Me.Controls.Add(Me._main_Toolbars_Dock_Area_Bottom)
+        Me.Controls.Add(Me._main_Toolbars_Dock_Area_Top)
+        Me.DoubleBuffered = True
+        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
+        Me.IsMdiContainer = True
+        Me.MainMenuStrip = Me.MenuStrip1
+        Me.Name = "main"
+        Me.Text = "元和雅診所"
+        Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
+        Me.MenuStrip1.ResumeLayout(False)
+        Me.MenuStrip1.PerformLayout()
+        Me.NotifyIconContextMenuStrip.ResumeLayout(False)
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+        Me.PerformLayout()
+
+    End Sub
+    Friend WithEvents MenuStrip1 As System.Windows.Forms.MenuStrip
+    Friend WithEvents 檔案FToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents mnuExit As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents mnuTools As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents ToolStripMenuItem1 As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents mnuHome As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents mnuTop As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents mnuLogout As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents NotifyIconContextMenuStrip As System.Windows.Forms.ContextMenuStrip
+    Friend WithEvents cmnuLogout As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents xmnuExit As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents EnheryaNotifier As System.Windows.Forms.NotifyIcon
+    Friend WithEvents mnuChangePassword As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents mnuDatabaseUpdate As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents mnuBonusCalc As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents UltraToolbarsManager1 As Infragistics.Win.UltraWinToolbars.UltraToolbarsManager
+    Friend WithEvents _main_Toolbars_Dock_Area_Left As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _main_Toolbars_Dock_Area_Right As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _main_Toolbars_Dock_Area_Top As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _main_Toolbars_Dock_Area_Bottom As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents bwLoadMenu As System.ComponentModel.BackgroundWorker
+    Friend WithEvents bwInitLoad As System.ComponentModel.BackgroundWorker
+
+End Class

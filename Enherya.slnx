@@ -1,0 +1,19 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Kaohsiung" />
+    <BuildType Name="Release" />
+    <BuildType Name="Tainan" />
+    <BuildType Name="Taipei" />
+    <BuildType Name="Taipei-Ext" />
+  </Configurations>
+  <Project Path="BeautyBase/BeautyBase.vbproj" Id="b4cea5e7-ad72-4af9-8edf-b316ab5d5215" />
+  <Project Path="BeautyDAL/BeautyDAL.vbproj" Id="4bd1dfd7-af7d-4459-b727-439b20dd555c" />
+  <Project Path="Clinic/Enherya.vbproj" Id="64874777-926e-4101-a4f7-09857be570f6" />
+  <Project Path="Enherya.Test/Enherya.Test.vbproj" Id="108f486f-e550-4077-9785-4a083e2774ff">
+    <BuildType Solution="Kaohsiung|*" Project="Release" />
+    <BuildType Solution="Tainan|*" Project="Debug" />
+    <BuildType Solution="Taipei-Ext|*" Project="Release" />
+    <BuildType Solution="Taipei|*" Project="Release" />
+  </Project>
+</Solution>

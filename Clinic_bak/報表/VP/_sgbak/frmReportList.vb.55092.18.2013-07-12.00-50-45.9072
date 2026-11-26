@@ -1,0 +1,206 @@
+﻿Imports Infragistics.Win.UltraWinToolbars
+
+Public Class frmReportList
+
+    Private Sub frmReportList_FormClosing(ByVal sender As System.Object, ByVal e As System.Windows.Forms.FormClosingEventArgs) Handles MyBase.FormClosing
+        Me.WindowState = FormWindowState.Normal
+    End Sub
+
+    Private _permList As List(Of report_permission)
+    Public Property PermList() As List(Of report_permission)
+        Get
+            Return _permList
+        End Get
+        Set(ByVal value As List(Of report_permission))
+            _permList = value
+        End Set
+    End Property
+
+    Dim pb As New frmLoadingData
+    Private Sub frmReportList_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        pb.ShowLoadingBar("載入報表權限 ...")
+        UltraToolbarsManager1.Tools("管理報表").SharedProps.Enabled = False
+        bwLoadPermission.RunWorkerAsync()
+        Me.WindowState = FormWindowState.Maximized
+    End Sub
+
+    Sub LoadReport(key As String, uc As UserControl)
+        uc.Name = key
+        uc.Dock = DockStyle.Fill
+        TableLayoutPanel1.Controls.Clear()
+        TableLayoutPanel1.Controls.Add(uc, 1, 0)
+    End Sub
+
+    Private Sub UltraToolbarsManager1_BeforeToolDropdown(sender As Object, e As BeforeToolDropdownEventArgs) Handles UltraToolbarsManager1.BeforeToolDropdown
+        Dim emp_id As String = CurrentUser.instance.LoginInfo.emp_id
+        Select Case e.Tool.Key
+            Case "管理報表"
+                If Not CurrentUser.instance.LoginInfo.HasPosition("系統管理員") Then
+                    For Each t As ButtonTool In GetButtonTools(e.Tool)
+                        Dim KeyName = t.Key
+                        t.SharedProps.Visible = PermList.Where(Function(p) p.emp_id = emp_id AndAlso p.key_name = KeyName).Any
+                    Next
+                End If
+        End Select
+    End Sub
+
+    
+
+    Private Sub UltraToolbarsManager1_ToolClick(ByVal sender As System.Object, ByVal e As Infragistics.Win.UltraWinToolbars.ToolClickEventArgs) Handles UltraToolbarsManager1.ToolClick
+        Select Case e.Tool.Key
+            Case "報表檢視權限設定"
+                If CurrentUser.instance.LoginInfo.Positions.Where(Function(p) p.position = "系統管理員").Any Then
+                    Dim frm As New frm報表檢視權限設定
+                    frm.ShowDialog(Me)
+                Else
+                    MessageBox.Show("你無權進入報表檢視設定" & vbCrLf & "只有[系統管理員]權限人員可進入設定", "系統提示", MessageBoxButtons.OK)
+                    Exit Sub
+                End If
+            Case "年銷售統計(依分類)"
+                LoadReport(e.Tool.Key, New uc年銷售統計(uc年銷售統計.enuReportTitle.依分類))
+            Case "年銷售統計(依療程)"
+                LoadReport(e.Tool.Key, New uc年銷售統計(uc年銷售統計.enuReportTitle.依療程))
+            Case "月銷售統計(依分類)"
+                LoadReport(e.Tool.Key, New uc月銷售統計(uc月銷售統計.enuReportTitle.依分類))
+            Case "月銷售統計(依療程)"
+                LoadReport(e.Tool.Key, New uc月銷售統計(uc月銷售統計.enuReportTitle.依療程))
+            Case "年新增訂單實收明細"
+                LoadReport(e.Tool.Key, New uc年新增訂單實收明細)
+            Case "當日實收明細"
+                LoadReport(e.Tool.Key, New uc當日實收明細)
+            Case "當月實收明細"
+                LoadReport(e.Tool.Key, New uc當月實收明細)
+            Case "當月新增訂單明細"
+                LoadReport(e.Tool.Key, New uc當月新增訂單明細)
+            Case "療程銷售清單"
+                LoadReport(e.Tool.Key, New uc療程銷售清單)
+            Case "保養品銷售清單"
+                LoadReport(e.Tool.Key, New uc保養品銷售清單)
+            Case "保養品銷售價格分析"
+                LoadReport(e.Tool.Key, New uc保養品銷售價格分析)
+            Case "贈品統計"
+                LoadReport(e.Tool.Key, New uc贈品統計)
+            Case "公關統計"
+                LoadReport(e.Tool.Key, New uc公關統計)
+            Case "手術記錄"
+                LoadReport(e.Tool.Key, New uc手術記錄)
+            Case "新客諮詢成交分析"
+                LoadReport(e.Tool.Key, New uc新客諮詢成交分析)
+            Case "新客諮詢統計表"
+                LoadReport(e.Tool.Key, New uc新客諮詢統計表)
+            Case "新客諮詢來源分析表"
+                LoadReport(e.Tool.Key, New uc新客諮詢來源分析表)
+            Case "未付清訂單明細"
+                LoadReport(e.Tool.Key, New uc未付清訂單明細)
+            Case "療程銷售價格分析"
+                LoadReport(e.Tool.Key, New uc療程銷售價格分析)
+            Case "保養品/耗材領貨明細"
+                LoadReport(e.Tool.Key, New uc保養品耗材領貨明細)
+            Case "保養品/耗材庫存明細"
+                LoadReport(e.Tool.Key, New uc保養品耗材庫存明細)
+            Case "手刷單報表"
+                LoadReport(e.Tool.Key, New uc手刷單報表)
+            Case "mnuClose"
+                Me.Close()
+            Case "mnuDoctorContract"
+                'PrintWord(enuWordName.doctor_contract)
+            Case "mnuEmployeeBonus"
+                'PrintWord(enuWordName.employee_bonus)
+            Case "mnuNewCustSource"
+                Dim ucNewCust As New ucNewCustomerStat(ucNewCustomerStat.enuFormName.NewCustState)
+                ucNewCust.Name = "ucNewCust"
+                ucNewCust.Dock = DockStyle.Fill
+                TableLayoutPanel1.Controls.Clear()
+                TableLayoutPanel1.Controls.Add(ucNewCust, 1, 0)
+            Case "mnuBalanceDailyReport"
+                Dim ucBalanceDailiyReport As New ucBalanceDailyReport(ucBalanceDailyReport.enuFormName.BalanceDailyReport)
+                ucBalanceDailiyReport.Name = "ucBalanceDailyReport"
+                ucBalanceDailiyReport.Dock = DockStyle.Fill
+                TableLayoutPanel1.Controls.Clear()
+                TableLayoutPanel1.Controls.Add(ucBalanceDailiyReport, 1, 0)
+            Case "mnuCashBonusList"
+                Dim ucObj As New ucCashBonus(ucNewCustomerStat.enuFormName.NewCustState)
+                ucObj.Name = "ucCashBonus"
+                ucObj.Dock = DockStyle.Fill
+                TableLayoutPanel1.Controls.Clear()
+                TableLayoutPanel1.Controls.Add(ucObj, 1, 0)
+            Case "mnuMonthlyStat"
+                Dim ucObj As New ucRevenue_StatePeriod
+                ucObj.Name = "ucRevenue_StatePeriod"
+                ucObj.Dock = DockStyle.Fill
+                TableLayoutPanel1.Controls.Clear()
+                TableLayoutPanel1.Controls.Add(ucObj, 1, 0)
+            Case "mnuRevenueStatYr"
+                'Dim ucObj As New ucRevenue_Stat_Yr
+                'ucObj.Name = "ucRevenueStatYr"
+                'ucObj.Dock = DockStyle.Fill
+                'TableLayoutPanel1.Controls.Clear()
+                'TableLayoutPanel1.Controls.Add(ucObj, 1, 0)
+
+                Dim ucObj As New ucRevenue_Stat_YrPeriod
+                ucObj.Name = "ucRevenue_Stat_YrPeriod"
+                ucObj.Dock = DockStyle.Fill
+                TableLayoutPanel1.Controls.Clear()
+                TableLayoutPanel1.Controls.Add(ucObj, 1, 0)
+            Case "mnuProdSale"
+                Dim ucObj As New ucProd_Sale_Monthly
+                ucObj.Name = "ucProdSaleMonthly"
+                ucObj.Dock = DockStyle.Fill
+                TableLayoutPanel1.Controls.Clear()
+                TableLayoutPanel1.Controls.Add(ucObj, 1, 0)
+            Case "mnuClassSale"
+                Dim ucObj As New ucClassSaleDetailMonthly
+                ucObj.Name = "ucClassSaleDetailMonthly"
+                ucObj.Dock = DockStyle.Fill
+                TableLayoutPanel1.Controls.Clear()
+                TableLayoutPanel1.Controls.Add(ucObj, 1, 0)
+            Case "mnuInvoiceList"
+                Dim ucObj As New ucInvoiceList
+                ucObj.Name = "ucInvoiceList"
+                ucObj.Dock = DockStyle.Fill
+                TableLayoutPanel1.Controls.Clear()
+                TableLayoutPanel1.Controls.Add(ucObj, 1, 0)
+            Case "mnuSelfProdCost"
+                '自用產品成本明細表
+                Dim ucObj As New ucSelfProdCost_Monthly
+                ucObj.Name = "ucSelfProdCost_Monthly"
+                ucObj.Dock = DockStyle.Fill
+                TableLayoutPanel1.Controls.Clear()
+                TableLayoutPanel1.Controls.Add(ucObj, 1, 0)
+            Case "mnuConsumeItemCost"
+                '月秏材成本明細表
+                Dim ucObj As New ucConsumeItemCost_Monthly
+                ucObj.Name = "ucConsumeItemCost_Monthly"
+                ucObj.Dock = DockStyle.Fill
+                TableLayoutPanel1.Controls.Clear()
+                TableLayoutPanel1.Controls.Add(ucObj, 1, 0)
+        End Select
+    End Sub
+
+    Private Sub bwLoadPermission_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoadPermission.DoWork
+        PermList = RptFactory.instance.Get報表檢視權限
+    End Sub
+
+    Private Sub bwLoadPermission_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwLoadPermission.RunWorkerCompleted
+        BeginInvoke(Sub()
+                        UltraToolbarsManager1.Tools("管理報表").SharedProps.Enabled = True
+                        pb.Hide()
+                    End Sub)
+    End Sub
+
+    Private Sub UltraToolbarsManager1_BeforeToolbarListDropdown(sender As Object, e As Infragistics.Win.UltraWinToolbars.BeforeToolbarListDropdownEventArgs) Handles UltraToolbarsManager1.BeforeToolbarListDropdown
+       
+    End Sub
+
+    Function GetButtonTools(t As PopupMenuTool) As List(Of ButtonTool)
+        Dim tools As New List(Of ButtonTool)
+        For Each item In t.Tools
+            If item.GetType() Is GetType(ButtonTool) Then
+                tools.Add(item)
+            ElseIf item.GetType() Is GetType(PopupMenuTool) Then
+                tools.AddRange(GetButtonTools(item))
+            End If
+        Next
+        Return tools
+    End Function
+End Class

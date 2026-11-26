@@ -1,0 +1,130 @@
+﻿Public Class frm採購單價維護
+    Private _poslist As List(Of pos010)
+    Public Property poslist() As List(Of pos010)
+        Get
+            Return _poslist
+        End Get
+        Set(ByVal value As List(Of pos010))
+            _poslist = value
+        End Set
+    End Property
+
+    Dim pb As frmLoadingData = My.Forms.frmLoadingData
+    Private Sub UltraToolbarsManager1_ToolClick(sender As Object, e As Infragistics.Win.UltraWinToolbars.ToolClickEventArgs) Handles UltraToolbarsManager1.ToolClick
+        Select Case e.Tool.Key
+            Case "關閉"
+                Me.Close()
+        End Select
+    End Sub
+
+    Private Sub bwLoad_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles bwLoad.DoWork
+        Dim arr() As Object = e.Argument
+        Dim yr As Integer = arr(0)
+        Dim mon As Integer = arr(1)
+        poslist = SupFactory.instance.Get採購單價維護清單(yr, mon)
+    End Sub
+
+    Private Sub btnLoad_Click(sender As Object, e As EventArgs) Handles btnLoad.Click
+        If Not bwLoad.IsBusy Then
+            Dim yr = ucYrMon.Year
+            Dim mon = ucYrMon.Month
+            pb.ShowLoadingBar()
+            bwLoad.RunWorkerAsync(New Object() {yr, mon})
+        End If
+    End Sub
+
+    Private Sub bwLoad_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwLoad.RunWorkerCompleted
+        If InvokeRequired Then
+            BeginInvoke(Sub()
+                            LoadBackToMain()
+                        End Sub)
+        Else
+            LoadBackToMain()
+        End If
+    End Sub
+
+    Sub LoadBackToMain()
+        Try
+            dsPos.Rows.Clear()
+            dsPos.Rows.SetCount(poslist.Count)
+            For i As Integer = 0 To poslist.Count - 1
+                Dim gr = grdResult.Rows(i)
+                Dim dr As UltraDataRow = gr.ListObject
+                gr.Tag = poslist(i)
+                dr.Tag = poslist(i)
+
+                dr.SetCellValue("pos_no", poslist(i).pos_no)
+                dr.SetCellValue("sup_no", poslist(i).sup_no)
+                dr.SetCellValue("sup_name", poslist(i).sup_name)
+
+                dr.SetCellValue("purchase_price", poslist(i).purchase_price)
+                dr.SetCellValue("is_closed", poslist(i).is_closed)
+                dr.SetCellValue("create_name", poslist(i).create_name)
+                dr.SetCellValue("update_date", poslist(i).create_date.ToString("yyyy/MM/dd HH:mm:ss"))
+
+                dr.SetCellValue("from_timei", poslist(i).from_timei)
+                dr.SetCellValue("priced", poslist(i).priced)
+                dr.SetCellValue("item_count", poslist(i).item_count)
+
+                gr.Update()
+            Next
+        Catch ex As Exception
+        Finally
+            pb.Hide()
+        End Try
+    End Sub
+
+    Private Sub frm採購單價維護_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
+        If pb IsNot Nothing Then
+            pb.Hide()
+            pb.Dispose()
+            pb = Nothing
+        End If
+    End Sub
+
+    Private Sub frm採購單價維護_Load(sender As Object, e As EventArgs) Handles Me.Load
+        btnLoad.PerformClick()
+    End Sub
+
+    Private Sub grdResult_BeforeRowExpanded(sender As Object, e As CancelableRowEventArgs) Handles grdResult.BeforeRowExpanded
+        Dim obj As BeautyDAL.pos010 = e.Row.Tag
+        Dim pos_no As String = obj.pos_no
+        Dim dr As UltraDataRow = e.Row.ListObject
+        Dim gr = e.Row
+
+        gr.ChildBands("pos_items").Rows.Band.Columns("unit_price").Hidden = False
+        gr.ChildBands("pos_items").Rows.Band.Columns("pos_price").Hidden = False
+
+        Dim qry = BeautyBase.SupFactory.GetPOS_Items(pos_no)
+        dr.GetChildRows("pos_items").SetCount(qry.Count)
+        For i As Integer = 0 To qry.Count - 1
+            Dim grr = gr.ChildBands("pos_items").Rows(i)
+            Dim drr As UltraDataRow = grr.ListObject
+            grr.Tag = qry(i)
+            drr.Tag = qry(i)
+            With drr
+                .SetCellValue("pkey", qry(i).pkey)
+                .SetCellValue("pos_no", qry(i).pos_no)
+                .SetCellValue("prod_no", qry(i).prod_no)
+                '.SetCellValue("sup_pdirod_no", qry(i).sup_prod_no)
+                .SetCellValue("prod_name", qry(i).prod_name)
+                .SetCellValue("prod_spec", qry(i).prod_spec)
+                .SetCellValue("prod_unit", qry(i).prod_unit)
+                .SetCellValue("unit_price", qry(i).unit_price)
+                .SetCellValue("qty", qry(i).qty)
+                If Not qry(i).unit_price.HasValue Then
+                    qry(i).unit_price = 0
+                End If
+
+                If Not qry(i).pos_price.HasValue Then
+                    qry(i).pos_price = 0
+                End If
+
+                .SetCellValue("pos_price", qry(i).pos_price)
+                .SetCellValue("is_free", qry(i).is_free)
+            End With
+
+            grr.Update()
+        Next
+    End Sub
+End Class

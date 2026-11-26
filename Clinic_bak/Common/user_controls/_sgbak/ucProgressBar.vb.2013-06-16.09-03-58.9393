@@ -1,0 +1,45 @@
+﻿Public Class ucProgressBar
+    Public Sub ShowProgressBar()
+        ActivityIndicator.Start()
+        ActivityIndicator.Show()
+    End Sub
+
+    Public Sub HideProgressBar()
+        ActivityIndicator.Hide()
+        ActivityIndicator.Stop()
+        'Timer1.Stop()
+        'Timer1.Enabled = False
+    End Sub
+
+    Sub TimerAutoRun()
+        'Dim current As Integer = Me.pb.Value
+        'Dim max As Integer = Me.pb.Maximum
+        'Dim min As Integer = Me.pb.Minimum
+        'Dim stepValue As Integer = Me.pb.Step
+
+        'If (current = max And stepValue > 0) Or (current = min And stepValue < 0) Then
+        '    Me.pb.Step *= -1
+        'End If
+
+        'Me.pb.PerformStep()
+    End Sub
+
+    Private Sub Timer1_Tick(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Timer1.Tick
+        TimerAutoRun()
+    End Sub
+
+    Private Sub ucProgressBar_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        'pb.Hide()
+        ActivityIndicator.Hide()
+    End Sub
+
+    Public Sub New()
+
+        ' This call is required by the designer.
+        InitializeComponent()
+
+        ' Add any initialization after the InitializeComponent() call.
+        ActivityIndicator.Start()
+        ActivityIndicator.Show()
+    End Sub
+End Class

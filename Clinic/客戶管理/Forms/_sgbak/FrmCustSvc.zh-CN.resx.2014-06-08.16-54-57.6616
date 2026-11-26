@@ -1,0 +1,539 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ImageList1.ImageStream" mimetype="application/x-microsoft.net.object.binary.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
+        LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
+        ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAAD8
+        CQAAAk1TRnQBSQFMAwEBAAEMARQBDAEUARgBAAEYAQAE/wEJAQAI/wFCAU0BNgEEBgABNgEEAgABKAMA
+        AWADAAEYAwABAQEAAQgGAAEJGAABgAIAAYADAAKAAQABgAMAAYABAAGAAQACgAIAA8ABAAHAAdwBwAEA
+        AfABygGmAQABMwUAATMBAAEzAQABMwEAAjMCAAMWAQADHAEAAyIBAAMpAQADVQEAA00BAANCAQADOQEA
+        AYABfAH/AQACUAH/AQABkwEAAdYBAAH/AewBzAEAAcYB1gHvAQAB1gLnAQABkAGpAa0CAAH/ATMDAAFm
+        AwABmQMAAcwCAAEzAwACMwIAATMBZgIAATMBmQIAATMBzAIAATMB/wIAAWYDAAFmATMCAAJmAgABZgGZ
+        AgABZgHMAgABZgH/AgABmQMAAZkBMwIAAZkBZgIAApkCAAGZAcwCAAGZAf8CAAHMAwABzAEzAgABzAFm
+        AgABzAGZAgACzAIAAcwB/wIAAf8BZgIAAf8BmQIAAf8BzAEAATMB/wIAAf8BAAEzAQABMwEAAWYBAAEz
+        AQABmQEAATMBAAHMAQABMwEAAf8BAAH/ATMCAAMzAQACMwFmAQACMwGZAQACMwHMAQACMwH/AQABMwFm
+        AgABMwFmATMBAAEzAmYBAAEzAWYBmQEAATMBZgHMAQABMwFmAf8BAAEzAZkCAAEzAZkBMwEAATMBmQFm
+        AQABMwKZAQABMwGZAcwBAAEzAZkB/wEAATMBzAIAATMBzAEzAQABMwHMAWYBAAEzAcwBmQEAATMCzAEA
+        ATMBzAH/AQABMwH/ATMBAAEzAf8BZgEAATMB/wGZAQABMwH/AcwBAAEzAv8BAAFmAwABZgEAATMBAAFm
+        AQABZgEAAWYBAAGZAQABZgEAAcwBAAFmAQAB/wEAAWYBMwIAAWYCMwEAAWYBMwFmAQABZgEzAZkBAAFm
+        ATMBzAEAAWYBMwH/AQACZgIAAmYBMwEAA2YBAAJmAZkBAAJmAcwBAAFmAZkCAAFmAZkBMwEAAWYBmQFm
+        AQABZgKZAQABZgGZAcwBAAFmAZkB/wEAAWYBzAIAAWYBzAEzAQABZgHMAZkBAAFmAswBAAFmAcwB/wEA
+        AWYB/wIAAWYB/wEzAQABZgH/AZkBAAFmAf8BzAEAAcwBAAH/AQAB/wEAAcwBAAKZAgABmQEzAZkBAAGZ
+        AQABmQEAAZkBAAHMAQABmQMAAZkCMwEAAZkBAAFmAQABmQEzAcwBAAGZAQAB/wEAAZkBZgIAAZkBZgEz
+        AQABmQEzAWYBAAGZAWYBmQEAAZkBZgHMAQABmQEzAf8BAAKZATMBAAKZAWYBAAOZAQACmQHMAQACmQH/
+        AQABmQHMAgABmQHMATMBAAFmAcwBZgEAAZkBzAGZAQABmQLMAQABmQHMAf8BAAGZAf8CAAGZAf8BMwEA
+        AZkBzAFmAQABmQH/AZkBAAGZAf8BzAEAAZkC/wEAAcwDAAGZAQABMwEAAcwBAAFmAQABzAEAAZkBAAHM
+        AQABzAEAAZkBMwIAAcwCMwEAAcwBMwFmAQABzAEzAZkBAAHMATMBzAEAAcwBMwH/AQABzAFmAgABzAFm
+        ATMBAAGZAmYBAAHMAWYBmQEAAcwBZgHMAQABmQFmAf8BAAHMAZkCAAHMAZkBMwEAAcwBmQFmAQABzAKZ
+        AQABzAGZAcwBAAHMAZkB/wEAAswCAALMATMBAALMAWYBAALMAZkBAAPMAQACzAH/AQABzAH/AgABzAH/
+        ATMBAAGZAf8BZgEAAcwB/wGZAQABzAH/AcwBAAHMAv8BAAHMAQABMwEAAf8BAAFmAQAB/wEAAZkBAAHM
+        ATMCAAH/AjMBAAH/ATMBZgEAAf8BMwGZAQAB/wEzAcwBAAH/ATMB/wEAAf8BZgIAAf8BZgEzAQABzAJm
+        AQAB/wFmAZkBAAH/AWYBzAEAAcwBZgH/AQAB/wGZAgAB/wGZATMBAAH/AZkBZgEAAf8CmQEAAf8BmQHM
+        AQAB/wGZAf8BAAH/AcwCAAH/AcwBMwEAAf8BzAFmAQAB/wHMAZkBAAH/AswBAAH/AcwB/wEAAv8BMwEA
+        AcwB/wFmAQAC/wGZAQAC/wHMAQACZgH/AQABZgH/AWYBAAFmAv8BAAH/AmYBAAH/AWYB/wEAAv8BZgEA
+        ASEBAAGlAQADXwEAA3cBAAOGAQADlgEAA8sBAAOyAQAD1wEAA90BAAPjAQAD6gEAA/EBAAP4AQAB8AH7
+        Af8BAAGkAqABAAOAAwAB/wIAAf8DAAL/AQAB/wMAAf8BAAH/AQAC/wIAA/8GAAH/AfQB8QK8AfAB8wH0
+        Av8EAALzAv9LAAL/AfQB8QEIApgBeAKYAQcB8AHzAfQD/wEIAZgBvAH0Af9KAAL/AQcBcgFPBVACTwFy
+        AQcB9AL/AZgCTwG8Af9JAAH/AfQBBwGRBXIFUAFyAZgB7wEIAXgBUAFPAQgB9EkAAfQBvAlyAVABVgNQ
+        AXIBeAFWAVABTwEHAfNJAAG8AZgCcgGXAZgBeAaXBVYBVwFWAVABmAHxSAAB8wHvAXIImAJ4ApcBeAVX
+        AXIBmAHwSAAB8AGYAXgBmAMIAbwC8AIIApgEeAJXAngBmAG8SAABCAKYAQgB8wH/BQAB/wH0AQgBmAd4
+        AZgBCEgAAQgBmAGZAfQB9gH/BQAC/wHzAQgIeAEISAABGwEIARsC/wIAAv8B9AP/AfQB8Ah4AQhPAAH0
+        AfEBBwH0Av8BGwEIApgGeAEISQAC/wH0AfEBCAGZAZgCeAHzAfQBCAGYCHgBmAG8SAAC9AEbAQgBmAF4
+        A1ABlwEbAfQKCAG8AfNIAAEIAZgDeAJWAVABcgF4AfME/wUAA/9JAAEIAZkEeAGXAVABeAEbAfYE/wQA
+        Af8B9AGYAQgB80gAARsBmQV4AVABmAH0Af8GAAL/AfQBCAFPAXIBCEgAARsBCAGZAZgEeAGYAfMB/wYA
+        Av8BBwFyAUkBcgEISAAB8wEIA5kBmAJ4ApgCCAHwAvEB8AEIAQcBmAFyAXEBTwEIAfRIAAH0ARsBCAOZ
+        ApgDeAWYAnIBTwJyAZgB8wH/SAAB9gEbAwgDmQKYAngBlwRyAXEBcgF4AQgB8gH/SQAB/wEbAQgDmAMI
+        A5gCeAGXAnIBlwF4AQgBGwL/SQAB/wEbAZkBeAGYAQgCGwMIAZkFmAGZAQgB8wH0TAABGwGZAXgB8gH/
+        AQAB/wH0ARsB8AIIA5kBCAEbAv9MAAFCAU0BPgcAAT4DAAEoAwABYAMAARgDAAEBAQABAQUAASABARYA
+        A/8BAAH4AQEB4QkAAcALAAHACwABgAsAAYALAAGAIwABAwHgCgABAwHgCgABBgsAAf4LAAGAGAABAQHx
+        CgABAQHgCgABHwGACgABHwGAIwABAQsAAQELAAEHCQABggEAAQ8JAAs=
+</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="Appearance56.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADrwAAA68AZW8ckkAAAH2SURBVDhPpdKxaxNxFMDx+weE1rg4ZXASBbHiJCpRNEVB
+        G1KtbezioIPi4CQi0mqqiB1atIsKgtIMmhIIolXaoVAFsVd1aOSaNCZpmxhNeiFpo2kwX99dzhIxiMHh
+        c+/du/d7v98PTgH+S91iI8xHKR0iMuzgY6CLmYCLxBMH3zMR+VR/US0l8/oOi0E3Jb1H3h+Ju6ymTxId
+        aUMb7SX88upvtOdXyM1NSJ81IOHfR7nQQ+XHeVaSR1iJOynOtf5V2OehmJo2hygLY90SB8mH9hDzbW6Y
+        svjiGJQvkZtsIacNyLAH4rLotVyrib9ywy30Nx4Z8Oww6GfIju2gkLgApVOQc0G+3VTJd4hqbsqJ5RPw
+        rZOFoBNlPrgX4m5SgW2Uv56Thi7ISlNWTmZYkmaTkVu1fCflpXYij7tlwMhOeL/LvA/6WUjL7imRtOKa
+        tiqjrnewrB3k09MbMsC3FSY2EfNvlx1Oy2mckDhkkeut5Za4yLjJjLeQGB+WAfftVPw2Po86ZAcPzO6H
+        iAwJH6jGiMSwEWt8OUr0oZ3Uu0mU6O0N6PdsFFXjmMchKguMU5haa3LLvNR0FzNDWygkYyhqnx31osLs
+        kB1tcCOhfhsfbjahXrcx1dcssZkp73qmvetMqtTeept45d3NarHw57/dqLrFf4fyE0PEC7lV2E2NAAAA
+        AElFTkSuQmCC
+</value>
+  </data>
+  <data name="Appearance125.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        Qk3mAQAAAAAAADYAAAAoAAAADAAAAAwAAAABABgAAAAAAAAAAADEDgAAxA4AAAAAAAAAAAAApUlKWigp
+        QhgYQhgYQhgYQhgYQhgYQhgYQhgYQhgYQhgYQhgY72lrtVFShDg5aygpaygpaygpaygpaygpaygpWigp
+        QhgYQhgY/4aE/3l752FjzllazllazllazllazllazllatUlKezg5UiAh/5aU/46M/3l7/3Fz/3Fz/3Fz
+        /3Fz/3Fz/3Fz52FjpUFCaygp/5aU/46M/3l7/3Fz/3Fz/3Fz/3Fz/3Fz/3Fz52FjpUFCaygp/5aU/46M
+        /3l7/3Fz/3Fz/3Fz/3Fz/3Fz/3Fz52FjpUFCaygp/5aU/46M/3l7/3Fz/3Fz/3Fz/3Fz/3Fz/3Fz52Fj
+        pUFCaygp/5aU/46M/3l7/3Fz/3Fz/3Fz/3Fz/3Fz/3Fz52FjpUFCaygp/5aU/46M/3l7/3Fz/3Fz/3Fz
+        /3Fz/3Fz/3Fz52FjpUFCaygp/6al/6al/5aU/46M/46M/46M/46M/46M/46M/3l7zllahDg5/7a1/769
+        /7a1/66t/66t/66t/66t/66t/66t/56c/3l7xlFS/8fG/8/O/8fG/769/769/769/769/769/769/7a1
+        /56c/3l7
+</value>
+  </data>
+  <data name="Appearance126.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7O
+        HOkAAAAEZ0FNQQAAsY8L/GEFAAAACXBIWXMAAAsMAAALDAE/QCLIAAAAHHRFWHRTb2Z0d2FyZQBBZG9i
+        ZSBGaXJld29ya3MgQ1M0BrLToAAAABZ0RVh0Q3JlYXRpb24gVGltZQAwNC8wNS8xMMRXAgAAAAC8SURB
+        VDhPY5g5c2Y/JRhswP///8H4woULS0lhU88AkCAI6579+kQPikFsmDgujOECkMZr167dA2EQGyYOUoyN
+        jWGAycl3z1auXPlx7dq170kyACS4Y8eOPfWTpv3p6ur6H7dq7yeSvLBly5bjII2EMFYX9Pf3n8OmGBvG
+        agA2hbgwsvNBmGQDsLpgwoQJB7ApxoaxGgAiiDUEpBYdMwBNAmOgAgcgfgBV3AATJ4RROECNAkA8gWwD
+        SMf/GQCwiuItvlyKLgAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="Appearance127.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7O
+        HOkAAAAEZ0FNQQAAsY8L/GEFAAAACXBIWXMAAAsMAAALDAE/QCLIAAAAHHRFWHRTb2Z0d2FyZQBBZG9i
+        ZSBGaXJld29ya3MgQ1M0BrLToAAAABZ0RVh0Q3JlYXRpb24gVGltZQAwNC8wNS8xMMRXAgAAAAFdSURB
+        VFhH7ZbRccIwEERdAiVQAiVQAqWkBEpICZRACS4hJaQEOhC3smRb2p3MSTgTZ4aPN0J7p72zkUBDCKGL
+        YXxcjO/EReV4kKIHKzoah8SocjxI0YMVvRr3xFXleJCiFyv8BVTMixQV6UmDk7vyUEhRYab4zlUxhXtP
+        sDBtqk+YVDwMVUyB3Ho9PA9Uj4QpWZluAb2ZYhKFcsHNwG4HOO/r2E8gN6+DxxyjeiQsycXRsnnLmyme
+        1OZoJMbWeoyRsJicK/0IzcmxWgvttQZeAV7Zl2IkvBuoGrARvwsw6CGe+/S5u4F5cQfkketkikkUeDF2
+        fz7TrcTTYGN/A1sAr+xLMRL21oCN7034t29gC+CVfSlGwt4asPFkrG82LZySxz9uYAvglX0pRsKOGvio
+        Y73AK/tSjISlAVytcZVWfzItwGO+0lM9Etru/62gg7IeCdP39RtNwLPaV2F4AjM57uH2E4d6AAAAAElF
+        TkSuQmCC
+</value>
+  </data>
+  <data name="Appearance128.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29m
+        dHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAKQSURBVDhPhZFdSFNxGIcPSEJediF0sfCiVKIL+zSC
+        yhtBERFbQWkQ2JelCX5hSdYwNSr1IvDKjzIqMMtItDASM9d2NubHdOncpjL8OLZ5nFnrbDud8+v/P+KB
+        leWBBw7nfZ+HFw6j0+kUOm6nK5Sk7TxZfXafs7k4Vaw4c0A6HBfdlpEYU8EwTITreZ66TwHAhAXKM3aV
+        NeQloaUkBV21Oai7cASp+zX8nay9oWupsY83DVSd3hNouHp0pa3mvPAgN1m+de6Y3Fab72ssSBosS49d
+        2TRw80T8CjfY4Q16HAhwXyDMDUOYHYLtTc1UhTbe/t8A25Ib9fDKcU7kxshXBr+8TogLo8r7D+fHQGNx
+        soUKlE6t1qHPzvZxfX2JaoBeQCKtfkevX/baQZEWhiDNslhknyySWSGV72k0n62ZmVjOz0dnQoJVDdAh
+        WSr4amhZxBwLzBkB9yeFyc6qSTI7aLHQI4D38XGijVxWT/gzoBl5UT4tObtl2fUOFGHsZdDUWjDpMFcu
+        UNnv98M9ZZepTJ2wgMFgKBr+8BT27vvwW1pDPrZJGHlViaWu7RC9b+HouyTYbDaQfUUOC5jN5m0ksCwI
+        AtzWXrDt1WBf16ty0KaFszkaurQoVVYCJpMpknCd8J1lWYiiiOVvP3G5umdDmeylhAWMRuPdmZkZBAIB
+        uN1uTExM0KUNZZ7nlTlx0tQAOXuayusPzy/962zl8Xg8IM4j8roW0Ov1QUmSIMuywvSo4S95fUYJhUIg
+        Dq8GBgYG2unJLpcL8/PzuFGYh1BPIzx1FxWZCqurq/D5fOA4DuPj4yCOnRCpBOgf6O/v30EoJTRtiYjE
+        od0xKM3JReKpOpBvFDvBQnhGyCJsXbsAzG9aVawVaaHZuwAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Appearance173.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="Appearance173.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance174.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="UltraGridColumn42.Header.Caption" xml:space="preserve">
+    <value>客戶編號</value>
+  </data>
+  <data name="Appearance175.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="Appearance175.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance176.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance177.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="Appearance177.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance178.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance179.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="Appearance179.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance180.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance181.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="Appearance181.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance182.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance183.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="Appearance183.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance185.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="Appearance185.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance186.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance187.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="Appearance187.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance188.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance189.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="Appearance189.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance190.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance191.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="Appearance191.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance192.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="UltraGridColumn53.Header.Caption" xml:space="preserve">
+    <value>近期訂單編號</value>
+  </data>
+  <data name="UltraGridColumn54.Header.Caption" xml:space="preserve">
+    <value>近期訂購日期</value>
+  </data>
+  <data name="Appearance199.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance199.TextHAlignAsString" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="UltraGridColumn55.Header.Caption" xml:space="preserve">
+    <value>病歷號碼</value>
+  </data>
+  <data name="UltraGridColumn56.Header.Caption" xml:space="preserve">
+    <value>分類</value>
+  </data>
+  <data name="UltraGridColumn57.Header.Caption" xml:space="preserve">
+    <value>客戶姓名</value>
+  </data>
+  <data name="UltraGridColumn58.Header.Caption" xml:space="preserve">
+    <value>性別</value>
+  </data>
+  <data name="UltraGridColumn59.Header.Caption" xml:space="preserve">
+    <value>電話(家)</value>
+  </data>
+  <data name="UltraGridColumn60.Header.Caption" xml:space="preserve">
+    <value>電話(公)</value>
+  </data>
+  <data name="UltraGridColumn61.Header.Caption" xml:space="preserve">
+    <value>手機</value>
+  </data>
+  <data name="UltraGridColumn62.Header.Caption" xml:space="preserve">
+    <value>電子郵件</value>
+  </data>
+  <data name="UltraGridColumn63.Header.Caption" xml:space="preserve">
+    <value>生日</value>
+  </data>
+  <data name="UltraGridColumn64.Header.Caption" xml:space="preserve">
+    <value>地址</value>
+  </data>
+  <data name="UltraGridColumn65.Header.Caption" xml:space="preserve">
+    <value>生日</value>
+  </data>
+  <data name="Appearance200.TextHAlignAsString" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="UltraGridColumn66.Header.Caption" xml:space="preserve">
+    <value>未成交原因</value>
+  </data>
+  <data name="UltraGridColumn67.Header.Caption" xml:space="preserve">
+    <value>最近訂單</value>
+  </data>
+  <data name="UltraGridColumn68.Header.Caption" xml:space="preserve">
+    <value>最近訂單日期</value>
+  </data>
+  <data name="UltraGridColumn70.Header.Caption" xml:space="preserve">
+    <value>顧客姓名</value>
+  </data>
+  <data name="Appearance201.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn71.Format" xml:space="preserve">
+    <value>$#,##0</value>
+  </data>
+  <data name="Appearance202.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn71.Header.Caption" xml:space="preserve">
+    <value>當月實收</value>
+  </data>
+  <data name="Appearance203.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance204.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn72.Header.Caption" xml:space="preserve">
+    <value>實收比重(%)</value>
+  </data>
+  <data name="Appearance205.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance205.TextHAlignAsString" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="UltraGridColumn75.Header.Caption" xml:space="preserve">
+    <value>訂單編號</value>
+  </data>
+  <data name="Appearance206.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn76.Format" xml:space="preserve">
+    <value>$#,##0</value>
+  </data>
+  <data name="Appearance207.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn76.Header.Caption" xml:space="preserve">
+    <value>訂單金額</value>
+  </data>
+  <data name="UltraGridColumn77.Header.Caption" xml:space="preserve">
+    <value>訂單日期</value>
+  </data>
+  <data name="Appearance208.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn78.Format" xml:space="preserve">
+    <value>$#,##0</value>
+  </data>
+  <data name="Appearance209.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn78.Header.Caption" xml:space="preserve">
+    <value>當月實收</value>
+  </data>
+  <data name="Appearance210.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance210.TextHAlignAsString" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="UltraGridColumn79.Header.Caption" xml:space="preserve">
+    <value>新客來源</value>
+  </data>
+  <data name="Appearance212.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance213.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn80.Header.Caption" xml:space="preserve">
+    <value>新客人數</value>
+  </data>
+  <data name="UltraGridColumn82.Header.Caption" xml:space="preserve">
+    <value>新客來源</value>
+  </data>
+  <data name="UltraGridColumn83.Header.Caption" xml:space="preserve">
+    <value>客戶編號</value>
+  </data>
+  <data name="UltraGridColumn84.Header.Caption" xml:space="preserve">
+    <value>客戶姓名</value>
+  </data>
+  <data name="UltraGridColumn85.Header.Caption" xml:space="preserve">
+    <value>分類</value>
+  </data>
+  <data name="UltraGridColumn86.Header.Caption" xml:space="preserve">
+    <value>手機</value>
+  </data>
+  <data name="UltraGridColumn87.Header.Caption" xml:space="preserve">
+    <value>電話(公)</value>
+  </data>
+  <data name="UltraGridColumn88.Header.Caption" xml:space="preserve">
+    <value>電話(家)</value>
+  </data>
+  <data name="UltraGridColumn89.Header.Caption" xml:space="preserve">
+    <value>電子郵件</value>
+  </data>
+  <data name="UltraGridColumn90.Header.Caption" xml:space="preserve">
+    <value>性別</value>
+  </data>
+  <data name="UltraGridColumn91.Header.Caption" xml:space="preserve">
+    <value>建立日期</value>
+  </data>
+  <data name="Appearance214.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn92.Format" xml:space="preserve">
+    <value>$#,##0</value>
+  </data>
+  <data name="Appearance215.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn92.Header.Caption" xml:space="preserve">
+    <value>當月訂單金額</value>
+  </data>
+  <data name="Appearance216.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn93.Format" xml:space="preserve">
+    <value>$#,##0</value>
+  </data>
+  <data name="Appearance217.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn93.Header.Caption" xml:space="preserve">
+    <value>當月實收金額</value>
+  </data>
+  <data name="UltraGridColumn95.Header.Caption" xml:space="preserve">
+    <value>訂單編號</value>
+  </data>
+  <data name="Appearance218.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn96.Format" xml:space="preserve">
+    <value>$#,##0</value>
+  </data>
+  <data name="Appearance219.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="UltraGridColumn96.Header.Caption" xml:space="preserve">
+    <value>訂單金額</value>
+  </data>
+  <data name="UltraGridColumn97.Header.Caption" xml:space="preserve">
+    <value>訂單日期</value>
+  </data>
+</root>

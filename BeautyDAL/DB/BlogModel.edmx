@@ -1,0 +1,742 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BlogModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2008" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="BlogModelStoreContainer">
+          <EntitySet Name="Attach" EntityType="BlogModel.Store.Attach" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="BlogEvent" EntityType="BlogModel.Store.BlogEvent" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="BlogReply" EntityType="BlogModel.Store.BlogReply" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="email_attachments" EntityType="BlogModel.Store.email_attachments" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="email_attachments_history" EntityType="BlogModel.Store.email_attachments_history" store:Type="Tables" store:Schema="dbo" store:Name="email_attachments_history">
+            <DefiningQuery>SELECT 
+      [email_attachments_history].[pkey] AS [pkey], 
+      [email_attachments_history].[mail_id] AS [mail_id], 
+      [email_attachments_history].[path] AS [path], 
+      [email_attachments_history].[file_name] AS [file_name], 
+      [email_attachments_history].[creation_date] AS [creation_date], 
+      [email_attachments_history].[status] AS [status]
+      FROM [dbo].[email_attachments_history] AS [email_attachments_history]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="email_post" EntityType="BlogModel.Store.email_post" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="email_post_history" EntityType="BlogModel.Store.email_post_history" store:Type="Tables" store:Schema="dbo" store:Name="email_post_history">
+            <DefiningQuery>SELECT 
+      [email_post_history].[mail_id] AS [mail_id], 
+      [email_post_history].[mail_from] AS [mail_from], 
+      [email_post_history].[mail_to] AS [mail_to], 
+      [email_post_history].[cc] AS [cc], 
+      [email_post_history].[bcc] AS [bcc], 
+      [email_post_history].[subject] AS [subject], 
+      [email_post_history].[message] AS [message], 
+      [email_post_history].[is_html] AS [is_html], 
+      [email_post_history].[priority] AS [priority], 
+      [email_post_history].[scheduled_time] AS [scheduled_time], 
+      [email_post_history].[sent_time] AS [sent_time], 
+      [email_post_history].[creation_date] AS [creation_date], 
+      [email_post_history].[delivery_receipt] AS [delivery_receipt], 
+      [email_post_history].[request_read_receipt] AS [request_read_receipt], 
+      [email_post_history].[status] AS [status], 
+      [email_post_history].[mail_from_displayname] AS [mail_from_displayname], 
+      [email_post_history].[doc_num] AS [doc_num], 
+      [email_post_history].[form_num] AS [form_num], 
+      [email_post_history].[task_name] AS [task_name]
+      FROM [dbo].[email_post_history] AS [email_post_history]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="EventType" EntityType="BlogModel.Store.EventType" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="ReplyAttach" EntityType="BlogModel.Store.ReplyAttach" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="ReportUsers" EntityType="BlogModel.Store.ReportUsers" store:Type="Tables" Schema="dbo" />
+          <AssociationSet Name="FK_Attach_Event" Association="BlogModel.Store.FK_Attach_Event">
+            <End Role="BlogEvent" EntitySet="BlogEvent" />
+            <End Role="Attach" EntitySet="Attach" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BlogEvent_EventType" Association="BlogModel.Store.FK_BlogEvent_EventType">
+            <End Role="EventType" EntitySet="EventType" />
+            <End Role="BlogEvent" EntitySet="BlogEvent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BlogReply_BlogEvent" Association="BlogModel.Store.FK_BlogReply_BlogEvent">
+            <End Role="BlogEvent" EntitySet="BlogEvent" />
+            <End Role="BlogReply" EntitySet="BlogReply" />
+          </AssociationSet>
+          <AssociationSet Name="FK_email_attachments_email_post" Association="BlogModel.Store.FK_email_attachments_email_post">
+            <End Role="email_post" EntitySet="email_post" />
+            <End Role="email_attachments" EntitySet="email_attachments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ReplyAttach_BlogReply" Association="BlogModel.Store.FK_ReplyAttach_BlogReply">
+            <End Role="BlogReply" EntitySet="BlogReply" />
+            <End Role="ReplyAttach" EntitySet="ReplyAttach" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Attach">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="EventId" Type="int" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="50" />
+          <Property Name="ExtName" Type="nvarchar" MaxLength="10" />
+          <Property Name="Data" Type="image" />
+          <Property Name="attach_num" Type="int" />
+        </EntityType>
+        <EntityType Name="BlogEvent">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="nvarchar" Nullable="false" />
+          <Property Name="CreateDate" Type="datetime" Nullable="false" />
+          <Property Name="CreateName" Type="nvarchar" MaxLength="10" />
+          <Property Name="CompanyId" Type="int" />
+          <Property Name="CompanyName" Type="nvarchar" MaxLength="20" />
+          <Property Name="Resolved" Type="bit" Nullable="false" />
+          <Property Name="ResolvedDate" Type="datetime" />
+          <Property Name="ContactEmail" Type="varchar" MaxLength="100" />
+          <Property Name="ContactPhone" Type="varchar" MaxLength="20" />
+          <Property Name="EventTypeId" Type="varchar" MaxLength="10" />
+          <Property Name="Handled" Type="bit" Nullable="false" />
+          <Property Name="NeedTrace" Type="bit" Nullable="false" />
+          <Property Name="HandledDate" Type="datetime" />
+          <Property Name="NeedTraceDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="BlogReply">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="BlogEventId" Type="int" />
+          <Property Name="Reply" Type="nvarchar" />
+          <Property Name="Replier" Type="nvarchar" MaxLength="10" />
+          <Property Name="ReplyDate" Type="datetime" />
+          <Property Name="Resolved" Type="bit" Nullable="false" />
+          <Property Name="Handled" Type="bit" Nullable="false" />
+          <Property Name="ContactEmail" Type="varchar" MaxLength="100" />
+          <Property Name="NeedTrace" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="email_attachments">
+          <Key>
+            <PropertyRef Name="pkey" />
+          </Key>
+          <Property Name="pkey" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="mail_id" Type="uniqueidentifier" />
+          <Property Name="path" Type="varchar" MaxLength="800" />
+          <Property Name="file_name" Type="varchar" MaxLength="100" />
+          <Property Name="creation_date" Type="datetime" Nullable="false" />
+          <Property Name="status" Type="varchar(max)" />
+        </EntityType>
+        <!--Errors Found During Generation:
+      warning 6002: The table/view 'Blog.dbo.email_attachments_history' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.
+      -->
+        <EntityType Name="email_attachments_history">
+          <Key>
+            <PropertyRef Name="pkey" />
+            <PropertyRef Name="creation_date" />
+          </Key>
+          <Property Name="pkey" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="mail_id" Type="uniqueidentifier" />
+          <Property Name="path" Type="varchar" MaxLength="800" />
+          <Property Name="file_name" Type="varchar" MaxLength="100" />
+          <Property Name="creation_date" Type="datetime" Nullable="false" />
+          <Property Name="status" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="email_post">
+          <Key>
+            <PropertyRef Name="mail_id" />
+          </Key>
+          <Property Name="mail_id" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="mail_from" Type="varchar" Nullable="false" MaxLength="50" />
+          <Property Name="mail_from_displayname" Type="varchar" MaxLength="50" />
+          <Property Name="mail_to" Type="varchar" Nullable="false" MaxLength="4000" />
+          <Property Name="cc" Type="varchar" MaxLength="4000" />
+          <Property Name="bcc" Type="varchar" MaxLength="4000" />
+          <Property Name="subject" Type="varchar" MaxLength="255" />
+          <Property Name="message" Type="varchar(max)" />
+          <Property Name="is_html" Type="bit" Nullable="false" />
+          <Property Name="priority" Type="int" Nullable="false" />
+          <Property Name="scheduled_time" Type="datetime" />
+          <Property Name="sent_time" Type="datetime" />
+          <Property Name="creation_date" Type="datetime" Nullable="false" />
+          <Property Name="delivery_receipt" Type="int" />
+          <Property Name="request_read_receipt" Type="bit" />
+          <Property Name="status" Type="varchar" MaxLength="255" />
+          <Property Name="is_locked" Type="int" />
+          <Property Name="doc_num" Type="int" />
+          <Property Name="form_num" Type="varchar" MaxLength="30" />
+          <Property Name="task_name" Type="varchar" MaxLength="30" />
+        </EntityType>
+        <!--Errors Found During Generation:
+      warning 6002: The table/view 'Blog.dbo.email_post_history' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.
+      -->
+        <EntityType Name="email_post_history">
+          <Key>
+            <PropertyRef Name="mail_id" />
+            <PropertyRef Name="mail_from" />
+            <PropertyRef Name="mail_to" />
+            <PropertyRef Name="is_html" />
+            <PropertyRef Name="priority" />
+            <PropertyRef Name="creation_date" />
+          </Key>
+          <Property Name="mail_id" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="mail_from" Type="varchar" Nullable="false" MaxLength="50" />
+          <Property Name="mail_to" Type="varchar" Nullable="false" MaxLength="4000" />
+          <Property Name="cc" Type="varchar" MaxLength="4000" />
+          <Property Name="bcc" Type="varchar" MaxLength="4000" />
+          <Property Name="subject" Type="varchar" MaxLength="255" />
+          <Property Name="message" Type="varchar(max)" />
+          <Property Name="is_html" Type="bit" Nullable="false" />
+          <Property Name="priority" Type="int" Nullable="false" />
+          <Property Name="scheduled_time" Type="datetime" />
+          <Property Name="sent_time" Type="datetime" />
+          <Property Name="creation_date" Type="datetime" Nullable="false" />
+          <Property Name="delivery_receipt" Type="int" />
+          <Property Name="request_read_receipt" Type="bit" />
+          <Property Name="status" Type="varchar" MaxLength="255" />
+          <Property Name="mail_from_displayname" Type="varchar" MaxLength="50" />
+          <Property Name="doc_num" Type="int" />
+          <Property Name="form_num" Type="varchar" MaxLength="30" />
+          <Property Name="task_name" Type="varchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="EventType">
+          <Key>
+            <PropertyRef Name="EventTypeId" />
+          </Key>
+          <Property Name="EventTypeId" Type="varchar" Nullable="false" MaxLength="10" />
+          <Property Name="EventTypeName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ReplyAttach">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="ReplyId" Type="int" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="50" />
+          <Property Name="ExtName" Type="nvarchar" MaxLength="10" />
+          <Property Name="Data" Type="image" />
+          <Property Name="attach_num" Type="int" />
+        </EntityType>
+        <EntityType Name="ReportUsers">
+          <Key>
+            <PropertyRef Name="pkey" />
+          </Key>
+          <Property Name="pkey" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="20" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_Attach_Event">
+          <End Role="BlogEvent" Type="BlogModel.Store.BlogEvent" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Attach" Type="BlogModel.Store.Attach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BlogEvent">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Attach">
+              <PropertyRef Name="EventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BlogEvent_EventType">
+          <End Role="EventType" Type="BlogModel.Store.EventType" Multiplicity="0..1" />
+          <End Role="BlogEvent" Type="BlogModel.Store.BlogEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EventType">
+              <PropertyRef Name="EventTypeId" />
+            </Principal>
+            <Dependent Role="BlogEvent">
+              <PropertyRef Name="EventTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BlogReply_BlogEvent">
+          <End Role="BlogEvent" Type="BlogModel.Store.BlogEvent" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="BlogReply" Type="BlogModel.Store.BlogReply" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BlogEvent">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="BlogReply">
+              <PropertyRef Name="BlogEventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_email_attachments_email_post">
+          <End Role="email_post" Type="BlogModel.Store.email_post" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="email_attachments" Type="BlogModel.Store.email_attachments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="email_post">
+              <PropertyRef Name="mail_id" />
+            </Principal>
+            <Dependent Role="email_attachments">
+              <PropertyRef Name="mail_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ReplyAttach_BlogReply">
+          <End Role="BlogReply" Type="BlogModel.Store.BlogReply" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ReplyAttach" Type="BlogModel.Store.ReplyAttach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BlogReply">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ReplyAttach">
+              <PropertyRef Name="ReplyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="sp_num_gen" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="num_type" Type="varchar" Mode="In" />
+        </Function>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BlogModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="BlogEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Attaches" EntityType="BlogModel.Attach" />
+          <EntitySet Name="BlogEvents" EntityType="BlogModel.BlogEvent" />
+          <EntitySet Name="BlogReplies" EntityType="BlogModel.BlogReply" />
+          <EntitySet Name="email_attachments" EntityType="BlogModel.email_attachments" />
+          <EntitySet Name="email_attachments_history" EntityType="BlogModel.email_attachments_history" />
+          <EntitySet Name="email_post" EntityType="BlogModel.email_post" />
+          <EntitySet Name="email_post_history" EntityType="BlogModel.email_post_history" />
+          <EntitySet Name="EventTypes" EntityType="BlogModel.EventType" />
+          <EntitySet Name="ReplyAttaches" EntityType="BlogModel.ReplyAttach" />
+          <EntitySet Name="ReportUsers" EntityType="BlogModel.ReportUser" />
+          <AssociationSet Name="FK_Attach_Event" Association="BlogModel.FK_Attach_Event">
+            <End Role="BlogEvent" EntitySet="BlogEvents" />
+            <End Role="Attach" EntitySet="Attaches" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BlogEvent_EventType" Association="BlogModel.FK_BlogEvent_EventType">
+            <End Role="EventType" EntitySet="EventTypes" />
+            <End Role="BlogEvent" EntitySet="BlogEvents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BlogReply_BlogEvent" Association="BlogModel.FK_BlogReply_BlogEvent">
+            <End Role="BlogEvent" EntitySet="BlogEvents" />
+            <End Role="BlogReply" EntitySet="BlogReplies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ReplyAttach_BlogReply" Association="BlogModel.FK_ReplyAttach_BlogReply">
+            <End Role="BlogReply" EntitySet="BlogReplies" />
+            <End Role="ReplyAttach" EntitySet="ReplyAttaches" />
+          </AssociationSet>
+          <AssociationSet Name="FK_email_attachments_email_post" Association="BlogModel.FK_email_attachments_email_post">
+            <End Role="email_post" EntitySet="email_post" />
+            <End Role="email_attachments" EntitySet="email_attachments" />
+          </AssociationSet>
+          <FunctionImport Name="sp_num_gen" ReturnType="Collection(Int32)">
+          <Parameter Name="num_type" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <EntityType Name="Attach">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Type="Int32" Name="Id" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="EventId" />
+          <Property Type="String" Name="FileName" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="ExtName" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Type="Binary" Name="Data" MaxLength="Max" FixedLength="false" />
+          <Property Type="Int32" Name="attach_num" />
+          <NavigationProperty Name="BlogEvent" Relationship="BlogModel.FK_Attach_Event" FromRole="Attach" ToRole="BlogEvent" />
+        </EntityType>
+        <EntityType Name="BlogEvent">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Type="Int32" Name="Id" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="DateTime" Name="CreateDate" Nullable="false" Precision="3" />
+          <Property Type="String" Name="CreateName" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Type="Int32" Name="CompanyId" />
+          <Property Type="String" Name="CompanyName" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Type="Boolean" Name="Resolved" Nullable="false" />
+          <Property Type="DateTime" Name="ResolvedDate" Precision="3" />
+          <Property Type="String" Name="ContactEmail" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ContactPhone" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EventTypeId" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Boolean" Name="Handled" Nullable="false" />
+          <NavigationProperty Name="Attaches" Relationship="BlogModel.FK_Attach_Event" FromRole="BlogEvent" ToRole="Attach" />
+          <NavigationProperty Name="EventType" Relationship="BlogModel.FK_BlogEvent_EventType" FromRole="BlogEvent" ToRole="EventType" />
+          <NavigationProperty Name="BlogReplies" Relationship="BlogModel.FK_BlogReply_BlogEvent" FromRole="BlogEvent" ToRole="BlogReply" />
+          <Property Type="Boolean" Name="NeedTrace" Nullable="false" />
+          <Property Type="DateTime" Name="HandledDate" Precision="3" />
+          <Property Type="DateTime" Name="NeedTraceDate" Precision="3" />
+        </EntityType>
+        <EntityType Name="BlogReply">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Type="Int32" Name="Id" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="BlogEventId" />
+          <Property Type="String" Name="Reply" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="Replier" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Type="DateTime" Name="ReplyDate" Precision="3" />
+          <Property Type="Boolean" Name="Resolved" Nullable="false" />
+          <Property Type="Boolean" Name="Handled" Nullable="false" />
+          <Property Type="String" Name="ContactEmail" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="BlogEvent" Relationship="BlogModel.FK_BlogReply_BlogEvent" FromRole="BlogReply" ToRole="BlogEvent" />
+          <NavigationProperty Name="ReplyAttaches" Relationship="BlogModel.FK_ReplyAttach_BlogReply" FromRole="BlogReply" ToRole="ReplyAttach" />
+          <Property Type="Boolean" Name="NeedTrace" Nullable="false" />
+        </EntityType>
+        <EntityType Name="email_attachments">
+          <Key>
+            <PropertyRef Name="pkey" />
+          </Key>
+          <Property Type="Guid" Name="pkey" Nullable="false" />
+          <Property Type="Guid" Name="mail_id" />
+          <Property Type="String" Name="path" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="file_name" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="creation_date" Nullable="false" Precision="3" />
+          <Property Type="String" Name="status" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="email_post" Relationship="BlogModel.FK_email_attachments_email_post" FromRole="email_attachments" ToRole="email_post" />
+        </EntityType>
+        <EntityType Name="email_attachments_history">
+          <Key>
+            <PropertyRef Name="pkey" />
+            <PropertyRef Name="creation_date" />
+          </Key>
+          <Property Type="Guid" Name="pkey" Nullable="false" />
+          <Property Type="Guid" Name="mail_id" />
+          <Property Type="String" Name="path" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="file_name" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="creation_date" Nullable="false" Precision="3" />
+          <Property Type="String" Name="status" MaxLength="255" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="email_post">
+          <Key>
+            <PropertyRef Name="mail_id" />
+          </Key>
+          <Property Type="Guid" Name="mail_id" Nullable="false" />
+          <Property Type="String" Name="mail_from" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="mail_from_displayname" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="mail_to" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="cc" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="bcc" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="subject" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="message" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Type="Boolean" Name="is_html" Nullable="false" />
+          <Property Type="Int32" Name="priority" Nullable="false" />
+          <Property Type="DateTime" Name="scheduled_time" Precision="3" />
+          <Property Type="DateTime" Name="sent_time" Precision="3" />
+          <Property Type="DateTime" Name="creation_date" Nullable="false" Precision="3" />
+          <Property Type="Int32" Name="delivery_receipt" />
+          <Property Type="Boolean" Name="request_read_receipt" />
+          <Property Type="String" Name="status" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="is_locked" />
+          <Property Type="Int32" Name="doc_num" />
+          <Property Type="String" Name="form_num" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="task_name" MaxLength="30" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="email_attachments" Relationship="BlogModel.FK_email_attachments_email_post" FromRole="email_post" ToRole="email_attachments" />
+        </EntityType>
+        <EntityType Name="email_post_history">
+          <Key>
+            <PropertyRef Name="mail_id" />
+            <PropertyRef Name="mail_from" />
+            <PropertyRef Name="mail_to" />
+            <PropertyRef Name="is_html" />
+            <PropertyRef Name="priority" />
+            <PropertyRef Name="creation_date" />
+          </Key>
+          <Property Type="Guid" Name="mail_id" Nullable="false" />
+          <Property Type="String" Name="mail_from" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="mail_to" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="cc" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="bcc" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="subject" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="message" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Type="Boolean" Name="is_html" Nullable="false" />
+          <Property Type="Int32" Name="priority" Nullable="false" />
+          <Property Type="DateTime" Name="scheduled_time" Precision="3" />
+          <Property Type="DateTime" Name="sent_time" Precision="3" />
+          <Property Type="DateTime" Name="creation_date" Nullable="false" Precision="3" />
+          <Property Type="Int32" Name="delivery_receipt" />
+          <Property Type="Boolean" Name="request_read_receipt" />
+          <Property Type="String" Name="status" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="mail_from_displayname" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="doc_num" />
+          <Property Type="String" Name="form_num" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="task_name" MaxLength="30" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="EventType">
+          <Key>
+            <PropertyRef Name="EventTypeId" />
+          </Key>
+          <Property Type="String" Name="EventTypeId" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EventTypeName" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BlogEvents" Relationship="BlogModel.FK_BlogEvent_EventType" FromRole="EventType" ToRole="BlogEvent" />
+        </EntityType>
+        <EntityType Name="ReplyAttach">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Type="Int32" Name="Id" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ReplyId" />
+          <Property Type="String" Name="FileName" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="ExtName" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Type="Binary" Name="Data" MaxLength="Max" FixedLength="false" />
+          <Property Type="Int32" Name="attach_num" />
+          <NavigationProperty Name="BlogReply" Relationship="BlogModel.FK_ReplyAttach_BlogReply" FromRole="ReplyAttach" ToRole="BlogReply" />
+        </EntityType>
+        <EntityType Name="ReportUser">
+          <Key>
+            <PropertyRef Name="pkey" />
+          </Key>
+          <Property Type="Guid" Name="pkey" Nullable="false" />
+          <Property Type="String" Name="UserName" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="Email" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_Attach_Event">
+          <End Type="BlogModel.BlogEvent" Role="BlogEvent" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="BlogModel.Attach" Role="Attach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BlogEvent">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Attach">
+              <PropertyRef Name="EventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BlogEvent_EventType">
+          <End Type="BlogModel.EventType" Role="EventType" Multiplicity="0..1" />
+          <End Type="BlogModel.BlogEvent" Role="BlogEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EventType">
+              <PropertyRef Name="EventTypeId" />
+            </Principal>
+            <Dependent Role="BlogEvent">
+              <PropertyRef Name="EventTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BlogReply_BlogEvent">
+          <End Type="BlogModel.BlogEvent" Role="BlogEvent" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="BlogModel.BlogReply" Role="BlogReply" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BlogEvent">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="BlogReply">
+              <PropertyRef Name="BlogEventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ReplyAttach_BlogReply">
+          <End Type="BlogModel.BlogReply" Role="BlogReply" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="BlogModel.ReplyAttach" Role="ReplyAttach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BlogReply">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ReplyAttach">
+              <PropertyRef Name="ReplyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_email_attachments_email_post">
+          <End Type="BlogModel.email_post" Role="email_post" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="BlogModel.email_attachments" Role="email_attachments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="email_post">
+              <PropertyRef Name="mail_id" />
+            </Principal>
+            <Dependent Role="email_attachments">
+              <PropertyRef Name="mail_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BlogModelStoreContainer" CdmEntityContainer="BlogEntities">
+          <EntitySetMapping Name="Attaches">
+            <EntityTypeMapping TypeName="BlogModel.Attach">
+              <MappingFragment StoreEntitySet="Attach">
+                <ScalarProperty Name="attach_num" ColumnName="attach_num" />
+                <ScalarProperty Name="Data" ColumnName="Data" />
+                <ScalarProperty Name="ExtName" ColumnName="ExtName" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="EventId" ColumnName="EventId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BlogEvents">
+            <EntityTypeMapping TypeName="BlogModel.BlogEvent">
+              <MappingFragment StoreEntitySet="BlogEvent">
+                <ScalarProperty Name="NeedTraceDate" ColumnName="NeedTraceDate" />
+                <ScalarProperty Name="HandledDate" ColumnName="HandledDate" />
+                <ScalarProperty Name="NeedTrace" ColumnName="NeedTrace" />
+                <ScalarProperty Name="Handled" ColumnName="Handled" />
+                <ScalarProperty Name="EventTypeId" ColumnName="EventTypeId" />
+                <ScalarProperty Name="ContactPhone" ColumnName="ContactPhone" />
+                <ScalarProperty Name="ContactEmail" ColumnName="ContactEmail" />
+                <ScalarProperty Name="ResolvedDate" ColumnName="ResolvedDate" />
+                <ScalarProperty Name="Resolved" ColumnName="Resolved" />
+                <ScalarProperty Name="CompanyName" ColumnName="CompanyName" />
+                <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+                <ScalarProperty Name="CreateName" ColumnName="CreateName" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BlogReplies">
+            <EntityTypeMapping TypeName="BlogModel.BlogReply">
+              <MappingFragment StoreEntitySet="BlogReply">
+                <ScalarProperty Name="NeedTrace" ColumnName="NeedTrace" />
+                <ScalarProperty Name="ContactEmail" ColumnName="ContactEmail" />
+                <ScalarProperty Name="Handled" ColumnName="Handled" />
+                <ScalarProperty Name="Resolved" ColumnName="Resolved" />
+                <ScalarProperty Name="ReplyDate" ColumnName="ReplyDate" />
+                <ScalarProperty Name="Replier" ColumnName="Replier" />
+                <ScalarProperty Name="Reply" ColumnName="Reply" />
+                <ScalarProperty Name="BlogEventId" ColumnName="BlogEventId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="email_attachments">
+            <EntityTypeMapping TypeName="BlogModel.email_attachments">
+              <MappingFragment StoreEntitySet="email_attachments">
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="creation_date" ColumnName="creation_date" />
+                <ScalarProperty Name="file_name" ColumnName="file_name" />
+                <ScalarProperty Name="path" ColumnName="path" />
+                <ScalarProperty Name="mail_id" ColumnName="mail_id" />
+                <ScalarProperty Name="pkey" ColumnName="pkey" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="email_attachments_history">
+            <EntityTypeMapping TypeName="BlogModel.email_attachments_history">
+              <MappingFragment StoreEntitySet="email_attachments_history">
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="creation_date" ColumnName="creation_date" />
+                <ScalarProperty Name="file_name" ColumnName="file_name" />
+                <ScalarProperty Name="path" ColumnName="path" />
+                <ScalarProperty Name="mail_id" ColumnName="mail_id" />
+                <ScalarProperty Name="pkey" ColumnName="pkey" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="email_post">
+            <EntityTypeMapping TypeName="BlogModel.email_post">
+              <MappingFragment StoreEntitySet="email_post">
+                <ScalarProperty Name="task_name" ColumnName="task_name" />
+                <ScalarProperty Name="form_num" ColumnName="form_num" />
+                <ScalarProperty Name="doc_num" ColumnName="doc_num" />
+                <ScalarProperty Name="is_locked" ColumnName="is_locked" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="request_read_receipt" ColumnName="request_read_receipt" />
+                <ScalarProperty Name="delivery_receipt" ColumnName="delivery_receipt" />
+                <ScalarProperty Name="creation_date" ColumnName="creation_date" />
+                <ScalarProperty Name="sent_time" ColumnName="sent_time" />
+                <ScalarProperty Name="scheduled_time" ColumnName="scheduled_time" />
+                <ScalarProperty Name="priority" ColumnName="priority" />
+                <ScalarProperty Name="is_html" ColumnName="is_html" />
+                <ScalarProperty Name="message" ColumnName="message" />
+                <ScalarProperty Name="subject" ColumnName="subject" />
+                <ScalarProperty Name="bcc" ColumnName="bcc" />
+                <ScalarProperty Name="cc" ColumnName="cc" />
+                <ScalarProperty Name="mail_to" ColumnName="mail_to" />
+                <ScalarProperty Name="mail_from_displayname" ColumnName="mail_from_displayname" />
+                <ScalarProperty Name="mail_from" ColumnName="mail_from" />
+                <ScalarProperty Name="mail_id" ColumnName="mail_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="email_post_history">
+            <EntityTypeMapping TypeName="BlogModel.email_post_history">
+              <MappingFragment StoreEntitySet="email_post_history">
+                <ScalarProperty Name="task_name" ColumnName="task_name" />
+                <ScalarProperty Name="form_num" ColumnName="form_num" />
+                <ScalarProperty Name="doc_num" ColumnName="doc_num" />
+                <ScalarProperty Name="mail_from_displayname" ColumnName="mail_from_displayname" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="request_read_receipt" ColumnName="request_read_receipt" />
+                <ScalarProperty Name="delivery_receipt" ColumnName="delivery_receipt" />
+                <ScalarProperty Name="creation_date" ColumnName="creation_date" />
+                <ScalarProperty Name="sent_time" ColumnName="sent_time" />
+                <ScalarProperty Name="scheduled_time" ColumnName="scheduled_time" />
+                <ScalarProperty Name="priority" ColumnName="priority" />
+                <ScalarProperty Name="is_html" ColumnName="is_html" />
+                <ScalarProperty Name="message" ColumnName="message" />
+                <ScalarProperty Name="subject" ColumnName="subject" />
+                <ScalarProperty Name="bcc" ColumnName="bcc" />
+                <ScalarProperty Name="cc" ColumnName="cc" />
+                <ScalarProperty Name="mail_to" ColumnName="mail_to" />
+                <ScalarProperty Name="mail_from" ColumnName="mail_from" />
+                <ScalarProperty Name="mail_id" ColumnName="mail_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EventTypes">
+            <EntityTypeMapping TypeName="BlogModel.EventType">
+              <MappingFragment StoreEntitySet="EventType">
+                <ScalarProperty Name="EventTypeName" ColumnName="EventTypeName" />
+                <ScalarProperty Name="EventTypeId" ColumnName="EventTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReplyAttaches">
+            <EntityTypeMapping TypeName="BlogModel.ReplyAttach">
+              <MappingFragment StoreEntitySet="ReplyAttach">
+                <ScalarProperty Name="attach_num" ColumnName="attach_num" />
+                <ScalarProperty Name="Data" ColumnName="Data" />
+                <ScalarProperty Name="ExtName" ColumnName="ExtName" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="ReplyId" ColumnName="ReplyId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReportUsers">
+            <EntityTypeMapping TypeName="BlogModel.ReportUser">
+              <MappingFragment StoreEntitySet="ReportUsers">
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="pkey" ColumnName="pkey" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_num_gen" FunctionName="BlogModel.Store.sp_num_gen" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Default" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

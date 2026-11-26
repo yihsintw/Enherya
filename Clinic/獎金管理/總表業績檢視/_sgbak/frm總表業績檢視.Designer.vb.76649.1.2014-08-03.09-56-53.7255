@@ -1,0 +1,381 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class frm總表業績檢視
+    Inherits System.Windows.Forms.Form
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
+        Dim UltraTaskPaneToolbar1 As Infragistics.Win.UltraWinToolbars.UltraTaskPaneToolbar = New Infragistics.Win.UltraWinToolbars.UltraTaskPaneToolbar("UltraToolbar1")
+        Dim UltraToolbar1 As Infragistics.Win.UltraWinToolbars.UltraToolbar = New Infragistics.Win.UltraWinToolbars.UltraToolbar("UltraToolbar2")
+        Dim ButtonTool1 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuClose")
+        Dim ButtonTool3 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("列印")
+        Dim ButtonTool2 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuClose")
+        Dim Appearance14 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim ButtonTool4 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuSave")
+        Dim Appearance15 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frm總表業績檢視))
+        Dim ButtonTool5 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("列印")
+        Dim Appearance16 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraTab8 As Infragistics.Win.UltraWinTabControl.UltraTab = New Infragistics.Win.UltraWinTabControl.UltraTab()
+        Dim UltraTab9 As Infragistics.Win.UltraWinTabControl.UltraTab = New Infragistics.Win.UltraWinTabControl.UltraTab()
+        Dim UltraTab10 As Infragistics.Win.UltraWinTabControl.UltraTab = New Infragistics.Win.UltraWinTabControl.UltraTab()
+        Dim UltraTab11 As Infragistics.Win.UltraWinTabControl.UltraTab = New Infragistics.Win.UltraWinTabControl.UltraTab()
+        Dim UltraTab12 As Infragistics.Win.UltraWinTabControl.UltraTab = New Infragistics.Win.UltraWinTabControl.UltraTab()
+        Dim Appearance1 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance2 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim ValueListItem1 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim ValueListItem2 As Infragistics.Win.ValueListItem = New Infragistics.Win.ValueListItem()
+        Dim Appearance3 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Me.TabSummReport = New Infragistics.Win.UltraWinTabControl.UltraTabPageControl()
+        Me.TabReferralSystem = New Infragistics.Win.UltraWinTabControl.UltraTabPageControl()
+        Me.TabReferralSettings = New Infragistics.Win.UltraWinTabControl.UltraTabPageControl()
+        Me.TabCriticalItem1 = New Infragistics.Win.UltraWinTabControl.UltraTabPageControl()
+        Me.TabCriticalItem2 = New Infragistics.Win.UltraWinTabControl.UltraTabPageControl()
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Top = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.UltraToolbarsManager1 = New Infragistics.Win.UltraWinToolbars.UltraToolbarsManager(Me.components)
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Bottom = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Left = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Right = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.frmBonusSummary_Fill_Panel = New Infragistics.Win.Misc.UltraPanel()
+        Me.bonusTabs = New Infragistics.Win.UltraWinTabControl.UltraTabControl()
+        Me.UltraTabSharedControlsPage1 = New Infragistics.Win.UltraWinTabControl.UltraTabSharedControlsPage()
+        Me.UltraSplitter1 = New Infragistics.Win.Misc.UltraSplitter()
+        Me.pnlHeader = New System.Windows.Forms.Panel()
+        Me.pnlCriteria = New System.Windows.Forms.Panel()
+        Me.btnFind = New Infragistics.Win.Misc.UltraButton()
+        Me.pBar = New Clinic13.ucProgressBar()
+        Me.cboMonth = New Infragistics.Win.UltraWinEditors.UltraComboEditor()
+        Me.UltraLabel1 = New Infragistics.Win.Misc.UltraLabel()
+        Me.UltraCalcManager1 = New Infragistics.Win.UltraWinCalcManager.UltraCalcManager(Me.components)
+        Me.bwLoadPComm = New System.ComponentModel.BackgroundWorker()
+        Me.bwInitLoad = New System.ComponentModel.BackgroundWorker()
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.frmBonusSummary_Fill_Panel.ClientArea.SuspendLayout()
+        Me.frmBonusSummary_Fill_Panel.SuspendLayout()
+        CType(Me.bonusTabs, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.bonusTabs.SuspendLayout()
+        Me.pnlHeader.SuspendLayout()
+        Me.pnlCriteria.SuspendLayout()
+        CType(Me.cboMonth, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.UltraCalcManager1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'TabSummReport
+        '
+        Me.TabSummReport.AutoScroll = True
+        Me.TabSummReport.Location = New System.Drawing.Point(1, 24)
+        Me.TabSummReport.Name = "TabSummReport"
+        Me.TabSummReport.Size = New System.Drawing.Size(939, 302)
+        '
+        'TabReferralSystem
+        '
+        Me.TabReferralSystem.AutoScroll = True
+        Me.TabReferralSystem.Location = New System.Drawing.Point(-10000, -10000)
+        Me.TabReferralSystem.Name = "TabReferralSystem"
+        Me.TabReferralSystem.Size = New System.Drawing.Size(939, 302)
+        '
+        'TabReferralSettings
+        '
+        Me.TabReferralSettings.Location = New System.Drawing.Point(-10000, -10000)
+        Me.TabReferralSettings.Name = "TabReferralSettings"
+        Me.TabReferralSettings.Size = New System.Drawing.Size(939, 302)
+        '
+        'TabCriticalItem1
+        '
+        Me.TabCriticalItem1.Location = New System.Drawing.Point(-10000, -10000)
+        Me.TabCriticalItem1.Name = "TabCriticalItem1"
+        Me.TabCriticalItem1.Size = New System.Drawing.Size(939, 302)
+        '
+        'TabCriticalItem2
+        '
+        Me.TabCriticalItem2.Location = New System.Drawing.Point(-10000, -10000)
+        Me.TabCriticalItem2.Name = "TabCriticalItem2"
+        Me.TabCriticalItem2.Size = New System.Drawing.Size(939, 302)
+        '
+        '_frmBonusMaintain_Toolbars_Dock_Area_Top
+        '
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Top.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Top.BackColor = System.Drawing.SystemColors.Control
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Top.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Top
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Top.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Top.Location = New System.Drawing.Point(0, 0)
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Top.Name = "_frmBonusMaintain_Toolbars_Dock_Area_Top"
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Top.Size = New System.Drawing.Size(943, 25)
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Top.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'UltraToolbarsManager1
+        '
+        Me.UltraToolbarsManager1.DesignerFlags = 1
+        Me.UltraToolbarsManager1.DockWithinContainer = Me
+        Me.UltraToolbarsManager1.DockWithinContainerBaseType = GetType(System.Windows.Forms.Form)
+        Me.UltraToolbarsManager1.ShowFullMenusDelay = 500
+        UltraTaskPaneToolbar1.DockedColumn = 0
+        UltraTaskPaneToolbar1.DockedContentExtent = 22
+        UltraTaskPaneToolbar1.DockedRow = 0
+        UltraTaskPaneToolbar1.Text = "UltraToolbar1"
+        UltraTaskPaneToolbar1.Visible = False
+        UltraToolbar1.DockedColumn = 0
+        UltraToolbar1.DockedRow = 0
+        UltraToolbar1.NonInheritedTools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool1, ButtonTool3})
+        UltraToolbar1.Text = "UltraToolbar2"
+        Me.UltraToolbarsManager1.Toolbars.AddRange(New Infragistics.Win.UltraWinToolbars.UltraToolbar() {UltraTaskPaneToolbar1, UltraToolbar1})
+        Appearance14.Image = Global.Clinic13.My.Resources.Resources.PurpleSquare
+        ButtonTool2.SharedPropsInternal.AppearancesSmall.Appearance = Appearance14
+        ButtonTool2.SharedPropsInternal.Caption = "關閉"
+        ButtonTool2.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        Appearance15.Image = CType(resources.GetObject("Appearance15.Image"), Object)
+        ButtonTool4.SharedPropsInternal.AppearancesSmall.Appearance = Appearance15
+        ButtonTool4.SharedPropsInternal.Caption = "儲存後關閉"
+        ButtonTool4.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        Appearance16.Image = CType(resources.GetObject("Appearance16.Image"), Object)
+        ButtonTool5.SharedPropsInternal.AppearancesSmall.Appearance = Appearance16
+        ButtonTool5.SharedPropsInternal.Caption = "列印"
+        ButtonTool5.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        ButtonTool5.SharedPropsInternal.Enabled = False
+        Me.UltraToolbarsManager1.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool2, ButtonTool4, ButtonTool5})
+        '
+        '_frmBonusMaintain_Toolbars_Dock_Area_Bottom
+        '
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Bottom.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Bottom.BackColor = System.Drawing.SystemColors.Control
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Bottom.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Bottom
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Bottom.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Bottom.Location = New System.Drawing.Point(0, 397)
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Bottom.Name = "_frmBonusMaintain_Toolbars_Dock_Area_Bottom"
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Bottom.Size = New System.Drawing.Size(943, 0)
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Bottom.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_frmBonusMaintain_Toolbars_Dock_Area_Left
+        '
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Left.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Left.BackColor = System.Drawing.SystemColors.Control
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Left.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Left
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Left.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Left.Location = New System.Drawing.Point(0, 25)
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Left.Name = "_frmBonusMaintain_Toolbars_Dock_Area_Left"
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Left.Size = New System.Drawing.Size(0, 372)
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Left.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_frmBonusMaintain_Toolbars_Dock_Area_Right
+        '
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Right.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Right.BackColor = System.Drawing.SystemColors.Control
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Right.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Right
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Right.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Right.Location = New System.Drawing.Point(943, 25)
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Right.Name = "_frmBonusMaintain_Toolbars_Dock_Area_Right"
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Right.Size = New System.Drawing.Size(0, 372)
+        Me._frmBonusMaintain_Toolbars_Dock_Area_Right.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'frmBonusSummary_Fill_Panel
+        '
+        '
+        'frmBonusSummary_Fill_Panel.ClientArea
+        '
+        Me.frmBonusSummary_Fill_Panel.ClientArea.Controls.Add(Me.bonusTabs)
+        Me.frmBonusSummary_Fill_Panel.ClientArea.Controls.Add(Me.UltraSplitter1)
+        Me.frmBonusSummary_Fill_Panel.ClientArea.Controls.Add(Me.pnlHeader)
+        Me.frmBonusSummary_Fill_Panel.Cursor = System.Windows.Forms.Cursors.Default
+        Me.frmBonusSummary_Fill_Panel.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.frmBonusSummary_Fill_Panel.Location = New System.Drawing.Point(0, 25)
+        Me.frmBonusSummary_Fill_Panel.Name = "frmBonusSummary_Fill_Panel"
+        Me.frmBonusSummary_Fill_Panel.Size = New System.Drawing.Size(943, 372)
+        Me.frmBonusSummary_Fill_Panel.TabIndex = 8
+        '
+        'bonusTabs
+        '
+        Me.bonusTabs.Controls.Add(Me.UltraTabSharedControlsPage1)
+        Me.bonusTabs.Controls.Add(Me.TabSummReport)
+        Me.bonusTabs.Controls.Add(Me.TabReferralSystem)
+        Me.bonusTabs.Controls.Add(Me.TabReferralSettings)
+        Me.bonusTabs.Controls.Add(Me.TabCriticalItem1)
+        Me.bonusTabs.Controls.Add(Me.TabCriticalItem2)
+        Me.bonusTabs.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.bonusTabs.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.bonusTabs.Location = New System.Drawing.Point(0, 43)
+        Me.bonusTabs.Name = "bonusTabs"
+        Me.bonusTabs.SharedControlsPage = Me.UltraTabSharedControlsPage1
+        Me.bonusTabs.Size = New System.Drawing.Size(943, 329)
+        Me.bonusTabs.TabIndex = 3
+        UltraTab8.Key = "SummReport"
+        UltraTab8.TabPage = Me.TabSummReport
+        UltraTab8.Text = "業績獎金總表"
+        UltraTab9.Key = "Referral_System"
+        UltraTab9.TabPage = Me.TabReferralSystem
+        UltraTab9.Text = "轉介獎金(電腦)"
+        UltraTab10.Key = "Referral_Setting"
+        UltraTab10.TabPage = Me.TabReferralSettings
+        UltraTab10.Text = "轉介獎金(修正)"
+        UltraTab11.Key = "CriticalItem1"
+        UltraTab11.TabPage = Me.TabCriticalItem1
+        UltraTab11.Text = "重要銷售項目 (1)"
+        UltraTab12.Key = "CriticalItem2"
+        UltraTab12.TabPage = Me.TabCriticalItem2
+        UltraTab12.Text = "重要銷售項目 (2)"
+        Me.bonusTabs.Tabs.AddRange(New Infragistics.Win.UltraWinTabControl.UltraTab() {UltraTab8, UltraTab9, UltraTab10, UltraTab11, UltraTab12})
+        '
+        'UltraTabSharedControlsPage1
+        '
+        Me.UltraTabSharedControlsPage1.Location = New System.Drawing.Point(-10000, -10000)
+        Me.UltraTabSharedControlsPage1.Name = "UltraTabSharedControlsPage1"
+        Me.UltraTabSharedControlsPage1.Size = New System.Drawing.Size(939, 302)
+        '
+        'UltraSplitter1
+        '
+        Me.UltraSplitter1.BackColor = System.Drawing.SystemColors.Control
+        Me.UltraSplitter1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.UltraSplitter1.Location = New System.Drawing.Point(0, 37)
+        Me.UltraSplitter1.Name = "UltraSplitter1"
+        Me.UltraSplitter1.RestoreExtent = 130
+        Me.UltraSplitter1.Size = New System.Drawing.Size(943, 6)
+        Me.UltraSplitter1.TabIndex = 1
+        '
+        'pnlHeader
+        '
+        Me.pnlHeader.Controls.Add(Me.pnlCriteria)
+        Me.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top
+        Me.pnlHeader.Location = New System.Drawing.Point(0, 0)
+        Me.pnlHeader.Name = "pnlHeader"
+        Me.pnlHeader.Size = New System.Drawing.Size(943, 37)
+        Me.pnlHeader.TabIndex = 0
+        '
+        'pnlCriteria
+        '
+        Me.pnlCriteria.Controls.Add(Me.btnFind)
+        Me.pnlCriteria.Controls.Add(Me.pBar)
+        Me.pnlCriteria.Controls.Add(Me.cboMonth)
+        Me.pnlCriteria.Controls.Add(Me.UltraLabel1)
+        Me.pnlCriteria.Dock = System.Windows.Forms.DockStyle.Top
+        Me.pnlCriteria.Location = New System.Drawing.Point(0, 0)
+        Me.pnlCriteria.Name = "pnlCriteria"
+        Me.pnlCriteria.Size = New System.Drawing.Size(943, 31)
+        Me.pnlCriteria.TabIndex = 0
+        '
+        'btnFind
+        '
+        Appearance1.FontData.SizeInPoints = 10.0!
+        Me.btnFind.Appearance = Appearance1
+        Me.btnFind.Dock = System.Windows.Forms.DockStyle.Left
+        Me.btnFind.Location = New System.Drawing.Point(204, 0)
+        Me.btnFind.Name = "btnFind"
+        Me.btnFind.Size = New System.Drawing.Size(49, 31)
+        Me.btnFind.TabIndex = 7
+        Me.btnFind.Text = "查詢"
+        '
+        'pBar
+        '
+        Me.pBar.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.pBar.Location = New System.Drawing.Point(204, 0)
+        Me.pBar.Name = "pBar"
+        Me.pBar.Size = New System.Drawing.Size(739, 31)
+        Me.pBar.TabIndex = 6
+        '
+        'cboMonth
+        '
+        Appearance2.TextHAlignAsString = "Center"
+        Me.cboMonth.Appearance = Appearance2
+        Me.cboMonth.AutoSize = False
+        Me.cboMonth.Dock = System.Windows.Forms.DockStyle.Left
+        Me.cboMonth.DropDownStyle = Infragistics.Win.DropDownStyle.DropDownList
+        Me.cboMonth.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        ValueListItem1.DataValue = "C"
+        ValueListItem1.DisplayText = "當月"
+        ValueListItem2.DataValue = "P"
+        ValueListItem2.DisplayText = "上月"
+        Me.cboMonth.Items.AddRange(New Infragistics.Win.ValueListItem() {ValueListItem1, ValueListItem2})
+        Me.cboMonth.Location = New System.Drawing.Point(46, 0)
+        Me.cboMonth.Name = "cboMonth"
+        Me.cboMonth.Size = New System.Drawing.Size(158, 31)
+        Me.cboMonth.TabIndex = 1
+        '
+        'UltraLabel1
+        '
+        Appearance3.FontData.SizeInPoints = 10.0!
+        Appearance3.TextHAlignAsString = "Right"
+        Appearance3.TextVAlignAsString = "Middle"
+        Me.UltraLabel1.Appearance = Appearance3
+        Me.UltraLabel1.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.UltraLabel1.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel1.Name = "UltraLabel1"
+        Me.UltraLabel1.Size = New System.Drawing.Size(46, 31)
+        Me.UltraLabel1.TabIndex = 0
+        Me.UltraLabel1.Text = "月份"
+        '
+        'UltraCalcManager1
+        '
+        Me.UltraCalcManager1.ContainingControl = Me
+        '
+        'bwLoadPComm
+        '
+        '
+        'bwInitLoad
+        '
+        '
+        'frm總表業績檢視
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(943, 397)
+        Me.Controls.Add(Me.frmBonusSummary_Fill_Panel)
+        Me.Controls.Add(Me._frmBonusMaintain_Toolbars_Dock_Area_Left)
+        Me.Controls.Add(Me._frmBonusMaintain_Toolbars_Dock_Area_Right)
+        Me.Controls.Add(Me._frmBonusMaintain_Toolbars_Dock_Area_Bottom)
+        Me.Controls.Add(Me._frmBonusMaintain_Toolbars_Dock_Area_Top)
+        Me.Name = "frm總表業績檢視"
+        Me.Text = "總表業績檢視"
+        Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.frmBonusSummary_Fill_Panel.ClientArea.ResumeLayout(False)
+        Me.frmBonusSummary_Fill_Panel.ResumeLayout(False)
+        CType(Me.bonusTabs, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.bonusTabs.ResumeLayout(False)
+        Me.pnlHeader.ResumeLayout(False)
+        Me.pnlCriteria.ResumeLayout(False)
+        CType(Me.cboMonth, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.UltraCalcManager1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+
+    End Sub
+    Friend WithEvents UltraToolbarsManager1 As Infragistics.Win.UltraWinToolbars.UltraToolbarsManager
+    Friend WithEvents _frmBonusMaintain_Toolbars_Dock_Area_Top As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmBonusMaintain_Toolbars_Dock_Area_Bottom As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmBonusMaintain_Toolbars_Dock_Area_Left As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmBonusMaintain_Toolbars_Dock_Area_Right As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents frmBonusSummary_Fill_Panel As Infragistics.Win.Misc.UltraPanel
+    Friend WithEvents pnlHeader As System.Windows.Forms.Panel
+    Friend WithEvents pnlCriteria As System.Windows.Forms.Panel
+    Friend WithEvents UltraLabel1 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents cboMonth As Infragistics.Win.UltraWinEditors.UltraComboEditor
+    Friend WithEvents UltraSplitter1 As Infragistics.Win.Misc.UltraSplitter
+    Friend WithEvents UltraCalcManager1 As Infragistics.Win.UltraWinCalcManager.UltraCalcManager
+    Friend WithEvents bwLoadPComm As System.ComponentModel.BackgroundWorker
+    Friend WithEvents pBar As Clinic13.ucProgressBar
+    Friend WithEvents bwInitLoad As System.ComponentModel.BackgroundWorker
+    Friend WithEvents bonusTabs As Infragistics.Win.UltraWinTabControl.UltraTabControl
+    Friend WithEvents UltraTabSharedControlsPage1 As Infragistics.Win.UltraWinTabControl.UltraTabSharedControlsPage
+    Friend WithEvents TabSummReport As Infragistics.Win.UltraWinTabControl.UltraTabPageControl
+    Friend WithEvents TabReferralSystem As Infragistics.Win.UltraWinTabControl.UltraTabPageControl
+    Friend WithEvents TabReferralSettings As Infragistics.Win.UltraWinTabControl.UltraTabPageControl
+    Friend WithEvents TabCriticalItem1 As Infragistics.Win.UltraWinTabControl.UltraTabPageControl
+    Friend WithEvents btnFind As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents TabCriticalItem2 As Infragistics.Win.UltraWinTabControl.UltraTabPageControl
+End Class

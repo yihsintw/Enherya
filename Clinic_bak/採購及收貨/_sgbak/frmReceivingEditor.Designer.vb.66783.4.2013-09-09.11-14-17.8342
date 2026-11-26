@@ -1,0 +1,839 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class frmReceivingEditor
+    Inherits System.Windows.Forms.Form
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
+        Dim Appearance1 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance3 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance4 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance5 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance13 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand1 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("rec_items", -1)
+        Dim UltraGridColumn1 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("pkey")
+        Dim UltraGridColumn2 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("rec_no")
+        Dim UltraGridColumn3 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("pos_no")
+        Dim UltraGridColumn4 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("pkey_pos010_items")
+        Dim UltraGridColumn5 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_no")
+        Dim UltraGridColumn6 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_name")
+        Dim UltraGridColumn7 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_spec")
+        Dim UltraGridColumn8 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_unit")
+        Dim UltraGridColumn9 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("qty")
+        Dim Appearance2 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance14 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance15 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance16 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance17 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance19 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance20 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance21 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance22 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance23 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraDataColumn1 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("pkey")
+        Dim UltraDataColumn2 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("rec_no")
+        Dim UltraDataColumn3 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("pos_no")
+        Dim UltraDataColumn4 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("pkey_pos010_items")
+        Dim UltraDataColumn5 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_no")
+        Dim UltraDataColumn6 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_name")
+        Dim UltraDataColumn7 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_spec")
+        Dim UltraDataColumn8 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_unit")
+        Dim UltraDataColumn9 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("qty")
+        Dim Appearance24 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand2 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("pos010", -1)
+        Dim UltraGridColumn10 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("pos_no", -1, Nothing, 0, Infragistics.Win.UltraWinGrid.SortIndicator.Descending, False)
+        Dim UltraGridColumn11 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("item_count")
+        Dim Appearance18 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance25 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn12 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("pos010_items")
+        Dim Appearance26 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance27 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance28 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridBand3 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("pos010_items", 0)
+        Dim UltraGridColumn13 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("pkey")
+        Dim Appearance29 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn14 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("pos_no")
+        Dim Appearance30 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn15 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_no")
+        Dim Appearance31 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn16 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_name")
+        Dim Appearance32 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn17 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_spec")
+        Dim Appearance33 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn18 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("prod_unit")
+        Dim Appearance34 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn19 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("qty")
+        Dim Appearance35 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance36 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn20 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("rec_qty")
+        Dim Appearance37 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance38 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn21 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("rec_rest")
+        Dim Appearance39 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance40 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance41 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance42 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance43 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance60 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance61 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance62 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance63 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraDataBand1 As Infragistics.Win.UltraWinDataSource.UltraDataBand = New Infragistics.Win.UltraWinDataSource.UltraDataBand("pos010_items")
+        Dim UltraDataColumn10 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("pkey")
+        Dim UltraDataColumn11 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("pos_no")
+        Dim UltraDataColumn12 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_no")
+        Dim UltraDataColumn13 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_name")
+        Dim UltraDataColumn14 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_spec")
+        Dim UltraDataColumn15 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("prod_unit")
+        Dim UltraDataColumn16 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("qty")
+        Dim UltraDataColumn17 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("rec_qty")
+        Dim UltraDataColumn18 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("rec_rest")
+        Dim UltraDataColumn19 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("pos_no")
+        Dim UltraDataColumn20 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("item_count")
+        Dim Appearance64 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance65 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance66 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance67 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance6 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraToolbar1 As Infragistics.Win.UltraWinToolbars.UltraToolbar = New Infragistics.Win.UltraWinToolbars.UltraToolbar("UltraToolbar1")
+        Dim ButtonTool1 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuClose")
+        Dim ButtonTool3 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuSave")
+        Dim ButtonTool7 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuDelete")
+        Dim ButtonTool4 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuConfirm")
+        Dim Appearance7 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance8 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim ButtonTool2 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuClose")
+        Dim Appearance9 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim ButtonTool5 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuSave")
+        Dim Appearance10 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmReceivingEditor))
+        Dim ButtonTool6 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuConfirm")
+        Dim Appearance11 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim ButtonTool8 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuDelete")
+        Dim Appearance12 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.UltraLabel3 = New Infragistics.Win.Misc.UltraLabel()
+        Me.txtReceiverName = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.lblReceivingNo = New Infragistics.Win.Misc.UltraLabel()
+        Me.UltraLabel1 = New Infragistics.Win.Misc.UltraLabel()
+        Me.btnChangeReceiver = New Infragistics.Win.Misc.UltraButton()
+        Me.UltraLabel4 = New Infragistics.Win.Misc.UltraLabel()
+        Me.dteReceiveDate = New Infragistics.Win.UltraWinEditors.UltraDateTimeEditor()
+        Me.frmReceivingEditor_Fill_Panel = New Infragistics.Win.Misc.UltraPanel()
+        Me.grdRecItems = New Infragistics.Win.UltraWinGrid.UltraGrid()
+        Me.UltraCalcManager1 = New Infragistics.Win.UltraWinCalcManager.UltraCalcManager(Me.components)
+        Me.dsRecItems = New Infragistics.Win.UltraWinDataSource.UltraDataSource(Me.components)
+        Me.lvRecPos = New Infragistics.Win.UltraWinListView.UltraListView()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.btnRemove = New Infragistics.Win.Misc.UltraButton()
+        Me.btnAdd = New Infragistics.Win.Misc.UltraButton()
+        Me.UltraSplitter1 = New Infragistics.Win.Misc.UltraSplitter()
+        Me.gridPos = New Infragistics.Win.UltraWinGrid.UltraGrid()
+        Me.dsPos = New Infragistics.Win.UltraWinDataSource.UltraDataSource(Me.components)
+        Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.Panel5 = New System.Windows.Forms.Panel()
+        Me.btnChange = New Infragistics.Win.Misc.UltraButton()
+        Me.lblSupName = New Infragistics.Win.Misc.UltraLabel()
+        Me.UltraLabel2 = New Infragistics.Win.Misc.UltraLabel()
+        Me.Panel4 = New System.Windows.Forms.Panel()
+        Me.txtComment = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.UltraLabel5 = New Infragistics.Win.Misc.UltraLabel()
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Left = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.UltraToolbarsManager1 = New Infragistics.Win.UltraWinToolbars.UltraToolbarsManager(Me.components)
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Right = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Top = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Bottom = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.bwUpdate = New System.ComponentModel.BackgroundWorker()
+        Me.Panel1.SuspendLayout()
+        CType(Me.txtReceiverName, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dteReceiveDate, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.frmReceivingEditor_Fill_Panel.ClientArea.SuspendLayout()
+        Me.frmReceivingEditor_Fill_Panel.SuspendLayout()
+        CType(Me.grdRecItems, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.UltraCalcManager1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dsRecItems, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.lvRecPos, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel2.SuspendLayout()
+        CType(Me.gridPos, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dsPos, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel3.SuspendLayout()
+        Me.Panel5.SuspendLayout()
+        Me.Panel4.SuspendLayout()
+        CType(Me.txtComment, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'Panel1
+        '
+        Me.Panel1.Controls.Add(Me.UltraLabel3)
+        Me.Panel1.Controls.Add(Me.txtReceiverName)
+        Me.Panel1.Controls.Add(Me.lblReceivingNo)
+        Me.Panel1.Controls.Add(Me.UltraLabel1)
+        Me.Panel1.Controls.Add(Me.btnChangeReceiver)
+        Me.Panel1.Controls.Add(Me.UltraLabel4)
+        Me.Panel1.Controls.Add(Me.dteReceiveDate)
+        Me.Panel1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(982, 25)
+        Me.Panel1.TabIndex = 0
+        '
+        'UltraLabel3
+        '
+        Appearance1.TextHAlignAsString = "Right"
+        Appearance1.TextVAlignAsString = "Middle"
+        Me.UltraLabel3.Appearance = Appearance1
+        Me.UltraLabel3.Dock = System.Windows.Forms.DockStyle.Right
+        Me.UltraLabel3.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.UltraLabel3.Location = New System.Drawing.Point(454, 0)
+        Me.UltraLabel3.Name = "UltraLabel3"
+        Me.UltraLabel3.Size = New System.Drawing.Size(95, 25)
+        Me.UltraLabel3.TabIndex = 5
+        Me.UltraLabel3.Text = "收貨人員:"
+        '
+        'txtReceiverName
+        '
+        Me.txtReceiverName.AutoSize = False
+        Me.txtReceiverName.Dock = System.Windows.Forms.DockStyle.Right
+        Me.txtReceiverName.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtReceiverName.Location = New System.Drawing.Point(549, 0)
+        Me.txtReceiverName.Name = "txtReceiverName"
+        Me.txtReceiverName.ReadOnly = True
+        Me.txtReceiverName.Size = New System.Drawing.Size(97, 25)
+        Me.txtReceiverName.TabIndex = 6
+        '
+        'lblReceivingNo
+        '
+        Appearance3.TextHAlignAsString = "Right"
+        Appearance3.TextVAlignAsString = "Middle"
+        Me.lblReceivingNo.Appearance = Appearance3
+        Me.lblReceivingNo.Dock = System.Windows.Forms.DockStyle.Left
+        Me.lblReceivingNo.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblReceivingNo.Location = New System.Drawing.Point(93, 0)
+        Me.lblReceivingNo.Name = "lblReceivingNo"
+        Me.lblReceivingNo.Size = New System.Drawing.Size(92, 25)
+        Me.lblReceivingNo.TabIndex = 1
+        '
+        'UltraLabel1
+        '
+        Appearance4.TextHAlignAsString = "Right"
+        Appearance4.TextVAlignAsString = "Middle"
+        Me.UltraLabel1.Appearance = Appearance4
+        Me.UltraLabel1.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel1.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.UltraLabel1.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel1.Name = "UltraLabel1"
+        Me.UltraLabel1.Size = New System.Drawing.Size(93, 25)
+        Me.UltraLabel1.TabIndex = 0
+        Me.UltraLabel1.Text = "收貨單號:"
+        '
+        'btnChangeReceiver
+        '
+        Me.btnChangeReceiver.Dock = System.Windows.Forms.DockStyle.Right
+        Me.btnChangeReceiver.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.btnChangeReceiver.Location = New System.Drawing.Point(646, 0)
+        Me.btnChangeReceiver.Name = "btnChangeReceiver"
+        Me.btnChangeReceiver.Size = New System.Drawing.Size(121, 25)
+        Me.btnChangeReceiver.TabIndex = 7
+        Me.btnChangeReceiver.Text = "變更收貨人員"
+        '
+        'UltraLabel4
+        '
+        Appearance5.TextHAlignAsString = "Right"
+        Appearance5.TextVAlignAsString = "Middle"
+        Me.UltraLabel4.Appearance = Appearance5
+        Me.UltraLabel4.Dock = System.Windows.Forms.DockStyle.Right
+        Me.UltraLabel4.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.UltraLabel4.Location = New System.Drawing.Point(767, 0)
+        Me.UltraLabel4.Name = "UltraLabel4"
+        Me.UltraLabel4.Size = New System.Drawing.Size(100, 25)
+        Me.UltraLabel4.TabIndex = 8
+        Me.UltraLabel4.Text = "收貨日期:"
+        '
+        'dteReceiveDate
+        '
+        Me.dteReceiveDate.DateTime = New Date(2011, 1, 4, 0, 0, 0, 0)
+        Me.dteReceiveDate.Dock = System.Windows.Forms.DockStyle.Right
+        Me.dteReceiveDate.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dteReceiveDate.FormatString = ""
+        Me.dteReceiveDate.Location = New System.Drawing.Point(867, 0)
+        Me.dteReceiveDate.MaskInput = "{LOC}yyyy/mm/dd"
+        Me.dteReceiveDate.Name = "dteReceiveDate"
+        Me.dteReceiveDate.Size = New System.Drawing.Size(115, 26)
+        Me.dteReceiveDate.TabIndex = 9
+        Me.dteReceiveDate.Value = New Date(2011, 1, 4, 0, 0, 0, 0)
+        '
+        'frmReceivingEditor_Fill_Panel
+        '
+        '
+        'frmReceivingEditor_Fill_Panel.ClientArea
+        '
+        Me.frmReceivingEditor_Fill_Panel.ClientArea.Controls.Add(Me.grdRecItems)
+        Me.frmReceivingEditor_Fill_Panel.ClientArea.Controls.Add(Me.lvRecPos)
+        Me.frmReceivingEditor_Fill_Panel.ClientArea.Controls.Add(Me.Panel2)
+        Me.frmReceivingEditor_Fill_Panel.ClientArea.Controls.Add(Me.UltraSplitter1)
+        Me.frmReceivingEditor_Fill_Panel.ClientArea.Controls.Add(Me.gridPos)
+        Me.frmReceivingEditor_Fill_Panel.ClientArea.Controls.Add(Me.Panel3)
+        Me.frmReceivingEditor_Fill_Panel.ClientArea.Controls.Add(Me.Panel4)
+        Me.frmReceivingEditor_Fill_Panel.ClientArea.Controls.Add(Me.Panel1)
+        Me.frmReceivingEditor_Fill_Panel.Cursor = System.Windows.Forms.Cursors.Default
+        Me.frmReceivingEditor_Fill_Panel.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.frmReceivingEditor_Fill_Panel.Location = New System.Drawing.Point(0, 29)
+        Me.frmReceivingEditor_Fill_Panel.Name = "frmReceivingEditor_Fill_Panel"
+        Me.frmReceivingEditor_Fill_Panel.Size = New System.Drawing.Size(982, 449)
+        Me.frmReceivingEditor_Fill_Panel.TabIndex = 0
+        '
+        'grdRecItems
+        '
+        Me.grdRecItems.AllowDrop = True
+        Me.grdRecItems.CalcManager = Me.UltraCalcManager1
+        Me.grdRecItems.DataSource = Me.dsRecItems
+        Appearance13.BackColor = System.Drawing.Color.White
+        Appearance13.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(233, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(199, Byte), Integer))
+        Appearance13.BackGradientStyle = Infragistics.Win.GradientStyle.ForwardDiagonal
+        Me.grdRecItems.DisplayLayout.Appearance = Appearance13
+        UltraGridColumn1.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn1.Header.VisiblePosition = 0
+        UltraGridColumn1.Hidden = True
+        UltraGridColumn2.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn2.Header.VisiblePosition = 1
+        UltraGridColumn2.Hidden = True
+        UltraGridColumn3.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn3.Header.Caption = "採購單號"
+        UltraGridColumn3.Header.VisiblePosition = 2
+        UltraGridColumn4.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn4.Header.VisiblePosition = 3
+        UltraGridColumn4.Hidden = True
+        UltraGridColumn5.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn5.Header.Caption = "產品代碼"
+        UltraGridColumn5.Header.VisiblePosition = 4
+        UltraGridColumn6.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn6.Header.Caption = "產品名稱"
+        UltraGridColumn6.Header.VisiblePosition = 5
+        UltraGridColumn6.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(226, 0)
+        UltraGridColumn7.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn7.Header.Caption = "規格"
+        UltraGridColumn7.Header.VisiblePosition = 6
+        UltraGridColumn7.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(225, 0)
+        UltraGridColumn8.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn8.Header.Caption = "單位"
+        UltraGridColumn8.Header.VisiblePosition = 7
+        UltraGridColumn8.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(77, 0)
+        Appearance2.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
+        Appearance2.TextHAlignAsString = "Right"
+        UltraGridColumn9.CellAppearance = Appearance2
+        Appearance14.TextHAlignAsString = "Right"
+        UltraGridColumn9.Header.Appearance = Appearance14
+        UltraGridColumn9.Header.Caption = "收貨數量"
+        UltraGridColumn9.Header.VisiblePosition = 8
+        UltraGridColumn9.RowLayoutColumnInfo.PreferredCellSize = New System.Drawing.Size(100, 0)
+        UltraGridBand1.Columns.AddRange(New Object() {UltraGridColumn1, UltraGridColumn2, UltraGridColumn3, UltraGridColumn4, UltraGridColumn5, UltraGridColumn6, UltraGridColumn7, UltraGridColumn8, UltraGridColumn9})
+        Appearance15.FontData.SizeInPoints = 8.0!
+        UltraGridBand1.Header.Appearance = Appearance15
+        Appearance16.FontData.SizeInPoints = 11.0!
+        UltraGridBand1.Override.CellAppearance = Appearance16
+        Appearance17.FontData.SizeInPoints = 11.0!
+        UltraGridBand1.Override.HeaderAppearance = Appearance17
+        UltraGridBand1.Override.RowSelectors = Infragistics.Win.DefaultableBoolean.[True]
+        UltraGridBand1.Override.RowSelectorStyle = Infragistics.Win.HeaderStyle.WindowsVista
+        UltraGridBand1.Override.RowSelectorWidth = 30
+        UltraGridBand1.Override.SelectTypeRow = Infragistics.Win.UltraWinGrid.SelectType.[Single]
+        UltraGridBand1.RowLayoutStyle = Infragistics.Win.UltraWinGrid.RowLayoutStyle.ColumnLayout
+        Me.grdRecItems.DisplayLayout.BandsSerializer.Add(UltraGridBand1)
+        Me.grdRecItems.DisplayLayout.InterBandSpacing = 10
+        Appearance19.BackColor = System.Drawing.Color.Transparent
+        Me.grdRecItems.DisplayLayout.Override.CardAreaAppearance = Appearance19
+        Appearance20.BackColor = System.Drawing.Color.FromArgb(CType(CType(233, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(199, Byte), Integer))
+        Appearance20.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Appearance20.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Appearance20.ForeColor = System.Drawing.Color.Black
+        Appearance20.TextHAlignAsString = "Left"
+        Appearance20.ThemedElementAlpha = Infragistics.Win.Alpha.Transparent
+        Me.grdRecItems.DisplayLayout.Override.HeaderAppearance = Appearance20
+        Appearance21.BorderColor = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Me.grdRecItems.DisplayLayout.Override.RowAppearance = Appearance21
+        Appearance22.BackColor = System.Drawing.Color.FromArgb(CType(CType(233, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(199, Byte), Integer))
+        Appearance22.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Appearance22.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Me.grdRecItems.DisplayLayout.Override.RowSelectorAppearance = Appearance22
+        Me.grdRecItems.DisplayLayout.Override.RowSelectorWidth = 12
+        Me.grdRecItems.DisplayLayout.Override.RowSpacingBefore = 2
+        Appearance23.BackColor = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Appearance23.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(233, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(199, Byte), Integer))
+        Appearance23.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Appearance23.ForeColor = System.Drawing.Color.Black
+        Me.grdRecItems.DisplayLayout.Override.SelectedRowAppearance = Appearance23
+        Me.grdRecItems.DisplayLayout.RowConnectorColor = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(131, Byte), Integer))
+        Me.grdRecItems.DisplayLayout.RowConnectorStyle = Infragistics.Win.UltraWinGrid.RowConnectorStyle.Solid
+        Me.grdRecItems.Dock = System.Windows.Forms.DockStyle.Top
+        Me.grdRecItems.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.grdRecItems.Location = New System.Drawing.Point(0, 349)
+        Me.grdRecItems.Name = "grdRecItems"
+        Me.grdRecItems.Size = New System.Drawing.Size(982, 131)
+        Me.grdRecItems.TabIndex = 9
+        '
+        'UltraCalcManager1
+        '
+        Me.UltraCalcManager1.ContainingControl = Me
+        '
+        'dsRecItems
+        '
+        UltraDataColumn1.DataType = GetType(System.Guid)
+        UltraDataColumn4.DataType = GetType(System.Guid)
+        UltraDataColumn9.DataType = GetType(Integer)
+        Me.dsRecItems.Band.Columns.AddRange(New Object() {UltraDataColumn1, UltraDataColumn2, UltraDataColumn3, UltraDataColumn4, UltraDataColumn5, UltraDataColumn6, UltraDataColumn7, UltraDataColumn8, UltraDataColumn9})
+        Me.dsRecItems.Band.Key = "rec_items"
+        '
+        'lvRecPos
+        '
+        Me.lvRecPos.AllowDrop = True
+        Me.lvRecPos.Dock = System.Windows.Forms.DockStyle.Top
+        Me.lvRecPos.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.lvRecPos.ItemSettings.AllowEdit = Infragistics.Win.DefaultableBoolean.[False]
+        Me.lvRecPos.ItemSettings.HotTracking = True
+        Me.lvRecPos.Location = New System.Drawing.Point(0, 281)
+        Me.lvRecPos.Name = "lvRecPos"
+        Me.lvRecPos.Size = New System.Drawing.Size(982, 68)
+        Me.lvRecPos.TabIndex = 6
+        Me.lvRecPos.ViewSettingsIcons.ItemSize = New System.Drawing.Size(100, 0)
+        '
+        'Panel2
+        '
+        Me.Panel2.Controls.Add(Me.btnRemove)
+        Me.Panel2.Controls.Add(Me.btnAdd)
+        Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel2.Location = New System.Drawing.Point(0, 251)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(982, 30)
+        Me.Panel2.TabIndex = 3
+        '
+        'btnRemove
+        '
+        Me.btnRemove.Dock = System.Windows.Forms.DockStyle.Left
+        Me.btnRemove.Enabled = False
+        Me.btnRemove.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.btnRemove.Location = New System.Drawing.Point(141, 0)
+        Me.btnRemove.Name = "btnRemove"
+        Me.btnRemove.Size = New System.Drawing.Size(126, 30)
+        Me.btnRemove.TabIndex = 1
+        Me.btnRemove.Text = "從清單中移除"
+        '
+        'btnAdd
+        '
+        Me.btnAdd.Dock = System.Windows.Forms.DockStyle.Left
+        Me.btnAdd.Enabled = False
+        Me.btnAdd.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.btnAdd.Location = New System.Drawing.Point(0, 0)
+        Me.btnAdd.Name = "btnAdd"
+        Me.btnAdd.Size = New System.Drawing.Size(141, 30)
+        Me.btnAdd.TabIndex = 0
+        Me.btnAdd.Text = "加入清單"
+        '
+        'UltraSplitter1
+        '
+        Me.UltraSplitter1.BackColor = System.Drawing.SystemColors.Control
+        Me.UltraSplitter1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.UltraSplitter1.Location = New System.Drawing.Point(0, 245)
+        Me.UltraSplitter1.Name = "UltraSplitter1"
+        Me.UltraSplitter1.RestoreExtent = 207
+        Me.UltraSplitter1.Size = New System.Drawing.Size(982, 6)
+        Me.UltraSplitter1.TabIndex = 2
+        '
+        'gridPos
+        '
+        Me.gridPos.AllowDrop = True
+        Me.gridPos.CalcManager = Me.UltraCalcManager1
+        Me.gridPos.DataSource = Me.dsPos
+        Appearance24.BackColor = System.Drawing.Color.White
+        Me.gridPos.DisplayLayout.Appearance = Appearance24
+        UltraGridColumn10.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        UltraGridColumn10.Header.Caption = "未結採購單號"
+        UltraGridColumn10.Header.VisiblePosition = 0
+        UltraGridColumn11.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance18.TextHAlignAsString = "Right"
+        UltraGridColumn11.CellAppearance = Appearance18
+        Appearance25.TextHAlignAsString = "Right"
+        UltraGridColumn11.Header.Appearance = Appearance25
+        UltraGridColumn11.Header.Caption = "項目數量"
+        UltraGridColumn11.Header.VisiblePosition = 1
+        UltraGridColumn12.Header.VisiblePosition = 2
+        UltraGridBand2.Columns.AddRange(New Object() {UltraGridColumn10, UltraGridColumn11, UltraGridColumn12})
+        Appearance26.FontData.SizeInPoints = 8.0!
+        UltraGridBand2.Header.Appearance = Appearance26
+        Appearance27.FontData.SizeInPoints = 11.0!
+        UltraGridBand2.Override.CellAppearance = Appearance27
+        UltraGridBand2.Override.CellClickAction = Infragistics.Win.UltraWinGrid.CellClickAction.RowSelect
+        Appearance28.FontData.SizeInPoints = 11.0!
+        UltraGridBand2.Override.HeaderAppearance = Appearance28
+        UltraGridBand2.Override.RowSelectors = Infragistics.Win.DefaultableBoolean.[True]
+        UltraGridBand2.Override.RowSelectorStyle = Infragistics.Win.HeaderStyle.WindowsVista
+        UltraGridBand2.RowLayoutStyle = Infragistics.Win.UltraWinGrid.RowLayoutStyle.ColumnLayout
+        UltraGridColumn13.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance29.TextHAlignAsString = "Left"
+        UltraGridColumn13.Header.Appearance = Appearance29
+        UltraGridColumn13.Header.VisiblePosition = 0
+        UltraGridColumn13.Hidden = True
+        UltraGridColumn14.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance30.TextHAlignAsString = "Left"
+        UltraGridColumn14.Header.Appearance = Appearance30
+        UltraGridColumn14.Header.VisiblePosition = 1
+        UltraGridColumn14.Hidden = True
+        UltraGridColumn15.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance31.TextHAlignAsString = "Left"
+        UltraGridColumn15.Header.Appearance = Appearance31
+        UltraGridColumn15.Header.Caption = "產品代碼"
+        UltraGridColumn15.Header.VisiblePosition = 2
+        UltraGridColumn16.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance32.TextHAlignAsString = "Left"
+        UltraGridColumn16.Header.Appearance = Appearance32
+        UltraGridColumn16.Header.Caption = "產品名稱"
+        UltraGridColumn16.Header.VisiblePosition = 3
+        UltraGridColumn16.Width = 191
+        UltraGridColumn17.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance33.TextHAlignAsString = "Left"
+        UltraGridColumn17.Header.Appearance = Appearance33
+        UltraGridColumn17.Header.Caption = "規格"
+        UltraGridColumn17.Header.VisiblePosition = 4
+        UltraGridColumn17.Width = 200
+        UltraGridColumn18.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance34.TextHAlignAsString = "Left"
+        UltraGridColumn18.Header.Appearance = Appearance34
+        UltraGridColumn18.Header.Caption = "單位"
+        UltraGridColumn18.Header.VisiblePosition = 5
+        UltraGridColumn18.Width = 81
+        UltraGridColumn19.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance35.TextHAlignAsString = "Right"
+        UltraGridColumn19.CellAppearance = Appearance35
+        Appearance36.TextHAlignAsString = "Right"
+        UltraGridColumn19.Header.Appearance = Appearance36
+        UltraGridColumn19.Header.Caption = "採購數量"
+        UltraGridColumn19.Header.VisiblePosition = 6
+        UltraGridColumn19.Width = 95
+        UltraGridColumn20.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance37.TextHAlignAsString = "Right"
+        UltraGridColumn20.CellAppearance = Appearance37
+        Appearance38.TextHAlignAsString = "Right"
+        UltraGridColumn20.Header.Appearance = Appearance38
+        UltraGridColumn20.Header.Caption = "已收貨數量"
+        UltraGridColumn20.Header.VisiblePosition = 7
+        UltraGridColumn20.Width = 101
+        Appearance39.TextHAlignAsString = "Right"
+        UltraGridColumn21.CellAppearance = Appearance39
+        UltraGridColumn21.Formula = "[qty] - [rec_qty]"
+        Appearance40.TextHAlignAsString = "Right"
+        UltraGridColumn21.Header.Appearance = Appearance40
+        UltraGridColumn21.Header.Caption = "剩餘數量"
+        UltraGridColumn21.Header.VisiblePosition = 8
+        UltraGridColumn21.Width = 93
+        UltraGridBand3.Columns.AddRange(New Object() {UltraGridColumn13, UltraGridColumn14, UltraGridColumn15, UltraGridColumn16, UltraGridColumn17, UltraGridColumn18, UltraGridColumn19, UltraGridColumn20, UltraGridColumn21})
+        Appearance41.FontData.SizeInPoints = 9.0!
+        UltraGridBand3.Header.Appearance = Appearance41
+        Appearance42.FontData.SizeInPoints = 11.0!
+        UltraGridBand3.Override.CellAppearance = Appearance42
+        UltraGridBand3.Override.CellClickAction = Infragistics.Win.UltraWinGrid.CellClickAction.RowSelect
+        Appearance43.FontData.SizeInPoints = 11.0!
+        UltraGridBand3.Override.HeaderAppearance = Appearance43
+        UltraGridBand3.Override.RowSelectors = Infragistics.Win.DefaultableBoolean.[True]
+        UltraGridBand3.Override.RowSelectorStyle = Infragistics.Win.HeaderStyle.WindowsVista
+        Me.gridPos.DisplayLayout.BandsSerializer.Add(UltraGridBand2)
+        Me.gridPos.DisplayLayout.BandsSerializer.Add(UltraGridBand3)
+        Appearance60.BackColor = System.Drawing.Color.Transparent
+        Me.gridPos.DisplayLayout.Override.CardAreaAppearance = Appearance60
+        Appearance61.BackColor = System.Drawing.Color.FromArgb(CType(CType(89, Byte), Integer), CType(CType(135, Byte), Integer), CType(CType(214, Byte), Integer))
+        Appearance61.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(7, Byte), Integer), CType(CType(59, Byte), Integer), CType(CType(150, Byte), Integer))
+        Appearance61.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Appearance61.FontData.BoldAsString = "True"
+        Appearance61.FontData.Name = "Arial"
+        Appearance61.FontData.SizeInPoints = 10.0!
+        Appearance61.ForeColor = System.Drawing.Color.White
+        Appearance61.ThemedElementAlpha = Infragistics.Win.Alpha.Transparent
+        Me.gridPos.DisplayLayout.Override.HeaderAppearance = Appearance61
+        Appearance62.BackColor = System.Drawing.Color.FromArgb(CType(CType(89, Byte), Integer), CType(CType(135, Byte), Integer), CType(CType(214, Byte), Integer))
+        Appearance62.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(7, Byte), Integer), CType(CType(59, Byte), Integer), CType(CType(150, Byte), Integer))
+        Appearance62.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Me.gridPos.DisplayLayout.Override.RowSelectorAppearance = Appearance62
+        Appearance63.BackColor = System.Drawing.Color.FromArgb(CType(CType(251, Byte), Integer), CType(CType(230, Byte), Integer), CType(CType(148, Byte), Integer))
+        Appearance63.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(149, Byte), Integer), CType(CType(21, Byte), Integer))
+        Appearance63.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
+        Me.gridPos.DisplayLayout.Override.SelectedRowAppearance = Appearance63
+        Me.gridPos.Dock = System.Windows.Forms.DockStyle.Top
+        Me.gridPos.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.gridPos.Location = New System.Drawing.Point(0, 114)
+        Me.gridPos.Name = "gridPos"
+        Me.gridPos.Size = New System.Drawing.Size(982, 131)
+        Me.gridPos.TabIndex = 1
+        '
+        'dsPos
+        '
+        UltraDataColumn10.DataType = GetType(System.Guid)
+        UltraDataColumn16.DataType = GetType(Integer)
+        UltraDataColumn17.DataType = GetType(Integer)
+        UltraDataColumn18.DataType = GetType(Integer)
+        UltraDataBand1.Columns.AddRange(New Object() {UltraDataColumn10, UltraDataColumn11, UltraDataColumn12, UltraDataColumn13, UltraDataColumn14, UltraDataColumn15, UltraDataColumn16, UltraDataColumn17, UltraDataColumn18})
+        Me.dsPos.Band.ChildBands.AddRange(New Object() {UltraDataBand1})
+        Me.dsPos.Band.Columns.AddRange(New Object() {UltraDataColumn19, UltraDataColumn20})
+        Me.dsPos.Band.Key = "pos010"
+        '
+        'Panel3
+        '
+        Me.Panel3.Controls.Add(Me.Panel5)
+        Me.Panel3.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel3.Location = New System.Drawing.Point(0, 71)
+        Me.Panel3.Name = "Panel3"
+        Me.Panel3.Size = New System.Drawing.Size(982, 43)
+        Me.Panel3.TabIndex = 7
+        '
+        'Panel5
+        '
+        Me.Panel5.Controls.Add(Me.btnChange)
+        Me.Panel5.Controls.Add(Me.lblSupName)
+        Me.Panel5.Controls.Add(Me.UltraLabel2)
+        Me.Panel5.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.Panel5.Location = New System.Drawing.Point(0, 11)
+        Me.Panel5.Name = "Panel5"
+        Me.Panel5.Size = New System.Drawing.Size(982, 32)
+        Me.Panel5.TabIndex = 0
+        '
+        'btnChange
+        '
+        Me.btnChange.Dock = System.Windows.Forms.DockStyle.Left
+        Me.btnChange.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(136, Byte))
+        Me.btnChange.Location = New System.Drawing.Point(453, 0)
+        Me.btnChange.Name = "btnChange"
+        Me.btnChange.Size = New System.Drawing.Size(109, 32)
+        Me.btnChange.TabIndex = 8
+        Me.btnChange.Text = "選取廠商"
+        '
+        'lblSupName
+        '
+        Appearance64.TextHAlignAsString = "Left"
+        Appearance64.TextVAlignAsString = "Middle"
+        Me.lblSupName.Appearance = Appearance64
+        Me.lblSupName.Dock = System.Windows.Forms.DockStyle.Left
+        Me.lblSupName.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSupName.Location = New System.Drawing.Point(69, 0)
+        Me.lblSupName.Name = "lblSupName"
+        Me.lblSupName.Size = New System.Drawing.Size(384, 32)
+        Me.lblSupName.TabIndex = 7
+        '
+        'UltraLabel2
+        '
+        Appearance65.TextHAlignAsString = "Right"
+        Appearance65.TextVAlignAsString = "Middle"
+        Me.UltraLabel2.Appearance = Appearance65
+        Me.UltraLabel2.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel2.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.UltraLabel2.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel2.Name = "UltraLabel2"
+        Me.UltraLabel2.Size = New System.Drawing.Size(69, 32)
+        Me.UltraLabel2.TabIndex = 6
+        Me.UltraLabel2.Text = "廠商:"
+        '
+        'Panel4
+        '
+        Me.Panel4.Controls.Add(Me.txtComment)
+        Me.Panel4.Controls.Add(Me.UltraLabel5)
+        Me.Panel4.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel4.Location = New System.Drawing.Point(0, 25)
+        Me.Panel4.Name = "Panel4"
+        Me.Panel4.Size = New System.Drawing.Size(982, 46)
+        Me.Panel4.TabIndex = 8
+        '
+        'txtComment
+        '
+        Appearance66.BackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(225, Byte), Integer))
+        Me.txtComment.Appearance = Appearance66
+        Me.txtComment.AutoSize = False
+        Me.txtComment.BackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(225, Byte), Integer))
+        Me.txtComment.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.txtComment.Location = New System.Drawing.Point(24, 0)
+        Me.txtComment.Multiline = True
+        Me.txtComment.Name = "txtComment"
+        Me.txtComment.Scrollbars = System.Windows.Forms.ScrollBars.Vertical
+        Me.txtComment.Size = New System.Drawing.Size(958, 46)
+        Me.txtComment.TabIndex = 1
+        '
+        'UltraLabel5
+        '
+        Appearance67.TextHAlignAsString = "Center"
+        Appearance67.TextVAlignAsString = "Middle"
+        Me.UltraLabel5.Appearance = Appearance67
+        Me.UltraLabel5.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel5.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
+        Me.UltraLabel5.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel5.Name = "UltraLabel5"
+        Me.UltraLabel5.Size = New System.Drawing.Size(24, 46)
+        Me.UltraLabel5.TabIndex = 0
+        Me.UltraLabel5.Text = "備註"
+        '
+        '_frmReceivingEditor_Toolbars_Dock_Area_Left
+        '
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Left.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Left.BackColor = System.Drawing.SystemColors.Control
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Left.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Left
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Left.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Left.Location = New System.Drawing.Point(0, 29)
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Left.Name = "_frmReceivingEditor_Toolbars_Dock_Area_Left"
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Left.Size = New System.Drawing.Size(0, 449)
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Left.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'UltraToolbarsManager1
+        '
+        Appearance6.FontData.SizeInPoints = 11.0!
+        Me.UltraToolbarsManager1.Appearance = Appearance6
+        Me.UltraToolbarsManager1.DesignerFlags = 1
+        Me.UltraToolbarsManager1.DockWithinContainer = Me
+        Me.UltraToolbarsManager1.DockWithinContainerBaseType = GetType(System.Windows.Forms.Form)
+        Me.UltraToolbarsManager1.ShowFullMenusDelay = 500
+        UltraToolbar1.DockedColumn = 0
+        UltraToolbar1.DockedRow = 0
+        UltraToolbar1.NonInheritedTools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool1, ButtonTool3, ButtonTool7, ButtonTool4})
+        Appearance7.FontData.SizeInPoints = 11.0!
+        UltraToolbar1.Settings.Appearance = Appearance7
+        Appearance8.FontData.SizeInPoints = 11.0!
+        UltraToolbar1.Settings.ToolAppearance = Appearance8
+        UltraToolbar1.Settings.ToolDisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        UltraToolbar1.Text = "UltraToolbar1"
+        Me.UltraToolbarsManager1.Toolbars.AddRange(New Infragistics.Win.UltraWinToolbars.UltraToolbar() {UltraToolbar1})
+        Appearance9.FontData.SizeInPoints = 11.0!
+        Appearance9.Image = Global.Clinic13.My.Resources.Resources.PurpleSquare
+        ButtonTool2.SharedPropsInternal.AppearancesSmall.Appearance = Appearance9
+        ButtonTool2.SharedPropsInternal.Caption = "關閉"
+        ButtonTool2.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        Appearance10.Image = CType(resources.GetObject("Appearance10.Image"), Object)
+        ButtonTool5.SharedPropsInternal.AppearancesSmall.Appearance = Appearance10
+        ButtonTool5.SharedPropsInternal.Caption = "儲存"
+        ButtonTool5.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        Appearance11.Image = CType(resources.GetObject("Appearance11.Image"), Object)
+        ButtonTool6.SharedPropsInternal.AppearancesSmall.Appearance = Appearance11
+        ButtonTool6.SharedPropsInternal.Caption = "收貨確認"
+        ButtonTool6.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        Appearance12.Image = CType(resources.GetObject("Appearance12.Image"), Object)
+        ButtonTool8.SharedPropsInternal.AppearancesSmall.Appearance = Appearance12
+        ButtonTool8.SharedPropsInternal.Caption = "刪除"
+        ButtonTool8.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        Me.UltraToolbarsManager1.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool2, ButtonTool5, ButtonTool6, ButtonTool8})
+        '
+        '_frmReceivingEditor_Toolbars_Dock_Area_Right
+        '
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Right.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Right.BackColor = System.Drawing.SystemColors.Control
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Right.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Right
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Right.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Right.Location = New System.Drawing.Point(982, 29)
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Right.Name = "_frmReceivingEditor_Toolbars_Dock_Area_Right"
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Right.Size = New System.Drawing.Size(0, 449)
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Right.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_frmReceivingEditor_Toolbars_Dock_Area_Top
+        '
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Top.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Top.BackColor = System.Drawing.SystemColors.Control
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Top.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Top
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Top.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Top.Location = New System.Drawing.Point(0, 0)
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Top.Name = "_frmReceivingEditor_Toolbars_Dock_Area_Top"
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Top.Size = New System.Drawing.Size(982, 29)
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Top.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_frmReceivingEditor_Toolbars_Dock_Area_Bottom
+        '
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Bottom.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Bottom.BackColor = System.Drawing.SystemColors.Control
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Bottom.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Bottom
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Bottom.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Bottom.Location = New System.Drawing.Point(0, 478)
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Bottom.Name = "_frmReceivingEditor_Toolbars_Dock_Area_Bottom"
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Bottom.Size = New System.Drawing.Size(982, 0)
+        Me._frmReceivingEditor_Toolbars_Dock_Area_Bottom.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'bwUpdate
+        '
+        '
+        'frmReceivingEditor
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(982, 478)
+        Me.Controls.Add(Me.frmReceivingEditor_Fill_Panel)
+        Me.Controls.Add(Me._frmReceivingEditor_Toolbars_Dock_Area_Left)
+        Me.Controls.Add(Me._frmReceivingEditor_Toolbars_Dock_Area_Right)
+        Me.Controls.Add(Me._frmReceivingEditor_Toolbars_Dock_Area_Bottom)
+        Me.Controls.Add(Me._frmReceivingEditor_Toolbars_Dock_Area_Top)
+        Me.Name = "frmReceivingEditor"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.Text = "收貨單"
+        Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
+        Me.Panel1.ResumeLayout(False)
+        Me.Panel1.PerformLayout()
+        CType(Me.txtReceiverName, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dteReceiveDate, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.frmReceivingEditor_Fill_Panel.ClientArea.ResumeLayout(False)
+        Me.frmReceivingEditor_Fill_Panel.ResumeLayout(False)
+        CType(Me.grdRecItems, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.UltraCalcManager1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dsRecItems, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.lvRecPos, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel2.ResumeLayout(False)
+        CType(Me.gridPos, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dsPos, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel3.ResumeLayout(False)
+        Me.Panel5.ResumeLayout(False)
+        Me.Panel4.ResumeLayout(False)
+        CType(Me.txtComment, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+
+    End Sub
+    Friend WithEvents Panel1 As System.Windows.Forms.Panel
+    Friend WithEvents UltraLabel1 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents lblReceivingNo As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents UltraToolbarsManager1 As Infragistics.Win.UltraWinToolbars.UltraToolbarsManager
+    Friend WithEvents frmReceivingEditor_Fill_Panel As Infragistics.Win.Misc.UltraPanel
+    Friend WithEvents _frmReceivingEditor_Toolbars_Dock_Area_Left As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmReceivingEditor_Toolbars_Dock_Area_Right As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmReceivingEditor_Toolbars_Dock_Area_Top As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmReceivingEditor_Toolbars_Dock_Area_Bottom As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents dsPos As Infragistics.Win.UltraWinDataSource.UltraDataSource
+    Friend WithEvents gridPos As Infragistics.Win.UltraWinGrid.UltraGrid
+    Friend WithEvents UltraSplitter1 As Infragistics.Win.Misc.UltraSplitter
+    Friend WithEvents Panel2 As System.Windows.Forms.Panel
+    Friend WithEvents btnAdd As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents btnRemove As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents lvRecPos As Infragistics.Win.UltraWinListView.UltraListView
+    Friend WithEvents UltraLabel3 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents btnChangeReceiver As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents txtReceiverName As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents Panel3 As System.Windows.Forms.Panel
+    Friend WithEvents UltraLabel4 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents dteReceiveDate As Infragistics.Win.UltraWinEditors.UltraDateTimeEditor
+    Friend WithEvents Panel4 As System.Windows.Forms.Panel
+    Friend WithEvents UltraLabel5 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents txtComment As Infragistics.Win.UltraWinEditors.UltraTextEditor
+    Friend WithEvents grdRecItems As Infragistics.Win.UltraWinGrid.UltraGrid
+    Friend WithEvents dsRecItems As Infragistics.Win.UltraWinDataSource.UltraDataSource
+    Friend WithEvents UltraCalcManager1 As Infragistics.Win.UltraWinCalcManager.UltraCalcManager
+    Friend WithEvents Panel5 As System.Windows.Forms.Panel
+    Friend WithEvents btnChange As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents lblSupName As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents UltraLabel2 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents bwUpdate As System.ComponentModel.BackgroundWorker
+End Class

@@ -1,0 +1,310 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class frmReportList
+    Inherits System.Windows.Forms.Form
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
+        Dim UltraToolbar1 As Infragistics.Win.UltraWinToolbars.UltraToolbar = New Infragistics.Win.UltraWinToolbars.UltraToolbar("UltraToolbar1")
+        Dim ButtonTool1 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuClose")
+        Dim PopupMenuTool4 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("管理報表")
+        Dim PopupMenuTool5 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuStatAnalysis")
+        Dim ButtonTool2 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuClose")
+        Dim Appearance22 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim PopupMenuTool2 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuContract")
+        Dim ButtonTool4 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuDoctorContract")
+        Dim ButtonTool5 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuEmployeeBonus")
+        Dim ButtonTool3 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuDoctorContract")
+        Dim ButtonTool6 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuEmployeeBonus")
+        Dim PopupMenuTool3 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuStatAnalysis")
+        Dim ButtonTool36 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuBalanceDailyReport")
+        Dim ButtonTool11 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuNewCustSource")
+        Dim ButtonTool25 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuCashBonusList")
+        Dim ButtonTool26 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuProdSale")
+        Dim ButtonTool29 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuMonthlyStat")
+        Dim ButtonTool7 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuClassSale")
+        Dim ButtonTool32 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuInvoiceList")
+        Dim ButtonTool27 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuSelfProdCost")
+        Dim ButtonTool28 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuConsumeItemCost")
+        Dim ButtonTool30 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuRevenueStatYr")
+        Dim ButtonTool10 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuNewCustSource")
+        Dim ButtonTool9 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuBalanceDailyReport")
+        Dim PopupMenuTool6 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuFinance")
+        Dim ButtonTool14 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuSalary")
+        Dim ButtonTool13 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuSalary")
+        Dim ButtonTool15 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuCashBonus")
+        Dim ButtonTool16 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuClassSale")
+        Dim ButtonTool17 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuProdSale")
+        Dim ButtonTool18 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuSelfProdCost")
+        Dim ButtonTool19 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuConsumeItemCost")
+        Dim ButtonTool20 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuSalesAnalysis")
+        Dim ButtonTool21 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuMonthlyStat")
+        Dim ButtonTool22 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuMedDurableStat1")
+        Dim ButtonTool23 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuMedDurableStat2")
+        Dim ButtonTool24 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuDropDurable")
+        Dim ButtonTool8 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuCashBonusList")
+        Dim ButtonTool31 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuRevenueStatYr")
+        Dim ButtonTool33 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuInvoiceList")
+        Dim PopupMenuTool7 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("mnuSaleReport")
+        Dim ButtonTool38 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuSaleCloseDaily")
+        Dim ButtonTool37 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("mnuSaleCloseDaily")
+        Dim PopupMenuTool8 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("管理報表")
+        Dim Appearance12 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim ButtonTool35 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("未付清訂單明細")
+        Dim PopupMenuTool10 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("日報表")
+        Dim PopupMenuTool11 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("月報表")
+        Dim PopupMenuTool12 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("年報表")
+        Dim ButtonTool12 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("療程銷售清單")
+        Dim ButtonTool34 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("保養品銷售清單")
+        Dim ButtonTool40 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("療程銷售價格分析")
+        Dim ButtonTool41 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("保養品銷售價格分析")
+        Dim ButtonTool39 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("未付清訂單明細")
+        Dim PopupMenuTool13 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("日報表")
+        Dim ButtonTool46 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("當日實收明細")
+        Dim PopupMenuTool14 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("月報表")
+        Dim ButtonTool48 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("當月實收明細")
+        Dim ButtonTool50 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("當月新增訂單明細")
+        Dim ButtonTool51 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("月銷售統計(依分類)")
+        Dim ButtonTool52 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("月銷售統計(依療程)")
+        Dim ButtonTool53 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("保養品/耗材領貨明細")
+        Dim ButtonTool54 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("保養品/耗材庫存明細")
+        Dim ButtonTool60 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("贈品統計")
+        Dim ButtonTool61 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("公關統計")
+        Dim ButtonTool62 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("手術記錄")
+        Dim ButtonTool63 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("新客諮詢成交分析")
+        Dim ButtonTool64 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("新客諮詢統計表")
+        Dim ButtonTool65 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("新客諮詢來源分析表")
+        Dim ButtonTool66 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("手刷單報表")
+        Dim PopupMenuTool15 As Infragistics.Win.UltraWinToolbars.PopupMenuTool = New Infragistics.Win.UltraWinToolbars.PopupMenuTool("年報表")
+        Dim ButtonTool74 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("年新增訂單實收明細")
+        Dim ButtonTool75 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("年銷售統計(依分類)")
+        Dim ButtonTool76 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("年銷售統計(依療程)")
+        Dim ButtonTool42 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("療程銷售清單")
+        Dim ButtonTool43 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("保養品銷售清單")
+        Dim ButtonTool44 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("療程銷售價格分析")
+        Dim ButtonTool45 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("保養品銷售價格分析")
+        Dim ButtonTool47 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("當日實收明細")
+        Dim ButtonTool49 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("當月實收明細")
+        Dim ButtonTool55 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("當月新增訂單明細")
+        Dim ButtonTool56 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("月銷售統計(依分類)")
+        Dim ButtonTool57 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("月銷售統計(依療程)")
+        Dim ButtonTool58 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("保養品/耗材領貨明細")
+        Dim ButtonTool59 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("保養品/耗材庫存明細")
+        Dim ButtonTool67 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("贈品統計")
+        Dim ButtonTool68 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("公關統計")
+        Dim ButtonTool69 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("手術記錄")
+        Dim ButtonTool70 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("新客諮詢成交分析")
+        Dim ButtonTool71 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("新客諮詢統計表")
+        Dim ButtonTool72 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("新客諮詢來源分析表")
+        Dim ButtonTool73 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("手刷單報表")
+        Dim ButtonTool77 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("年新增訂單實收明細")
+        Dim ButtonTool78 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("年銷售統計(依分類)")
+        Dim ButtonTool79 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("年銷售統計(依療程)")
+        Me.frmReportList_Fill_Panel = New Infragistics.Win.Misc.UltraPanel()
+        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
+        Me._frmReportList_Toolbars_Dock_Area_Left = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.UltraToolbarsManager1 = New Infragistics.Win.UltraWinToolbars.UltraToolbarsManager(Me.components)
+        Me._frmReportList_Toolbars_Dock_Area_Right = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._frmReportList_Toolbars_Dock_Area_Top = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me._frmReportList_Toolbars_Dock_Area_Bottom = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.frmReportList_Fill_Panel.ClientArea.SuspendLayout()
+        Me.frmReportList_Fill_Panel.SuspendLayout()
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'frmReportList_Fill_Panel
+        '
+        '
+        'frmReportList_Fill_Panel.ClientArea
+        '
+        Me.frmReportList_Fill_Panel.ClientArea.Controls.Add(Me.TableLayoutPanel1)
+        Me.frmReportList_Fill_Panel.Cursor = System.Windows.Forms.Cursors.Default
+        Me.frmReportList_Fill_Panel.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.frmReportList_Fill_Panel.Location = New System.Drawing.Point(0, 50)
+        Me.frmReportList_Fill_Panel.Name = "frmReportList_Fill_Panel"
+        Me.frmReportList_Fill_Panel.Size = New System.Drawing.Size(842, 258)
+        Me.frmReportList_Fill_Panel.TabIndex = 0
+        '
+        'TableLayoutPanel1
+        '
+        Me.TableLayoutPanel1.ColumnCount = 3
+        Me.TableLayoutPanel1.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 5.0!))
+        Me.TableLayoutPanel1.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 90.0!))
+        Me.TableLayoutPanel1.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 5.0!))
+        Me.TableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.TableLayoutPanel1.Location = New System.Drawing.Point(0, 0)
+        Me.TableLayoutPanel1.Name = "TableLayoutPanel1"
+        Me.TableLayoutPanel1.RowCount = 1
+        Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
+        Me.TableLayoutPanel1.Size = New System.Drawing.Size(842, 258)
+        Me.TableLayoutPanel1.TabIndex = 0
+        '
+        '_frmReportList_Toolbars_Dock_Area_Left
+        '
+        Me._frmReportList_Toolbars_Dock_Area_Left.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmReportList_Toolbars_Dock_Area_Left.BackColor = System.Drawing.SystemColors.Control
+        Me._frmReportList_Toolbars_Dock_Area_Left.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Left
+        Me._frmReportList_Toolbars_Dock_Area_Left.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmReportList_Toolbars_Dock_Area_Left.Location = New System.Drawing.Point(0, 50)
+        Me._frmReportList_Toolbars_Dock_Area_Left.Name = "_frmReportList_Toolbars_Dock_Area_Left"
+        Me._frmReportList_Toolbars_Dock_Area_Left.Size = New System.Drawing.Size(0, 258)
+        Me._frmReportList_Toolbars_Dock_Area_Left.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'UltraToolbarsManager1
+        '
+        Me.UltraToolbarsManager1.DesignerFlags = 1
+        Me.UltraToolbarsManager1.DockWithinContainer = Me
+        Me.UltraToolbarsManager1.DockWithinContainerBaseType = GetType(System.Windows.Forms.Form)
+        Me.UltraToolbarsManager1.ShowFullMenusDelay = 500
+        UltraToolbar1.DockedColumn = 0
+        UltraToolbar1.DockedRow = 0
+        UltraToolbar1.NonInheritedTools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool1, PopupMenuTool4, PopupMenuTool5})
+        UltraToolbar1.Text = "UltraToolbar1"
+        Me.UltraToolbarsManager1.Toolbars.AddRange(New Infragistics.Win.UltraWinToolbars.UltraToolbar() {UltraToolbar1})
+        Appearance22.Image = Global.Clinic.My.Resources.Resources.PurpleSquare
+        ButtonTool2.SharedPropsInternal.AppearancesSmall.Appearance = Appearance22
+        ButtonTool2.SharedPropsInternal.Caption = "關閉"
+        ButtonTool2.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        PopupMenuTool2.SharedPropsInternal.Caption = "文件"
+        PopupMenuTool2.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool4, ButtonTool5})
+        ButtonTool3.SharedPropsInternal.Caption = "醫師合約書"
+        ButtonTool6.SharedPropsInternal.Caption = "員工薪資制度及獎勵辦法"
+        PopupMenuTool3.SharedPropsInternal.Caption = "客戶報表"
+        PopupMenuTool3.SharedPropsInternal.Visible = False
+        PopupMenuTool3.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool36, ButtonTool11, ButtonTool25, ButtonTool26, ButtonTool29, ButtonTool7, ButtonTool32, ButtonTool27, ButtonTool28, ButtonTool30})
+        ButtonTool10.SharedPropsInternal.Caption = "新客來源統計表"
+        ButtonTool9.SharedPropsInternal.Caption = "結帳日報表(客戶)"
+        PopupMenuTool6.SharedPropsInternal.Caption = "財務"
+        PopupMenuTool6.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool14})
+        ButtonTool13.SharedPropsInternal.Caption = "薪資"
+        ButtonTool15.SharedPropsInternal.Caption = "現金獎金分配表"
+        ButtonTool16.SharedPropsInternal.Caption = "課程銷售明細表"
+        ButtonTool17.SharedPropsInternal.Caption = "月產品銷售明細表"
+        ButtonTool18.SharedPropsInternal.Caption = "自用產品成本明細表"
+        ButtonTool19.SharedPropsInternal.Caption = "月耗材成本明細表"
+        ButtonTool20.SharedPropsInternal.Caption = "醫美營收各項分析統計表"
+        ButtonTool21.SharedPropsInternal.Caption = "月營收統計表"
+        ButtonTool22.SharedPropsInternal.Caption = "醫療耗材統計表-1"
+        ButtonTool23.SharedPropsInternal.Caption = "醫療耗材統計表-2"
+        ButtonTool24.SharedPropsInternal.Caption = "點滴耗材"
+        ButtonTool8.SharedPropsInternal.Caption = "現金獎金分配表"
+        ButtonTool31.SharedPropsInternal.Caption = "醫美年度各項營收統計報表"
+        ButtonTool33.SharedPropsInternal.Caption = "發票號碼清單"
+        PopupMenuTool7.SharedPropsInternal.Caption = "業務報表"
+        PopupMenuTool7.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool38})
+        ButtonTool37.SharedPropsInternal.Caption = "結帳日報表(業務)"
+        Appearance12.Image = Global.Clinic.My.Resources.Resources.Appointment
+        PopupMenuTool8.SharedPropsInternal.AppearancesSmall.Appearance = Appearance12
+        PopupMenuTool8.SharedPropsInternal.Caption = "管理報表"
+        PopupMenuTool8.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        PopupMenuTool8.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool35, PopupMenuTool10, PopupMenuTool11, PopupMenuTool12, ButtonTool12, ButtonTool34, ButtonTool40, ButtonTool41})
+        ButtonTool39.SharedPropsInternal.Caption = "未付清訂單明細"
+        PopupMenuTool13.SharedPropsInternal.Caption = "日報表"
+        PopupMenuTool13.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool46})
+        PopupMenuTool14.SharedPropsInternal.Caption = "月報表"
+        PopupMenuTool14.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool48, ButtonTool50, ButtonTool51, ButtonTool52, ButtonTool53, ButtonTool54, ButtonTool60, ButtonTool61, ButtonTool62, ButtonTool63, ButtonTool64, ButtonTool65, ButtonTool66})
+        PopupMenuTool15.SharedPropsInternal.Caption = "年報表"
+        PopupMenuTool15.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool74, ButtonTool75, ButtonTool76})
+        ButtonTool42.SharedPropsInternal.Caption = "療程銷售清單"
+        ButtonTool43.SharedPropsInternal.Caption = "保養品銷售清單"
+        ButtonTool44.SharedPropsInternal.Caption = "療程銷售價格分析"
+        ButtonTool45.SharedPropsInternal.Caption = "保養品銷售價格分析"
+        ButtonTool47.SharedPropsInternal.Caption = "當日實收明細"
+        ButtonTool49.SharedPropsInternal.Caption = "當月實收明細"
+        ButtonTool55.SharedPropsInternal.Caption = "當月新增訂單明細"
+        ButtonTool56.SharedPropsInternal.Caption = "月銷售統計(依分類)"
+        ButtonTool57.SharedPropsInternal.Caption = "月銷售統計(依療程)"
+        ButtonTool58.SharedPropsInternal.Caption = "保養品/耗材領貨明細"
+        ButtonTool59.SharedPropsInternal.Caption = "保養品/耗材庫存明細"
+        ButtonTool67.SharedPropsInternal.Caption = "贈品統計"
+        ButtonTool68.SharedPropsInternal.Caption = "公關統計"
+        ButtonTool69.SharedPropsInternal.Caption = "手術記錄"
+        ButtonTool70.SharedPropsInternal.Caption = "新客諮詢成交分析"
+        ButtonTool71.SharedPropsInternal.Caption = "新客諮詢統計表"
+        ButtonTool72.SharedPropsInternal.Caption = "新客諮詢來源分析表"
+        ButtonTool73.SharedPropsInternal.Caption = "手刷單報表"
+        ButtonTool77.SharedPropsInternal.Caption = "年新增訂單/實收明細"
+        ButtonTool78.SharedPropsInternal.Caption = "年銷售統計(依分類)"
+        ButtonTool79.SharedPropsInternal.Caption = "年銷售統計(依療程)"
+        Me.UltraToolbarsManager1.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool2, PopupMenuTool2, ButtonTool3, ButtonTool6, PopupMenuTool3, ButtonTool10, ButtonTool9, PopupMenuTool6, ButtonTool13, ButtonTool15, ButtonTool16, ButtonTool17, ButtonTool18, ButtonTool19, ButtonTool20, ButtonTool21, ButtonTool22, ButtonTool23, ButtonTool24, ButtonTool8, ButtonTool31, ButtonTool33, PopupMenuTool7, ButtonTool37, PopupMenuTool8, ButtonTool39, PopupMenuTool13, PopupMenuTool14, PopupMenuTool15, ButtonTool42, ButtonTool43, ButtonTool44, ButtonTool45, ButtonTool47, ButtonTool49, ButtonTool55, ButtonTool56, ButtonTool57, ButtonTool58, ButtonTool59, ButtonTool67, ButtonTool68, ButtonTool69, ButtonTool70, ButtonTool71, ButtonTool72, ButtonTool73, ButtonTool77, ButtonTool78, ButtonTool79})
+        Me.UltraToolbarsManager1.Visible = False
+        '
+        '_frmReportList_Toolbars_Dock_Area_Right
+        '
+        Me._frmReportList_Toolbars_Dock_Area_Right.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmReportList_Toolbars_Dock_Area_Right.BackColor = System.Drawing.SystemColors.Control
+        Me._frmReportList_Toolbars_Dock_Area_Right.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Right
+        Me._frmReportList_Toolbars_Dock_Area_Right.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmReportList_Toolbars_Dock_Area_Right.Location = New System.Drawing.Point(842, 50)
+        Me._frmReportList_Toolbars_Dock_Area_Right.Name = "_frmReportList_Toolbars_Dock_Area_Right"
+        Me._frmReportList_Toolbars_Dock_Area_Right.Size = New System.Drawing.Size(0, 258)
+        Me._frmReportList_Toolbars_Dock_Area_Right.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_frmReportList_Toolbars_Dock_Area_Top
+        '
+        Me._frmReportList_Toolbars_Dock_Area_Top.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmReportList_Toolbars_Dock_Area_Top.BackColor = System.Drawing.SystemColors.Control
+        Me._frmReportList_Toolbars_Dock_Area_Top.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Top
+        Me._frmReportList_Toolbars_Dock_Area_Top.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmReportList_Toolbars_Dock_Area_Top.Location = New System.Drawing.Point(0, 0)
+        Me._frmReportList_Toolbars_Dock_Area_Top.Name = "_frmReportList_Toolbars_Dock_Area_Top"
+        Me._frmReportList_Toolbars_Dock_Area_Top.Size = New System.Drawing.Size(842, 50)
+        Me._frmReportList_Toolbars_Dock_Area_Top.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        '_frmReportList_Toolbars_Dock_Area_Bottom
+        '
+        Me._frmReportList_Toolbars_Dock_Area_Bottom.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
+        Me._frmReportList_Toolbars_Dock_Area_Bottom.BackColor = System.Drawing.SystemColors.Control
+        Me._frmReportList_Toolbars_Dock_Area_Bottom.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Bottom
+        Me._frmReportList_Toolbars_Dock_Area_Bottom.ForeColor = System.Drawing.SystemColors.ControlText
+        Me._frmReportList_Toolbars_Dock_Area_Bottom.Location = New System.Drawing.Point(0, 308)
+        Me._frmReportList_Toolbars_Dock_Area_Bottom.Name = "_frmReportList_Toolbars_Dock_Area_Bottom"
+        Me._frmReportList_Toolbars_Dock_Area_Bottom.Size = New System.Drawing.Size(842, 0)
+        Me._frmReportList_Toolbars_Dock_Area_Bottom.ToolbarsManager = Me.UltraToolbarsManager1
+        '
+        'frmReportList
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(842, 308)
+        Me.Controls.Add(Me.frmReportList_Fill_Panel)
+        Me.Controls.Add(Me._frmReportList_Toolbars_Dock_Area_Left)
+        Me.Controls.Add(Me._frmReportList_Toolbars_Dock_Area_Right)
+        Me.Controls.Add(Me._frmReportList_Toolbars_Dock_Area_Bottom)
+        Me.Controls.Add(Me._frmReportList_Toolbars_Dock_Area_Top)
+        Me.Name = "frmReportList"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.Text = "報表清單"
+        Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
+        Me.frmReportList_Fill_Panel.ClientArea.ResumeLayout(False)
+        Me.frmReportList_Fill_Panel.ResumeLayout(False)
+        CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+
+    End Sub
+    Friend WithEvents UltraToolbarsManager1 As Infragistics.Win.UltraWinToolbars.UltraToolbarsManager
+    Friend WithEvents frmReportList_Fill_Panel As Infragistics.Win.Misc.UltraPanel
+    Friend WithEvents _frmReportList_Toolbars_Dock_Area_Left As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmReportList_Toolbars_Dock_Area_Right As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmReportList_Toolbars_Dock_Area_Top As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents _frmReportList_Toolbars_Dock_Area_Bottom As Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea
+    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
+End Class

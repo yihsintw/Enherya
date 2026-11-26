@@ -1,0 +1,183 @@
+﻿Imports Microsoft.Reporting.WinForms
+Imports BeautyDAL
+Imports BeautyBase
+Imports BeautyBase.Factory
+
+
+Public Class ucInvPos
+    Enum enuFormName
+        ucRevenue_State
+    End Enum
+
+    Private _yr As Integer
+    Public Property yr() As Integer
+        Get
+            Return _yr
+        End Get
+        Set(ByVal value As Integer)
+            _yr = value
+        End Set
+    End Property
+    Private _mon As Integer
+    Public Property mon() As Integer
+        Get
+            Return _mon
+        End Get
+        Set(ByVal value As Integer)
+            _mon = value
+        End Set
+    End Property
+
+    Private _formName As enuFormName
+    Public Property formName() As enuFormName
+        Get
+            Return _formName
+        End Get
+        Set(ByVal value As enuFormName)
+            _formName = value
+        End Set
+    End Property
+
+    Private _header_name As String
+    Public Property headerName() As String
+        Get
+            Return _header_name
+        End Get
+        Set(ByVal value As String)
+            _header_name = value
+        End Set
+    End Property
+
+
+    Private _dateFrom As Date
+    Public Property dateFrom() As Date
+        Get
+            Return _dateFrom
+        End Get
+        Set(ByVal value As Date)
+            _dateFrom = value
+        End Set
+    End Property
+
+    Private _dateEnd As Date
+    Public Property dateEnd() As Date
+        Get
+            Return _dateEnd
+        End Get
+        Set(ByVal value As Date)
+            _dateEnd = value
+        End Set
+    End Property
+
+    Private _InvList As List(Of rssp_InvPosResult)
+    Public Property InvList() As List(Of rssp_InvPosResult)
+        Get
+            Return _InvList
+        End Get
+        Set(ByVal value As List(Of rssp_InvPosResult))
+            _InvList = value
+        End Set
+    End Property
+
+
+    Sub New()
+
+        ' This call is required by the Windows Form Designer.
+        InitializeComponent()
+
+        ' Add any initialization after the InitializeComponent() call.
+    End Sub
+
+    Sub InitLoad()
+        ucDate.Year = DateTime.Today.Year
+        ucDate.Month = DateTime.Today.Month
+
+        Dim BranchList = Factory.GetBranchCompanies()
+        BranchList.Insert(0, New company_branch With {.company_id = 0, .company_name = "全部"})
+        cboBranch.DataSource = BranchList
+        cboBranch.DisplayMember = "company_name"
+        cboBranch.ValueMember = "company_id"
+        cboBranch.SelectedIndex = 0
+
+        yr = ucDate.Year
+        mon = ucDate.Month
+        InvList = RptFactory.instance.GetInvPos(yr, mon)
+    End Sub
+
+    Private Sub ReportViewer_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+        InitLoad()
+
+        Dim eResource As System.Reflection.Assembly = Reflection.Assembly.GetEntryAssembly()
+        Dim proj_name As String = eResource.GetName().Name.ToString()
+        Dim eResourceName As String = ""
+        Dim rds As ReportDataSource = Nothing
+
+        ReportViewer1.ProcessingMode = ProcessingMode.Local
+        AddHandler ReportViewer1.LocalReport.SubreportProcessing, AddressOf subReportProcessing
+
+        btnFind.PerformClick()
+    End Sub
+
+    Private Sub btnFind_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnFind.Click
+        ReportViewer1.Reset()
+        ReportViewer1.LocalReport.DataSources.Clear()
+
+        Dim eResource As System.Reflection.Assembly = Reflection.Assembly.GetEntryAssembly()
+        Dim proj_name As String = eResource.GetName().Name.ToString()
+        Dim eResourceName As String = ""
+
+        'ReportViewer1.LocalReport.DataSources.Clear()
+        Dim company_id As Integer = cboBranch.Value
+        Dim ReportFile As String = ""
+        ReportFile = "庫存採購報表.rdlc"
+        Dim rptName As String = ""
+
+        '主報表
+        eResourceName = String.Format("{0}.{1}", proj_name, ReportFile)
+        ReportViewer1.LocalReport.LoadReportDefinition(Me.GetType.Assembly.GetManifestResourceStream(eResourceName))
+
+        If ucDate.Year <> yr OrElse ucDate.Month <> mon Then
+            yr = ucDate.Year
+            mon = ucDate.Month
+            InvList = RptFactory.instance.GetInvPos(yr, mon)
+        End If
+
+        Dim rds As ReportDataSource = Nothing
+        Dim lst = InvList.ToList
+        If company_id > 0 Then
+            lst.Where(Function(p) p.company_id = company_id).ToList()
+        End If
+
+        If lst.Count = 0 Then
+            lst.Add(New rssp_InvPosResult)
+        End If
+
+        rds = New ReportDataSource("InvPos", lst)
+        ReportViewer1.LocalReport.DataSources.Add(rds)
+
+        ReportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.PrintLayout)
+        ReportViewer1.ZoomMode = ZoomMode.PageWidth
+
+        Me.ReportViewer1.RefreshReport()
+    End Sub
+
+    Dim strConn As String = RbdmsConfig.Config.GetItems("clinicConnectionString")
+    Sub subReportProcessing(ByVal sender As Object, ByVal e As SubreportProcessingEventArgs)
+        'Dim db As New BeautyDAL.BeautyClassesDataContext(strConn)
+        'Dim qry As Object = Nothing
+        ''clinicDataSet_ord010_it
+
+        'For Each sourceName In e.DataSourceNames
+        '    Select Case sourceName
+        '        Case "clinicDataSet_company"
+        '            qry = BeautyBase.Factory.GetCompany
+        '            If qry.count > 0 Then
+        '                CType(qry(0), BeautyDAL.company).report_name = headerName
+        '            End If
+        '    End Select
+        '    Dim rds As ReportDataSource = New ReportDataSource(sourceName, qry)
+        '    e.DataSources.Add(rds)
+        'Next
+
+    End Sub
+End Class

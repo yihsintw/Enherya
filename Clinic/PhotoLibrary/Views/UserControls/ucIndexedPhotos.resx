@@ -1,0 +1,3488 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Appearance40.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="txtMaxLoadingCount.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="txtMaxLoadingCount.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="txtMaxLoadingCount.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="txtMaxLoadingCount.Location" type="System.Drawing.Point, System.Drawing">
+    <value>78, 0</value>
+  </data>
+  <data name="txtMaxLoadingCount.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
+  </data>
+  <data name="txtMaxLoadingCount.Size" type="System.Drawing.Size, System.Drawing">
+    <value>61, 29</value>
+  </data>
+  <data name="txtMaxLoadingCount.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="txtMaxLoadingCount.Text" xml:space="preserve">
+    <value>200</value>
+  </data>
+  <data name="&gt;&gt;txtMaxLoadingCount.Name" xml:space="preserve">
+    <value>txtMaxLoadingCount</value>
+  </data>
+  <data name="&gt;&gt;txtMaxLoadingCount.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraTextEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;txtMaxLoadingCount.Parent" xml:space="preserve">
+    <value>Panel15</value>
+  </data>
+  <data name="&gt;&gt;txtMaxLoadingCount.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance37.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel17.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel17.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel17.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="UltraLabel17.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel17.Size" type="System.Drawing.Size, System.Drawing">
+    <value>78, 29</value>
+  </data>
+  <data name="UltraLabel17.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="UltraLabel17.Text" xml:space="preserve">
+    <value>最多載入:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel17.Name" xml:space="preserve">
+    <value>UltraLabel17</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel17.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel17.Parent" xml:space="preserve">
+    <value>Panel15</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel17.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="btnClearFilter.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Right</value>
+  </data>
+  <data name="btnClearFilter.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 9pt</value>
+  </data>
+  <data name="btnClearFilter.Location" type="System.Drawing.Point, System.Drawing">
+    <value>146, 0</value>
+  </data>
+  <data name="btnClearFilter.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 29</value>
+  </data>
+  <data name="btnClearFilter.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="btnClearFilter.Text" xml:space="preserve">
+    <value>清除搜尋條件</value>
+  </data>
+  <data name="&gt;&gt;btnClearFilter.Name" xml:space="preserve">
+    <value>btnClearFilter</value>
+  </data>
+  <data name="&gt;&gt;btnClearFilter.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;btnClearFilter.Parent" xml:space="preserve">
+    <value>Panel15</value>
+  </data>
+  <data name="&gt;&gt;btnClearFilter.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="Panel15.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel15.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 607</value>
+  </data>
+  <data name="Panel15.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 29</value>
+  </data>
+  <data name="Panel15.TabIndex" type="System.Int32, mscorlib">
+    <value>16</value>
+  </data>
+  <data name="&gt;&gt;Panel15.Name" xml:space="preserve">
+    <value>Panel15</value>
+  </data>
+  <data name="&gt;&gt;Panel15.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel15.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;Panel15.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance25.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
+  <data name="btnFindIndexed.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="btnFindIndexed.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="btnFindIndexed.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="btnFindIndexed.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 554</value>
+  </data>
+  <data name="btnFindIndexed.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 53</value>
+  </data>
+  <data name="btnFindIndexed.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="btnFindIndexed.Text" xml:space="preserve">
+    <value>搜尋</value>
+  </data>
+  <data name="&gt;&gt;btnFindIndexed.Name" xml:space="preserve">
+    <value>btnFindIndexed</value>
+  </data>
+  <data name="&gt;&gt;btnFindIndexed.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;btnFindIndexed.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;btnFindIndexed.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Panel14.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel14.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 544</value>
+  </data>
+  <data name="Panel14.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 10</value>
+  </data>
+  <data name="Panel14.TabIndex" type="System.Int32, mscorlib">
+    <value>14</value>
+  </data>
+  <data name="&gt;&gt;Panel14.Name" xml:space="preserve">
+    <value>Panel14</value>
+  </data>
+  <data name="&gt;&gt;Panel14.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel14.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;Panel14.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="txtOrderNum.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="txtOrderNum.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="txtOrderNum.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="txtOrderNum.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 23</value>
+  </data>
+  <data name="txtOrderNum.Size" type="System.Drawing.Size, System.Drawing">
+    <value>127, 27</value>
+  </data>
+  <data name="txtOrderNum.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;txtOrderNum.Name" xml:space="preserve">
+    <value>txtOrderNum</value>
+  </data>
+  <data name="&gt;&gt;txtOrderNum.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraTextEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;txtOrderNum.Parent" xml:space="preserve">
+    <value>pnlOrderNum</value>
+  </data>
+  <data name="&gt;&gt;txtOrderNum.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance58.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="lblOrderNum.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="lblOrderNum.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="lblOrderNum.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lblOrderNum.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="lblOrderNum.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 23</value>
+  </data>
+  <data name="lblOrderNum.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lblOrderNum.Text" xml:space="preserve">
+    <value>訂單編號:</value>
+  </data>
+  <data name="&gt;&gt;lblOrderNum.Name" xml:space="preserve">
+    <value>lblOrderNum</value>
+  </data>
+  <data name="&gt;&gt;lblOrderNum.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;lblOrderNum.Parent" xml:space="preserve">
+    <value>pnlOrderNum</value>
+  </data>
+  <data name="&gt;&gt;lblOrderNum.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="pnlOrderNum.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="pnlOrderNum.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 77</value>
+  </data>
+  <data name="pnlOrderNum.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 50</value>
+  </data>
+  <data name="pnlOrderNum.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;pnlOrderNum.Name" xml:space="preserve">
+    <value>pnlOrderNum</value>
+  </data>
+  <data name="&gt;&gt;pnlOrderNum.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnlOrderNum.Parent" xml:space="preserve">
+    <value>pnlPortraitRight.ClientArea</value>
+  </data>
+  <data name="&gt;&gt;pnlOrderNum.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtPR_Num.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="txtPR_Num.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="txtPR_Num.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="txtPR_Num.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 23</value>
+  </data>
+  <data name="txtPR_Num.Size" type="System.Drawing.Size, System.Drawing">
+    <value>127, 27</value>
+  </data>
+  <data name="txtPR_Num.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;txtPR_Num.Name" xml:space="preserve">
+    <value>txtPR_Num</value>
+  </data>
+  <data name="&gt;&gt;txtPR_Num.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraTextEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;txtPR_Num.Parent" xml:space="preserve">
+    <value>pnlPR_Num</value>
+  </data>
+  <data name="&gt;&gt;txtPR_Num.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance53.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="lblPR_Num.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="lblPR_Num.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="lblPR_Num.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lblPR_Num.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="lblPR_Num.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 23</value>
+  </data>
+  <data name="lblPR_Num.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lblPR_Num.Text" xml:space="preserve">
+    <value>肖像權編碼(十碼):</value>
+  </data>
+  <data name="&gt;&gt;lblPR_Num.Name" xml:space="preserve">
+    <value>lblPR_Num</value>
+  </data>
+  <data name="&gt;&gt;lblPR_Num.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;lblPR_Num.Parent" xml:space="preserve">
+    <value>pnlPR_Num</value>
+  </data>
+  <data name="&gt;&gt;lblPR_Num.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="pnlPR_Num.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="pnlPR_Num.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 27</value>
+  </data>
+  <data name="pnlPR_Num.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 50</value>
+  </data>
+  <data name="pnlPR_Num.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;pnlPR_Num.Name" xml:space="preserve">
+    <value>pnlPR_Num</value>
+  </data>
+  <data name="&gt;&gt;pnlPR_Num.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnlPR_Num.Parent" xml:space="preserve">
+    <value>pnlPortraitRight.ClientArea</value>
+  </data>
+  <data name="&gt;&gt;pnlPR_Num.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="chkPR_Agreement.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="chkPR_Agreement.Location" type="System.Drawing.Point, System.Drawing">
+    <value>100, 0</value>
+  </data>
+  <data name="chkPR_Agreement.Size" type="System.Drawing.Size, System.Drawing">
+    <value>24, 27</value>
+  </data>
+  <data name="chkPR_Agreement.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;chkPR_Agreement.Name" xml:space="preserve">
+    <value>chkPR_Agreement</value>
+  </data>
+  <data name="&gt;&gt;chkPR_Agreement.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraCheckEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;chkPR_Agreement.Parent" xml:space="preserve">
+    <value>pnlPR_Agreement</value>
+  </data>
+  <data name="&gt;&gt;chkPR_Agreement.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance23.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel21.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel21.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel21.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="UltraLabel21.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel21.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 27</value>
+  </data>
+  <data name="UltraLabel21.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="UltraLabel21.Text" xml:space="preserve">
+    <value>肖像權合約:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel21.Name" xml:space="preserve">
+    <value>UltraLabel21</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel21.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel21.Parent" xml:space="preserve">
+    <value>pnlPR_Agreement</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel21.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="pnlPR_Agreement.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="pnlPR_Agreement.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="pnlPR_Agreement.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 27</value>
+  </data>
+  <data name="pnlPR_Agreement.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;pnlPR_Agreement.Name" xml:space="preserve">
+    <value>pnlPR_Agreement</value>
+  </data>
+  <data name="&gt;&gt;pnlPR_Agreement.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnlPR_Agreement.Parent" xml:space="preserve">
+    <value>pnlPortraitRight.ClientArea</value>
+  </data>
+  <data name="&gt;&gt;pnlPR_Agreement.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;pnlPortraitRight.ClientArea.Name" xml:space="preserve">
+    <value>pnlPortraitRight.ClientArea</value>
+  </data>
+  <data name="&gt;&gt;pnlPortraitRight.ClientArea.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraPanelClientAreaUnsafe, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;pnlPortraitRight.ClientArea.Parent" xml:space="preserve">
+    <value>pnlPortraitRight</value>
+  </data>
+  <data name="&gt;&gt;pnlPortraitRight.ClientArea.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="pnlPortraitRight.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="pnlPortraitRight.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 412</value>
+  </data>
+  <data name="pnlPortraitRight.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 132</value>
+  </data>
+  <data name="pnlPortraitRight.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;pnlPortraitRight.Name" xml:space="preserve">
+    <value>pnlPortraitRight</value>
+  </data>
+  <data name="&gt;&gt;pnlPortraitRight.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraPanel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;pnlPortraitRight.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;pnlPortraitRight.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="txtDescription.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="txtDescription.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="txtDescription.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="txtDescription.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 23</value>
+  </data>
+  <data name="txtDescription.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 32</value>
+  </data>
+  <data name="txtDescription.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;txtDescription.Name" xml:space="preserve">
+    <value>txtDescription</value>
+  </data>
+  <data name="&gt;&gt;txtDescription.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraTextEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;txtDescription.Parent" xml:space="preserve">
+    <value>Panel2</value>
+  </data>
+  <data name="&gt;&gt;txtDescription.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance9.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel3.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="UltraLabel3.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 23</value>
+  </data>
+  <data name="UltraLabel3.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="UltraLabel3.Text" xml:space="preserve">
+    <value>關鍵字:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel3.Name" xml:space="preserve">
+    <value>UltraLabel3</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel3.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel3.Parent" xml:space="preserve">
+    <value>Panel2</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel3.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Panel2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 357</value>
+  </data>
+  <data name="Panel2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 55</value>
+  </data>
+  <data name="Panel2.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;Panel2.Name" xml:space="preserve">
+    <value>Panel2</value>
+  </data>
+  <data name="&gt;&gt;Panel2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel2.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;Panel2.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="txtName.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="txtName.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="txtName.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="txtName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 23</value>
+  </data>
+  <data name="txtName.Size" type="System.Drawing.Size, System.Drawing">
+    <value>127, 27</value>
+  </data>
+  <data name="txtName.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;txtName.Name" xml:space="preserve">
+    <value>txtName</value>
+  </data>
+  <data name="&gt;&gt;txtName.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraTextEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;txtName.Parent" xml:space="preserve">
+    <value>pnlFileName</value>
+  </data>
+  <data name="&gt;&gt;txtName.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance56.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="UltraLabel1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="UltraLabel1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 23</value>
+  </data>
+  <data name="UltraLabel1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="UltraLabel1.Text" xml:space="preserve">
+    <value>文件名稱</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel1.Name" xml:space="preserve">
+    <value>UltraLabel1</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel1.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel1.Parent" xml:space="preserve">
+    <value>pnlFileName</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel1.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="pnlFileName.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="pnlFileName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 307</value>
+  </data>
+  <data name="pnlFileName.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 50</value>
+  </data>
+  <data name="pnlFileName.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;pnlFileName.Name" xml:space="preserve">
+    <value>pnlFileName</value>
+  </data>
+  <data name="&gt;&gt;pnlFileName.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnlFileName.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;pnlFileName.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="dtpIndexDate.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="dtpIndexDate.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="dtpIndexDate.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="dtpIndexDate.Location" type="System.Drawing.Point, System.Drawing">
+    <value>78, 0</value>
+  </data>
+  <data name="dtpIndexDate.Size" type="System.Drawing.Size, System.Drawing">
+    <value>154, 29</value>
+  </data>
+  <data name="dtpIndexDate.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;dtpIndexDate.Name" xml:space="preserve">
+    <value>dtpIndexDate</value>
+  </data>
+  <data name="&gt;&gt;dtpIndexDate.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraDateTimeEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;dtpIndexDate.Parent" xml:space="preserve">
+    <value>Panel16</value>
+  </data>
+  <data name="&gt;&gt;dtpIndexDate.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance44.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel13.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel13.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel13.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel13.Size" type="System.Drawing.Size, System.Drawing">
+    <value>78, 29</value>
+  </data>
+  <data name="UltraLabel13.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="UltraLabel13.Text" xml:space="preserve">
+    <value>索引日期:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel13.Name" xml:space="preserve">
+    <value>UltraLabel13</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel13.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel13.Parent" xml:space="preserve">
+    <value>Panel16</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel13.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Panel16.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel16.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 278</value>
+  </data>
+  <data name="Panel16.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 29</value>
+  </data>
+  <data name="Panel16.TabIndex" type="System.Int32, mscorlib">
+    <value>17</value>
+  </data>
+  <data name="&gt;&gt;Panel16.Name" xml:space="preserve">
+    <value>Panel16</value>
+  </data>
+  <data name="&gt;&gt;Panel16.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel16.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;Panel16.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="chkDisplay.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="chkDisplay.Location" type="System.Drawing.Point, System.Drawing">
+    <value>78, 0</value>
+  </data>
+  <data name="chkDisplay.Size" type="System.Drawing.Size, System.Drawing">
+    <value>24, 29</value>
+  </data>
+  <data name="chkDisplay.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;chkDisplay.Name" xml:space="preserve">
+    <value>chkDisplay</value>
+  </data>
+  <data name="&gt;&gt;chkDisplay.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraCheckEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;chkDisplay.Parent" xml:space="preserve">
+    <value>Panel13</value>
+  </data>
+  <data name="&gt;&gt;chkDisplay.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance24.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance24.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel12.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel12.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel12.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel12.Size" type="System.Drawing.Size, System.Drawing">
+    <value>78, 29</value>
+  </data>
+  <data name="UltraLabel12.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="UltraLabel12.Text" xml:space="preserve">
+    <value>展示:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel12.Name" xml:space="preserve">
+    <value>UltraLabel12</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel12.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel12.Parent" xml:space="preserve">
+    <value>Panel13</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel12.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Panel13.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel13.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 249</value>
+  </data>
+  <data name="Panel13.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 29</value>
+  </data>
+  <data name="Panel13.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="&gt;&gt;Panel13.Name" xml:space="preserve">
+    <value>Panel13</value>
+  </data>
+  <data name="&gt;&gt;Panel13.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel13.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;Panel13.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="chkProfile.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="chkProfile.Location" type="System.Drawing.Point, System.Drawing">
+    <value>78, 0</value>
+  </data>
+  <data name="chkProfile.Size" type="System.Drawing.Size, System.Drawing">
+    <value>24, 29</value>
+  </data>
+  <data name="chkProfile.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;chkProfile.Name" xml:space="preserve">
+    <value>chkProfile</value>
+  </data>
+  <data name="&gt;&gt;chkProfile.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraCheckEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;chkProfile.Parent" xml:space="preserve">
+    <value>Panel12</value>
+  </data>
+  <data name="&gt;&gt;chkProfile.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance12.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance12.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel9.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel9.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel9.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel9.Size" type="System.Drawing.Size, System.Drawing">
+    <value>78, 29</value>
+  </data>
+  <data name="UltraLabel9.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="UltraLabel9.Text" xml:space="preserve">
+    <value>病歷照:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel9.Name" xml:space="preserve">
+    <value>UltraLabel9</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel9.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel9.Parent" xml:space="preserve">
+    <value>Panel12</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel9.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Panel12.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel12.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 220</value>
+  </data>
+  <data name="Panel12.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 29</value>
+  </data>
+  <data name="Panel12.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="&gt;&gt;Panel12.Name" xml:space="preserve">
+    <value>Panel12</value>
+  </data>
+  <data name="&gt;&gt;Panel12.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel12.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;Panel12.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="txtHealDetailNo.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="txtHealDetailNo.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="txtHealDetailNo.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="txtHealDetailNo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>78, 0</value>
+  </data>
+  <data name="txtHealDetailNo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>153, 29</value>
+  </data>
+  <data name="txtHealDetailNo.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="&gt;&gt;txtHealDetailNo.Name" xml:space="preserve">
+    <value>txtHealDetailNo</value>
+  </data>
+  <data name="&gt;&gt;txtHealDetailNo.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraTextEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;txtHealDetailNo.Parent" xml:space="preserve">
+    <value>Panel11</value>
+  </data>
+  <data name="&gt;&gt;txtHealDetailNo.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance16.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        vAAADrwBlbxySQAAAfBJREFUOE+l0r9rE3EYx/H7B4TWuDhlcBIFseIkKlFqigVtSGt/xC4OOigOTiIi
+        raaK2KFFu6ggKM2gKYEgWqUdClUQe1WHRtKkMUnbxGjSO5I2mgbz9snlLNGIEBxe9zz38OXzfA9OAZT/
+        UTOol/EopAKER2189PUw53MQf2LjezrMn4f/Rkm/vsOy30lB65P3R+Iu66mTRMbaCI73E3p59TfB51fQ
+        F6Y2wpW49xDFXB+lH+dZSxxjLWYnv9DyTyGPi3xy1ghRliZ6pQ6TDRwg6tleN2X5RQcUL6FPN6EHhyTs
+        gbgs+k3XquqvvuwW2huXBDxrBe0MmYk95OIXoHAKdAdk2w2lbKeo9AZdrHbBt26W/HaURf9BiDlJ+nZR
+        /HpODvRARg5lOipWukzl3pxluymutBN+3CsBY3vh/T7je9DOQkq2J0XCrBvaKspzrZPV4BE+Pb0hAZ6d
+        MLWNqHe3bDgtt7FD/Kiptao3xUTaSXqyifjkqATct1LyWvg8bpMNLpg/DGEJCTVXalhqqFyrfDlO5KGV
+        5LtplMjtLWj3LOTV8jVPQKS5cgtDS1VvWpSZ5mBuZAe5RBRFHbCiXlSYH7ESHN5KYNDCh5sNqNctzAw0
+        Sm1kxr2ZWfcmgyqzt+4GXrn3s57P1f7b9aoZ1OsnQ8QLubiGHjoAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="UltraButton5.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Right</value>
+  </data>
+  <data name="UltraButton5.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="UltraButton5.Location" type="System.Drawing.Point, System.Drawing">
+    <value>231, 0</value>
+  </data>
+  <data name="UltraButton5.Size" type="System.Drawing.Size, System.Drawing">
+    <value>28, 29</value>
+  </data>
+  <data name="UltraButton5.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="&gt;&gt;UltraButton5.Name" xml:space="preserve">
+    <value>UltraButton5</value>
+  </data>
+  <data name="&gt;&gt;UltraButton5.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraButton5.Parent" xml:space="preserve">
+    <value>Panel11</value>
+  </data>
+  <data name="&gt;&gt;UltraButton5.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Appearance19.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel7.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel7.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel7.Size" type="System.Drawing.Size, System.Drawing">
+    <value>78, 29</value>
+  </data>
+  <data name="UltraLabel7.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="UltraLabel7.Text" xml:space="preserve">
+    <value>療程項目:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel7.Name" xml:space="preserve">
+    <value>UltraLabel7</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel7.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel7.Parent" xml:space="preserve">
+    <value>Panel11</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel7.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="Panel11.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel11.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 191</value>
+  </data>
+  <data name="Panel11.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 29</value>
+  </data>
+  <data name="Panel11.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="&gt;&gt;Panel11.Name" xml:space="preserve">
+    <value>Panel11</value>
+  </data>
+  <data name="&gt;&gt;Panel11.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel11.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;Panel11.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="dtpPhotoTime.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="dtpPhotoTime.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="dtpPhotoTime.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="dtpPhotoTime.Location" type="System.Drawing.Point, System.Drawing">
+    <value>78, 0</value>
+  </data>
+  <data name="dtpPhotoTime.Size" type="System.Drawing.Size, System.Drawing">
+    <value>154, 29</value>
+  </data>
+  <data name="dtpPhotoTime.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;dtpPhotoTime.Name" xml:space="preserve">
+    <value>dtpPhotoTime</value>
+  </data>
+  <data name="&gt;&gt;dtpPhotoTime.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraDateTimeEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;dtpPhotoTime.Parent" xml:space="preserve">
+    <value>Panel10</value>
+  </data>
+  <data name="&gt;&gt;dtpPhotoTime.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance39.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel11.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel11.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel11.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel11.Size" type="System.Drawing.Size, System.Drawing">
+    <value>78, 29</value>
+  </data>
+  <data name="UltraLabel11.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="UltraLabel11.Text" xml:space="preserve">
+    <value>拍攝日期:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel11.Name" xml:space="preserve">
+    <value>UltraLabel11</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel11.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel11.Parent" xml:space="preserve">
+    <value>Panel10</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel11.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Panel10.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel10.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 162</value>
+  </data>
+  <data name="Panel10.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 29</value>
+  </data>
+  <data name="Panel10.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="&gt;&gt;Panel10.Name" xml:space="preserve">
+    <value>Panel10</value>
+  </data>
+  <data name="&gt;&gt;Panel10.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel10.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;Panel10.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="cboPeriod.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="cboPeriod.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="cboPeriod.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="ValueListItem1.DisplayText" xml:space="preserve">
+    <value>術前</value>
+  </data>
+  <data name="ValueListItem2.DisplayText" xml:space="preserve">
+    <value>術後</value>
+  </data>
+  <data name="ValueListItem4.DisplayText" xml:space="preserve">
+    <value>術後+1天</value>
+  </data>
+  <data name="ValueListItem6.DisplayText" xml:space="preserve">
+    <value>術後+3天</value>
+  </data>
+  <data name="ValueListItem7.DisplayText" xml:space="preserve">
+    <value>術後+1週</value>
+  </data>
+  <data name="ValueListItem10.DisplayText" xml:space="preserve">
+    <value>術後+2週</value>
+  </data>
+  <data name="ValueListItem8.DisplayText" xml:space="preserve">
+    <value>術後+1個月</value>
+  </data>
+  <data name="ValueListItem9.DisplayText" xml:space="preserve">
+    <value>術後+3個月</value>
+  </data>
+  <data name="ValueListItem14.DisplayText" xml:space="preserve">
+    <value>術後+6個月</value>
+  </data>
+  <data name="cboPeriod.Location" type="System.Drawing.Point, System.Drawing">
+    <value>78, 0</value>
+  </data>
+  <data name="cboPeriod.Size" type="System.Drawing.Size, System.Drawing">
+    <value>105, 28</value>
+  </data>
+  <data name="cboPeriod.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;cboPeriod.Name" xml:space="preserve">
+    <value>cboPeriod</value>
+  </data>
+  <data name="&gt;&gt;cboPeriod.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraComboEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;cboPeriod.Parent" xml:space="preserve">
+    <value>Panel9</value>
+  </data>
+  <data name="&gt;&gt;cboPeriod.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance13.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel10.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel10.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel10.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel10.Size" type="System.Drawing.Size, System.Drawing">
+    <value>78, 28</value>
+  </data>
+  <data name="UltraLabel10.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="UltraLabel10.Text" xml:space="preserve">
+    <value>手術前後:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel10.Name" xml:space="preserve">
+    <value>UltraLabel10</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel10.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel10.Parent" xml:space="preserve">
+    <value>Panel9</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel10.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Panel9.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel9.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 134</value>
+  </data>
+  <data name="Panel9.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 28</value>
+  </data>
+  <data name="Panel9.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;Panel9.Name" xml:space="preserve">
+    <value>Panel9</value>
+  </data>
+  <data name="&gt;&gt;Panel9.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel9.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;Panel9.ZOrder" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="Appearance8.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        vAAADrwBlbxySQAAAfBJREFUOE+l0r9rE3EYx/H7B4TWuDhlcBIFseIkKlFqigVtSGt/xC4OOigOTiIi
+        raaK2KFFu6ggKM2gKYEgWqUdClUQe1WHRtKkMUnbxGjSO5I2mgbz9snlLNGIEBxe9zz38OXzfA9OAZT/
+        UTOol/EopAKER2189PUw53MQf2LjezrMn4f/Rkm/vsOy30lB65P3R+Iu66mTRMbaCI73E3p59TfB51fQ
+        F6Y2wpW49xDFXB+lH+dZSxxjLWYnv9DyTyGPi3xy1ghRliZ6pQ6TDRwg6tleN2X5RQcUL6FPN6EHhyTs
+        gbgs+k3XquqvvuwW2huXBDxrBe0MmYk95OIXoHAKdAdk2w2lbKeo9AZdrHbBt26W/HaURf9BiDlJ+nZR
+        /HpODvRARg5lOipWukzl3pxluymutBN+3CsBY3vh/T7je9DOQkq2J0XCrBvaKspzrZPV4BE+Pb0hAZ6d
+        MLWNqHe3bDgtt7FD/Kiptao3xUTaSXqyifjkqATct1LyWvg8bpMNLpg/DGEJCTVXalhqqFyrfDlO5KGV
+        5LtplMjtLWj3LOTV8jVPQKS5cgtDS1VvWpSZ5mBuZAe5RBRFHbCiXlSYH7ESHN5KYNDCh5sNqNctzAw0
+        Sm1kxr2ZWfcmgyqzt+4GXrn3s57P1f7b9aoZ1OsnQ8QLubiGHjoAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="UltraButton1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraButton1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="UltraButton1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>139, 0</value>
+  </data>
+  <data name="UltraButton1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>28, 30</value>
+  </data>
+  <data name="UltraButton1.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="&gt;&gt;UltraButton1.Name" xml:space="preserve">
+    <value>UltraButton1</value>
+  </data>
+  <data name="&gt;&gt;UltraButton1.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraButton1.Parent" xml:space="preserve">
+    <value>Panel7</value>
+  </data>
+  <data name="&gt;&gt;UltraButton1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtDoctor.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="txtDoctor.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="txtDoctor.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="txtDoctor.Location" type="System.Drawing.Point, System.Drawing">
+    <value>51, 0</value>
+  </data>
+  <data name="txtDoctor.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 30</value>
+  </data>
+  <data name="txtDoctor.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="&gt;&gt;txtDoctor.Name" xml:space="preserve">
+    <value>txtDoctor</value>
+  </data>
+  <data name="&gt;&gt;txtDoctor.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraTextEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;txtDoctor.Parent" xml:space="preserve">
+    <value>Panel7</value>
+  </data>
+  <data name="&gt;&gt;txtDoctor.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Appearance18.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel8.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel8.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel8.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel8.Size" type="System.Drawing.Size, System.Drawing">
+    <value>51, 30</value>
+  </data>
+  <data name="UltraLabel8.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="UltraLabel8.Text" xml:space="preserve">
+    <value>醫師:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel8.Name" xml:space="preserve">
+    <value>UltraLabel8</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel8.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel8.Parent" xml:space="preserve">
+    <value>Panel7</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel8.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="Panel7.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 104</value>
+  </data>
+  <data name="Panel7.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 30</value>
+  </data>
+  <data name="Panel7.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;Panel7.Name" xml:space="preserve">
+    <value>Panel7</value>
+  </data>
+  <data name="&gt;&gt;Panel7.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel7.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;Panel7.ZOrder" xml:space="preserve">
+    <value>12</value>
+  </data>
+  <data name="Appearance3.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance3.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel15.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel15.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="UltraLabel15.Location" type="System.Drawing.Point, System.Drawing">
+    <value>143, 0</value>
+  </data>
+  <data name="UltraLabel15.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
+  </data>
+  <data name="UltraLabel15.Size" type="System.Drawing.Size, System.Drawing">
+    <value>24, 29</value>
+  </data>
+  <data name="UltraLabel15.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="UltraLabel15.Text" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel15.Name" xml:space="preserve">
+    <value>UltraLabel15</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel15.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel15.Parent" xml:space="preserve">
+    <value>Panel17</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel15.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtBirthdayDay.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="txtBirthdayDay.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="txtBirthdayDay.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="txtBirthdayDay.Location" type="System.Drawing.Point, System.Drawing">
+    <value>109, 0</value>
+  </data>
+  <data name="txtBirthdayDay.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
+  </data>
+  <data name="txtBirthdayDay.Size" type="System.Drawing.Size, System.Drawing">
+    <value>34, 29</value>
+  </data>
+  <data name="txtBirthdayDay.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="&gt;&gt;txtBirthdayDay.Name" xml:space="preserve">
+    <value>txtBirthdayDay</value>
+  </data>
+  <data name="&gt;&gt;txtBirthdayDay.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraTextEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;txtBirthdayDay.Parent" xml:space="preserve">
+    <value>Panel17</value>
+  </data>
+  <data name="&gt;&gt;txtBirthdayDay.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Appearance4.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance4.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel16.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel16.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="UltraLabel16.Location" type="System.Drawing.Point, System.Drawing">
+    <value>85, 0</value>
+  </data>
+  <data name="UltraLabel16.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
+  </data>
+  <data name="UltraLabel16.Size" type="System.Drawing.Size, System.Drawing">
+    <value>24, 29</value>
+  </data>
+  <data name="UltraLabel16.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="UltraLabel16.Text" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel16.Name" xml:space="preserve">
+    <value>UltraLabel16</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel16.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel16.Parent" xml:space="preserve">
+    <value>Panel17</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel16.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="txtBirthdayMonth.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="txtBirthdayMonth.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="txtBirthdayMonth.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="txtBirthdayMonth.Location" type="System.Drawing.Point, System.Drawing">
+    <value>51, 0</value>
+  </data>
+  <data name="txtBirthdayMonth.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
+  </data>
+  <data name="txtBirthdayMonth.Size" type="System.Drawing.Size, System.Drawing">
+    <value>34, 29</value>
+  </data>
+  <data name="txtBirthdayMonth.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="&gt;&gt;txtBirthdayMonth.Name" xml:space="preserve">
+    <value>txtBirthdayMonth</value>
+  </data>
+  <data name="&gt;&gt;txtBirthdayMonth.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraTextEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;txtBirthdayMonth.Parent" xml:space="preserve">
+    <value>Panel17</value>
+  </data>
+  <data name="&gt;&gt;txtBirthdayMonth.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="Appearance7.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance7.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel14.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel14.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel14.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="UltraLabel14.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel14.Size" type="System.Drawing.Size, System.Drawing">
+    <value>51, 29</value>
+  </data>
+  <data name="UltraLabel14.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="UltraLabel14.Text" xml:space="preserve">
+    <value>生日:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel14.Name" xml:space="preserve">
+    <value>UltraLabel14</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel14.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel14.Parent" xml:space="preserve">
+    <value>Panel17</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel14.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="Panel17.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel17.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 73</value>
+  </data>
+  <data name="Panel17.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 29</value>
+  </data>
+  <data name="Panel17.TabIndex" type="System.Int32, mscorlib">
+    <value>18</value>
+  </data>
+  <data name="&gt;&gt;Panel17.Name" xml:space="preserve">
+    <value>Panel17</value>
+  </data>
+  <data name="&gt;&gt;Panel17.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel17.Parent" xml:space="preserve">
+    <value>pnlCustomer</value>
+  </data>
+  <data name="&gt;&gt;Panel17.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtCustID.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="txtCustID.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="txtCustID.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="txtCustID.Location" type="System.Drawing.Point, System.Drawing">
+    <value>51, 0</value>
+  </data>
+  <data name="txtCustID.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 25</value>
+  </data>
+  <data name="txtCustID.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;txtCustID.Name" xml:space="preserve">
+    <value>txtCustID</value>
+  </data>
+  <data name="&gt;&gt;txtCustID.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraTextEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;txtCustID.Parent" xml:space="preserve">
+    <value>Panel5</value>
+  </data>
+  <data name="&gt;&gt;txtCustID.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance20.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance20.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel5.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel5.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel5.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel5.Size" type="System.Drawing.Size, System.Drawing">
+    <value>51, 25</value>
+  </data>
+  <data name="UltraLabel5.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="UltraLabel5.Text" xml:space="preserve">
+    <value>編號:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel5.Name" xml:space="preserve">
+    <value>UltraLabel5</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel5.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel5.Parent" xml:space="preserve">
+    <value>Panel5</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel5.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Panel5.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel5.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 48</value>
+  </data>
+  <data name="Panel5.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 25</value>
+  </data>
+  <data name="Panel5.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;Panel5.Name" xml:space="preserve">
+    <value>Panel5</value>
+  </data>
+  <data name="&gt;&gt;Panel5.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel5.Parent" xml:space="preserve">
+    <value>pnlCustomer</value>
+  </data>
+  <data name="&gt;&gt;Panel5.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Appearance17.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        vAAADrwBlbxySQAAAfBJREFUOE+l0r9rE3EYx/H7B4TWuDhlcBIFseIkKlFqigVtSGt/xC4OOigOTiIi
+        raaK2KFFu6ggKM2gKYEgWqUdClUQe1WHRtKkMUnbxGjSO5I2mgbz9snlLNGIEBxe9zz38OXzfA9OAZT/
+        UTOol/EopAKER2189PUw53MQf2LjezrMn4f/Rkm/vsOy30lB65P3R+Iu66mTRMbaCI73E3p59TfB51fQ
+        F6Y2wpW49xDFXB+lH+dZSxxjLWYnv9DyTyGPi3xy1ghRliZ6pQ6TDRwg6tleN2X5RQcUL6FPN6EHhyTs
+        gbgs+k3XquqvvuwW2huXBDxrBe0MmYk95OIXoHAKdAdk2w2lbKeo9AZdrHbBt26W/HaURf9BiDlJ+nZR
+        /HpODvRARg5lOipWukzl3pxluymutBN+3CsBY3vh/T7je9DOQkq2J0XCrBvaKspzrZPV4BE+Pb0hAZ6d
+        MLWNqHe3bDgtt7FD/Kiptao3xUTaSXqyifjkqATct1LyWvg8bpMNLpg/DGEJCTVXalhqqFyrfDlO5KGV
+        5LtplMjtLWj3LOTV8jVPQKS5cgtDS1VvWpSZ5mBuZAe5RBRFHbCiXlSYH7ESHN5KYNDCh5sNqNctzAw0
+        Sm1kxr2ZWfcmgyqzt+4GXrn3s57P1f7b9aoZ1OsnQ8QLubiGHjoAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="btnFindCustomer.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="btnFindCustomer.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnFindCustomer.Location" type="System.Drawing.Point, System.Drawing">
+    <value>139, 0</value>
+  </data>
+  <data name="btnFindCustomer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>28, 25</value>
+  </data>
+  <data name="btnFindCustomer.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="&gt;&gt;btnFindCustomer.Name" xml:space="preserve">
+    <value>btnFindCustomer</value>
+  </data>
+  <data name="&gt;&gt;btnFindCustomer.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;btnFindCustomer.Parent" xml:space="preserve">
+    <value>Panel4</value>
+  </data>
+  <data name="&gt;&gt;btnFindCustomer.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtCustName.AutoSize" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="txtCustName.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="txtCustName.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="txtCustName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>51, 0</value>
+  </data>
+  <data name="txtCustName.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 25</value>
+  </data>
+  <data name="txtCustName.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;txtCustName.Name" xml:space="preserve">
+    <value>txtCustName</value>
+  </data>
+  <data name="&gt;&gt;txtCustName.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraTextEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;txtCustName.Parent" xml:space="preserve">
+    <value>Panel4</value>
+  </data>
+  <data name="&gt;&gt;txtCustName.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Appearance22.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance22.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel6.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="UltraLabel6.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel6.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel6.Size" type="System.Drawing.Size, System.Drawing">
+    <value>51, 25</value>
+  </data>
+  <data name="UltraLabel6.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="UltraLabel6.Text" xml:space="preserve">
+    <value>姓名:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel6.Name" xml:space="preserve">
+    <value>UltraLabel6</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel6.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel6.Parent" xml:space="preserve">
+    <value>Panel4</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel6.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="Panel4.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 23</value>
+  </data>
+  <data name="Panel4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 25</value>
+  </data>
+  <data name="Panel4.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;Panel4.Name" xml:space="preserve">
+    <value>Panel4</value>
+  </data>
+  <data name="&gt;&gt;Panel4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel4.Parent" xml:space="preserve">
+    <value>pnlCustomer</value>
+  </data>
+  <data name="&gt;&gt;Panel4.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="Appearance27.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel4.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="UltraLabel4.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt, style=Bold</value>
+  </data>
+  <data name="UltraLabel4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="UltraLabel4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 23</value>
+  </data>
+  <data name="UltraLabel4.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="UltraLabel4.Text" xml:space="preserve">
+    <value>客戶資料</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel4.Name" xml:space="preserve">
+    <value>UltraLabel4</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel4.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel4.Parent" xml:space="preserve">
+    <value>pnlCustomer</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel4.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="pnlCustomer.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="pnlCustomer.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="pnlCustomer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 104</value>
+  </data>
+  <data name="pnlCustomer.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;pnlCustomer.Name" xml:space="preserve">
+    <value>pnlCustomer</value>
+  </data>
+  <data name="&gt;&gt;pnlCustomer.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnlCustomer.Parent" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;pnlCustomer.ZOrder" xml:space="preserve">
+    <value>13</value>
+  </data>
+  <data name="pnlDefaultProperties.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="pnlDefaultProperties.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 170</value>
+  </data>
+  <data name="pnlDefaultProperties.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 645</value>
+  </data>
+  <data name="pnlDefaultProperties.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;pnlDefaultProperties.Name" xml:space="preserve">
+    <value>pnlDefaultProperties</value>
+  </data>
+  <data name="&gt;&gt;pnlDefaultProperties.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnlDefaultProperties.Parent" xml:space="preserve">
+    <value>pnlFileProperty</value>
+  </data>
+  <data name="&gt;&gt;pnlDefaultProperties.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="pbxSelected.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="pbxSelected.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 24</value>
+  </data>
+  <data name="pbxSelected.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 146</value>
+  </data>
+  <data name="pbxSelected.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <metadata name="UltraToolTipManager1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>478, 17</value>
+  </metadata>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>98</value>
+  </metadata>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>6, 12</value>
+  </data>
+  <data name="Appearance14.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <metadata name="cnsListView.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>1121, 17</value>
+  </metadata>
+  <data name="cnsListView.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 12pt</value>
+  </data>
+  <data name="編輯ToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>148, 26</value>
+  </data>
+  <data name="編輯ToolStripMenuItem.Text" xml:space="preserve">
+    <value>編輯屬性</value>
+  </data>
+  <data name="檢視圖片ToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>148, 26</value>
+  </data>
+  <data name="檢視圖片ToolStripMenuItem.Text" xml:space="preserve">
+    <value>檢視圖片</value>
+  </data>
+  <data name="刪除圖檔ToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>148, 26</value>
+  </data>
+  <data name="刪除圖檔ToolStripMenuItem.Text" xml:space="preserve">
+    <value>刪除索引</value>
+  </data>
+  <data name="cnsListView.Size" type="System.Drawing.Size, System.Drawing">
+    <value>149, 82</value>
+  </data>
+  <data name="&gt;&gt;cnsListView.Name" xml:space="preserve">
+    <value>cnsListView</value>
+  </data>
+  <data name="&gt;&gt;cnsListView.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ContextMenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="lvFileList.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="lvFileList.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="lvFileList.MainColumn.Text" xml:space="preserve">
+    <value>客戶姓名</value>
+  </data>
+  <data name="lvFileList.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1184, 505</value>
+  </data>
+  <data name="UltraListViewSubItemColumn1.Text" xml:space="preserve">
+    <value>關鍵字</value>
+  </data>
+  <data name="UltraListViewSubItemColumn2.Text" xml:space="preserve">
+    <value>醫生</value>
+  </data>
+  <data name="UltraListViewSubItemColumn3.Text" xml:space="preserve">
+    <value>手術前後</value>
+  </data>
+  <data name="UltraListViewSubItemColumn4.Text" xml:space="preserve">
+    <value>拍摄日期</value>
+  </data>
+  <data name="UltraListViewSubItemColumn5.Text" xml:space="preserve">
+    <value>文件名稱</value>
+  </data>
+  <data name="UltraListViewSubItemColumn6.Text" xml:space="preserve">
+    <value>療程項目</value>
+  </data>
+  <data name="Appearance26.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance33.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraListViewSubItemColumn7.Text" xml:space="preserve">
+    <value>病歷照</value>
+  </data>
+  <data name="Appearance34.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance35.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraListViewSubItemColumn8.Text" xml:space="preserve">
+    <value>展示</value>
+  </data>
+  <data name="UltraListViewSubItemColumn9.Text" xml:space="preserve">
+    <value>索引日期</value>
+  </data>
+  <data name="UltraListViewSubItemColumn10.Text" xml:space="preserve">
+    <value>客戶生日</value>
+  </data>
+  <data name="Appearance50.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="UltraListViewSubItemColumn11.Text" xml:space="preserve">
+    <value>肖像權合約</value>
+  </data>
+  <data name="UltraListViewSubItemColumn12.Text" xml:space="preserve">
+    <value>訂單編號</value>
+  </data>
+  <data name="UltraListViewSubItemColumn13.Text" xml:space="preserve">
+    <value>肖像權編號</value>
+  </data>
+  <data name="lvFileList.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lvFileList.Text" xml:space="preserve">
+    <value>UltraListView1</value>
+  </data>
+  <data name="Appearance51.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance51.TextVAlignAsString" xml:space="preserve">
+    <value>Top</value>
+  </data>
+  <data name="&gt;&gt;lvFileList.Name" xml:space="preserve">
+    <value>lvFileList</value>
+  </data>
+  <data name="&gt;&gt;lvFileList.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinListView.UltraListView, Infragistics4.Win.UltraWinListView.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;lvFileList.Parent" xml:space="preserve">
+    <value>pnlFileList</value>
+  </data>
+  <data name="&gt;&gt;lvFileList.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="UltraSplitter2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Bottom</value>
+  </data>
+  <data name="UltraSplitter2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 505</value>
+  </data>
+  <data name="UltraSplitter2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1184, 11</value>
+  </data>
+  <data name="UltraSplitter2.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;UltraSplitter2.Name" xml:space="preserve">
+    <value>UltraSplitter2</value>
+  </data>
+  <data name="&gt;&gt;UltraSplitter2.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraSplitter, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraSplitter2.Parent" xml:space="preserve">
+    <value>pnlFileList</value>
+  </data>
+  <data name="&gt;&gt;UltraSplitter2.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="tblContent.CellBorderStyle" type="System.Windows.Forms.TableLayoutPanelCellBorderStyle, System.Windows.Forms">
+    <value>InsetDouble</value>
+  </data>
+  <data name="tblContent.ColumnCount" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="tblContent.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="tblContent.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="tblContent.RowCount" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="tblContent.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1184, 412</value>
+  </data>
+  <data name="tblContent.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;tblContent.Name" xml:space="preserve">
+    <value>tblContent</value>
+  </data>
+  <data name="&gt;&gt;tblContent.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tblContent.Parent" xml:space="preserve">
+    <value>pnlContent</value>
+  </data>
+  <data name="&gt;&gt;tblContent.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="tblContent.LayoutSettings" type="System.Windows.Forms.TableLayoutSettings, System.Windows.Forms">
+    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls /&gt;&lt;Columns Styles="Percent,50,Percent,50" /&gt;&lt;Rows Styles="Percent,50,Percent,50" /&gt;&lt;/TableLayoutSettings&gt;</value>
+  </data>
+  <data name="pnlContent.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="pnlContent.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 36</value>
+  </data>
+  <data name="pnlContent.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1184, 412</value>
+  </data>
+  <data name="pnlContent.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;pnlContent.Name" xml:space="preserve">
+    <value>pnlContent</value>
+  </data>
+  <data name="&gt;&gt;pnlContent.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnlContent.Parent" xml:space="preserve">
+    <value>pnlPhotoContainer</value>
+  </data>
+  <data name="&gt;&gt;pnlContent.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance48.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance48.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel18.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="UltraLabel18.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 13pt</value>
+  </data>
+  <data name="UltraLabel18.Location" type="System.Drawing.Point, System.Drawing">
+    <value>237, 0</value>
+  </data>
+  <data name="UltraLabel18.Size" type="System.Drawing.Size, System.Drawing">
+    <value>947, 36</value>
+  </data>
+  <data name="UltraLabel18.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="UltraLabel18.Text" xml:space="preserve">
+    <value>圖檔拖曳移除區</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel18.Name" xml:space="preserve">
+    <value>UltraLabel18</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel18.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel18.Parent" xml:space="preserve">
+    <value>Panel8</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel18.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance49.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
+  <data name="btnFullScreen.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="btnFullScreen.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="btnFullScreen.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnFullScreen.Location" type="System.Drawing.Point, System.Drawing">
+    <value>192, 0</value>
+  </data>
+  <data name="btnFullScreen.Size" type="System.Drawing.Size, System.Drawing">
+    <value>45, 36</value>
+  </data>
+  <data name="btnFullScreen.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="UltraToolTipInfo1.ToolTipText" xml:space="preserve">
+    <value>宫格圖檔全螢幕顯示 [ctrl + F]</value>
+  </data>
+  <data name="&gt;&gt;btnFullScreen.Name" xml:space="preserve">
+    <value>btnFullScreen</value>
+  </data>
+  <data name="&gt;&gt;btnFullScreen.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;btnFullScreen.Parent" xml:space="preserve">
+    <value>Panel8</value>
+  </data>
+  <data name="&gt;&gt;btnFullScreen.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Appearance55.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="Appearance55.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance55.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="chk4x.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="chk4x.Location" type="System.Drawing.Point, System.Drawing">
+    <value>144, 0</value>
+  </data>
+  <data name="chk4x.Size" type="System.Drawing.Size, System.Drawing">
+    <value>48, 36</value>
+  </data>
+  <data name="chk4x.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="chk4x.Text" xml:space="preserve">
+    <value>4x</value>
+  </data>
+  <data name="&gt;&gt;chk4x.Name" xml:space="preserve">
+    <value>chk4x</value>
+  </data>
+  <data name="&gt;&gt;chk4x.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraCheckEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;chk4x.Parent" xml:space="preserve">
+    <value>Panel8</value>
+  </data>
+  <data name="&gt;&gt;chk4x.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="Appearance46.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="Appearance46.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance46.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="chk3x.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="chk3x.Location" type="System.Drawing.Point, System.Drawing">
+    <value>96, 0</value>
+  </data>
+  <data name="chk3x.Size" type="System.Drawing.Size, System.Drawing">
+    <value>48, 36</value>
+  </data>
+  <data name="chk3x.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="chk3x.Text" xml:space="preserve">
+    <value>3x</value>
+  </data>
+  <data name="&gt;&gt;chk3x.Name" xml:space="preserve">
+    <value>chk3x</value>
+  </data>
+  <data name="&gt;&gt;chk3x.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraCheckEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;chk3x.Parent" xml:space="preserve">
+    <value>Panel8</value>
+  </data>
+  <data name="&gt;&gt;chk3x.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="Appearance2.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="Appearance2.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance2.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="chk2x.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="chk2x.Location" type="System.Drawing.Point, System.Drawing">
+    <value>48, 0</value>
+  </data>
+  <data name="chk2x.Size" type="System.Drawing.Size, System.Drawing">
+    <value>48, 36</value>
+  </data>
+  <data name="chk2x.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="chk2x.Text" xml:space="preserve">
+    <value>2x</value>
+  </data>
+  <data name="&gt;&gt;chk2x.Name" xml:space="preserve">
+    <value>chk2x</value>
+  </data>
+  <data name="&gt;&gt;chk2x.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraCheckEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;chk2x.Parent" xml:space="preserve">
+    <value>Panel8</value>
+  </data>
+  <data name="&gt;&gt;chk2x.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="Appearance1.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="Appearance1.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance1.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="chk1x.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="chk1x.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="chk1x.Size" type="System.Drawing.Size, System.Drawing">
+    <value>48, 36</value>
+  </data>
+  <data name="chk1x.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="chk1x.Text" xml:space="preserve">
+    <value>1x</value>
+  </data>
+  <data name="&gt;&gt;chk1x.Name" xml:space="preserve">
+    <value>chk1x</value>
+  </data>
+  <data name="&gt;&gt;chk1x.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraCheckEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;chk1x.Parent" xml:space="preserve">
+    <value>Panel8</value>
+  </data>
+  <data name="&gt;&gt;chk1x.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="Panel8.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="Panel8.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="Panel8.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1184, 36</value>
+  </data>
+  <data name="Panel8.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;Panel8.Name" xml:space="preserve">
+    <value>Panel8</value>
+  </data>
+  <data name="&gt;&gt;Panel8.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel8.Parent" xml:space="preserve">
+    <value>pnlPhotoContainer</value>
+  </data>
+  <data name="&gt;&gt;Panel8.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="pnlPhotoContainer.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Bottom</value>
+  </data>
+  <data name="pnlPhotoContainer.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 516</value>
+  </data>
+  <data name="pnlPhotoContainer.MinimumSize" type="System.Drawing.Size, System.Drawing">
+    <value>0, 150</value>
+  </data>
+  <data name="pnlPhotoContainer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1184, 448</value>
+  </data>
+  <data name="pnlPhotoContainer.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;pnlPhotoContainer.Name" xml:space="preserve">
+    <value>pnlPhotoContainer</value>
+  </data>
+  <data name="&gt;&gt;pnlPhotoContainer.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnlPhotoContainer.Parent" xml:space="preserve">
+    <value>pnlFileList</value>
+  </data>
+  <data name="&gt;&gt;pnlPhotoContainer.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="pnlFileList.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="pnlFileList.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 36</value>
+  </data>
+  <data name="pnlFileList.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1184, 964</value>
+  </data>
+  <data name="pnlFileList.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;pnlFileList.Name" xml:space="preserve">
+    <value>pnlFileList</value>
+  </data>
+  <data name="&gt;&gt;pnlFileList.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraGridBagLayoutPanel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;pnlFileList.Parent" xml:space="preserve">
+    <value>Panel3</value>
+  </data>
+  <data name="&gt;&gt;pnlFileList.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="btnExport.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="btnExport.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="btnExport.Location" type="System.Drawing.Point, System.Drawing">
+    <value>330, 0</value>
+  </data>
+  <data name="btnExport.Size" type="System.Drawing.Size, System.Drawing">
+    <value>57, 36</value>
+  </data>
+  <data name="btnExport.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="btnExport.Text" xml:space="preserve">
+    <value>匯出</value>
+  </data>
+  <data name="&gt;&gt;btnExport.Name" xml:space="preserve">
+    <value>btnExport</value>
+  </data>
+  <data name="&gt;&gt;btnExport.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;btnExport.Parent" xml:space="preserve">
+    <value>pnlMenu</value>
+  </data>
+  <data name="&gt;&gt;btnExport.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="btnMultiEdit.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="btnMultiEdit.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="btnMultiEdit.Location" type="System.Drawing.Point, System.Drawing">
+    <value>211, 0</value>
+  </data>
+  <data name="btnMultiEdit.Size" type="System.Drawing.Size, System.Drawing">
+    <value>119, 36</value>
+  </data>
+  <data name="btnMultiEdit.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="btnMultiEdit.Text" xml:space="preserve">
+    <value>屬性修改</value>
+  </data>
+  <data name="&gt;&gt;btnMultiEdit.Name" xml:space="preserve">
+    <value>btnMultiEdit</value>
+  </data>
+  <data name="&gt;&gt;btnMultiEdit.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;btnMultiEdit.Parent" xml:space="preserve">
+    <value>pnlMenu</value>
+  </data>
+  <data name="&gt;&gt;btnMultiEdit.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Panel6.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="Panel6.Location" type="System.Drawing.Point, System.Drawing">
+    <value>199, 0</value>
+  </data>
+  <data name="Panel6.Size" type="System.Drawing.Size, System.Drawing">
+    <value>12, 36</value>
+  </data>
+  <data name="Panel6.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;Panel6.Name" xml:space="preserve">
+    <value>Panel6</value>
+  </data>
+  <data name="&gt;&gt;Panel6.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel6.Parent" xml:space="preserve">
+    <value>pnlMenu</value>
+  </data>
+  <data name="&gt;&gt;Panel6.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="Appearance47.FontData.BoldAsString" xml:space="preserve">
+    <value>True</value>
+  </data>
+  <data name="Appearance47.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="Appearance47.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
+  <data name="btnListFullScreen.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="btnListFullScreen.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 11pt</value>
+  </data>
+  <data name="btnListFullScreen.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnListFullScreen.Location" type="System.Drawing.Point, System.Drawing">
+    <value>154, 0</value>
+  </data>
+  <data name="btnListFullScreen.Size" type="System.Drawing.Size, System.Drawing">
+    <value>45, 36</value>
+  </data>
+  <data name="btnListFullScreen.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="btnListFullScreen.Text" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="UltraToolTipInfo2.ToolTipText" xml:space="preserve">
+    <value>選取圖檔全螢幕顯示 [ctrl + D]</value>
+  </data>
+  <data name="&gt;&gt;btnListFullScreen.Name" xml:space="preserve">
+    <value>btnListFullScreen</value>
+  </data>
+  <data name="&gt;&gt;btnListFullScreen.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;btnListFullScreen.Parent" xml:space="preserve">
+    <value>pnlMenu</value>
+  </data>
+  <data name="&gt;&gt;btnListFullScreen.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="Appearance28.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="Appearance28.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance28.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="UltraLabel2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Right</value>
+  </data>
+  <data name="UltraLabel2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1043, 0</value>
+  </data>
+  <data name="UltraLabel2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>99, 36</value>
+  </data>
+  <data name="UltraLabel2.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="UltraLabel2.Text" xml:space="preserve">
+    <value>檔案數量:</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel2.Name" xml:space="preserve">
+    <value>UltraLabel2</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel2.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel2.Parent" xml:space="preserve">
+    <value>pnlMenu</value>
+  </data>
+  <data name="&gt;&gt;UltraLabel2.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="Appearance29.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="Appearance29.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="lblTotalFiles.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Right</value>
+  </data>
+  <data name="lblTotalFiles.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1142, 0</value>
+  </data>
+  <data name="lblTotalFiles.Size" type="System.Drawing.Size, System.Drawing">
+    <value>42, 36</value>
+  </data>
+  <data name="lblTotalFiles.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="lblTotalFiles.Text" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lblTotalFiles.Name" xml:space="preserve">
+    <value>lblTotalFiles</value>
+  </data>
+  <data name="&gt;&gt;lblTotalFiles.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;lblTotalFiles.Parent" xml:space="preserve">
+    <value>pnlMenu</value>
+  </data>
+  <data name="&gt;&gt;lblTotalFiles.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="btnThumbNail.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="btnThumbNail.Location" type="System.Drawing.Point, System.Drawing">
+    <value>110, 0</value>
+  </data>
+  <data name="btnThumbNail.Size" type="System.Drawing.Size, System.Drawing">
+    <value>44, 36</value>
+  </data>
+  <data name="btnThumbNail.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;btnThumbNail.Name" xml:space="preserve">
+    <value>btnThumbNail</value>
+  </data>
+  <data name="&gt;&gt;btnThumbNail.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;btnThumbNail.Parent" xml:space="preserve">
+    <value>pnlMenu</value>
+  </data>
+  <data name="&gt;&gt;btnThumbNail.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="btnIcon.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="btnIcon.Location" type="System.Drawing.Point, System.Drawing">
+    <value>66, 0</value>
+  </data>
+  <data name="btnIcon.Size" type="System.Drawing.Size, System.Drawing">
+    <value>44, 36</value>
+  </data>
+  <data name="btnIcon.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;btnIcon.Name" xml:space="preserve">
+    <value>btnIcon</value>
+  </data>
+  <data name="&gt;&gt;btnIcon.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;btnIcon.Parent" xml:space="preserve">
+    <value>pnlMenu</value>
+  </data>
+  <data name="&gt;&gt;btnIcon.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="btnDetail.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="btnDetail.Location" type="System.Drawing.Point, System.Drawing">
+    <value>22, 0</value>
+  </data>
+  <data name="btnDetail.Size" type="System.Drawing.Size, System.Drawing">
+    <value>44, 36</value>
+  </data>
+  <data name="btnDetail.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;btnDetail.Name" xml:space="preserve">
+    <value>btnDetail</value>
+  </data>
+  <data name="&gt;&gt;btnDetail.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;btnDetail.Parent" xml:space="preserve">
+    <value>pnlMenu</value>
+  </data>
+  <data name="&gt;&gt;btnDetail.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="chkAll.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="chkAll.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="chkAll.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
+  </data>
+  <data name="chkAll.Size" type="System.Drawing.Size, System.Drawing">
+    <value>22, 36</value>
+  </data>
+  <data name="chkAll.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="UltraToolTipInfo3.ToolTipText" xml:space="preserve">
+    <value>全選 或 全不選</value>
+  </data>
+  <data name="&gt;&gt;chkAll.Name" xml:space="preserve">
+    <value>chkAll</value>
+  </data>
+  <data name="&gt;&gt;chkAll.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraCheckEditor, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;chkAll.Parent" xml:space="preserve">
+    <value>pnlMenu</value>
+  </data>
+  <data name="&gt;&gt;chkAll.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="pnlMenu.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="pnlMenu.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="pnlMenu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1184, 36</value>
+  </data>
+  <data name="pnlMenu.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;pnlMenu.Name" xml:space="preserve">
+    <value>pnlMenu</value>
+  </data>
+  <data name="&gt;&gt;pnlMenu.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnlMenu.Parent" xml:space="preserve">
+    <value>Panel3</value>
+  </data>
+  <data name="&gt;&gt;pnlMenu.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Panel3.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="Panel3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>265, 0</value>
+  </data>
+  <data name="Panel3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1184, 1000</value>
+  </data>
+  <data name="Panel3.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;Panel3.Name" xml:space="preserve">
+    <value>Panel3</value>
+  </data>
+  <data name="&gt;&gt;Panel3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel3.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Panel3.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="UltraSplitter1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>259, 0</value>
+  </data>
+  <data name="UltraSplitter1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>6, 1000</value>
+  </data>
+  <data name="UltraSplitter1.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;UltraSplitter1.Name" xml:space="preserve">
+    <value>UltraSplitter1</value>
+  </data>
+  <data name="&gt;&gt;UltraSplitter1.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraSplitter, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraSplitter1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;UltraSplitter1.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="$this.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1449, 1000</value>
+  </data>
+  <data name="&gt;&gt;bwLoadIndexed.Name" xml:space="preserve">
+    <value>bwLoadIndexed</value>
+  </data>
+  <data name="&gt;&gt;bwLoadIndexed.Type" xml:space="preserve">
+    <value>System.ComponentModel.BackgroundWorker, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;編輯ToolStripMenuItem.Name" xml:space="preserve">
+    <value>編輯ToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;編輯ToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;檢視圖片ToolStripMenuItem.Name" xml:space="preserve">
+    <value>檢視圖片ToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;檢視圖片ToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;刪除圖檔ToolStripMenuItem.Name" xml:space="preserve">
+    <value>刪除圖檔ToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;刪除圖檔ToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;UltraGridBagLayoutManager1.Name" xml:space="preserve">
+    <value>UltraGridBagLayoutManager1</value>
+  </data>
+  <data name="&gt;&gt;UltraGridBagLayoutManager1.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraGridBagLayoutManager, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;ImageList1.Name" xml:space="preserve">
+    <value>ImageList1</value>
+  </data>
+  <data name="&gt;&gt;ImageList1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ImageList, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;UltraToolTipManager1.Name" xml:space="preserve">
+    <value>UltraToolTipManager1</value>
+  </data>
+  <data name="&gt;&gt;UltraToolTipManager1.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinToolTip.UltraToolTipManager, Infragistics4.Win.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;UltraMessageBoxManager1.Name" xml:space="preserve">
+    <value>UltraMessageBoxManager1</value>
+  </data>
+  <data name="&gt;&gt;UltraMessageBoxManager1.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraMessageBox.UltraMessageBoxManager, Infragistics4.Win.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;bwDeleteFile.Name" xml:space="preserve">
+    <value>bwDeleteFile</value>
+  </data>
+  <data name="&gt;&gt;bwDeleteFile.Type" xml:space="preserve">
+    <value>System.ComponentModel.BackgroundWorker, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bwSearchIndexed.Name" xml:space="preserve">
+    <value>bwSearchIndexed</value>
+  </data>
+  <data name="&gt;&gt;bwSearchIndexed.Type" xml:space="preserve">
+    <value>System.ComponentModel.BackgroundWorker, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bwDeleteImage.Name" xml:space="preserve">
+    <value>bwDeleteImage</value>
+  </data>
+  <data name="&gt;&gt;bwDeleteImage.Type" xml:space="preserve">
+    <value>System.ComponentModel.BackgroundWorker, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ToolTip1.Name" xml:space="preserve">
+    <value>ToolTip1</value>
+  </data>
+  <data name="&gt;&gt;ToolTip1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolTip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>ucIndexedPhotos</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.UserControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="UltraToolTipInfo4.ToolTipText" xml:space="preserve">
+    <value>連按兩下, 打開圖檔</value>
+  </data>
+  <data name="&gt;&gt;pbxSelected.Name" xml:space="preserve">
+    <value>pbxSelected</value>
+  </data>
+  <data name="&gt;&gt;pbxSelected.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinEditors.UltraPictureBox, Infragistics4.Win.UltraWinEditors.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;pbxSelected.Parent" xml:space="preserve">
+    <value>pnlImage</value>
+  </data>
+  <data name="&gt;&gt;pbxSelected.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance6.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance6.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="lblSelectedFileName.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="lblSelectedFileName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="lblSelectedFileName.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 24</value>
+  </data>
+  <data name="lblSelectedFileName.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lblSelectedFileName.Name" xml:space="preserve">
+    <value>lblSelectedFileName</value>
+  </data>
+  <data name="&gt;&gt;lblSelectedFileName.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;lblSelectedFileName.Parent" xml:space="preserve">
+    <value>pnlImage</value>
+  </data>
+  <data name="&gt;&gt;lblSelectedFileName.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="pnlImage.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="pnlImage.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="pnlImage.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 170</value>
+  </data>
+  <data name="pnlImage.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;pnlImage.Name" xml:space="preserve">
+    <value>pnlImage</value>
+  </data>
+  <data name="&gt;&gt;pnlImage.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnlImage.Parent" xml:space="preserve">
+    <value>pnlFileProperty</value>
+  </data>
+  <data name="&gt;&gt;pnlImage.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="pnlFileProperty.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="pnlFileProperty.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="pnlFileProperty.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 31</value>
+  </data>
+  <data name="pnlFileProperty.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 969</value>
+  </data>
+  <data name="pnlFileProperty.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;pnlFileProperty.Name" xml:space="preserve">
+    <value>pnlFileProperty</value>
+  </data>
+  <data name="&gt;&gt;pnlFileProperty.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnlFileProperty.Parent" xml:space="preserve">
+    <value>Panel1</value>
+  </data>
+  <data name="&gt;&gt;pnlFileProperty.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Appearance15.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAABIZJREFUWEft
+        V0lvW1UYvY6diczz6MxxRkVJFGfEmcjQzKOdwXHmOElRSFTRVfdFApGdWcEKEKrgPyAQXcECiS5ASNBN
+        JVBZVCoCKqgv57zwqpdrv5cSwq6fdGTl3W+e7o0QLygKxcfHi8bGRsfq6urLR0dH1/f29m5eBpANLiws
+        tNXW1tpiY2NVM9GptLRUHB4e+jc2Nu673W5ZU1MjoeBSoGxPT4+Ernvr6+vXCgsLVXPnicaPj49POzo6
+        wg0NDRJZuBLU19fL3t7epzs7OycFBQWq2TNKTEwUBwcHwba2NknjVw064fF4ni4vL19zOByqeSGampqS
+        fD7fw7q6Oo35ecA0IzI5MzPzG9Hf36+lXeUz8sOBexUVFTbVvlhbW/PSuFpHM3R2doah7L329vam3Nxc
+        R3Z2tr25ubkW326PjIz8atY74JfDw8Nu1b7Y3t5+o6qqSrpcrgvR0tIi5+fnjzMzM5/JZ2RkiKKiIpGe
+        ni7QeK7FxcXvqqurI2QRvcR07RtMnxE8D1VWVko6cRFmZ2e/yM/P1+RsNptAxIUYu/dRwrsI5DU2Mxq5
+        dGxs7BdVtry8nM7fVMwLAeEQD+mEFcrKyiR4T2iYxNHCiH0Oo5py1hrnK3FxcWJpaemIRlX5ubm5SAe8
+        Xm9IV2IFp9PJCHy6HDLhmJ6e/pOKeU4d0PWO3W4XSHn66OjoE6N8SUkJMxjpAGoWonIqsEJxcbFcWVm5
+        oWcAzSfg0F3KUjmbb2pqao1nnHmU4Xt+N8pjYiIdwMoMoYm0CK3wj4JP2XA6oSmd+HYHvfDl5OTk6zk5
+        OZp34KUDP1BGl0fJJDIW6QCiCMFjSSesQAXYbmEoGY2JiXkmn5CQIFJTUwVTr1NXV5cTy+cvozxtIEPR
+        HUA9NQYrkAf7Ioza+owOqMTod3d3383Lyzsnz7+jOoDODGGhaAxWYBRoolPOPQnfBObdzui5YvmLkiTu
+        7++/jSYMqzpRHnMH0FAagxl4jtR/hlpqdyuNbW1tBScmJh5guXyIu+Q0EAh8gLr/rBtTkZWVZe4ANpvG
+        YAbs+ge4M7TrjNGibG6s1t8pZ4QqZwTPozrAHkBazynSwe8w/GRgYMCj32QYt5ewcH40kzEDVrX5FKSl
+        pWkMKjg+GK+T5ORkjZe/rD1S78f1/VjltwJtRHWAewA11RiMoBCc+wjNpM026469fwP8Xd3d3SloyG9V
+        GSvQhukiSklJkSrQUN+gm89CF2fRw+gu1u0jv9//FRWqMlaAfPRVjC5+i4dGZkbPLkfzCM78+Ph4JRxy
+        oZvpxCutra1h1cBFoA04/6pqnzdXgAZVAcz0H5ubm9cxAUm4sr/GXf8Ij5f5YDD4yb+NnmA/DQ0NeVT7
+        AtdoZl9f32NVQBdCE/7EGjICLJ4wt5rK9zzAa+g+LqfIRyEfpajpLS4LVeiqgNswjNL5Tf9HwP62Y5N9
+        /H84wSxib5ximlSz5wm73o5a32I52BNM+X8Bt9/g4OBDbNrghcZ14tWKOmdgXgPYAW9idYYuA4z2bfSO
+        Fy+hJD7RXlA0+htpj40IW/EkkQAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnIndexed.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="btnIndexed.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 13pt</value>
+  </data>
+  <data name="btnIndexed.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="btnIndexed.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 31</value>
+  </data>
+  <data name="btnIndexed.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="btnIndexed.Text" xml:space="preserve">
+    <value>已索引圖檔</value>
+  </data>
+  <data name="&gt;&gt;btnIndexed.Name" xml:space="preserve">
+    <value>btnIndexed</value>
+  </data>
+  <data name="&gt;&gt;btnIndexed.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics4.Win.Misc.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;btnIndexed.Parent" xml:space="preserve">
+    <value>Panel1</value>
+  </data>
+  <data name="&gt;&gt;btnIndexed.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Panel1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="Panel1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="Panel1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 1000</value>
+  </data>
+  <data name="Panel1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;Panel1.Name" xml:space="preserve">
+    <value>Panel1</value>
+  </data>
+  <data name="&gt;&gt;Panel1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Panel1.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <metadata name="bwLoadIndexed.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <metadata name="UltraGridBagLayoutManager1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>155, 17</value>
+  </metadata>
+  <metadata name="ImageList1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>368, 17</value>
+  </metadata>
+  <data name="ImageList1.ImageStream" mimetype="application/x-microsoft.net.object.binary.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
+        LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
+        ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAADm
+        BwAAAk1TRnQBSQFMAwEBAAFoAQIBaAECARABAAEQAQAE/wEJAQAI/wFCAU0BNgEEBgABNgEEAgABKAMA
+        AUADAAEQAwABAQEAAQgGAAEEGAABgAIAAYADAAKAAQABgAMAAYABAAGAAQACgAIAA8ABAAHAAdwBwAEA
+        AfABygGmAQABMwUAATMBAAEzAQABMwEAAjMCAAMWAQADHAEAAyIBAAMpAQADVQEAA00BAANCAQADOQEA
+        AYABfAH/AQACUAH/AQABkwEAAdYBAAH/AewBzAEAAcYB1gHvAQAB1gLnAQABkAGpAa0CAAH/ATMDAAFm
+        AwABmQMAAcwCAAEzAwACMwIAATMBZgIAATMBmQIAATMBzAIAATMB/wIAAWYDAAFmATMCAAJmAgABZgGZ
+        AgABZgHMAgABZgH/AgABmQMAAZkBMwIAAZkBZgIAApkCAAGZAcwCAAGZAf8CAAHMAwABzAEzAgABzAFm
+        AgABzAGZAgACzAIAAcwB/wIAAf8BZgIAAf8BmQIAAf8BzAEAATMB/wIAAf8BAAEzAQABMwEAAWYBAAEz
+        AQABmQEAATMBAAHMAQABMwEAAf8BAAH/ATMCAAMzAQACMwFmAQACMwGZAQACMwHMAQACMwH/AQABMwFm
+        AgABMwFmATMBAAEzAmYBAAEzAWYBmQEAATMBZgHMAQABMwFmAf8BAAEzAZkCAAEzAZkBMwEAATMBmQFm
+        AQABMwKZAQABMwGZAcwBAAEzAZkB/wEAATMBzAIAATMBzAEzAQABMwHMAWYBAAEzAcwBmQEAATMCzAEA
+        ATMBzAH/AQABMwH/ATMBAAEzAf8BZgEAATMB/wGZAQABMwH/AcwBAAEzAv8BAAFmAwABZgEAATMBAAFm
+        AQABZgEAAWYBAAGZAQABZgEAAcwBAAFmAQAB/wEAAWYBMwIAAWYCMwEAAWYBMwFmAQABZgEzAZkBAAFm
+        ATMBzAEAAWYBMwH/AQACZgIAAmYBMwEAA2YBAAJmAZkBAAJmAcwBAAFmAZkCAAFmAZkBMwEAAWYBmQFm
+        AQABZgKZAQABZgGZAcwBAAFmAZkB/wEAAWYBzAIAAWYBzAEzAQABZgHMAZkBAAFmAswBAAFmAcwB/wEA
+        AWYB/wIAAWYB/wEzAQABZgH/AZkBAAFmAf8BzAEAAcwBAAH/AQAB/wEAAcwBAAKZAgABmQEzAZkBAAGZ
+        AQABmQEAAZkBAAHMAQABmQMAAZkCMwEAAZkBAAFmAQABmQEzAcwBAAGZAQAB/wEAAZkBZgIAAZkBZgEz
+        AQABmQEzAWYBAAGZAWYBmQEAAZkBZgHMAQABmQEzAf8BAAKZATMBAAKZAWYBAAOZAQACmQHMAQACmQH/
+        AQABmQHMAgABmQHMATMBAAFmAcwBZgEAAZkBzAGZAQABmQLMAQABmQHMAf8BAAGZAf8CAAGZAf8BMwEA
+        AZkBzAFmAQABmQH/AZkBAAGZAf8BzAEAAZkC/wEAAcwDAAGZAQABMwEAAcwBAAFmAQABzAEAAZkBAAHM
+        AQABzAEAAZkBMwIAAcwCMwEAAcwBMwFmAQABzAEzAZkBAAHMATMBzAEAAcwBMwH/AQABzAFmAgABzAFm
+        ATMBAAGZAmYBAAHMAWYBmQEAAcwBZgHMAQABmQFmAf8BAAHMAZkCAAHMAZkBMwEAAcwBmQFmAQABzAKZ
+        AQABzAGZAcwBAAHMAZkB/wEAAswCAALMATMBAALMAWYBAALMAZkBAAPMAQACzAH/AQABzAH/AgABzAH/
+        ATMBAAGZAf8BZgEAAcwB/wGZAQABzAH/AcwBAAHMAv8BAAHMAQABMwEAAf8BAAFmAQAB/wEAAZkBAAHM
+        ATMCAAH/AjMBAAH/ATMBZgEAAf8BMwGZAQAB/wEzAcwBAAH/ATMB/wEAAf8BZgIAAf8BZgEzAQABzAJm
+        AQAB/wFmAZkBAAH/AWYBzAEAAcwBZgH/AQAB/wGZAgAB/wGZATMBAAH/AZkBZgEAAf8CmQEAAf8BmQHM
+        AQAB/wGZAf8BAAH/AcwCAAH/AcwBMwEAAf8BzAFmAQAB/wHMAZkBAAH/AswBAAH/AcwB/wEAAv8BMwEA
+        AcwB/wFmAQAC/wGZAQAC/wHMAQACZgH/AQABZgH/AWYBAAFmAv8BAAH/AmYBAAH/AWYB/wEAAv8BZgEA
+        ASEBAAGlAQADXwEAA3cBAAOGAQADlgEAA8sBAAOyAQAD1wEAA90BAAPjAQAD6gEAA/EBAAP4AQAB8AH7
+        Af8BAAGkAqABAAOAAwAB/wIAAf8DAAL/AQAB/wMAAf8BAAH/AQAC/wIAA/8BAAH/AfQB8gHxAbwHBwHw
+        AfEB8wH/MAAB/wERARMBFAEVB0MBFQEUAeoB8zEAAQcB6gESARQBFQRDARUBFAETAW0BFDMAAf8BQwIT
+        ARUDQwEUARMBFQH3NwABBwNDARUB6gH/OgABbQIVAUM8AAFDAxUB8zoAAfMEFAEVOgAB7AQTARI6AAES
+        AeoDEgFtAf85AAHsAesDbQHsOgAB8gH3BOw7AAHsAgcBvAEHPAAB7QFtAfC2AAFCAU0BPgcAAT4DAAEo
+        AwABQAMAARADAAEBAQABAQUAAYAXAAP/EQABgAEBBgABwAEDBgAB+AEPBgAB/AE/BgAB/AEfBgAB+AEf
+        BgAB+AEfBgAB+AEPBgAB+AEfBgAB+AEfBgAB/AEfBgAB/gE/BgAC/wYAAv8GAAs=
+</value>
+  </data>
+  <metadata name="UltraMessageBoxManager1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>652, 17</value>
+  </metadata>
+  <metadata name="bwDeleteFile.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>853, 17</value>
+  </metadata>
+  <metadata name="bwSearchIndexed.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>974, 17</value>
+  </metadata>
+  <metadata name="bwDeleteImage.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>1235, 17</value>
+  </metadata>
+  <metadata name="ToolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 56</value>
+  </metadata>
+</root>

@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11.5, 11.625" name="OrderFilterClasses">
+  <DataContextMoniker Name="/OrderFilterClassesDataContext" />
+  <nestedChildShapes>
+    <classShape Id="b648a31f-817a-4ac2-8cab-dcd771ca4806" absoluteBounds="0.75, 5.125, 2, 2.4713159701228138">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Name" />
+      <nestedChildShapes>
+        <elementListCompartment Id="00b3699a-e61c-4625-ba7d-5b8434b91a9c" absoluteBounds="0.765, 5.585, 1.9700000000000002, 1.9113159701228142" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="468ad35e-d44a-4342-933a-6563202a260a" isExpanded="false" absoluteBounds="3.5, 1.375, 2, 0.45000000000000018">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/OrderFilter_OrderNumber" />
+      <nestedChildShapes>
+        <elementListCompartment Id="cef52a6d-1dfc-4635-b74c-6aaa1823948a" absoluteBounds="3.515, 1.835, 1.9700000000000002, 0.79681398719549179" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d93bb08c-a9ea-4d66-af27-7834b2485801" absoluteBounds="3.5, 3.75, 2, 1.3568139871954914">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/OrderFilter_PaymentType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b0ac1c53-9b49-43e8-bf9d-fc4af7fb6cb7" absoluteBounds="3.515, 4.21, 1.9700000000000002, 0.79681398719549179" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(0.96875 : 5.125); (0.96875 : 1.6); (3.5 : 1.6)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Name/OrderFilter_Name_OrderFilter_OrderNumber" />
+      <nodes>
+        <classShapeMoniker Id="b648a31f-817a-4ac2-8cab-dcd771ca4806" />
+        <classShapeMoniker Id="468ad35e-d44a-4342-933a-6563202a260a" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.1093775 : 5.125); (1.1093775 : 4.68465699359774); (1.47135541666667 : 4.68465699359774 : JumpStart); (1.63802208333333 : 4.68465699359774 : JumpEnd); (1.91666666666667 : 4.68465699359774 : JumpStart); (2.08333333333333 : 4.68465699359774 : JumpEnd); (3.5 : 4.68465699359774)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Name/OrderFilter_Name_OrderFilter_PaymentType" />
+      <nodes>
+        <classShapeMoniker Id="b648a31f-817a-4ac2-8cab-dcd771ca4806" />
+        <classShapeMoniker Id="d93bb08c-a9ea-4d66-af27-7834b2485801" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="57fffee3-6818-4c3c-bd00-8aaab3024125" isExpanded="false" absoluteBounds="3.5, 2.5, 2, 0.45000000000000018">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Receipt" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6b1f0981-3597-4757-9e95-f9d6018f989a" absoluteBounds="3.5149999999999997, 2.96, 1.9700000000000002, 0.79681398719549179" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(0.8281225 : 5.125); (0.8281225 : 2.725); (0.885416666666667 : 2.725 : JumpStart); (1.05208333333333 : 2.725 : JumpEnd); (3.5 : 2.725)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Name/OrderFilter_Name_OrderFilter_Receipt" />
+      <nodes>
+        <classShapeMoniker Id="b648a31f-817a-4ac2-8cab-dcd771ca4806" />
+        <classShapeMoniker Id="57fffee3-6818-4c3c-bd00-8aaab3024125" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="991e8868-b042-453f-9580-1b6d664fbdae" isExpanded="false" absoluteBounds="3.5, 5.375, 2, 0.45">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/OrderFilter_HealItem" />
+      <nestedChildShapes>
+        <elementListCompartment Id="53d1bffc-5dca-44c0-9107-65efc527318b" absoluteBounds="3.515, 5.835, 1.9700000000000002, 1.1683146481712659" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 5.6); (3.5 : 5.6)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Name/OrderFilter_Name_OrderFilter_HealItem" />
+      <nodes>
+        <classShapeMoniker Id="b648a31f-817a-4ac2-8cab-dcd771ca4806" />
+        <classShapeMoniker Id="991e8868-b042-453f-9580-1b6d664fbdae" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="b9386b2e-69d1-45a3-af13-8629a5749493" isExpanded="false" absoluteBounds="1.25, 3.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Exception" />
+      <nestedChildShapes>
+        <elementListCompartment Id="134e2fe2-9210-490d-9633-01cc3a10c4ee" absoluteBounds="1.2649999999999997, 4.21, 1.9700000000000002, 0.79681398719549179" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2 : 5.125); (2 : 4.2)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Name/OrderFilter_Name_OrderFilter_Exception" />
+      <nodes>
+        <classShapeMoniker Id="b648a31f-817a-4ac2-8cab-dcd771ca4806" />
+        <classShapeMoniker Id="b9386b2e-69d1-45a3-af13-8629a5749493" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="93010b46-6691-4a24-a957-389493684cb8" isExpanded="false" absoluteBounds="3.5, 7.375, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Cust_CustID" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bb47ee71-25ba-45fb-adba-8446a3630b5f" absoluteBounds="3.515, 7.835, 1.9700000000000002, 0.79681398719549179" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2b7cb0e2-c84f-4b4c-b852-23687d2ce405" isExpanded="false" absoluteBounds="3.5, 8.5, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Cust_Receipt" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6af22dee-20ed-4a0e-a8c4-0739d9ddc2a4" absoluteBounds="3.515, 8.96, 1.9700000000000002, 0.79681398719549179" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f680b6cf-d633-4642-8375-613b61c08180" isExpanded="false" absoluteBounds="3.5, 10.875, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Cust_HealItem" />
+      <nestedChildShapes>
+        <elementListCompartment Id="42c1a013-5a40-4e8d-bba2-0a0b28cc733d" absoluteBounds="3.515, 11.335, 1.9700000000000002, 0.98256431768337882" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4a43c432-f386-4d94-bf6b-72636867c71a" isExpanded="false" absoluteBounds="3.5, 9.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Cust_PaymentType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e1af926b-609e-47dc-a903-623b0453917c" absoluteBounds="3.515, 10.21, 1.9700000000000002, 0.79681398719549179" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 6.94898864710422); (3.125 : 6.94898864710422); (3.125 : 7.6); (3.5 : 7.6)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Name/OrderFilter_Name_OrderFilter_Cust_CustID" />
+      <nodes>
+        <classShapeMoniker Id="b648a31f-817a-4ac2-8cab-dcd771ca4806" />
+        <classShapeMoniker Id="93010b46-6691-4a24-a957-389493684cb8" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.75 : 7.59631597012281); (1.75 : 8.725); (2.19791916666667 : 8.725 : JumpStart); (2.36458583333333 : 8.725 : JumpEnd); (3.5 : 8.725)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Name/OrderFilter_Name_OrderFilter_Cust_Receipt" />
+      <nodes>
+        <classShapeMoniker Id="b648a31f-817a-4ac2-8cab-dcd771ca4806" />
+        <classShapeMoniker Id="2b7cb0e2-c84f-4b4c-b852-23687d2ce405" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.2812525 : 7.59631597012281); (2.2812525 : 11.1); (3.5 : 11.1)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Name/OrderFilter_Name_OrderFilter_Cust_HealItem" />
+      <nodes>
+        <classShapeMoniker Id="b648a31f-817a-4ac2-8cab-dcd771ca4806" />
+        <classShapeMoniker Id="f680b6cf-d633-4642-8375-613b61c08180" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.2187475 : 7.59631597012281); (1.2187475 : 9.975); (3.5 : 9.975)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Name/OrderFilter_Name_OrderFilter_Cust_PaymentType" />
+      <nodes>
+        <classShapeMoniker Id="b648a31f-817a-4ac2-8cab-dcd771ca4806" />
+        <classShapeMoniker Id="4a43c432-f386-4d94-bf6b-72636867c71a" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="406b6357-2f76-4fd2-bc0a-113a0dcaf5d7" isExpanded="false" absoluteBounds="6.75, 3.625, 2, 0.45">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/v_order_payment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1e7aa3f7-c249-4689-9e3d-fa88e12c56f7" absoluteBounds="6.765, 4.085, 1.9700000000000002, 2.282816631098588" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b34a56fd-e036-4558-98c1-1676c185d2fb" isExpanded="false" absoluteBounds="5.875, 1.375, 2, 0.45">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/OrderFilter_ExCash" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1f8c9f9e-cba7-4dfb-a733-df7011e7906d" absoluteBounds="5.89, 1.835, 1.9700000000000002, 0.79681398719549179" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(1.55468875 : 5.125); (1.55468875 : 4.2625); (3.4375 : 4.2625); (3.4375 : 1.3125); (5.78125 : 1.3125); (5.78125 : 1.6); (5.875 : 1.6)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/OrderFilterClassesDataContext/OrderFilter_Name/OrderFilter_Name_OrderFilter_ExCash" />
+      <nodes>
+        <classShapeMoniker Id="b648a31f-817a-4ac2-8cab-dcd771ca4806" />
+        <classShapeMoniker Id="b34a56fd-e036-4558-98c1-1676c185d2fb" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="17a07310-b359-4f80-902c-0d7117a3c96c" isExpanded="false" absoluteBounds="7.875, 0.875, 2, 0.45">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/v_OrderFilter_Receipt" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4423a3bf-34bb-4b91-9629-0d69af94973a" absoluteBounds="7.8900000000000006, 1.335, 1.9700000000000002, 8.2268272067109738" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5dce559c-47f1-4228-b031-930494dd3992" isExpanded="false" absoluteBounds="9.25, 2.875, 2, 0.45">
+      <DataClassMoniker Name="/OrderFilterClassesDataContext/v_order_list" />
+      <nestedChildShapes>
+        <elementListCompartment Id="76b78b15-4e2a-4301-b976-253f61bbe351" absoluteBounds="9.265, 3.335, 1.9700000000000002, 7.8553265457352" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

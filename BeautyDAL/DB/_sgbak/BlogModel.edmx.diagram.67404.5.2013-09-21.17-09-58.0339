@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d584606237194db280630d483a6c7dd2" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="BlogModel.Attach" Width="1.5" PointX="11.293123947127315" PointY="0.41371530313683458" />
+        <EntityTypeShape EntityType="BlogModel.BlogEvent" Width="1.5" PointX="4.9617989794173276" PointY="1.7172375478396367" />
+        <EntityTypeShape EntityType="BlogModel.BlogReply" Width="1.5" PointX="7.8897276054554286" PointY="25.783190992559859" />
+        <EntityTypeShape EntityType="BlogModel.email_attachments" Width="1.5" PointX="9.3492057814026275" PointY="13.96297504658018" />
+        <EntityTypeShape EntityType="BlogModel.email_attachments_history" Width="1.5" PointX="7.2074316456948555" PointY="8.21311344588786" />
+        <EntityTypeShape EntityType="BlogModel.email_post" Width="1.5" PointX="7.8900805394584683" PointY="18.664732271183624" />
+        <EntityTypeShape EntityType="BlogModel.email_post_history" Width="1.5" PointX="8.3735749499749286" PointY="4.6707651636892766" />
+        <EntityTypeShape EntityType="BlogModel.EventType" Width="1.5" PointX="4.6604569482898608" PointY="9.0804412109220589" />
+        <EntityTypeShape EntityType="BlogModel.ReplyAttach" Width="1.5" PointX="10.227542889410417" PointY="19.62740332802171" />
+        <EntityTypeShape EntityType="BlogModel.ReportUser" Width="1.5" PointX="1.888048506289743" PointY="12.418451836527536" />
+        <AssociationConnector Association="BlogModel.FK_Attach_Event" />
+        <AssociationConnector Association="BlogModel.FK_BlogEvent_EventType" />
+        <AssociationConnector Association="BlogModel.FK_BlogReply_BlogEvent" />
+        <AssociationConnector Association="BlogModel.FK_ReplyAttach_BlogReply" />
+        <AssociationConnector Association="BlogModel.FK_email_attachments_email_post" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

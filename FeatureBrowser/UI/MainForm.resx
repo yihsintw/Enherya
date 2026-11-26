@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="categoryExplorer.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="categoryExplorer.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Verdana, 9.75pt</value>
+  </data>
+  <data name="categoryExplorer.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 200</value>
+  </data>
+  <data name="categoryExplorer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>471, 382</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="categoryExplorer.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;categoryExplorer.Name" xml:space="preserve">
+    <value>categoryExplorer</value>
+  </data>
+  <data name="&gt;&gt;categoryExplorer.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinExplorerBar.UltraExplorerBar, Infragistics2.Win.UltraWinExplorerBar.v11.1, Version=11.1.20111.1003, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;categoryExplorer.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;categoryExplorer.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="searchControlHost.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Bottom</value>
+  </data>
+  <data name="searchControlHost.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 161</value>
+  </data>
+  <data name="searchControlHost.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>0, 0, 2, 0</value>
+  </data>
+  <data name="searchControlHost.Size" type="System.Drawing.Size, System.Drawing">
+    <value>465, 36</value>
+  </data>
+  <data name="searchControlHost.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;searchControlHost.Name" xml:space="preserve">
+    <value>searchControlHost</value>
+  </data>
+  <data name="&gt;&gt;searchControlHost.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;searchControlHost.Parent" xml:space="preserve">
+    <value>ugbContainer</value>
+  </data>
+  <data name="&gt;&gt;searchControlHost.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="appearance12.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAAOpgAA
+        DqYBh9ypbwAAAl5JREFUOE+dkt1LU2Ecx/evCEE3Ed0F1VWB1EU0V7micmGI0HLlUtpqgeFKscVYZjQy
+        0pa1+VaCDM0iZxfmEtfc0r3PNt177u3MbWcb355zToGkF9oPvodznvP9fn4/nufh8W/oxar3Xur2Gw/k
+        A0Q6F2T9DrS+/IGWF3ZIexfRrLXg+rMFSHq+Qdw9B7n2C8XkAPB4yiFvRTMRwW4lUU9XWADT+X/U0PWZ
+        5AlArnMzL7uu+gcfOYDslZMNF0tlFIiodTMS9ouIW88htlCLiPkMwrMCrJpOImgSwvfTw/pFysk/ALJh
+        TNGVCugSjfSKClnfTWwEO5HzKUE525C23ULEdAph1wgiCYr1X2ozcgBmt5kqE0Axv4b4fDUK4cegHHXY
+        WFEjs6RAdKYGcbcBySyNRKbA+i/cHecAzFFxABqZgBZp51UC6EHGUg3K04ngxEEk3DpQhRIyeaJcifWf
+        vzPGAaTPrexCIWtHbO44CiE18kEVMosiUMvtCBgPI2a5j6ilC2HzPYTm1aCzaxDK33EAydN5FpCw1iPl
+        aELS1ohflgZkne0E0IG0RYHIlBBrxhos91YhanuNCp3D6ZYhDtDUbWYBVFCHlFuNpEuD9aWHpPMRpL4r
+        kJi9hsDYMaxOS5FL+lEsl1m/QGrgAGLNV3Zhc1VKWfhHDyA0yYdv+BBSzsEtHn6zngOQO21ofDQD5mZd
+        6fiEy8oPmOojZz5+FKNPBBAp3qJWNoKzrcNk7EHSWQ+SYcSMwOMxj83yDu494R7Y43f1V/H//bfd9xYA
+        Ce939lXt20l42wl2Gvzr+w0FpShBMtoENQAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="launchButton.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="launchButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="launchButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="launchButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>104, 23</value>
+  </data>
+  <data name="launchButton.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="launchButton.Text" xml:space="preserve">
+    <value>開啟程式</value>
+  </data>
+  <data name="&gt;&gt;launchButton.Name" xml:space="preserve">
+    <value>launchButton</value>
+  </data>
+  <data name="&gt;&gt;launchButton.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics2.Win.Misc.v11.1, Version=11.1.20111.1003, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;launchButton.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;launchButton.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="appearance1.FontData.Name" xml:space="preserve">
+    <value>MingLiU</value>
+  </data>
+  <data name="selectedItemDescription.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="selectedItemDescription.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 55</value>
+  </data>
+  <data name="selectedItemDescription.Size" type="System.Drawing.Size, System.Drawing">
+    <value>465, 78</value>
+  </data>
+  <data name="selectedItemDescription.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="selectedItemDescription.Value" xml:space="preserve">
+    <value>[...]</value>
+  </data>
+  <data name="&gt;&gt;selectedItemDescription.Name" xml:space="preserve">
+    <value>selectedItemDescription</value>
+  </data>
+  <data name="&gt;&gt;selectedItemDescription.Type" xml:space="preserve">
+    <value>Infragistics.Win.FormattedLinkLabel.UltraFormattedTextEditor, Infragistics2.Win.Misc.v11.1, Version=11.1.20111.1003, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;selectedItemDescription.Parent" xml:space="preserve">
+    <value>ugbContainer</value>
+  </data>
+  <data name="&gt;&gt;selectedItemDescription.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="appearance16.TextVAlignAsString" xml:space="preserve">
+    <value>Bottom</value>
+  </data>
+  <data name="selectedItemName.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="selectedItemName.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="selectedItemName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 26</value>
+  </data>
+  <data name="selectedItemName.Size" type="System.Drawing.Size, System.Drawing">
+    <value>465, 29</value>
+  </data>
+  <data name="selectedItemName.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;selectedItemName.Name" xml:space="preserve">
+    <value>selectedItemName</value>
+  </data>
+  <data name="&gt;&gt;selectedItemName.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraLabel, Infragistics2.Win.Misc.v11.1, Version=11.1.20111.1003, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;selectedItemName.Parent" xml:space="preserve">
+    <value>ugbContainer</value>
+  </data>
+  <data name="&gt;&gt;selectedItemName.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="panel2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Bottom</value>
+  </data>
+  <data name="panel2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 138</value>
+  </data>
+  <data name="panel2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>465, 23</value>
+  </data>
+  <data name="panel2.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;panel2.Name" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;panel2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel2.Parent" xml:space="preserve">
+    <value>ugbContainer</value>
+  </data>
+  <data name="&gt;&gt;panel2.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="btnExit.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="btnExit.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Verdana, 8pt</value>
+  </data>
+  <data name="btnExit.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnExit.Location" type="System.Drawing.Point, System.Drawing">
+    <value>128, 0</value>
+  </data>
+  <data name="btnExit.Size" type="System.Drawing.Size, System.Drawing">
+    <value>64, 26</value>
+  </data>
+  <data name="btnExit.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="btnExit.Text" xml:space="preserve">
+    <value>離開系統</value>
+  </data>
+  <data name="&gt;&gt;btnExit.Name" xml:space="preserve">
+    <value>btnExit</value>
+  </data>
+  <data name="&gt;&gt;btnExit.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics2.Win.Misc.v11.1, Version=11.1.20111.1003, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;btnExit.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;btnExit.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="btnLogOut.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="btnLogOut.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Verdana, 8pt</value>
+  </data>
+  <data name="btnLogOut.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnLogOut.Location" type="System.Drawing.Point, System.Drawing">
+    <value>64, 0</value>
+  </data>
+  <data name="btnLogOut.Size" type="System.Drawing.Size, System.Drawing">
+    <value>64, 26</value>
+  </data>
+  <data name="btnLogOut.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="btnLogOut.Text" xml:space="preserve">
+    <value>登出</value>
+  </data>
+  <data name="&gt;&gt;btnLogOut.Name" xml:space="preserve">
+    <value>btnLogOut</value>
+  </data>
+  <data name="&gt;&gt;btnLogOut.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics2.Win.Misc.v11.1, Version=11.1.20111.1003, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;btnLogOut.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;btnLogOut.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="mnuPrePage.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="mnuPrePage.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Verdana, 8pt</value>
+  </data>
+  <data name="mnuPrePage.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="mnuPrePage.Size" type="System.Drawing.Size, System.Drawing">
+    <value>64, 26</value>
+  </data>
+  <data name="mnuPrePage.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="mnuPrePage.Text" xml:space="preserve">
+    <value>回上頁</value>
+  </data>
+  <data name="&gt;&gt;mnuPrePage.Name" xml:space="preserve">
+    <value>mnuPrePage</value>
+  </data>
+  <data name="&gt;&gt;mnuPrePage.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraButton, Infragistics2.Win.Misc.v11.1, Version=11.1.20111.1003, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;mnuPrePage.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;mnuPrePage.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="panel1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="panel1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 0</value>
+  </data>
+  <data name="panel1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>465, 26</value>
+  </data>
+  <data name="panel1.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;panel1.Name" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;panel1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel1.Parent" xml:space="preserve">
+    <value>ugbContainer</value>
+  </data>
+  <data name="&gt;&gt;panel1.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="ugbContainer.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="ugbContainer.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="ugbContainer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>471, 200</value>
+  </data>
+  <data name="ugbContainer.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;ugbContainer.Name" xml:space="preserve">
+    <value>ugbContainer</value>
+  </data>
+  <data name="&gt;&gt;ugbContainer.Type" xml:space="preserve">
+    <value>Infragistics.Win.Misc.UltraGroupBox, Infragistics2.Win.Misc.v11.1, Version=11.1.20111.1003, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;ugbContainer.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;ugbContainer.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>8, 16</value>
+  </data>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>471, 582</value>
+  </data>
+  <data name="$this.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Verdana, 9.75pt</value>
+  </data>
+  <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAABAAQAMDAAAAEAGACoHAAARgAAACAgAAABABgAqAwAAO4cAAAYGAAAAQAYAEgHAACWKQAAEBAAAAEA
+        GABoAwAA3jAAACgAAAAwAAAAYAAAAAEAGAAAAAAAABsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACv
+        hACvhACvhACvhACvhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC0ixCvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACv
+        hACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhAC0ixAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC0ixCvhACvhACv
+        hACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACv
+        hAC0ixAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACv
+        hACvhACvhACvhACvhACvhACvhACvhACvhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAADIqlCvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACv
+        hACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACv
+        hACvhACvhACvhACvhADIqlAAAAAAAAAAAAAAAAAAAAC0ixDBmBrXtCfjySPn0B7n0h3o0xzp1Bzq1hvq
+        1xrr2Bnr2Rj163/48aH06mzu3xXv4BTv4RPw4hPx4xLx5BLx5RHy5hHy5hH06jP4843x5BLx4xLw4hPv
+        4RPv4BTu3xXt3Rbt3Bbs2xfr2Rjr2Bnq1xrp1Rv27qTq11LYtibBmBq1jREAAAAAAAAAAADIqlDAlxnd
+        vijkyyDkzR/lzh7mzx7m0B3n0hzo0xvo1Brp1Rrq1xnr2iH164f38KHz6Wzt3BXt3RTu3hTu3xPu4BPv
+        4BPv4RPv4RP17Grz6FHu4BPu3xPu3hTt3RTt3BXs2xbr2hbr2Rfq2Bjq1xnp1Rro1Bro0xv17aTt3mDl
+        zx7fwiXAlxnIqlAAAAAAAACvhADTryfhxyLhyCHiyiDjyx/jzB/kzR7lzx3l0B3m0Rzn0hvn0xro1Brp
+        1yL06oj376Ly523q2Rfr2hbr2hbr2xbs2xXs2xXt3ib375jt3B7r2xbr2hbr2Rbq2Rfq2Bfq1xjp1hjo
+        1Rno1Brn0xrn0hvm0Rzl0B317KTo1D/jzB/jyx/UsCevhAAAAAAAAACvhADbvSbfwyLfxCLgxyHhyCDi
+        yR/iyh/jyx7jzB7kzR3kzhzlzxzm0Bvm0Rvn1CPz6In17qLy6IDp1iDo1Rjp1hjp1hjp1hjx5W7w4l3p
+        1hjp1hjo1Rjo1Rjo1Bnn0xnn0xrm0hrm0Rvl0BvlzxzkzhzkzR3n1D/06qTm0kDiySDhyCDdwCWvhAAA
+        AAAAAACvhADbviTcvyPdwSPdwiLewyHfxCHfxSDgxx/gyB/hyR7iyh7iyx3izB3jzBzjzRzl0CTw5IH0
+        7KPx5ono1TPl0Brl0Brn0yv06prm0iPl0Brl0Brl0BrkzxvkzxvkzhvkzhzjzRzjzBziyx3iyx3hyh7h
+        yR7m0kjz6aXgyCnfxCHewiLdwSKvhAAAAAAAAACvhADYuiXZuyTavCTavSPbviLbvyLcwCHcwSHdwiDd
+        wyDexB/exB/fxR/fxx7gyB7gyB3gyR3s3XHz6qT38L738MH066jz66jp2Vfhyhzhyhzhyhzhyhzhyh3g
+        yR3gyR3gyB7gyB7fxx7fxR/exB/ewyDdwyDo12zu4pXcwCLbvyLbviPavSOvhAAAAAAAAACvhADVtifV
+        tybWuCbXuSXXuiTYuyTYvCPZvCPZvSLaviLavyLbwCHbwCHbwSHcwSDcwiDcwiDdwx/u4o/7+OL7+OX6
+        99/699/k0lDdxB/dxB/dxB/dwx/dwx/cwyDcwiDcwiDcwSDbwSHbwCHavyLavyLaviLr3o3p2H3YuyTY
+        uiTXuSXWuCWvhAAAAAAAAACvhADRsC7SsSvSsinTsybTtCbUtSXVtiXVtyTVuCTWuCTWuSPXuiPXuyPX
+        uyLYvCLYvCLYvCLYvSHt4Zf17sX79+T9+/P69+Pu453ZviHZviHZvSHZvSHYvSHYvSHYvCLYvCLYuyLX
+        uyPXuiPWuSPWuSTXuizu46feyFbUtiXUtSbTtCbTsyevhAAAAAAAAACvhADOrDfOrDPOrDLPrjDPry7Q
+        ryzQsCrRsSfRsibSsiXSsyXSsyXTtCTTtSTTtSTUtiTUtiPUtiPp2o3z68D59uL59N/69+X2787k0nXW
+        uivUtyPUtyPUtiPUtiPUtiPTtSTTtSTTtSTTtCTSsyXSsyXdx17t4KjTtDHQsCvQry3Pri/OrTGvhAAA
+        AAAAAACvhADNrETJpzbKpzbKqDXLqTTLqjTMqzPMrDHNrDDNrS/NrS7OrizOryvOryrPrynPsCjPsCbP
+        sCbXvUn38tr18NPx6b/x6cHr3qHs4Kfq3Z/eyWbQsSXPsCXPsCbPsCfPsCjOrynOryrOrizOri3NrS7l
+        1ZThz4XMqzLMqjPLqjTLqTXKqDavhAAAAAAAAACvhADLqkzHozzEoTXFojbFozbHozbHpDbHpTbIpTbI
+        pjbJpzXJpzXJqDTKqDTKqTPKqTPKqTLMrDnk1JXiz4neyXrbxHHNrjnLqjDbw27o2qTq3azm153XvWDM
+        rDnKqTLKqTPKqDPJqDTJqDTJpzXQs1Pp3K7StVvHpDbHpDbHozbFojbEoTWvhAAAAAAAAACvhADIqEnI
+        p0e/nDDAnTDAnTHBnjLBnjPBnzPCoDTCoDTDoTXDoTXDojXEojbEojXEozXJqkTh0Jfbx4DFpDXFpDXF
+        pDXFpDXFpDXFpDXIqD3bx4Ho267o267m16bWvnLHpjzEojXDojXDoTXDoTXey5Dj0p7CnzTBnzPBnjLA
+        nTHAnTC/nC+vhAAAAAAAAACvhADIqEzIqEzEpES9mSy9mSy9mSy9mSy9mSy9mSy9mSy9mS2+mi6+my++
+        my+/mzDJq1Dj1KTOsmC/nDG/nTK/nTLAnTLAnTLAnTLAnTK/nTK/nTLEpEHYwX7j1KTm2Kzm16zXwH3L
+        rVW+mi7fzJT49erw587VvHW9mSy9mSy9mSy9mSy9mSyvhAAAAAAAAACvhADHqE/HqE/HqE/CokG7lyu7
+        lyu7lyu7lyu7lyu7lyu7lyu7lyu7lyu9mzLTunLfzprFpkq7lyu7lyu7lyu7lyu7lyu7lyu7lyu7lyu7
+        lyu7lyu7lyu7lyu+mzPQtmvfzprk1qrk1qrs4sL6+PD59evy6tXy6tXNsF+7lyu7lyu7lyu7lyuvhAAA
+        AAAAAACvhADIqVHIqVHIqVHIqVG/nju6liq6liq6liq6liq6liq6liq6lirKrVnfzpnVvXq9mjK6liq6
+        liq6liq6liq6liq6liq6liq6liq6liq6liq6liq6liq6liq6liq6liq6lirIqlLXwYL38uX9/Pj6+PH4
+        9ev28uXn27O/njq6liq6liq6liqvhAAAAAAAAACvhADHqVTHqVTHqVTHqVTHqVTDpUzfzpzw6NDfzpy/
+        nj7JrFnezZnZxIrCpEq4lCq4lCq4lCq4lCq4lCq4lCq4lCq4lCq4lCq4lCq4lCq4lCq4lCq4lCq4lCq4
+        lCq4lCq4lCq4lCq6mDHy69f49er38+b59u359+7x6tXj1anezZnWwIHOtGmvhAAAAAAAAACvhADHqljH
+        qljHqljHqljHqljo3Lnx6tXx6tX07+Dy7NjXw4nBo0m2kym2kym2kym2kym2kym2kym2kym2kym2kym2
+        kym2kym2kym2kym2kym2kym2kym2kym2kym2kym2kym2kynXw4ni1Kju5czx6tTx6tTw6NLSu3nXw4nf
+        0KDi1Kni1KmvhAAAAAAAAACvhADFq1rFq1rOt3LOt3LXxIv39Or59+/49er07+Dw6dO0kSi0kSi0kSi0
+        kSi0kSi0kSi0kSi0kSi0kSi0kSi0kSi0kSi0kSi0kSi0kSi0kSi0kSi0kSi0kSi0kSi0kSi0kSjLsWjh
+        06i8nUC8nD7TvX7Pt3S4lzO0kSi0kSi0kSi6mTi/oUivhAAAAAAAAACvhADo3r7o3r7g0abg0abXxI7s
+        48nz7t/y7dzy7Nng0qiyjyeyjyeyjyeyjyeyjyeyjyeyjyeyjyeyjyeyjyeyjyeyjyeyjyeyjyeyjyey
+        jyeyjyeyjyeyjyeyjyeyjyfDqFfh06jHrF+yjyeyjyeyjyeyjyeyjyeyjyeyjyeyjyeyjyeyjyevhAAA
+        AAAAAACvhADFrGDFrGDFrGDFrGDFrGDMtG/l2bXy7dzl2bXLsm22lzmwjiewjiewjiewjiewjiewjiew
+        jiewjiewjiewjiewjiewjiewjiewjiewjiewjiewjiewjiewjie5mj/dzqDOuHewjiewjiewjiewjiew
+        jiewjiewjiewjiewjiewjiewjievhAAAAAAAAACvhADFrWTFrWTFrWTFrWTFrWTFrWTFrWTFrWTFrWTF
+        rWTFrWS+olCvjimujCaujCaujCaujCaujCaujCaujCaujCaujCaujCaujCaujCaujCaujCaujCaujCa3
+        mT7czZ/Qu3+ujCaujCaujCaujCaujCaujCaujCaujCaujCaujCaujCaujCavhAAAAAAAAACvhADFrmfF
+        rmfFrmfFrmfFrmfFrmfFrmfFrmfFrmfFrmfFrmfFrmfDq2K5nUasiyWsiyWsiyWsiyWsiyWsiyWsiyWs
+        iyWsiyWsiyXDq2Hu59H39Oru59HKtHPbzJ/Sv4evkC6siyWsiyWsiyWsiyWsiyWsiyWsiyWsiyWsiyWs
+        iyWsiyWsiyWvhAAAAAAAAACvhADFrmnFrmnFrmnFrmnFrmnFrmnFrmnFrmnFrmnFrmnFrmnFrmnFrmnF
+        rmnBqmG0lz6siyiqiSSqiSSqiSSqiSSqiSSqiSTBqmH39Or39Or39Or49e37+vbZypuqiSSqiSSqiSSq
+        iSSqiSSqiSSqiSSqiSSqiSSqiSSqiSSqiSSqiSSqiSSvhAAAAAAAAACvhADFr23Fr23Fr23Fr23Fr23F
+        r23Fr23Fr23Fr23Fr23Fr23Fr23Fr23Fr23Fr23Fr23DrGi2m0irjCyohyOohyOohyOohyPt5tH38+r3
+        8+r59u/8+vb6+PLt5tGohyOohyOohyOohyOohyOohyOohyOohyOohyOohyOohyOohyOohyOohyOvhAAA
+        AAAAAACvhADFsHDFsHDFsHDFsHDFsHDFsHDFsHDFsHDFsHDFsHDFsHDFsHDFsHDKtnvVxJXZy6Dg1LDm
+        3cDo4MXm3cDh1rTbzqTPvIb6+PL59/D6+fT8+vb49u728+r28+qmhiOmhiOmhiOmhiOmhiOmhiOmhiOm
+        hiOmhiOmhiOmhiOmhiOmhiOmhiOvhAAAAAAAAACvhADFsXPFsXPFsXPFsXPFsXPFsXPFsXPFsXPFsXPF
+        sXPKt33XyZzi17fk2rzbz6fVxZjOvIjItHjFsXPFsXPFsXPItHjLt3/28+j9/Pr9/Pr8+/j6+PL49e3s
+        5dCkhCKkhCKkhCKkhCKmhyesjzasjzasjzasjzaymEW1mku1mku9pl+/qWSvhAAAAAAAAACvhADHsnfH
+        snfHsnfHsnfHsnfHsnfHsnfHsnfNuobcz6nm3sPazaXNu4bHsnfHsnfHsnfHsnfHsnfHsnfHsnfHsnfJ
+        tXzazaXv6dj8+vf6+PL6+PP7+vX8+/js5dHYyp/JtXzHsnfHsnfHsnfHsnfHsnfHsnfHsnfHsnfHsnfH
+        snfHsnfHsnevhAAAAAAAAACvhADIs3rIs3rIs3rIs3rIs3rIs3rMuYTc0Kvl27/VxJjKtn/Is3rIs3rI
+        s3rIs3rIs3rIs3rIs3rIs3rIs3rYyqHn3sTl27/SwZPYyZ/z7+P6+PLz7+PYyZ/OvInd0Kzn3sTYyqHK
+        tn/Is3rIs3rIs3rIs3rIs3rIs3rIs3rIs3rIs3rIs3qvhAAAAAAAAACvhADItH3ItH3ItH3ItH3ItH3W
+        yJ/l3MHZy6TKt4LItH3ItH3ItH3ItH3ItH3ItH3ItH3ItH3Kt4LWyJ/l3MHn3sXZy6TItH3ItH3ItH3I
+        tH3ItH3ItH3ItH3ItH3ItH3Muofd0a7l3MHSwpXItH3ItH3ItH3ItH3ItH3ItH3ItH3ItH3ItH2vhAAA
+        AAAAAACvhADJtoHJtoHJtoHNu4rj2r7h17nNu4rJtoHJtoHJtoHJtoHJtoHJtoHJtoHJtoHNu4rbz6vn
+        38jn38jZzafLuYbJtoHJtoHJtoHJtoHJtoHJtoHJtoHJtoHJtoHJtoHJtoHJtoHRwZTj2r7f1bTLuYXJ
+        toHJtoHJtoHJtoHJtoHJtoHJtoGvhAAAAAAAAACvhADJt4TJt4TTxJrn4MnXy6TJt4TJt4TJt4TJt4TJ
+        t4TJt4TJt4TPv5HXy6Tj27/p487j27/VyKDLuonJt4TJt4TJt4TJt4TJt4TJt4TJt4TJt4TJt4TJt4TJ
+        t4TJt4TJt4TJt4TJt4TJt4TZzann4MnRwpbJt4TJt4TJt4TJt4TJt4TJt4SvhAAAAAAAAACvhADEsnnX
+        yaLo4cvRwZXLuYfLuYfLuYfPvpDTw5naz6re1LPo4cvq48/k3MHd0a/PvpDLuYfLuYfLuYfLuYfLuYfL
+        uYfLuYfLuYfLuYfLuYfLuYfLuYfLuYfLuYfLuYfLuYfLuYfLuYfLuYfLuYfTw5no4cvXyaLLuYfLuYfL
+        uYfLuYfItoCvhAAAAAAAAACvhADdz6Xx7d/l3MHk27/k27/r5dHr5dHr5dHp4s3k27/e07LYzKbPv5DN
+        vIzNvIzNvIzNvIzNvIzNvIzNvIzNvIzNvIzNvIzNvIzNvIzNvIzNvIzNvIzNvIzNvIzNvIzNvIzNvIzN
+        vIzNvIzNvIzNvIzRwZTl3cPg1rbNvIzNvIzNvIzErWivhAAAAAAAAADIqlC+mjLZy6HZzqjVyaDVyaDV
+        yaDVyaDOvo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/O
+        vo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/Ovo/QwZPm3sXg17jOvo/Qv4y7linIqlAA
+        AAAAAAAAAAC0ixC8mCnMtXPSwZDQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQ
+        wJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQwJPQ
+        wJPQwJPSwpfl277Qun28mCm0ixAAAAAAAAAAAAAAAAAAAADHqk+vhACvhACvhACvhACvhACvhACvhACv
+        hACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACv
+        hACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhACvhADHqk8AAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAD///////8AAP///////wAA////////AAD///////8AAP/4AAAP/wAA//AAAAf/AAD/8AAAB/8AAP/4
+        AAAP/wAA4AAAAAAHAADAAAAAAAMAAIAAAAAAAQAAgAAAAAABAACAAAAAAAEAAIAAAAAAAQAAgAAAAAAB
+        AACAAAAAAAEAAIAAAAAAAQAAgAAAAAABAACAAAAAAAEAAIAAAAAAAQAAgAAAAAABAACAAAAAAAEAAIAA
+        AAAAAQAAgAAAAAABAACAAAAAAAEAAIAAAAAAAQAAgAAAAAABAACAAAAAAAEAAIAAAAAAAQAAgAAAAAAB
+        AACAAAAAAAEAAIAAAAAAAQAAgAAAAAABAACAAAAAAAEAAIAAAAAAAQAAgAAAAAABAACAAAAAAAEAAIAA
+        AAAAAQAAgAAAAAABAACAAAAAAAEAAIAAAAAAAQAAgAAAAAABAACAAAAAAAEAAMAAAAAAAwAA4AAAAAAH
+        AAD///////8AAP///////wAA////////AAAoAAAAIAAAAEAAAAABABgAAAAAAAAMAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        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
+        1Ltg1LtguJEDt5ACto4CtIwBs4oBsogBsIUAr4QAr4QAzbFdzbFdzbFdzbFdzbFdzbFdzbFdzrJdzrNe
+        zrJZw6I1uZMSwJ4nwJ4nvpodto4Cto8C18Fz8OfJ6Nus28iD0bdftIsBs4oBsokBsYcBsIUAr4QAr4QA
+        r4QAr4QAr4QAz7Niz7Niz7Niz7Niz7Niz7Niz7Niz7Ni0bZo3MiL5dao4dCd3MmM18F71Ltu17944dGc
+        +fbs9/Pm+vjv+PTntIwOr4QAr4QAr4QAr4QAr4QAr4QAr4QAr4QAr4QAr4QA0LVm0LVm0LVm0LVm0LVm
+        0LVm0LVm3syT49Sl2cOD0LVm0LVm0LVm0LVm0LVm0LVm5der+/nz/v36/fz4+/jx28WI0LVm0LVm0LVm
+        0LVm0LVm0LVm0LVm0LVmr4QAr4QA0bdq0bdq0bdq0bdq0bdq1r965tit2sSG0bdq0bdq0bdq0bdq0bdq
+        0bdq0bdq0bdq5tmu/fz4+/r0+/nz+/ny2sWH0bdq0bdq0bdq0bdq0bdq0bdq0bdq0bdqr4QAr4QA07pv
+        07pv07pv07pv3cqP49Sk1b1107pv07pv07pv07pv07pv07pv07pv1r965deq59qv5tmu8enR7uXJ2sWH
+        382V4tKf07pv07pv07pv07pv07pv07pv07pvr4QAr4QA1Ltz1Ltz1Ltz4tOi386Y1Ltz1Ltz1Ltz1Ltz
+        1Ltz1Ltz1Ltz1r144dCc6d233suT1Ltz1Ltz1Ltz1Ltz1Ltz1Ltz2cOD5NWn1r141Ltz1Ltz1Ltz1Ltz
+        1Ltzr4QAr4QA1b131b135dap382W1b131b131b131b131b131b132sSG5dap6+C+4M+a18B81b131b13
+        1b131b131b131b131b131b1318B85tmv2sSG1b131b131b131b13r4QAr4QA2MKB6d233MiL18B818B8
+        18B82MKB3syU5Nao7OLA6Nuy382U18B818B818B818B818B818B818B818B818B818B818B818B818B8
+        5Nao28iK18B818B818B8r4QAsokK8OfN59qw5deq6t656t657OPC6t655deq386Y2sSF2MKA2MKA2MKA
+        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
+        AAAAAAAAAAAAAItoAItoAItoAItoAItoAItoAItoAItoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIto
+        AItoAItoAItoAItoAItoAItoAItoAAAAAAAAAAAAAAAAAAAAAItoAItoAItoAItoAItoAItoAItoAIto
+        AItoAItoAItoAItoAItoAItoAAAAAItoAI93EpiAEqCKEqiSErCbEr+uLeLZlcu6O76rErqmErOfEqyX
+        ErOhOcS2cotoAItoAJJ4EZmAEaGJEaeQEa2XEbOdEcSyOtrPgcy7T7agFLCaEbShLc2/eaqUMItoAIto
+        AJR3Dpt/DqCFDqaMDquSD6+XD7KZD7qkJNvPi9fLhOnhu/Ds1rGaMpyBDotoAItoAJp8Fpt9DJ+DDKSI
+        DaiNDauRDa2TDa6UDa+VEcq3Yvbz5/Hs2K6VLZx+DItoAItoAMy7hsWxcOjgw+fevK+UJKiLC6qMC6uN
+        C7GWHdjKjbukQr2nT827fMq3eItoAItoALmgUcCpYuzkze7nz9LAgtjIj93QnPHs1+LWqbebNKWDCaOA
+        B6J/DK+RNotoAItoALeYObeYObeYObeYObiaO76iRvfz5/v58/fz57yfQLiaObeYObeYObeYOYtoAIto
+        AL+fQL+fQL+fQL+fQMKjSNO7eevhw/Tv3+batNfChsSmTr+fQL+fQL+fQItoAItoAMWlRcWlRcmqT9S7
+        c93LkdnDg8mqT8WlRcWlRdO5buPTo8utVcWlRcWlRYtoAItoANG4bNvIi+LSoNrFh86yYMipTcipTcip
+        TcipTcipTdS7cuDPm86zYcipTYtoAItoANa/etS8dcqsU8iqTsiqTsiqTsiqTsiqTsiqTsiqTsiqTtK5
+        bs60YruXJ4toAAAAAItoAItoAItoAItoAItoAItoAItoAItoAItoAItoAItoAItoAItoAItoAAAAAP//
+        AADwDwAA8A8AAIABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAB
+        AAA=
+</value>
+  </data>
+  <data name="$this.MinimumSize" type="System.Drawing.Size, System.Drawing">
+    <value>375, 550</value>
+  </data>
+  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
+    <value>CenterScreen</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>主選單</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>MainForm</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+</root>

@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Name="clinic" Class="AppClassesDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=localhost\sqlexpress;Initial Catalog=clinic;Persist Security Info=True;User ID=clinic_user" SettingsObjectName="BeautyDAL.My.MySettings" SettingsPropertyName="clinicConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.sec_app" Member="softwares">
+    <Type Name="software">
+      <Column Name="app_code" Type="System.String" DbType="VarChar(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="app_name" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="app_group" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="item" Member="grp" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="subItem" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="sub_sort" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="is_menu" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="lvl" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="software_app_permission" Member="app_permissions" ThisKey="app_code" OtherKey="app_code" Type="app_permission" />
+      <Association Name="software_menu_layout" Member="sec_menu_layouts" ThisKey="app_code" OtherKey="parent_code" Type="menu_layout" />
+      <Association Name="software_menu_layout1" Member="menu_layouts" Storage="_sec_menu_layouts1" ThisKey="app_code" OtherKey="child_code" Type="menu_layout" />
+    </Type>
+  </Table>
+  <Table Name="dbo.sec_positions_app" Member="app_permissions">
+    <Type Name="app_permission">
+      <Column Name="pkey" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="app_code" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="position_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="enable_access" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="enable_modify" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="enable_delete" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="enable_insert" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="software_app_permission" Member="software" Storage="_app" ThisKey="app_code" OtherKey="app_code" Type="software" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.sec_menu_layout" Member="menu_layouts">
+    <Type Name="menu_layout">
+      <Column Name="pkey" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="parent_code" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="child_code" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Association Name="software_menu_layout" Member="sec_app" ThisKey="parent_code" OtherKey="app_code" Type="software" IsForeignKey="true" />
+      <Association Name="software_menu_layout1" Member="software" Storage="_app" ThisKey="child_code" OtherKey="app_code" Type="software" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.MenuSubCategories" Member="MenuSubCategories">
+    <Type Name="MenuSubCategory">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ParentID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DisplayName" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="VisibleIndex" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ContainsFeaturedSamples" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Association Name="MenuSubCategory_MenuApplication" Member="MenuApplications" ThisKey="ID" OtherKey="ParentID" Type="MenuApplication" />
+      <Association Name="MenuCategory_MenuSubCategory" Member="MenuCategory" ThisKey="ParentID" OtherKey="ID" Type="MenuCategory" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.MenuCategories" Member="MenuCategories">
+    <Type Name="MenuCategory">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DisplayName" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="VisibleIndex" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Association Name="MenuCategory_MenuSubCategory" Member="MenuSubCategories" ThisKey="ID" OtherKey="ParentID" Type="MenuSubCategory" />
+    </Type>
+  </Table>
+  <Table Name="dbo.MenuApplications" Member="MenuApplications">
+    <Type Name="MenuApplication">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ParentID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DisplayName" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="VisibleIndex" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ExeFilePath" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="IsFeatured" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsNew" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="KeyWords" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="CsFilePath" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="VbFilePath" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="AppCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Association Name="MenuSubCategory_MenuApplication" Member="MenuSubCategory" ThisKey="ParentID" OtherKey="ID" Type="MenuSubCategory" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+</Database>

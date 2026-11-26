@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="ImageDataClasses">
+  <DataContextMoniker Name="/ImageDataClassesDataContext" />
+  <nestedChildShapes>
+    <classShape Id="2898672b-eeff-4f9c-9cef-f4b366f0badb" absoluteBounds="3.5, 1, 2, 1.7708968098958333">
+      <DataClassMoniker Name="/ImageDataClassesDataContext/img_prop_name" />
+      <nestedChildShapes>
+        <elementListCompartment Id="94797dc8-920b-444d-b55d-7015ca93567a" absoluteBounds="3.515, 1.46, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9b8eef23-5e4b-4f29-b0c2-879a913b39dd" absoluteBounds="0.75, 1.25, 2, 1.1939925130208338">
+      <DataClassMoniker Name="/ImageDataClassesDataContext/img_prop_type" />
+      <nestedChildShapes>
+        <elementListCompartment Id="287310b6-aaea-40d1-aa48-6d14af90a66d" absoluteBounds="0.765, 1.71, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="74467eef-c357-40f0-9a2c-230bcc7ff218" absoluteBounds="6.25, 0.875, 2, 1.9631982421874998">
+      <DataClassMoniker Name="/ImageDataClassesDataContext/img_prop_val" />
+      <nestedChildShapes>
+        <elementListCompartment Id="21db351e-4a72-42ae-8350-607869b64bd2" absoluteBounds="6.265, 1.335, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 1.84699625651042); (3.5 : 1.84699625651042)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ImageDataClassesDataContext/img_prop_type/img_prop_type_img_prop_name" />
+      <nodes>
+        <classShapeMoniker Id="9b8eef23-5e4b-4f29-b0c2-879a913b39dd" />
+        <classShapeMoniker Id="2898672b-eeff-4f9c-9cef-f4b366f0badb" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 2.38869466145833); (6.25 : 2.38869466145833)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ImageDataClassesDataContext/img_prop_name/img_prop_name_img_prop_val" />
+      <nodes>
+        <classShapeMoniker Id="2898672b-eeff-4f9c-9cef-f4b366f0badb" />
+        <classShapeMoniker Id="74467eef-c357-40f0-9a2c-230bcc7ff218" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="1959e115-3968-4dde-b29b-3d6b40cc29ba" absoluteBounds="3.125, 3.25, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/ImageDataClassesDataContext/img_toc" />
+      <nestedChildShapes>
+        <elementListCompartment Id="fc19688a-dece-4e88-bf0c-91f72f204643" absoluteBounds="3.1399999999999997, 3.71, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.125 : 4.32774983723958); (7.25 : 4.32774983723958); (7.25 : 2.8381982421875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ImageDataClassesDataContext/img_toc/img_toc_img_prop_val" />
+      <nodes>
+        <classShapeMoniker Id="1959e115-3968-4dde-b29b-3d6b40cc29ba" />
+        <classShapeMoniker Id="74467eef-c357-40f0-9a2c-230bcc7ff218" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="68d783e5-b222-40cf-90d2-5f8a439c49e6" absoluteBounds="0.75, 6.75, 2, 1.1939925130208344">
+      <DataClassMoniker Name="/ImageDataClassesDataContext/img_config" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a09c632f-97e6-4e59-9135-03ebf9dffa31" absoluteBounds="0.765, 7.21, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

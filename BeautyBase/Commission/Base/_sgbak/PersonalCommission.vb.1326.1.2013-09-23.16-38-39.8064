@@ -1,0 +1,196 @@
+﻿Imports BeautyBase.Commission
+Imports BeautyBase
+Imports BeautyDAL
+
+Namespace Commission.Base
+
+    Public Class PersonalCommission
+#Region "Properties"
+
+        Private _transferCommissionList As List(Of sp_getComm_TransferBonusResult)
+        Public Property transferCommissionList() As List(Of sp_getComm_TransferBonusResult)
+            Get
+                Return _transferCommissionList
+            End Get
+            Set(ByVal value As List(Of sp_getComm_TransferBonusResult))
+                _transferCommissionList = value
+            End Set
+        End Property
+
+        Private _saleCommissionList As List(Of sp_getComm_SaleBonusResult)
+        Public Property saleCommissionList() As List(Of sp_getComm_SaleBonusResult)
+            Get
+                Return _saleCommissionList
+            End Get
+            Set(ByVal value As List(Of sp_getComm_SaleBonusResult))
+                _saleCommissionList = value
+            End Set
+        End Property
+
+        Private _SaleBonusConfigs As List(Of comm_sale_bonus_config)
+        Public Property SaleBonusConfigs() As List(Of comm_sale_bonus_config)
+            Get
+                Return _SaleBonusConfigs
+            End Get
+            Set(ByVal value As List(Of comm_sale_bonus_config))
+                _SaleBonusConfigs = value
+            End Set
+        End Property
+
+        Private _cashCommissionList As List(Of sp_getComm_CashBonusResult)
+        Private Property cashCommissionList() As List(Of sp_getComm_CashBonusResult)
+            Get
+                Return _cashCommissionList
+            End Get
+            Set(ByVal value As List(Of sp_getComm_CashBonusResult))
+                _cashCommissionList = value
+            End Set
+        End Property
+
+        Private _operateCommissionList As OperateBonusFactory
+        Public Property operateCommission() As OperateBonusFactory
+            Get
+                Return _operateCommissionList
+            End Get
+            Set(ByVal value As OperateBonusFactory)
+                _operateCommissionList = value
+            End Set
+        End Property
+
+        Private _emp_id As String
+        Public Property emp_id() As String
+            Get
+                Return _emp_id
+            End Get
+            Set(ByVal value As String)
+                _emp_id = value
+            End Set
+        End Property
+
+        Private _empInfo As BeautyDAL.empp010
+        Public Property EmpInfo() As BeautyDAL.empp010
+            Get
+                Return _empInfo
+            End Get
+            Set(ByVal value As BeautyDAL.empp010)
+                _empInfo = value
+            End Set
+        End Property
+
+        Private _calcFactory As Commission.Base.BaseCalcFactory
+        Public Property CalcFactory() As Commission.Base.BaseCalcFactory
+            Get
+                Return _calcFactory
+            End Get
+            Set(ByVal value As Commission.Base.BaseCalcFactory)
+                _calcFactory = value
+            End Set
+        End Property
+
+        Private _comm_year As Integer
+        Public Property comm_year() As Integer
+            Get
+                Return _comm_year
+            End Get
+            Set(ByVal value As Integer)
+                _comm_year = value
+            End Set
+        End Property
+
+        Private _comm_month As Integer
+        Public Property comm_month() As Integer
+            Get
+                Return _comm_month
+            End Get
+            Set(ByVal value As Integer)
+                _comm_month = value
+            End Set
+        End Property
+
+        Function GetTest() As String
+            Return CalcFactory.GetTest
+        End Function
+#End Region
+
+        Sub New(ByVal eid As String, ByVal yr As Integer, ByVal mn As Integer)
+            emp_id = eid
+            comm_year = yr
+            comm_month = mn
+
+            EmpInfo = Emp.GetEmpByEmpID(emp_id)
+            Select Case SysInfo.StoreLocation
+                Case SysInfo.enuStoreLocation.Taipei
+                    CalcFactory = New Taipei.CalcFactory
+                Case SysInfo.enuStoreLocation.Tainan
+                    CalcFactory = New Tainan.CalcFactory
+                Case SysInfo.enuStoreLocation.Kaohsiung
+                    CalcFactory = New Kaohsiung.CalcFactory()
+                Case Else
+                    CalcFactory = New Base.BaseCalcFactory
+            End Select
+        End Sub
+
+#Region "現金獎金計算"
+        Private Sub LoadCashList()
+            cashCommissionList = CalcFactory.GetCashList(emp_id, comm_year, comm_month)
+        End Sub
+
+        Public Function GetCashCommissionList() As List(Of sp_getComm_CashBonusResult)
+            If cashCommissionList Is Nothing Then
+                LoadCashList()
+            End If
+            Return cashCommissionList
+        End Function
+#End Region
+
+#Region "操作獎金"
+
+        Private Sub LoadOperateList()
+            operateCommission = CalcFactory.GetOperateList(emp_id, comm_year, comm_month)
+        End Sub
+
+        Public Function GetOperateCommissionList() As OperateBonusFactory
+            If operateCommission Is Nothing Then
+                LoadOperateList()
+            End If
+            Return operateCommission
+        End Function
+#End Region
+
+#Region "轉介獎金"
+
+        Private Sub LoadTransferList()
+            transferCommissionList = CalcFactory.GetTransferList(emp_id, comm_year, comm_month)
+        End Sub
+        Public Function GetTransferList() As List(Of sp_getComm_TransferBonusResult)
+            If transferCommissionList Is Nothing Then
+                LoadTransferList()
+            End If
+            Return transferCommissionList
+        End Function
+#End Region
+
+#Region "績效獎金"
+        Private Sub LoadSaleList()
+            SaleBonusConfigs = CommFactory.GetCommSaleBonusConfigs
+            saleCommissionList = CalcFactory.GetSaleList(emp_id, comm_year, comm_month)
+        End Sub
+        Public Function GetSaleCommissionList() As List(Of sp_getComm_SaleBonusResult)
+            If saleCommissionList Is Nothing Then
+                LoadSaleList()
+            End If
+            Return saleCommissionList
+        End Function
+#End Region
+
+
+        Sub LoadCmmission()
+            LoadCashList()
+            LoadOperateList()
+            LoadTransferList()
+            LoadSaleList()
+        End Sub
+    End Class
+
+    
+End Namespace

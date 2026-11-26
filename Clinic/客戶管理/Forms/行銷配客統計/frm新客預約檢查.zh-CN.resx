@@ -1,0 +1,242 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="lblTotalCount.Text" xml:space="preserve">
+    <value>共 0 笔记录</value>
+  </data>
+  <data name="UltraLabel2.Text" xml:space="preserve">
+    <value>客户来源:</value>
+  </data>
+  <data name="UltraLabel1.Text" xml:space="preserve">
+    <value>来源月份:</value>
+  </data>
+  <data name="UltraToolbar1.Text" xml:space="preserve">
+    <value>汇入客户来源</value>
+  </data>
+  <data name="ButtonTool3.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="ButtonTool4.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>汇入客户来源</value>
+  </data>
+  <data name="ButtonTool6.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>下载Excel格式档</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="Appearance23.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        QmCC
+</value>
+  </data>
+  <data name="ButtonTool8.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>客户来源分类维护</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>汇入潜在客户来源</value>
+  </data>
+  <data name="Appearance1.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance1.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Appearance13.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance13.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Appearance16.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance16.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Appearance4.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance5.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance6.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance7.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance8.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="UltraGridColumn2.Header.Caption" xml:space="preserve">
+    <value>客户姓名</value>
+  </data>
+  <data name="UltraGridColumn3.Header.Caption" xml:space="preserve">
+    <value>客户编号</value>
+  </data>
+  <data name="UltraGridColumn4.Header.Caption" xml:space="preserve">
+    <value>欲咨询内容</value>
+  </data>
+  <data name="UltraGridColumn5.Header.Caption" xml:space="preserve">
+    <value>客户来源</value>
+  </data>
+  <data name="btnLoad.Text" xml:space="preserve">
+    <value>载入</value>
+  </data>
+  <data name="UltraGridColumn1.Header.Caption" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="Appearance10.FontData.BoldAsString" xml:space="preserve">
+    <value>True</value>
+  </data>
+  <data name="Appearance10.FontData.Name" xml:space="preserve">
+    <value>Arial</value>
+  </data>
+</root>

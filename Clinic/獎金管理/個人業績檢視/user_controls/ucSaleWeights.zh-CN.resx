@@ -1,0 +1,813 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Appearance1.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Appearance10.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance100.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance101.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance102.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance103.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance104.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance107.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance109.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance11.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance111.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance112.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance113.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance114.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance115.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance116.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance117.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance118.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance119.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance12.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance120.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance121.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance123.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance124.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance126.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance128.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance13.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance14.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance144.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance15.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance16.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance163.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance164.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance164.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Appearance165.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance166.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance167.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance167.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Appearance168.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance169.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance169.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Appearance17.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance18.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance19.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance2.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance20.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance21.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance22.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance22.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Appearance23.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Appearance24.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance25.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance26.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance26.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Appearance27.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance27.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Appearance28.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance28.TextVAlignAsString" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Appearance29.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance3.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance30.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance31.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance32.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance33.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance34.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance35.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance36.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance37.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance38.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance39.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance4.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance40.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance41.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance42.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance43.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance44.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance45.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance46.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance47.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance48.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance49.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance5.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance50.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance51.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance52.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance54.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance57.TextHAlignAsString" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Appearance6.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance61.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance62.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance63.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance64.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance65.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance66.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance67.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance68.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance69.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance7.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance70.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance71.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance72.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance73.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance74.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance75.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance76.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance77.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance78.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance79.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance8.TextHAlignAsString" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Appearance81.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance83.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance85.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance87.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance89.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance9.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance90.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance91.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance92.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance93.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance94.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance95.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance96.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance97.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance98.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Appearance99.TextHAlignAsString" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="resource.Caption" xml:space="preserve">
+    <value>医美师</value>
+  </data>
+  <data name="resource.Caption1" xml:space="preserve">
+    <value>医美师</value>
+  </data>
+  <data name="txtBeautyBonus.Text" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtConsultantBonus.Text" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtManagerBonus.Text" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtSB.Text" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtSB_Perc.Text" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtSC.Text" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="txtSC_Perc.Text" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="UltraGridBand1.SummaryFooterCaption" xml:space="preserve">
+    <value>金额小计</value>
+  </data>
+  <data name="UltraGridBand2.SummaryFooterCaption" xml:space="preserve">
+    <value>金额小计:</value>
+  </data>
+  <data name="UltraGridBand3.SummaryFooterCaption" xml:space="preserve">
+    <value>订单[order_num] 小计:</value>
+  </data>
+  <data name="UltraGridBand4.SummaryFooterCaption" xml:space="preserve">
+    <value>认列金额实收小计</value>
+  </data>
+  <data name="UltraGridBand5.SummaryFooterCaption" xml:space="preserve">
+    <value>小计</value>
+  </data>
+  <data name="UltraGridColumn1.Header.Caption" xml:space="preserve">
+    <value>实收日期</value>
+  </data>
+  <data name="UltraGridColumn10.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn10.Header.Caption" xml:space="preserve">
+    <value>分摊收款分配</value>
+  </data>
+  <data name="UltraGridColumn11.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn11.Header.Caption" xml:space="preserve">
+    <value>认列业绩</value>
+  </data>
+  <data name="UltraGridColumn12.Header.Caption" xml:space="preserve">
+    <value>调整认列业绩</value>
+  </data>
+  <data name="UltraGridColumn13.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn13.Header.Caption" xml:space="preserve">
+    <value>分摊人数</value>
+  </data>
+  <data name="UltraGridColumn14.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn14.Header.Caption" xml:space="preserve">
+    <value>奖金(Gross)</value>
+  </data>
+  <data name="UltraGridColumn15.Header.Caption" xml:space="preserve">
+    <value>转介人员</value>
+  </data>
+  <data name="UltraGridColumn16.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn16.Header.Caption" xml:space="preserve">
+    <value>转介金额</value>
+  </data>
+  <data name="UltraGridColumn19.Header.Caption" xml:space="preserve">
+    <value>收款类型</value>
+  </data>
+  <data name="UltraGridColumn2.Header.Caption" xml:space="preserve">
+    <value>客户姓名</value>
+  </data>
+  <data name="UltraGridColumn20.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn20.Header.Caption" xml:space="preserve">
+    <value>收款金额</value>
+  </data>
+  <data name="UltraGridColumn21.Header.Caption" xml:space="preserve">
+    <value>收款日期</value>
+  </data>
+  <data name="UltraGridColumn22.Header.Caption" xml:space="preserve">
+    <value>收款人员</value>
+  </data>
+  <data name="UltraGridColumn23.Header.Caption" xml:space="preserve">
+    <value>入账日期</value>
+  </data>
+  <data name="UltraGridColumn24.Header.Caption" xml:space="preserve">
+    <value>收款分配</value>
+  </data>
+  <data name="UltraGridColumn25.Header.Caption" xml:space="preserve">
+    <value>审核</value>
+  </data>
+  <data name="UltraGridColumn26.Header.Caption" xml:space="preserve">
+    <value>疗程/产品代码</value>
+  </data>
+  <data name="UltraGridColumn27.Header.Caption" xml:space="preserve">
+    <value>疗程/产品名称</value>
+  </data>
+  <data name="UltraGridColumn28.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn28.Header.Caption" xml:space="preserve">
+    <value>收款分配</value>
+  </data>
+  <data name="UltraGridColumn29.Format" xml:space="preserve">
+    <value>0.##%</value>
+  </data>
+  <data name="UltraGridColumn29.Header.Caption" xml:space="preserve">
+    <value>订单分享</value>
+  </data>
+  <data name="UltraGridColumn3.Header.Caption" xml:space="preserve">
+    <value>订单号码</value>
+  </data>
+  <data name="UltraGridColumn30.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn30.Header.Caption" xml:space="preserve">
+    <value>分摊收款分配</value>
+  </data>
+  <data name="UltraGridColumn31.Format" xml:space="preserve">
+    <value>0.##%</value>
+  </data>
+  <data name="UltraGridColumn31.Header.Caption" xml:space="preserve">
+    <value>认列%</value>
+  </data>
+  <data name="UltraGridColumn32.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn32.Header.Caption" xml:space="preserve">
+    <value>认列业绩</value>
+  </data>
+  <data name="UltraGridColumn33.Format" xml:space="preserve">
+    <value>0.##%</value>
+  </data>
+  <data name="UltraGridColumn33.Header.Caption" xml:space="preserve">
+    <value>调整%</value>
+  </data>
+  <data name="UltraGridColumn34.Header.Caption" xml:space="preserve">
+    <value>调整认列业绩</value>
+  </data>
+  <data name="UltraGridColumn35.Header.Caption" xml:space="preserve">
+    <value>转介</value>
+  </data>
+  <data name="UltraGridColumn36.Format" xml:space="preserve">
+    <value>0.##%</value>
+  </data>
+  <data name="UltraGridColumn36.Header.Caption" xml:space="preserve">
+    <value>转介%</value>
+  </data>
+  <data name="UltraGridColumn37.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn37.Header.Caption" xml:space="preserve">
+    <value>转介金额</value>
+  </data>
+  <data name="UltraGridColumn38.Header.Caption" xml:space="preserve">
+    <value>实收日期</value>
+  </data>
+  <data name="UltraGridColumn39.Header.Caption" xml:space="preserve">
+    <value>客户姓名</value>
+  </data>
+  <data name="UltraGridColumn4.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn4.Header.Caption" xml:space="preserve">
+    <value>销售金额</value>
+  </data>
+  <data name="UltraGridColumn40.Header.Caption" xml:space="preserve">
+    <value>订单号码</value>
+  </data>
+  <data name="UltraGridColumn41.Format" xml:space="preserve">
+    <value>$#,##0</value>
+  </data>
+  <data name="UltraGridColumn41.Header.Caption" xml:space="preserve">
+    <value>实收(加权)</value>
+  </data>
+  <data name="UltraGridColumn42.Format" xml:space="preserve">
+    <value>0.##%</value>
+  </data>
+  <data name="UltraGridColumn42.Header.Caption" xml:space="preserve">
+    <value>奖金%</value>
+  </data>
+  <data name="UltraGridColumn43.Format" xml:space="preserve">
+    <value>$#,##0</value>
+  </data>
+  <data name="UltraGridColumn43.Header.Caption" xml:space="preserve">
+    <value>认列奖金</value>
+  </data>
+  <data name="UltraGridColumn44.Header.Caption" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="UltraGridColumn45.Format" xml:space="preserve">
+    <value>$#,##0</value>
+  </data>
+  <data name="UltraGridColumn45.Header.Caption" xml:space="preserve">
+    <value>订单实收金额</value>
+  </data>
+  <data name="UltraGridColumn46.Header.Caption" xml:space="preserve">
+    <value>分摊人数</value>
+  </data>
+  <data name="UltraGridColumn47.Format" xml:space="preserve">
+    <value>$#,##0</value>
+  </data>
+  <data name="UltraGridColumn47.Header.Caption" xml:space="preserve">
+    <value>认列实收金额</value>
+  </data>
+  <data name="UltraGridColumn48.Header.Caption" xml:space="preserve">
+    <value>职称</value>
+  </data>
+  <data name="UltraGridColumn5.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn5.Header.Caption" xml:space="preserve">
+    <value>实收金额</value>
+  </data>
+  <data name="UltraGridColumn50.Header.Caption" xml:space="preserve">
+    <value>员工姓名</value>
+  </data>
+  <data name="UltraGridColumn52.Header.Caption" xml:space="preserve">
+    <value>实收日期</value>
+  </data>
+  <data name="UltraGridColumn53.Header.Caption" xml:space="preserve">
+    <value>客户姓名</value>
+  </data>
+  <data name="UltraGridColumn54.Header.Caption" xml:space="preserve">
+    <value>订单号码</value>
+  </data>
+  <data name="UltraGridColumn55.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn55.Header.Caption" xml:space="preserve">
+    <value>订单金额</value>
+  </data>
+  <data name="UltraGridColumn56.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn56.Header.Caption" xml:space="preserve">
+    <value>实收金额</value>
+  </data>
+  <data name="UltraGridColumn57.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn57.Header.Caption" xml:space="preserve">
+    <value>分摊实收金额</value>
+  </data>
+  <data name="UltraGridColumn58.Format" xml:space="preserve">
+    <value>0%</value>
+  </data>
+  <data name="UltraGridColumn58.Header.Caption" xml:space="preserve">
+    <value>分摊%</value>
+  </data>
+  <data name="UltraGridColumn59.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn59.Header.Caption" xml:space="preserve">
+    <value>认列实收金额</value>
+  </data>
+  <data name="UltraGridColumn6.Header.Caption" xml:space="preserve">
+    <value>审核</value>
+  </data>
+  <data name="UltraGridColumn7.Header.Caption" xml:space="preserve">
+    <value>入账</value>
+  </data>
+  <data name="UltraGridColumn8.Format" xml:space="preserve">
+    <value>#,##0</value>
+  </data>
+  <data name="UltraGridColumn8.Header.Caption" xml:space="preserve">
+    <value>收款分配</value>
+  </data>
+  <data name="UltraGridColumn9.Format" xml:space="preserve">
+    <value>0.##%</value>
+  </data>
+  <data name="UltraGridColumn9.Header.Caption" xml:space="preserve">
+    <value>订单分享</value>
+  </data>
+  <data name="UltraLabel1.Text" xml:space="preserve">
+    <value>绩效奖金</value>
+  </data>
+  <data name="UltraLabel2.Text" xml:space="preserve">
+    <value>经理</value>
+  </data>
+  <data name="UltraLabel3.Text" xml:space="preserve">
+    <value>咨询师奖金:</value>
+  </data>
+  <data name="UltraLabel4.Text" xml:space="preserve">
+    <value>医美师奖金:</value>
+  </data>
+  <data name="UltraLabel5.Text" xml:space="preserve">
+    <value>x</value>
+  </data>
+  <data name="UltraLabel6.Text" xml:space="preserve">
+    <value>, 合计:</value>
+  </data>
+  <data name="UltraLabel7.Text" xml:space="preserve">
+    <value>=</value>
+  </data>
+  <data name="UltraLabel8.Text" xml:space="preserve">
+    <value>=</value>
+  </data>
+  <data name="UltraLabel9.Text" xml:space="preserve">
+    <value>x</value>
+  </data>
+</root>

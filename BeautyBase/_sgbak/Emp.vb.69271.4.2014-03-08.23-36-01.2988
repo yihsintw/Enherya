@@ -1,0 +1,441 @@
+﻿Imports BeautyBase.Factory
+Imports BeautyDAL
+Public Class Emp
+    ''' <summary>
+    ''' 取得現有帳號
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Shared Function GetExistingAccounts() As List(Of empp010)
+        Dim retVal As List(Of empp010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim qry = From emp In db.empp010s Select emp
+            retVal = qry.ToList()
+        End Using
+        Return retVal
+    End Function
+
+    ''' <summary>
+    ''' 取得職位清單
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Shared Function GetAllPositions(Optional ByVal lst As List(Of String) = Nothing) As List(Of sec_Position)
+        Dim retVal As List(Of sec_Position)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            If lst Is Nothing Then
+                lst = New List(Of String)
+            End If
+            Dim qry = From p In db.sec_Positions Where lst.Count = 0 OrElse lst.Contains(p.position) Select p
+            retVal = qry.ToList
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetPositionsByEmpID(ByVal emp_id As String) As List(Of sec_Position)
+        Dim retVal As New List(Of sec_Position)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim qry = From ep In db.sec_EmpInPositions _
+                      Join p In db.sec_Positions On p.position_id Equals ep.position_id _
+                      Where ep.emp_id = emp_id _
+                      Select p
+
+            retVal = qry.ToList
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetEmpByEmpName(ByVal emp_name As String) As List(Of empp010)
+        Dim retVal As New List(Of empp010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.empp010s.Where(Function(p) p.emp_name.Contains(emp_name)).ToList
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetAvailableEmp() As List(Of LookupString)
+        Dim retVal As New List(Of LookupString)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim lst = db.empp010s.Where(Function(p) p.account_disabled = False).ToList()
+            For Each item In lst
+                retVal.Add(New LookupString() With {.code = item.emp_id, .descr = String.Format("{0}[{1}]", item.emp_name, item.emp_id), .Tag = item})
+            Next
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetAllEmployees() As List(Of empp010)
+        Dim retVal As New List(Of empp010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.empp010s.Where(Function(p) p.account_disabled = False).ToList()
+            Dim EmpPos = db.sec_EmpInPositions.Select(Function(p) New String() {p.emp_id, p.sec_Position.position}).ToList
+            Dim emp_id As String = ""
+            For Each item In retVal
+                emp_id = item.emp_id
+                Dim poslist = EmpPos.Where(Function(p) p(0) = emp_id).Select(Function(p) p(1)).ToList
+                item.positionList = String.Join("/", poslist)
+                item.AccountFullName = String.Format("{0} [{1}]", item.emp_name, item.positionList)
+                item.Visible = True
+            Next
+        End Using
+        Return retVal.OrderBy(Function(p) p.positionList).ToList()
+    End Function
+
+    Shared Function GetEmpByEmpID(ByVal emp_id As String) As empp010
+        Dim retVal As New empp010
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.empp010s.Where(Function(p) p.emp_id = emp_id).FirstOrDefault
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetEmpsByPosID(ByVal pos_id As Integer) As List(Of empp010)
+        Dim retVal As List(Of empp010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = (From emp In db.empp010s _
+                     Join ep In db.sec_EmpInPositions On ep.emp_id Equals emp.emp_id _
+                     Join pos In db.sec_Positions On pos.position_id Equals ep.position_id _
+                     Where emp.account_disabled = False AndAlso pos.position_id = pos_id _
+                     Select emp).ToList()
+
+            Return retVal
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetEmpsByPosIDs(ByVal positions As List(Of String)) As List(Of empp010)
+        Dim retVal As New List(Of empp010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            Dim availList = db.sec_Positions.Where(Function(p) positions.Contains(p.position)).ToList()
+            Dim pos_id As Integer
+            For Each pos In availList
+                pos_id = pos.position_id
+                Dim empList = GetEmpsByPosID(pos_id)
+                For Each emp In empList
+                    emp.Tag = pos
+                    retVal.Add(emp)
+                Next
+            Next
+
+            Return retVal.OrderBy(Function(p) p.emp_id).ToList()
+        End Using
+        Return retVal
+    End Function
+
+    ''' <summary>
+    ''' 取得職權清單
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Shared Function GetAllPriorities() As List(Of sec_PriorityLevel)
+        Dim retVal As List(Of sec_PriorityLevel)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.ExecuteQuery(Of sec_PriorityLevel)("select * from dbo.sec_PriorityLevel").ToList
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function DeleteEmpByEmpID(ByVal empid As String) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Dim db As New BeautyClassesDataContext(ConnStr)
+        Try
+            db.empp010s.DeleteAllOnSubmit(db.empp010s.Where(Function(e) e.emp_id = empid))
+            db.SubmitChanges()
+            rs.IsSuccess = True
+            rs.status = ReturnStatus.enuStatus.Success
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+            rs.status = ReturnStatus.enuStatus.Fail
+        End Try
+        Return rs
+    End Function
+
+    Shared Function GetEmpByCriteria(ByVal strEmpID As String, ByVal strEmpName As String, ByVal intPOS As Integer, Optional ByVal posList As List(Of String) = Nothing) As List(Of empp010)
+        Dim lst As New List(Of empp010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            If posList Is Nothing Then
+                posList = New List(Of String)
+            End If
+            Dim idList = db.sec_Positions.Where(Function(p) posList.Contains(p.position)).Select(Function(p) p.position_id).ToList()
+
+            strEmpID = Factory.TrimToString(strEmpID)
+            strEmpName = Factory.TrimToString(strEmpName)
+
+            lst = db.empp010s.Where(Function(p) (String.IsNullOrEmpty(strEmpID) OrElse p.emp_id = strEmpID) _
+                                        AndAlso (String.IsNullOrEmpty(strEmpName) OrElse p.emp_name.Contains(strEmpName)) _
+                                        AndAlso (intPOS = 0 OrElse p.sec_EmpInPositions.Where(Function(p1) p1.position_id = intPOS).Count > 0) _
+                                        AndAlso (posList.Count = 0 OrElse p.sec_EmpInPositions.Where(Function(p1) idList.Contains(p1.position_id)).Count > 0) _
+                                                                                 ).ToList
+
+            Dim empPos = db.sec_EmpInPositions.Select(Function(p) New String() {p.emp_id, p.sec_Position.position}).ToList
+            For Each item In lst
+                Dim poslst = empPos.Where(Function(p) p(0) = item.emp_id).Select(Function(p) p(1)).ToList
+                item.positionList = String.Join("/", poslst)
+            Next
+
+        End Using
+        Return lst
+    End Function
+
+    Shared Function GetApp() As List(Of sec_app)
+        Dim retVal As List(Of sec_app) = Nothing
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                retVal = (From app In db.sec_apps Where app.disabled = False Order By app.app_group, app.subItem Select app).ToList()
+            End Using
+        Catch ex As Exception
+
+        End Try
+        Return retVal
+    End Function
+
+    Shared Function GetPositionsInApp() As List(Of sec_positions_app)
+        Dim retVal As List(Of sec_positions_app)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.sec_positions_apps.ToList()
+            For Each item In retVal
+                item.position = item.sec_Position.position
+                item.is_deleted = False
+
+                item.enable_access = IIf(item.enable_access Is Nothing, False, item.enable_access)
+                item.enable_insert = IIf(item.enable_insert Is Nothing, False, item.enable_insert)
+                item.enable_modify = IIf(item.enable_modify Is Nothing, False, item.enable_modify)
+                item.enable_delete = IIf(item.enable_delete Is Nothing, False, item.enable_delete)
+            Next
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function GetEmpsInApp() As List(Of sec_users_app)
+        Dim retVal As List(Of sec_users_app)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.sec_users_apps.ToList()
+            For Each item In retVal
+                item.emp_name = String.Format("{0}[{1}]", item.empp010.emp_name, item.empp010.emp_id)
+                item.is_deleted = False
+            Next
+        End Using
+        Return retVal
+    End Function
+
+
+    Shared Function UpdatePositionsInApp(ByVal lst As List(Of sec_positions_app)) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Dim pkey As Guid
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim positionList = db.sec_positions_apps.ToList
+                For Each item In lst
+                    pkey = item.pkey
+                    If item.is_deleted Then
+                        Dim qry = positionList.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                        If qry IsNot Nothing Then
+                            db.sec_positions_apps.DeleteOnSubmit(qry)
+                        End If
+                    Else
+                        Dim qry = positionList.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                        If qry Is Nothing Then
+                            db.sec_positions_apps.InsertOnSubmit(item)
+                        Else
+                            qry.enable_access = item.enable_access
+                            qry.enable_delete = item.enable_delete
+                            qry.enable_modify = item.enable_modify
+                            qry.enable_insert = item.enable_insert
+                        End If
+                    End If
+                Next
+                db.SubmitChanges()
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function UpdateUsersInApp(ByVal lst As List(Of sec_users_app)) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Dim pkey As Guid
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim PermList = db.sec_users_apps.ToList
+                For Each item In lst
+                    pkey = item.pkey
+                    If item.is_deleted Then
+                        Dim qry = PermList.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                        If qry IsNot Nothing Then
+                            db.sec_users_apps.DeleteOnSubmit(qry)
+                        End If
+                    Else
+                        Dim qry = PermList.Where(Function(p) p.pkey = pkey).FirstOrDefault
+                        If qry Is Nothing Then
+                            db.sec_users_apps.InsertOnSubmit(item)
+                        Else
+                            qry.enable_access = item.enable_access
+                            qry.enable_delete = item.enable_delete
+                            qry.enable_modify = item.enable_modify
+                            qry.enable_insert = item.enable_insert
+                        End If
+                    End If
+                Next
+                db.SubmitChanges()
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Enum enuPermissionType
+        enable_access
+        enable_insert
+        enable_modify
+        enable_delete
+    End Enum
+    Shared Function Permission(ByVal app_code As String, ByVal permType As enuPermissionType, Optional ByVal showmsg As Boolean = False) As Boolean
+        Dim retVal As Boolean
+        Dim perm = CurrentUser.instance.LoginInfo.ValidatePermission(app_code)
+        Select Case permType
+            Case enuPermissionType.enable_access
+                retVal = perm.enable_access
+                If Not retVal AndAlso showmsg Then
+                    Factory.AccessDeny()
+                End If
+            Case enuPermissionType.enable_insert
+                retVal = perm.enable_insert
+                If Not retVal AndAlso showmsg Then
+                    Factory.InsertDeny()
+                End If
+            Case enuPermissionType.enable_modify
+                retVal = perm.enable_modify
+                If Not retVal AndAlso showmsg Then
+                    Factory.ModifyDeny()
+                End If
+            Case enuPermissionType.enable_delete
+                retVal = perm.enable_delete
+                If Not retVal AndAlso showmsg Then
+                    Factory.DeleteDeny()
+                End If
+        End Select
+
+        Return retVal
+    End Function
+
+    Shared Function GetDuplicateEmpCodes(ByVal emp_id As String, ByVal emp_code As String) As List(Of empp010)
+        Dim retVal As New List(Of empp010)
+        Using db As New BeautyClassesDataContext(ConnStr)
+            retVal = db.empp010s.Where(Function(p) p.emp_id <> emp_id AndAlso p.emp_code = emp_code).ToList
+        End Using
+        Return retVal
+    End Function
+
+    Shared Function UpdateEmpEmail(emp_id As String, email As String) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim qry = db.empp010s.Where(Function(p) p.emp_id = emp_id).FirstOrDefault
+                If qry IsNot Nothing Then
+                    qry.email = email
+                    db.SubmitChanges()
+                    CurrentUser.instance.LoginInfo.email = email
+                End If
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        
+        Return rs
+    End Function
+
+    Shared Function AddEmp(sender As empp010) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim qry = db.empp010s.Where(Function(p) p.emp_id = sender.emp_id).FirstOrDefault
+                If qry IsNot Nothing Then
+                    db.empp010s.DeleteOnSubmit(qry)
+                End If
+                sender.password = Encrypt(sender.password)
+                db.empp010s.InsertOnSubmit(sender)
+                db.SubmitChanges()
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+
+        End Try
+        Return rs
+    End Function
+
+    Shared Function UpdateEmpInPositions(emp_id As String, lst As List(Of sec_EmpInPosition)) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim qry = db.sec_EmpInPositions.Where(Function(p) p.emp_id = emp_id).ToList
+                If qry.Count > 0 Then
+                    db.sec_EmpInPositions.DeleteAllOnSubmit(qry)
+                End If
+                db.sec_EmpInPositions.InsertAllOnSubmit(lst)
+                db.SubmitChanges()
+            End Using
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+
+    Shared Function UpdateEmpInstance(sender As empp010) As ReturnStatus
+        Dim rs As New ReturnStatus
+        Try
+            Using db As New BeautyClassesDataContext(ConnStr)
+                Dim qry = db.empp010s.Where(Function(p) p.emp_id = sender.emp_id).FirstOrDefault
+                If qry IsNot Nothing Then
+                    'db.empp010s.DeleteOnSubmit(qry)
+                    With qry
+                        .emp_name = sender.emp_name
+                        .password = Encrypt(sender.password)
+                        .priority_id = sender.priority_id
+                        .email = sender.email
+                        .areacode_mobile = sender.areacode_mobile
+                        .phone_mobile = sender.phone_mobile
+                        .areacode_home = sender.areacode_home
+                        .phone_home = sender.phone_home
+                        .zip_code_current = sender.zip_code_current
+                        .address_current = sender.address_current
+                        .zip_code_permanent = sender.zip_code_permanent
+                        .address_permanent = sender.address_permanent
+                        .birthday = sender.birthday
+                        .contact_emergent = sender.contact_emergent
+                        .areacode_contact = sender.areacode_contact
+                        .phone_contact_emergent = sender.phone_contact_emergent
+                        .memo = sender.memo
+                        .img_id = sender.img_id
+
+                        .update_id = sender.update_id
+                        .update_date = sender.update_date
+                        .emp_code = sender.emp_code
+                        .boss_id = sender.boss_id
+                        .salary = sender.salary
+                        .account_disabled = sender.account_disabled
+                    End With
+                    db.SubmitChanges()
+                End If
+            End Using
+
+            rs.IsSuccess = True
+        Catch ex As Exception
+            rs.IsSuccess = False
+            rs.message = ex.Message
+        End Try
+        Return rs
+    End Function
+End Class

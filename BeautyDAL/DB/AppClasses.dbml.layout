@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 13.75, 8.5" name="AppClasses">
+  <DataContextMoniker Name="/AppClassesDataContext" />
+  <nestedChildShapes>
+    <classShape Id="dbf4b1f3-27e8-450b-b0de-af8d53d2357c" absoluteBounds="0.75, 1, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/AppClassesDataContext/software" />
+      <nestedChildShapes>
+        <elementListCompartment Id="64e084b2-a74c-4cd8-84f0-ed9d7a88317f" absoluteBounds="0.765, 1.46, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="aa286fb1-cedc-4669-90d9-3eea5d6ffd6f" absoluteBounds="3.5, 1, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/AppClassesDataContext/app_permission" />
+      <nestedChildShapes>
+        <elementListCompartment Id="aa63e45c-e0c3-4cef-8e74-026141936262" absoluteBounds="3.515, 1.46, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8928a7cb-7a68-435a-b1b7-43f928b2fea6" absoluteBounds="3.375, 3.75, 2, 1.3862939453125">
+      <DataClassMoniker Name="/AppClassesDataContext/menu_layout" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d818434e-4f7e-4014-9e9d-d9a6eab59166" absoluteBounds="3.39, 4.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 2.07774983723958); (3.5 : 2.07774983723958)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/AppClassesDataContext/software/software_app_permission" />
+      <nodes>
+        <classShapeMoniker Id="dbf4b1f3-27e8-450b-b0de-af8d53d2357c" />
+        <classShapeMoniker Id="aa286fb1-cedc-4669-90d9-3eea5d6ffd6f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 3.34780110677083); (3.375 : 3.75)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/AppClassesDataContext/software/software_menu_layout" />
+      <nodes>
+        <classShapeMoniker Id="dbf4b1f3-27e8-450b-b0de-af8d53d2357c" />
+        <classShapeMoniker Id="8928a7cb-7a68-435a-b1b7-43f928b2fea6" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 3.34780110677083); (3.375 : 3.75)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/AppClassesDataContext/software/software_menu_layout1" />
+      <nodes>
+        <classShapeMoniker Id="dbf4b1f3-27e8-450b-b0de-af8d53d2357c" />
+        <classShapeMoniker Id="8928a7cb-7a68-435a-b1b7-43f928b2fea6" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="68f78bac-e4c0-4e89-9d69-331a1fd8c82e" isExpanded="false" absoluteBounds="9.25, 0.875, 2, 0.45">
+      <DataClassMoniker Name="/AppClassesDataContext/MenuSubCategory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="fb808f73-0b1d-4058-82b8-91a09ae21163" absoluteBounds="9.265, 1.335, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="685aca60-6db6-4d39-9761-c3558ea1c17a" isExpanded="false" absoluteBounds="7.125, 0.875, 2, 0.45">
+      <DataClassMoniker Name="/AppClassesDataContext/MenuCategory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4c3ea9ed-0aa2-4e7f-9908-da55d6aebaf1" absoluteBounds="7.14, 1.335, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(9.125 : 1.1); (9.25 : 1.1)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/AppClassesDataContext/MenuCategory/MenuCategory_MenuSubCategory" />
+      <nodes>
+        <classShapeMoniker Id="685aca60-6db6-4d39-9761-c3558ea1c17a" />
+        <classShapeMoniker Id="68f78bac-e4c0-4e89-9d69-331a1fd8c82e" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="b3db4e2e-8ddc-43ad-a4a1-a34f2894d655" isExpanded="false" absoluteBounds="11.5, 0.875, 2, 0.45">
+      <DataClassMoniker Name="/AppClassesDataContext/MenuApplication" />
+      <nestedChildShapes>
+        <elementListCompartment Id="befc7d9e-8502-4aa3-b409-3629f815f280" absoluteBounds="11.515, 1.335, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(11.25 : 1.1); (11.5 : 1.1)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/AppClassesDataContext/MenuSubCategory/MenuSubCategory_MenuApplication" />
+      <nodes>
+        <classShapeMoniker Id="68f78bac-e4c0-4e89-9d69-331a1fd8c82e" />
+        <classShapeMoniker Id="b3db4e2e-8ddc-43ad-a4a1-a34f2894d655" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

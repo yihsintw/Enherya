@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="TimeiDataClasses">
+  <DataContextMoniker Name="/TimeiDataClassesDataContext" />
+  <nestedChildShapes>
+    <classShape Id="2aae9159-d0dc-49f6-b5f2-39bb4627eb9d" isExpanded="false" absoluteBounds="1.25, 2.625, 2, 0.45">
+      <DataClassMoniker Name="/TimeiDataClassesDataContext/T_pos010" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5347e309-2d33-4961-929d-543df270770a" absoluteBounds="1.2650000000000001, 3.085, 1.9700000000000002, 3.3262125651041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e139de18-571a-49bc-9d8d-92729f5c1a64" isExpanded="false" absoluteBounds="4.375, 1.875, 2, 0.45">
+      <DataClassMoniker Name="/TimeiDataClassesDataContext/T_pos010_item" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2a5a6e03-ba81-4817-8fca-ae92035fe541" absoluteBounds="4.39, 2.335, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b63a1604-6b68-4ebd-abd4-5fcd749ed77a" isExpanded="false" absoluteBounds="0.875, 0.875, 2, 0.45">
+      <DataClassMoniker Name="/TimeiDataClassesDataContext/T_pos010_dist_item" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a18b9373-16fd-42f1-8a7e-a08c0701b113" absoluteBounds="0.89, 1.335, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4813395b-6eb0-4b36-bf39-848a4984cb37" isExpanded="false" absoluteBounds="4.375, 2.625, 2, 0.45">
+      <DataClassMoniker Name="/TimeiDataClassesDataContext/T_Inv010" />
+      <nestedChildShapes>
+        <elementListCompartment Id="566b1f71-c8b9-4a32-b936-32ae335bbc4e" absoluteBounds="4.39, 3.085, 1.9700000000000002, 4.095418294270833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.25 : 2.625); (2.25 : 2.1); (4.375 : 2.1)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/TimeiDataClassesDataContext/T_pos010/T_pos010_T_pos010_item" />
+      <nodes>
+        <classShapeMoniker Id="2aae9159-d0dc-49f6-b5f2-39bb4627eb9d" />
+        <classShapeMoniker Id="e139de18-571a-49bc-9d8d-92729f5c1a64" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.375 : 1.9562475); (1.5625 : 1.9562475); (1.5625 : 1.325)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/TimeiDataClassesDataContext/T_pos010_item/T_pos010_item_T_pos010_dist_item" />
+      <nodes>
+        <classShapeMoniker Id="e139de18-571a-49bc-9d8d-92729f5c1a64" />
+        <classShapeMoniker Id="b63a1604-6b68-4ebd-abd4-5fcd749ed77a" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

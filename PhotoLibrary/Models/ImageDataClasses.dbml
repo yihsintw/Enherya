@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="clinic" Class="ImageDataClassesDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=localhost;Initial Catalog=clinic;Persist Security Info=True;User ID=clinic_user" SettingsObjectName="PhotoLibrary.My.MySettings" SettingsPropertyName="clinicConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.img_prop_name" Member="img_prop_names">
+    <Type Name="img_prop_name">
+      <Column Name="prop_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="prop_name" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="prop_type" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="create_type" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="is_deleted" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="img_prop_name_img_prop_val" Member="img_prop_val" ThisKey="prop_id" OtherKey="prop_id" Type="img_prop_val" Cardinality="One" />
+      <Association Name="img_prop_type_img_prop_name" Member="img_prop_type" ThisKey="prop_type" OtherKey="prop_type" Type="img_prop_type" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.img_prop_type" Member="img_prop_types">
+    <Type Name="img_prop_type">
+      <Column Name="prop_type" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="description" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="img_prop_type_img_prop_name" Member="img_prop_name" ThisKey="prop_type" OtherKey="prop_type" Type="img_prop_name" Cardinality="One" />
+    </Type>
+  </Table>
+  <Table Name="dbo.img_prop_val" Member="img_prop_vals">
+    <Type Name="img_prop_val">
+      <Column Name="toc_id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="prop_id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="str_val" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="int_val" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="date_val" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="bit_val" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="img_prop_name_img_prop_val" Member="img_prop_name" ThisKey="prop_id" OtherKey="prop_id" Type="img_prop_name" IsForeignKey="true" />
+      <Association Name="img_toc_img_prop_val" Member="img_toc" ThisKey="toc_id" OtherKey="toc_id" Type="img_toc" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.img_toc" Member="img_tocs">
+    <Type Name="img_toc">
+      <Column Name="toc_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="directory_path" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="file_name" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="file_type" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="file_size" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="create_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="is_deleted" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="img_toc_img_prop_val" Member="img_prop_vals" ThisKey="toc_id" OtherKey="toc_id" Type="img_prop_val" />
+    </Type>
+  </Table>
+  <Table Name="dbo.img_config" Member="img_configs">
+    <Type Name="img_config">
+      <Column Name="conf_name" Type="System.String" DbType="NVarChar(100) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="conf_value" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+    </Type>
+  </Table>
+</Database>

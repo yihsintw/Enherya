@@ -1,0 +1,163 @@
+﻿Imports BeautyBase
+Imports BeautyDAL
+Imports Infragistics.Win.UltraWinToolTip
+
+Public Class frmBBS_Editor
+    Enum enuBBSMode
+        CalendarEvent
+        AppointmentEvnet
+    End Enum
+    Enum enuFormMode
+        Insert
+        Update
+        Delete
+        None
+    End Enum
+
+    Private _pkey_app As Guid
+    Public Property pkey_app() As Guid
+        Get
+            Return _pkey_app
+        End Get
+        Set(ByVal value As Guid)
+            _pkey_app = value
+        End Set
+    End Property
+
+    Private _BBSMode As enuBBSMode = enuBBSMode.CalendarEvent
+    Public Property BBSMode() As enuBBSMode
+        Get
+            Return _BBSMode
+        End Get
+        Set(ByVal value As enuBBSMode)
+            _BBSMode = value
+        End Set
+    End Property
+
+    Private _bbsObj As appointment_bb
+    Public Property bbsObj() As appointment_bb
+        Get
+            Return _bbsObj
+        End Get
+        Set(ByVal value As appointment_bb)
+            _bbsObj = value
+        End Set
+    End Property
+
+    Private _form_mode As enuFormMode = enuFormMode.Insert
+    Public Property form_mode() As enuFormMode
+        Get
+            Return _form_mode
+        End Get
+        Set(ByVal value As enuFormMode)
+            _form_mode = value
+        End Set
+    End Property
+
+    Private Sub frmBBS_Editor_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+        Select Case BBSMode
+            Case enuBBSMode.CalendarEvent
+                pnlAppointmentMode.Visible = False
+            Case enuBBSMode.AppointmentEvnet
+                pnlAppointmentMode.Visible = True
+        End Select
+
+        If form_mode = enuFormMode.Insert Then
+            UltraToolbarsManager1.Tools("mnuDelete").SharedProps.Visible = False
+            Me.Text = "新增備忘'錄"
+            bbsObj = New appointment_bb
+            bbsObj.pkey_app = pkey_app
+            bbsObj.pkey = Guid.NewGuid
+            bbsObj.create_date = Date.Now()
+            bbsObj.create_id = CurrentUser.instance.LoginInfo.emp_id
+            bbsObj.create_name = CurrentUser.instance.LoginInfo.emp_name
+            bbsObj.record_state = enuRecordState.Inserted
+            If BBSMode = enuBBSMode.AppointmentEvnet Then
+                bbsObj.start_date = Date.Today
+                bbsObj.end_date = Date.Today
+            End If
+        ElseIf form_mode = enuFormMode.Update Then
+            Me.Text = "修改備忘錄"
+            bbsObj.record_state = enuRecordState.Modified
+
+            Dim create_id As String = bbsObj.create_id & ""
+            If Trim(create_id).ToLower() = Trim(CurrentUser.instance.LoginInfo.emp_id & "").ToLower() _
+            OrElse CurrentUser.instance.LoginInfo.Positions.Where(Function(p) p.position.Contains("系統管理")).Any _
+            Then
+                UltraToolbarsManager1.Tools("mnuSave").SharedProps.Visible = True
+                UltraToolbarsManager1.Tools("mnuDelete").SharedProps.Visible = True
+                txtComment.ReadOnly = False
+            Else
+                UltraToolbarsManager1.Tools("mnuSave").SharedProps.Visible = False
+                UltraToolbarsManager1.Tools("mnuDelete").SharedProps.Visible = False
+                txtComment.ReadOnly = True
+            End If
+
+
+        End If
+
+        InitLoad()
+    End Sub
+
+    Sub InitLoad()
+        lblCreateName.Text = bbsObj.create_name
+        lblCreateDate.Text = Convert.ToDateTime(bbsObj.create_date).ToString("yyyy 年 MM 月 dd 日 hh:mm")
+
+        txtComment.Text = bbsObj.comment
+        dtpFrom.Value = bbsObj.start_date
+        dtpEnd.Value = bbsObj.end_date
+    End Sub
+
+    Private Sub UltraToolbarsManager1_ToolClick(ByVal sender As System.Object, ByVal e As Infragistics.Win.UltraWinToolbars.ToolClickEventArgs) Handles UltraToolbarsManager1.ToolClick
+        Select Case e.Tool.Key
+            Case "mnuClose"
+                DialogResult = Windows.Forms.DialogResult.Cancel
+            Case "mnuSave"
+                bbsObj.start_date = dtpFrom.Value
+                bbsObj.end_date = dtpEnd.Value
+
+                Dim rs = ScheduleFactory.UpdateBBS(bbsObj)
+                If rs.IsSuccess Then
+                    bbsObj.record_state = enuRecordState.None
+                    Factory.ShowBalloonTip("編輯成功")
+                    DialogResult = Windows.Forms.DialogResult.OK
+                Else
+                    Factory.ShowBalloonTip(rs.message, "編輯失敗")
+                End If
+            Case "mnuDelete"
+                If MessageBox.Show("確定刪除此備註?", "備註刪除警告", MessageBoxButtons.OKCancel) = Windows.Forms.DialogResult.Cancel Then
+                    Exit Sub
+                End If
+
+                If form_mode <> enuFormMode.Insert Then
+                    bbsObj.record_state = enuRecordState.Deleted
+                    Dim rs = ScheduleFactory.UpdateBBS(bbsObj)
+                    If rs.IsSuccess Then
+                        form_mode = enuFormMode.Delete
+                        DialogResult = Windows.Forms.DialogResult.OK
+                    Else
+                        Factory.ShowBalloonTip(rs.message, "備註刪除失敗")
+                    End If
+
+                End If
+        End Select
+    End Sub
+
+    Private Sub txtComment_ValueChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles txtComment.ValueChanged
+        bbsObj.comment = txtComment.Text
+    End Sub
+
+    Public Sub New()
+
+        ' This call is required by the Windows Form Designer.
+        InitializeComponent()
+
+        ' Add any initialization after the InitializeComponent() call.
+
+    End Sub
+
+    Sub New(ByVal pkey As Guid)
+        Me.New()
+        pkey_app = pkey
+    End Sub
+End Class

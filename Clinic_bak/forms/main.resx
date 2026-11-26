@@ -1,0 +1,602 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <metadata name="MenuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="MenuStrip1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="mnuLogout.Size" type="System.Drawing.Size, System.Drawing">
+    <value>142, 22</value>
+  </data>
+  <data name="mnuLogout.Text" xml:space="preserve">
+    <value>登出 [&amp;O]</value>
+  </data>
+  <data name="mnuExit.Size" type="System.Drawing.Size, System.Drawing">
+    <value>142, 22</value>
+  </data>
+  <data name="mnuExit.Text" xml:space="preserve">
+    <value>離開系統 [&amp;x]</value>
+  </data>
+  <data name="檔案FToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>62, 20</value>
+  </data>
+  <data name="檔案FToolStripMenuItem.Text" xml:space="preserve">
+    <value>檔案 [&amp;F]</value>
+  </data>
+  <data name="mnuTop.Size" type="System.Drawing.Size, System.Drawing">
+    <value>196, 22</value>
+  </data>
+  <data name="mnuTop.Text" xml:space="preserve">
+    <value>系統保持在最上層 [&amp;T]</value>
+  </data>
+  <data name="mnuHome.Size" type="System.Drawing.Size, System.Drawing">
+    <value>196, 22</value>
+  </data>
+  <data name="mnuHome.Text" xml:space="preserve">
+    <value>主頁 [&amp;H]</value>
+  </data>
+  <data name="ToolStripMenuItem1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>63, 20</value>
+  </data>
+  <data name="ToolStripMenuItem1.Text" xml:space="preserve">
+    <value>檢視 [&amp;V]</value>
+  </data>
+  <data name="mnuChangePassword.Size" type="System.Drawing.Size, System.Drawing">
+    <value>158, 22</value>
+  </data>
+  <data name="mnuChangePassword.Text" xml:space="preserve">
+    <value>變更密碼 [&amp;C]</value>
+  </data>
+  <data name="mnuDatabaseUpdate.Size" type="System.Drawing.Size, System.Drawing">
+    <value>158, 22</value>
+  </data>
+  <data name="mnuDatabaseUpdate.Text" xml:space="preserve">
+    <value>資料庫更新 [&amp;U]</value>
+  </data>
+  <data name="mnuBonusCalc.Size" type="System.Drawing.Size, System.Drawing">
+    <value>158, 22</value>
+  </data>
+  <data name="mnuBonusCalc.Text" xml:space="preserve">
+    <value>獎金試算</value>
+  </data>
+  <data name="mnuTools.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
+    <value>Alt+T</value>
+  </data>
+  <data name="mnuTools.Size" type="System.Drawing.Size, System.Drawing">
+    <value>63, 20</value>
+  </data>
+  <data name="mnuTools.Text" xml:space="preserve">
+    <value>工具 [&amp;T]</value>
+  </data>
+  <data name="MenuStrip1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 24</value>
+  </data>
+  <data name="MenuStrip1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>196, 24</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="MenuStrip1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="MenuStrip1.Text" xml:space="preserve">
+    <value>MenuStrip1</value>
+  </data>
+  <data name="MenuStrip1.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;MenuStrip1.Name" xml:space="preserve">
+    <value>MenuStrip1</value>
+  </data>
+  <data name="&gt;&gt;MenuStrip1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.MenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;MenuStrip1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;MenuStrip1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <metadata name="EnheryaNotifier.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>125, 17</value>
+  </metadata>
+  <metadata name="NotifyIconContextMenuStrip.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>253, 17</value>
+  </metadata>
+  <data name="cmnuLogout.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 22</value>
+  </data>
+  <data name="cmnuLogout.Text" xml:space="preserve">
+    <value>登出</value>
+  </data>
+  <data name="xmnuExit.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 22</value>
+  </data>
+  <data name="xmnuExit.Text" xml:space="preserve">
+    <value>離開</value>
+  </data>
+  <data name="NotifyIconContextMenuStrip.Size" type="System.Drawing.Size, System.Drawing">
+    <value>101, 48</value>
+  </data>
+  <data name="&gt;&gt;NotifyIconContextMenuStrip.Name" xml:space="preserve">
+    <value>NotifyIconContextMenuStrip</value>
+  </data>
+  <data name="&gt;&gt;NotifyIconContextMenuStrip.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ContextMenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="EnheryaNotifier.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAABAAEAEBAAAAEACABoBQAAFgAAACgAAAAQAAAAIAAAAAEACAAAAAAAQAUAAAAAAAAAAAAAAAEAAAAB
+        AADF5esAKqa/AFq5zAC74egA+/v7ACy00AAAs9cAAL3iAArB5QD6+voA9vb2APn5+QCS0NwA8ff4APX5
+        +QD4+foA1ezwAPD3+ABoyd0AALLWALjq9ADd8/gA/Pz8APX4+QBJs8gAA5m2ABahvACi3OcAuejyAI7e
+        7wCT4PAAzfD2AFbS6wCv6PMA+/r6AKjZ4wAAmLUAC5u3AACauAACpscARsXfAG7Y7QBEzeoAJcXnAMHs
+        9QB3xtYAPa/FAO/29wCDzNoAGa3LAAe01wAPv+MAadbtAOX2+QDs+PoA4PT4APH5+gCHy9kASLTIANzw
+        9ACz5u8AmOHwAHPY7QD8+/sA2/P4AGXV7AAHv+UAAL3kACHE5gCQ4PAA4PDzADuuxADa7fEALLPPABu5
+        2QCi5fIApubyAFnS6wAIwOUAAL7kADDJ6ACp5/MA7vj6ACy10AACs9cAf9vuAI/g8ABJz+oAS9DqAPb6
+        +gAzyegAC8HlAFG/1wAsvtwALMfmADTK6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAECAwQFBgcIBAkJBAkKCwwNBAQEBQYHCAQJCQQEBAQOCQ8QERITBwgECRQVCQQWCRcYGRob
+        HB0eHyAhIgkEFgkjJCUmJygpKissBAQJBBYJLS4vMDEyMzQ1CQQ2NzgWCTk6LwQ7PD0+P0BBQkNERQlG
+        R0gESUpLTE1OT1BRUhYJIgQJBFNUVVZXWEtZCQQECQkJCQQFBgdaFgQiCQkEBAkJCQkEBQYHWwQJCQQJ
+        BAQJCQkJBAUGBwgECQkECQQWCQkJCQQFBgcIBAQEBAQEFgkECQkWBQYHCAQJCQQEBAQJBAkJBAUGBwgE
+        CQkECQQEBAQECQRcXV5fBAkJBAkEBAAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA
+        //8AAP//AAD//wAA//8AAP//AAD//wAA//8=
+</value>
+  </data>
+  <data name="EnheryaNotifier.Text" xml:space="preserve">
+    <value>元和雅管理系統</value>
+  </data>
+  <data name="EnheryaNotifier.Visible" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="_main_Toolbars_Dock_Area_Left.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 29</value>
+  </data>
+  <data name="_main_Toolbars_Dock_Area_Left.Size" type="System.Drawing.Size, System.Drawing">
+    <value>0, 308</value>
+  </data>
+  <metadata name="UltraToolbarsManager1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>461, 17</value>
+  </metadata>
+  <data name="Appearance1.FontData.SizeInPoints" type="System.Single, mscorlib">
+    <value>11</value>
+  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>6, 13</value>
+  </data>
+  <data name="$this.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Zoom</value>
+  </data>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>862, 337</value>
+  </data>
+  <data name="_main_Toolbars_Dock_Area_Right.Location" type="System.Drawing.Point, System.Drawing">
+    <value>862, 29</value>
+  </data>
+  <data name="_main_Toolbars_Dock_Area_Right.Size" type="System.Drawing.Size, System.Drawing">
+    <value>0, 308</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Right.Name" xml:space="preserve">
+    <value>_main_Toolbars_Dock_Area_Right</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Right.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea, Infragistics4.Win.UltraWinToolbars.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Right.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Right.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="_main_Toolbars_Dock_Area_Bottom.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 337</value>
+  </data>
+  <data name="_main_Toolbars_Dock_Area_Bottom.Size" type="System.Drawing.Size, System.Drawing">
+    <value>862, 0</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Bottom.Name" xml:space="preserve">
+    <value>_main_Toolbars_Dock_Area_Bottom</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Bottom.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea, Infragistics4.Win.UltraWinToolbars.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Bottom.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Bottom.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="_main_Toolbars_Dock_Area_Top.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="_main_Toolbars_Dock_Area_Top.Size" type="System.Drawing.Size, System.Drawing">
+    <value>862, 29</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Top.Name" xml:space="preserve">
+    <value>_main_Toolbars_Dock_Area_Top</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Top.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea, Infragistics4.Win.UltraWinToolbars.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Top.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Top.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAABAAEAEBAAAAEACABoBQAAFgAAACgAAAAQAAAAIAAAAAEACAAAAAAAQAUAAAAAAAAAAAAAAAEAAAAB
+        AADF5esAKqa/AFq5zAC74egA+/v7ACy00AAAs9cAAL3iAArB5QD6+voA9vb2APn5+QCS0NwA8ff4APX5
+        +QD4+foA1ezwAPD3+ABoyd0AALLWALjq9ADd8/gA/Pz8APX4+QBJs8gAA5m2ABahvACi3OcAuejyAI7e
+        7wCT4PAAzfD2AFbS6wCv6PMA+/r6AKjZ4wAAmLUAC5u3AACauAACpscARsXfAG7Y7QBEzeoAJcXnAMHs
+        9QB3xtYAPa/FAO/29wCDzNoAGa3LAAe01wAPv+MAadbtAOX2+QDs+PoA4PT4APH5+gCHy9kASLTIANzw
+        9ACz5u8AmOHwAHPY7QD8+/sA2/P4AGXV7AAHv+UAAL3kACHE5gCQ4PAA4PDzADuuxADa7fEALLPPABu5
+        2QCi5fIApubyAFnS6wAIwOUAAL7kADDJ6ACp5/MA7vj6ACy10AACs9cAf9vuAI/g8ABJz+oAS9DqAPb6
+        +gAzyegAC8HlAFG/1wAsvtwALMfmADTK6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAECAwQFBgcIBAkJBAkKCwwNBAQEBQYHCAQJCQQEBAQOCQ8QERITBwgECRQVCQQWCRcYGRob
+        HB0eHyAhIgkEFgkjJCUmJygpKissBAQJBBYJLS4vMDEyMzQ1CQQ2NzgWCTk6LwQ7PD0+P0BBQkNERQlG
+        R0gESUpLTE1OT1BRUhYJIgQJBFNUVVZXWEtZCQQECQkJCQQFBgdaFgQiCQkEBAkJCQkEBQYHWwQJCQQJ
+        BAQJCQkJBAUGBwgECQkECQQWCQkJCQQFBgcIBAQEBAQEFgkECQkWBQYHCAQJCQQEBAQJBAkJBAUGBwgE
+        CQkECQQEBAQECQRcXV5fBAkJBAkEBAAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA
+        //8AAP//AAD//wAA//8AAP//AAD//wAA//8=
+</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>元和雅診所</value>
+  </data>
+  <data name="&gt;&gt;檔案FToolStripMenuItem.Name" xml:space="preserve">
+    <value>檔案FToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;檔案FToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;mnuLogout.Name" xml:space="preserve">
+    <value>mnuLogout</value>
+  </data>
+  <data name="&gt;&gt;mnuLogout.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;mnuExit.Name" xml:space="preserve">
+    <value>mnuExit</value>
+  </data>
+  <data name="&gt;&gt;mnuExit.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ToolStripMenuItem1.Name" xml:space="preserve">
+    <value>ToolStripMenuItem1</value>
+  </data>
+  <data name="&gt;&gt;ToolStripMenuItem1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;mnuTop.Name" xml:space="preserve">
+    <value>mnuTop</value>
+  </data>
+  <data name="&gt;&gt;mnuTop.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;mnuHome.Name" xml:space="preserve">
+    <value>mnuHome</value>
+  </data>
+  <data name="&gt;&gt;mnuHome.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;mnuTools.Name" xml:space="preserve">
+    <value>mnuTools</value>
+  </data>
+  <data name="&gt;&gt;mnuTools.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;mnuChangePassword.Name" xml:space="preserve">
+    <value>mnuChangePassword</value>
+  </data>
+  <data name="&gt;&gt;mnuChangePassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;mnuDatabaseUpdate.Name" xml:space="preserve">
+    <value>mnuDatabaseUpdate</value>
+  </data>
+  <data name="&gt;&gt;mnuDatabaseUpdate.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;mnuBonusCalc.Name" xml:space="preserve">
+    <value>mnuBonusCalc</value>
+  </data>
+  <data name="&gt;&gt;mnuBonusCalc.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;EnheryaNotifier.Name" xml:space="preserve">
+    <value>EnheryaNotifier</value>
+  </data>
+  <data name="&gt;&gt;EnheryaNotifier.Type" xml:space="preserve">
+    <value>System.Windows.Forms.NotifyIcon, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cmnuLogout.Name" xml:space="preserve">
+    <value>cmnuLogout</value>
+  </data>
+  <data name="&gt;&gt;cmnuLogout.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;xmnuExit.Name" xml:space="preserve">
+    <value>xmnuExit</value>
+  </data>
+  <data name="&gt;&gt;xmnuExit.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;UltraToolbarsManager1.Name" xml:space="preserve">
+    <value>UltraToolbarsManager1</value>
+  </data>
+  <data name="&gt;&gt;UltraToolbarsManager1.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinToolbars.UltraToolbarsManager, Infragistics4.Win.UltraWinToolbars.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;bwLoadMenu.Name" xml:space="preserve">
+    <value>bwLoadMenu</value>
+  </data>
+  <data name="&gt;&gt;bwLoadMenu.Type" xml:space="preserve">
+    <value>System.ComponentModel.BackgroundWorker, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bwInitLoad.Name" xml:space="preserve">
+    <value>bwInitLoad</value>
+  </data>
+  <data name="&gt;&gt;bwInitLoad.Type" xml:space="preserve">
+    <value>System.ComponentModel.BackgroundWorker, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;bwCheckNewVersion.Name" xml:space="preserve">
+    <value>bwCheckNewVersion</value>
+  </data>
+  <data name="&gt;&gt;bwCheckNewVersion.Type" xml:space="preserve">
+    <value>System.ComponentModel.BackgroundWorker, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>main</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="RibbonTab1.Caption" xml:space="preserve">
+    <value>ribbon1</value>
+  </data>
+  <data name="RibbonGroup1.Caption" xml:space="preserve">
+    <value>ribbonGroup1</value>
+  </data>
+  <data name="UltraToolbar1.Text" xml:space="preserve">
+    <value>工具列 - 主菜單</value>
+  </data>
+  <data name="ButtonTool4.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>離開系統 [&amp;x]</value>
+  </data>
+  <data name="PopupMenuTool1.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>檔案 [&amp;F]</value>
+  </data>
+  <data name="TaskPaneTool2.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>離開</value>
+  </data>
+  <data name="ButtonTool2.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>ButtonTool1</value>
+  </data>
+  <data name="ButtonTool7.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>登出 [&amp;O]</value>
+  </data>
+  <data name="PopupMenuTool5.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>檢視 [&amp;V]</value>
+  </data>
+  <data name="PopupMenuTool6.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>工具 [&amp;T]</value>
+  </data>
+  <data name="ButtonTool10.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>主頁</value>
+  </data>
+  <data name="ButtonTool11.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>程式保持在最上層</value>
+  </data>
+  <data name="ButtonTool14.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>變更密碼</value>
+  </data>
+  <data name="ButtonTool15.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>更新資料庫</value>
+  </data>
+  <data name="ButtonTool17.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>獎金試算</value>
+  </data>
+  <data name="PopupMenuTool8.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>程式集 [&amp;A]</value>
+  </data>
+  <data name="PopupMenuTool10.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>視窗 [&amp;W]</value>
+  </data>
+  <data name="ButtonTool16.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>版本更新說明 [&amp;D]</value>
+  </data>
+  <data name="ButtonTool19.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>回報問題 [&amp;R]</value>
+  </data>
+  <data name="ButtonTool21.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>檢查是否有更新版本 [&amp;U]</value>
+  </data>
+  <data name="PopupMenuTool12.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>說明 [&amp;D]</value>
+  </data>
+  <data name="PopupMenuTool14.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>除錯</value>
+  </data>
+  <data name="ButtonTool22.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>採購收貨單</value>
+  </data>
+  <data name="ButtonTool26.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>開啟最新版本安裝位置 [&amp;O]</value>
+  </data>
+  <data name="ButtonTool28.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>生日提醒</value>
+  </data>
+  <data name="ButtonTool30.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>使用者手冊</value>
+  </data>
+  <data name="ButtonTool32.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>收款分配</value>
+  </data>
+  <data name="ButtonTool34.SharedPropsInternal.Caption" xml:space="preserve">
+    <value>清除該電腦所有[網路分享路徑]</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Left.Name" xml:space="preserve">
+    <value>_main_Toolbars_Dock_Area_Left</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Left.Type" xml:space="preserve">
+    <value>Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea, Infragistics4.Win.UltraWinToolbars.v11.2, Version=11.2.20112.1010, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Left.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;_main_Toolbars_Dock_Area_Left.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <metadata name="bwLoadMenu.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>641, 17</value>
+  </metadata>
+  <metadata name="bwInitLoad.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 56</value>
+  </metadata>
+  <metadata name="bwCheckNewVersion.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>129, 56</value>
+  </metadata>
+</root>

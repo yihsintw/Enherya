@@ -1,0 +1,172 @@
+﻿Imports BeautyBase
+Imports BeautyDAL
+Imports Infragistics.Win.UltraWinDataSource
+Imports Infragistics.Win.UltraWinTree
+Namespace Selectors
+    Public Class frmSelectTreatment
+
+        Private _item_root As item_root
+        Public Property item_root() As item_root
+            Get
+                Return _item_root
+            End Get
+            Set(ByVal value As item_root)
+                _item_root = value
+            End Set
+        End Property
+
+        Private _master_no As heal_master
+        Public Property master_no() As heal_master
+            Get
+                Return _master_no
+            End Get
+            Set(ByVal value As heal_master)
+                _master_no = value
+            End Set
+        End Property
+
+        Private _item_no As heal_item
+        Public Property item_no() As heal_item
+            Get
+                Return _item_no
+            End Get
+            Set(ByVal value As heal_item)
+                _item_no = value
+            End Set
+        End Property
+
+        Private _detail_no As heal_detail
+        Public Property detail_no() As heal_detail
+            Get
+                Return _detail_no
+            End Get
+            Set(ByVal value As heal_detail)
+                _detail_no = value
+            End Set
+        End Property
+
+
+
+        Private _catObj As List(Of company_type)
+        Public Property CatObj() As List(Of company_type)
+            Get
+                Return _catObj
+            End Get
+            Set(ByVal value As List(Of company_type))
+                _catObj = value
+            End Set
+        End Property
+
+        Private Sub UltraToolbarsManager1_ToolClick(ByVal sender As System.Object, ByVal e As Infragistics.Win.UltraWinToolbars.ToolClickEventArgs)
+
+        End Sub
+
+        Private Sub frmProdCategory_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+            LoadComboItems()
+        End Sub
+
+        Sub LoadComboItems()
+            Dim rootList = Treatment.instance.GetItemRoot
+            cbxRoot.DataSource = rootList.Where(Function(p) p.item_name <> "保養品").ToList()
+            cbxRoot.DisplayMember = "item_name"
+            cbxRoot.ValueMember = "pkey_root"
+        End Sub
+
+        Private Sub UltraDataSource1_CellDataUpdated(ByVal sender As Object, ByVal e As Infragistics.Win.UltraWinDataSource.CellDataUpdatedEventArgs) Handles UltraDataSource1.CellDataUpdated
+            CType(e.Row.Tag, company_type).company_type = e.Row.GetCellValue("company_type")
+        End Sub
+
+        Private Sub UltraGrid1_BeforeRowsDeleted(ByVal sender As Object, ByVal e As Infragistics.Win.UltraWinGrid.BeforeRowsDeletedEventArgs)
+            e.DisplayPromptMsg = False
+            If e.Rows.Count > 0 Then
+                If MessageBox.Show(String.Format("確定刪除此項目[{0}]", e.Rows(0).GetCellValue("company_type")), "刪除警告", MessageBoxButtons.OKCancel) = Windows.Forms.DialogResult.Cancel Then
+                    e.Cancel = True
+                End If
+            End If
+        End Sub
+
+        Private Sub UltraGrid1_AfterSelectChange(ByVal sender As System.Object, ByVal e As Infragistics.Win.UltraWinGrid.AfterSelectChangeEventArgs)
+
+        End Sub
+
+
+        Private Sub UltraButton2_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnCancel.Click
+            DialogResult = Windows.Forms.DialogResult.Cancel
+        End Sub
+
+        Private Sub btnSelect_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnSelect.Click
+            If cbxRoot.SelectedIndex >= 0 Then
+                'Dim pkey_root As Guid = cbxRoot.Value
+                'Dim lst = Treatment.instance.GetItemRoot(pkey_root)
+                'If lst.Count > 0 Then
+                '    item_root = lst(0)
+                'End If
+                item_root = cbxRoot.SelectedItem.ListObject
+            Else
+                item_root = Nothing
+            End If
+
+            If cbxMaster.SelectedIndex >= 0 Then
+                master_no = cbxMaster.SelectedItem.ListObject
+            Else
+                master_no = Nothing
+            End If
+
+            If cbxItem.SelectedIndex >= 0 Then
+                item_no = cbxItem.SelectedItem.ListObject
+            Else
+                item_no = Nothing
+            End If
+
+            If cbxDetail.SelectedIndex >= 0 Then
+                detail_no = cbxDetail.SelectedItem.ListObject
+            Else
+                detail_no = Nothing
+            End If
+            DialogResult = Windows.Forms.DialogResult.OK
+        End Sub
+
+        Private Sub cbxRoot_SelectionChangeCommitted(ByVal sender As Object, ByVal e As System.EventArgs) Handles cbxRoot.SelectionChangeCommitted
+            If cbxRoot.SelectedIndex > -1 Then
+                Dim pkey_root As Guid = cbxRoot.Value
+                Dim masterList = Treatment.instance.GetHealMastersByRoot(pkey_root)
+                cbxMaster.DataSource = masterList
+                cbxMaster.DisplayMember = "item_name"
+                cbxMaster.ValueMember = "heal_no"
+                item_root = cbxRoot.SelectedItem.ListObject
+            End If
+
+        End Sub
+
+        Private Sub cbxMaster_SelectionChangeCommitted(ByVal sender As Object, ByVal e As System.EventArgs) Handles cbxMaster.SelectionChangeCommitted
+            If cbxMaster.SelectedIndex > -1 Then
+                Dim heal_no As String = cbxMaster.Value
+                lblMaster.Text = heal_no
+                Dim itemList = Treatment.instance.GetHealItems(heal_no)
+                cbxItem.DataSource = itemList
+                cbxItem.DisplayMember = "item_name"
+                cbxItem.ValueMember = "heal_item_no"
+                master_no = cbxMaster.SelectedItem.ListObject
+            End If
+        End Sub
+
+        Private Sub cbxItem_SelectionChangeCommitted(ByVal sender As Object, ByVal e As System.EventArgs) Handles cbxItem.SelectionChangeCommitted
+            If cbxItem.SelectedIndex > -1 Then
+                Dim heal_item_no As String = cbxItem.Value
+                lblItem.Text = heal_item_no
+                Dim itemList = Treatment.instance.GetHealDetails(heal_item_no)
+                cbxDetail.DataSource = itemList
+                cbxDetail.DisplayMember = "detail_name"
+                cbxDetail.ValueMember = "heal_detail_no"
+                item_no = cbxItem.SelectedItem.ListObject
+            End If
+        End Sub
+
+        Private Sub cbxDetail_SelectionChangeCommitted(ByVal sender As Object, ByVal e As System.EventArgs) Handles cbxDetail.SelectionChangeCommitted
+            If cbxDetail.SelectedIndex > -1 Then
+                detail_no = cbxDetail.SelectedItem.ListObject
+                lblDetail.Text = cbxDetail.Value
+            End If
+        End Sub
+    End Class
+End Namespace
