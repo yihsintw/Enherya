@@ -28,6 +28,8 @@ Partial Class frmMultiImagePropertyEditor
         Dim Appearance9 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim Appearance7 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim Appearance4 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance2 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance23 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim Appearance35 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim Appearance36 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim Appearance5 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
@@ -62,8 +64,6 @@ Partial Class frmMultiImagePropertyEditor
         Dim Appearance3 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim ButtonTool4 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("儲存變更")
         Dim Appearance30 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim Appearance23 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim Appearance2 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Me.pnlFileProperty = New System.Windows.Forms.Panel()
         Me.pnlDefaultProperties = New System.Windows.Forms.Panel()
         Me.pnlDocDescription = New System.Windows.Forms.Panel()
@@ -74,6 +74,10 @@ Partial Class frmMultiImagePropertyEditor
         Me.chkDocNameUpdate = New Infragistics.Win.UltraWinEditors.UltraCheckEditor()
         Me.txtDocName = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
         Me.UltraLabel14 = New Infragistics.Win.Misc.UltraLabel()
+        Me.pnlOrderNum = New Infragistics.Win.Misc.UltraPanel()
+        Me.txtOrderNum = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
+        Me.chkOrderNumUpdate = New Infragistics.Win.UltraWinEditors.UltraCheckEditor()
+        Me.UltraLabel13 = New Infragistics.Win.Misc.UltraLabel()
         Me.pnlPR = New System.Windows.Forms.Panel()
         Me.pnlPR_Num = New Infragistics.Win.Misc.UltraPanel()
         Me.chkPR_NumUpdate = New Infragistics.Win.UltraWinEditors.UltraCheckEditor()
@@ -122,16 +126,12 @@ Partial Class frmMultiImagePropertyEditor
         Me.lblSelectedFileName = New Infragistics.Win.Misc.UltraLabel()
         Me.btnClose = New Infragistics.Win.Misc.UltraButton()
         Me._frmImgPropertyEditor_Toolbars_Dock_Area_Left = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
+        Me.UltraToolbarsManager1 = New Infragistics.Win.UltraWinToolbars.UltraToolbarsManager(Me.components)
         Me._frmImgPropertyEditor_Toolbars_Dock_Area_Right = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
         Me._frmImgPropertyEditor_Toolbars_Dock_Area_Top = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
         Me._frmImgPropertyEditor_Toolbars_Dock_Area_Bottom = New Infragistics.Win.UltraWinToolbars.UltraToolbarsDockArea()
         Me.bwUpdateProperties = New System.ComponentModel.BackgroundWorker()
-        Me.UltraToolbarsManager1 = New Infragistics.Win.UltraWinToolbars.UltraToolbarsManager(Me.components)
         Me.bwValidateFields = New System.ComponentModel.BackgroundWorker()
-        Me.UltraLabel13 = New Infragistics.Win.Misc.UltraLabel()
-        Me.chkOrderNumUpdate = New Infragistics.Win.UltraWinEditors.UltraCheckEditor()
-        Me.txtOrderNum = New Infragistics.Win.UltraWinEditors.UltraTextEditor()
-        Me.pnlOrderNum = New Infragistics.Win.Misc.UltraPanel()
         Me.pnlFileProperty.SuspendLayout()
         Me.pnlDefaultProperties.SuspendLayout()
         Me.pnlDocDescription.SuspendLayout()
@@ -141,6 +141,10 @@ Partial Class frmMultiImagePropertyEditor
         Me.UltraPanel4.SuspendLayout()
         CType(Me.chkDocNameUpdate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.txtDocName, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlOrderNum.ClientArea.SuspendLayout()
+        Me.pnlOrderNum.SuspendLayout()
+        CType(Me.txtOrderNum, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.chkOrderNumUpdate, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlPR.SuspendLayout()
         Me.pnlPR_Num.ClientArea.SuspendLayout()
         Me.pnlPR_Num.SuspendLayout()
@@ -175,10 +179,6 @@ Partial Class frmMultiImagePropertyEditor
         CType(Me.txtCustName, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlImage.SuspendLayout()
         CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.chkOrderNumUpdate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.txtOrderNum, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.pnlOrderNum.ClientArea.SuspendLayout()
-        Me.pnlOrderNum.SuspendLayout()
         Me.SuspendLayout()
         '
         'pnlFileProperty
@@ -277,6 +277,45 @@ Partial Class frmMultiImagePropertyEditor
         Me.UltraLabel14.Appearance = Appearance4
         resources.ApplyResources(Me.UltraLabel14, "UltraLabel14")
         Me.UltraLabel14.Name = "UltraLabel14"
+        '
+        'pnlOrderNum
+        '
+        '
+        'pnlOrderNum.ClientArea
+        '
+        Me.pnlOrderNum.ClientArea.Controls.Add(Me.txtOrderNum)
+        Me.pnlOrderNum.ClientArea.Controls.Add(Me.chkOrderNumUpdate)
+        Me.pnlOrderNum.ClientArea.Controls.Add(Me.UltraLabel13)
+        resources.ApplyResources(Me.pnlOrderNum, "pnlOrderNum")
+        Me.pnlOrderNum.Name = "pnlOrderNum"
+        '
+        'txtOrderNum
+        '
+        Appearance2.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(204, Byte), Integer))
+        resources.ApplyResources(Appearance2.FontData, "Appearance2.FontData")
+        resources.ApplyResources(Appearance2, "Appearance2")
+        Appearance2.ForceApplyResources = "FontData|"
+        Me.txtOrderNum.Appearance = Appearance2
+        resources.ApplyResources(Me.txtOrderNum, "txtOrderNum")
+        Me.txtOrderNum.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(204, Byte), Integer))
+        Me.txtOrderNum.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
+        Me.txtOrderNum.MaxLength = 10
+        Me.txtOrderNum.Name = "txtOrderNum"
+        '
+        'chkOrderNumUpdate
+        '
+        Me.chkOrderNumUpdate.CheckAlign = System.Drawing.ContentAlignment.MiddleCenter
+        resources.ApplyResources(Me.chkOrderNumUpdate, "chkOrderNumUpdate")
+        Me.chkOrderNumUpdate.Name = "chkOrderNumUpdate"
+        '
+        'UltraLabel13
+        '
+        resources.ApplyResources(Appearance23, "Appearance23")
+        resources.ApplyResources(Appearance23.FontData, "Appearance23.FontData")
+        Appearance23.ForceApplyResources = "FontData|"
+        Me.UltraLabel13.Appearance = Appearance23
+        resources.ApplyResources(Me.UltraLabel13, "UltraLabel13")
+        Me.UltraLabel13.Name = "UltraLabel13"
         '
         'pnlPR
         '
@@ -700,6 +739,38 @@ Partial Class frmMultiImagePropertyEditor
         Me._frmImgPropertyEditor_Toolbars_Dock_Area_Left.Name = "_frmImgPropertyEditor_Toolbars_Dock_Area_Left"
         Me._frmImgPropertyEditor_Toolbars_Dock_Area_Left.ToolbarsManager = Me.UltraToolbarsManager1
         '
+        'UltraToolbarsManager1
+        '
+        resources.ApplyResources(Appearance29.FontData, "Appearance29.FontData")
+        resources.ApplyResources(Appearance29, "Appearance29")
+        Appearance29.ForceApplyResources = "FontData|"
+        Me.UltraToolbarsManager1.Appearance = Appearance29
+        Me.UltraToolbarsManager1.DesignerFlags = 1
+        Me.UltraToolbarsManager1.DockWithinContainer = Me
+        Me.UltraToolbarsManager1.DockWithinContainerBaseType = GetType(System.Windows.Forms.Form)
+        UltraToolbar1.DockedColumn = 0
+        UltraToolbar1.DockedRow = 0
+        UltraToolbar1.NonInheritedTools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool1, ButtonTool2})
+        resources.ApplyResources(UltraToolbar1, "UltraToolbar1")
+        Me.UltraToolbarsManager1.Toolbars.AddRange(New Infragistics.Win.UltraWinToolbars.UltraToolbar() {UltraToolbar1})
+        Appearance3.Image = Global.Clinic13.My.Resources.Resources.ExitForm
+        resources.ApplyResources(Appearance3.FontData, "Appearance3.FontData")
+        resources.ApplyResources(Appearance3, "Appearance3")
+        Appearance3.ForceApplyResources = "FontData|"
+        ButtonTool3.SharedPropsInternal.AppearancesSmall.Appearance = Appearance3
+        resources.ApplyResources(ButtonTool3.SharedPropsInternal, "ButtonTool3.SharedPropsInternal")
+        ButtonTool3.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        ButtonTool3.ForceApplyResources = "SharedPropsInternal"
+        Appearance30.Image = CType(resources.GetObject("Appearance30.Image"), Object)
+        resources.ApplyResources(Appearance30.FontData, "Appearance30.FontData")
+        resources.ApplyResources(Appearance30, "Appearance30")
+        Appearance30.ForceApplyResources = "FontData|"
+        ButtonTool4.SharedPropsInternal.AppearancesSmall.Appearance = Appearance30
+        resources.ApplyResources(ButtonTool4.SharedPropsInternal, "ButtonTool4.SharedPropsInternal")
+        ButtonTool4.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
+        ButtonTool4.ForceApplyResources = "SharedPropsInternal"
+        Me.UltraToolbarsManager1.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool3, ButtonTool4})
+        '
         '_frmImgPropertyEditor_Toolbars_Dock_Area_Right
         '
         Me._frmImgPropertyEditor_Toolbars_Dock_Area_Right.AccessibleRole = System.Windows.Forms.AccessibleRole.Grouping
@@ -733,76 +804,8 @@ Partial Class frmMultiImagePropertyEditor
         'bwUpdateProperties
         '
         '
-        'UltraToolbarsManager1
+        'bwValidateFields
         '
-        resources.ApplyResources(Appearance29.FontData, "Appearance29.FontData")
-        resources.ApplyResources(Appearance29, "Appearance29")
-        Appearance29.ForceApplyResources = "FontData|"
-        Me.UltraToolbarsManager1.Appearance = Appearance29
-        Me.UltraToolbarsManager1.DesignerFlags = 1
-        Me.UltraToolbarsManager1.DockWithinContainer = Me
-        Me.UltraToolbarsManager1.DockWithinContainerBaseType = GetType(System.Windows.Forms.Form)
-        UltraToolbar1.DockedColumn = 0
-        UltraToolbar1.DockedRow = 0
-        UltraToolbar1.NonInheritedTools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool1, ButtonTool2})
-        resources.ApplyResources(UltraToolbar1, "UltraToolbar1")
-        Me.UltraToolbarsManager1.Toolbars.AddRange(New Infragistics.Win.UltraWinToolbars.UltraToolbar() {UltraToolbar1})
-        Appearance3.Image = Global.Clinic13.My.Resources.Resources.ExitForm
-        resources.ApplyResources(Appearance3.FontData, "Appearance3.FontData")
-        resources.ApplyResources(Appearance3, "Appearance3")
-        Appearance3.ForceApplyResources = "FontData|"
-        ButtonTool3.SharedPropsInternal.AppearancesSmall.Appearance = Appearance3
-        resources.ApplyResources(ButtonTool3.SharedPropsInternal, "ButtonTool3.SharedPropsInternal")
-        ButtonTool3.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
-        ButtonTool3.ForceApplyResources = "SharedPropsInternal"
-        Appearance30.Image = CType(resources.GetObject("Appearance30.Image"), Object)
-        resources.ApplyResources(Appearance30.FontData, "Appearance30.FontData")
-        resources.ApplyResources(Appearance30, "Appearance30")
-        Appearance30.ForceApplyResources = "FontData|"
-        ButtonTool4.SharedPropsInternal.AppearancesSmall.Appearance = Appearance30
-        resources.ApplyResources(ButtonTool4.SharedPropsInternal, "ButtonTool4.SharedPropsInternal")
-        ButtonTool4.SharedPropsInternal.DisplayStyle = Infragistics.Win.UltraWinToolbars.ToolDisplayStyle.ImageAndText
-        ButtonTool4.ForceApplyResources = "SharedPropsInternal"
-        Me.UltraToolbarsManager1.Tools.AddRange(New Infragistics.Win.UltraWinToolbars.ToolBase() {ButtonTool3, ButtonTool4})
-        '
-        'UltraLabel13
-        '
-        resources.ApplyResources(Appearance23, "Appearance23")
-        resources.ApplyResources(Appearance23.FontData, "Appearance23.FontData")
-        Appearance23.ForceApplyResources = "FontData|"
-        Me.UltraLabel13.Appearance = Appearance23
-        resources.ApplyResources(Me.UltraLabel13, "UltraLabel13")
-        Me.UltraLabel13.Name = "UltraLabel13"
-        '
-        'chkOrderNumUpdate
-        '
-        Me.chkOrderNumUpdate.CheckAlign = System.Drawing.ContentAlignment.MiddleCenter
-        resources.ApplyResources(Me.chkOrderNumUpdate, "chkOrderNumUpdate")
-        Me.chkOrderNumUpdate.Name = "chkOrderNumUpdate"
-        '
-        'txtOrderNum
-        '
-        Appearance2.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(204, Byte), Integer))
-        resources.ApplyResources(Appearance2.FontData, "Appearance2.FontData")
-        resources.ApplyResources(Appearance2, "Appearance2")
-        Appearance2.ForceApplyResources = "FontData|"
-        Me.txtOrderNum.Appearance = Appearance2
-        resources.ApplyResources(Me.txtOrderNum, "txtOrderNum")
-        Me.txtOrderNum.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(204, Byte), Integer))
-        Me.txtOrderNum.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
-        Me.txtOrderNum.MaxLength = 10
-        Me.txtOrderNum.Name = "txtOrderNum"
-        '
-        'pnlOrderNum
-        '
-        '
-        'pnlOrderNum.ClientArea
-        '
-        Me.pnlOrderNum.ClientArea.Controls.Add(Me.txtOrderNum)
-        Me.pnlOrderNum.ClientArea.Controls.Add(Me.chkOrderNumUpdate)
-        Me.pnlOrderNum.ClientArea.Controls.Add(Me.UltraLabel13)
-        resources.ApplyResources(Me.pnlOrderNum, "pnlOrderNum")
-        Me.pnlOrderNum.Name = "pnlOrderNum"
         '
         'frmMultiImagePropertyEditor
         '
@@ -825,6 +828,10 @@ Partial Class frmMultiImagePropertyEditor
         Me.UltraPanel4.ResumeLayout(False)
         CType(Me.chkDocNameUpdate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.txtDocName, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlOrderNum.ClientArea.ResumeLayout(False)
+        Me.pnlOrderNum.ResumeLayout(False)
+        CType(Me.txtOrderNum, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.chkOrderNumUpdate, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlPR.ResumeLayout(False)
         Me.pnlPR_Num.ClientArea.ResumeLayout(False)
         Me.pnlPR_Num.ResumeLayout(False)
@@ -859,10 +866,6 @@ Partial Class frmMultiImagePropertyEditor
         CType(Me.txtCustName, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlImage.ResumeLayout(False)
         CType(Me.UltraToolbarsManager1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.chkOrderNumUpdate, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.txtOrderNum, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.pnlOrderNum.ClientArea.ResumeLayout(False)
-        Me.pnlOrderNum.ResumeLayout(False)
         Me.ResumeLayout(False)
 
     End Sub

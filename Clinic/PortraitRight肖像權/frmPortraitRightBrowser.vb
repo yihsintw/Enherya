@@ -7,6 +7,12 @@ Public Class frmPortraitRightBrowser
     Public Property pb As frmLoadingData = My.Forms.frmLoadingData
     Dim procedureTypeList As New List(Of PortraitRightProcedureType)
 
+    Public Property MasterList As List(Of heal_master)
+    Public Property ItemList As List(Of heal_item)
+    Public Property DetailList As List(Of heal_detail)
+    Public Property PartList As List(Of heal_part)
+
+
     Private Sub UltraToolbarsManager1_ToolClick(sender As Object, e As Infragistics.Win.UltraWinToolbars.ToolClickEventArgs) Handles UltraToolbarsManager1.ToolClick
         Select Case e.Tool.Key
             Case "關閉"
@@ -51,41 +57,75 @@ Public Class frmPortraitRightBrowser
 
         UltraToolbarsManager1.Tools("ExportToExcel").SharedProps.Enabled = False
     End Sub
+
     Private Sub bwInitLoad_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwInitLoad.DoWork
-        If MasterObj Is Nothing Then
-            MasterObj = BeautyBase.Treatment.instance.GetHealMasters()
-            For Each item In MasterObj
-                If item.event_combo Then
-                    item.ItemNamewNo = String.Format("{1}-[x]{0}", item.item_name, item.heal_no)
-                Else
-                    item.ItemNamewNo = String.Format("{1}-{0}", item.item_name, item.heal_no)
-                End If
 
-            Next
-        End If
-        If itemObj Is Nothing Then
-            itemObj = Treatment.instance.GetHealItems
-            For Each item In itemObj
-                item.ItemNamewNo = String.Format("{1}-{0}", item.item_name, item.heal_item_no.Replace(item.heal_no & "-", "").PadLeft(2, "0"))
-            Next
-        End If
+        MasterList = Treatment.instance.GetHealMasters() '.Where(Function(f) {"01", "02"}.Contains(f.heal_no)).ToList()
+        ItemList = Treatment.instance.GetHealItems()
+        DetailList = Treatment.instance.GetHealDetails()
+        PartList = Treatment.instance.GetHealParts(Nothing)
 
-        procedureTypeList = eDocFactory.instance.GetProtraitRightProcedureTypeList()
+        For Each item In MasterList
+            Dim cnt = DetailList.Where(Function(p) p.heal_no = item.heal_no).Count
+            item.item_name = String.Format("{0}[{1}]({2})", item.item_name, item.heal_no, cnt)
+        Next
+
+        For Each item In ItemList
+            Dim cnt = DetailList.Where(Function(p) p.heal_item_no = item.heal_item_no).Count
+            item.item_name = String.Format("{0}[{1}]({2})", item.item_name, item.heal_item_no, cnt)
+        Next
+
+        For Each item In PartList
+            item.item_name = String.Format("{0}[{1}]", item.item_name, item.heal_part_no)
+        Next
+
+        For Each item In DetailList
+            item.detail_name = String.Format("{0}[{1}]", item.detail_name, item.heal_detail_no)
+        Next
+
+        'If MasterObj Is Nothing Then
+        '    MasterObj = BeautyBase.Treatment.instance.GetHealMasters()
+        '    For Each item In MasterObj
+        '        If item.event_combo Then
+        '            item.ItemNamewNo = String.Format("{1}-[x]{0}", item.item_name, item.heal_no)
+        '        Else
+        '            item.ItemNamewNo = String.Format("{1}-{0}", item.item_name, item.heal_no)
+        '        End If
+
+        '    Next
+        'End If
+        'If itemObj Is Nothing Then
+        '    itemObj = Treatment.instance.GetHealItems
+        '    For Each item In itemObj
+        '        item.ItemNamewNo = String.Format("{1}-{0}", item.item_name, item.heal_item_no.Replace(item.heal_no & "-", "").PadLeft(2, "0"))
+        '    Next
+        'End If
+
+        'procedureTypeList = eDocFactory.instance.GetProtraitRightProcedureTypeList()
     End Sub
 
     Private Sub bwInitLoad_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bwInitLoad.RunWorkerCompleted
         BeginInvoke(Sub()
-                        cbxHealNo.DataSource = MasterObj
-                        cbxHealNo.ValueMember = "heal_no"
-                        cbxHealNo.DisplayMember = "ItemNamewNo"
+                        'cbxHealNo.DataSource = MasterObj
+                        'cbxHealNo.ValueMember = "heal_no"
+                        'cbxHealNo.DisplayMember = "ItemNamewNo"
 
-                        'cbxHealItemNo.DataSource = itemObj
-                        cbxHealItemNo.ValueMember = "heal_item_no"
-                        cbxHealItemNo.DisplayMember = "ItemNamewNo"
+                        ''cbxHealItemNo.DataSource = itemObj
+                        'cbxHealItemNo.ValueMember = "heal_item_no"
+                        'cbxHealItemNo.DisplayMember = "ItemNamewNo"
 
-                        cbxProcedureType.DataSource = procedureTypeList
-                        cbxProcedureType.ValueMember = "ProcedureTypeName"
-                        cbxProcedureType.DisplayMember = "ProcedureTypeName"
+                        'cbxProcedureType.DataSource = procedureTypeList
+                        'cbxProcedureType.ValueMember = "ProcedureTypeName"
+                        'cbxProcedureType.DisplayMember = "ProcedureTypeName"
+
+                        Dim lst = MasterList.ToList()
+                        lst.Insert(0, New heal_master With {.heal_no = "", .item_name = "全部"})
+                        cboHealMaster.DataSource = lst
+                        cboHealMaster.DisplayMember = "item_name"
+                        cboHealMaster.ValueMember = "heal_no"
+                        cboHealMaster.SelectedIndex = 0
+                        cboHealMaster_SelectionChangeCommitted(cboHealMaster, Nothing)
+
                         btnFind.Enabled = True
                         pb.Hide()
                     End Sub)
@@ -165,28 +205,47 @@ Public Class frmPortraitRightBrowser
     Dim orderDateTo As Date?
     Dim healNo As String = String.Empty
     Dim healItemNo As String = String.Empty
+    Dim healPartNo As String = String.Empty
+    Dim healDetailNo As String = String.Empty
+
     Dim orderCreateId As String
     Dim doctorId As String
 
     Dim portraitRightType As String
     Dim portraitRightNum As String
     Dim procedureTypeName As String
-    Dim healDetailNo As String
     Dim customerId As String
     Dim displayAll As Boolean = False
 
     Sub FindPortraitRight()
         orderDateFrom = New Date(dtpOrderDateFrom.Year, dtpOrderDateFrom.Month, 1)
         orderDateTo = New Date(dtpOrderDateEnd.Year, dtpOrderDateEnd.Month, 1).AddMonths(1).AddDays(-1)
-        healNo = cbxHealNo.Value
-        healItemNo = cbxHealItemNo.Value
+        healNo = cboHealMaster.Value
+        healItemNo = cboHealItem.Value
+        healPartNo = cboHealPart.Value
+        healDetailNo = cboHealDetail.Value
+        If String.IsNullOrEmpty(healDetailNo) Then
+            If Not String.IsNullOrEmpty(healPartNo) Then
+                healDetailNo = $"{healItemNo}-{healPartNo}"
+            Else
+                If Not String.IsNullOrEmpty(healItemNo) Then
+                    healDetailNo = healItemNo
+                Else
+                    If Not String.IsNullOrEmpty(healNo) Then
+                        healDetailNo = healNo
+                    End If
+                End If
+            End If
+
+        End If
+
         orderCreateId = txtDocName.Tag
         doctorId = txtEmpName.Tag
 
         portraitRightType = cbxPortraitRightType.Value
         portraitRightNum = txtPortraitRightNumber.Text
         procedureTypeName = cbxProcedureType.Value
-        healDetailNo = healNo & IIf(Not String.IsNullOrEmpty(healItemNo), "-" & healItemNo, "")
+        'healDetailNo = healNo & IIf(Not String.IsNullOrEmpty(healItemNo), "-" & healItemNo, "")
         customerId = ""
         If txtCustName.Tag IsNot Nothing Then
             customerId = CType(txtCustName.Tag, customer).cust_id
@@ -398,10 +457,6 @@ Public Class frmPortraitRightBrowser
         End With
     End Sub
 
-    Private Sub bwLoad_DoWork(sender As Object, e As DoWorkEventArgs) Handles bwLoad.DoWork
-
-    End Sub
-
     Private Sub btnCustSelect_Click(sender As Object, e As EventArgs) Handles btnCustSelect.Click
         Dim frm As New frm客戶清單 ' Selectors.frmSelectCustomer
         'Dim cust_id As String = ""
@@ -449,5 +504,122 @@ Public Class frmPortraitRightBrowser
                         Dim filePath As String = e.Result
                         Factory.OpenFile(filePath)
                     End Sub)
+    End Sub
+
+    Private Sub cboHealMaster_SelectionChangeCommitted(sender As Object, e As EventArgs) Handles cboHealMaster.SelectionChangeCommitted
+        Dim heal_no As String = cboHealMaster.Value
+        If Not String.IsNullOrEmpty(heal_no) Then
+            Dim tempItem As New List(Of heal_item)
+            tempItem = ItemList.Where(Function(p) p.heal_no = heal_no).ToList
+            tempItem.Insert(0, New heal_item With {.heal_item_no = "", .item_name = "全部"})
+            cboHealItem.DataSource = tempItem
+            cboHealItem.DisplayMember = "item_name"
+            cboHealItem.ValueMember = "heal_item_no"
+            cboHealItem.SelectedIndex = 0
+
+            Dim tempPart As New List(Of heal_part)
+            tempPart.Insert(0, New heal_part With {.heal_part_no = "", .item_name = "全部"})
+            cboHealPart.DataSource = tempPart
+            cboHealPart.DisplayMember = "item_name"
+            cboHealPart.ValueMember = "heal_part_no"
+            cboHealPart.SelectedIndex = 0
+
+            Dim tempDetail As New List(Of heal_detail)
+            tempDetail.Insert(0, New heal_detail With {.heal_detail_no = "", .detail_name = "全部"})
+            cboHealDetail.DataSource = tempDetail
+            cboHealDetail.DisplayMember = "detail_name"
+            cboHealDetail.ValueMember = "heal_detail_no"
+            cboHealDetail.SelectedIndex = 0
+        Else
+            Dim tempItem As New List(Of heal_item)
+            tempItem.Insert(0, New heal_item With {.heal_item_no = "", .item_name = "全部"})
+            cboHealItem.DataSource = tempItem
+            cboHealItem.DisplayMember = "item_name"
+            cboHealItem.ValueMember = "heal_item_no"
+            cboHealItem.SelectedIndex = 0
+
+            Dim tempPart As New List(Of heal_part)
+            tempPart.Insert(0, New heal_part With {.heal_part_no = "", .item_name = "全部"})
+            cboHealPart.DataSource = tempPart
+            cboHealPart.DisplayMember = "item_name"
+            cboHealPart.ValueMember = "heal_part_no"
+            cboHealPart.SelectedIndex = 0
+
+            Dim tempDetail As New List(Of heal_detail)
+            tempDetail.Insert(0, New heal_detail With {.heal_detail_no = "", .detail_name = "全部"})
+            cboHealDetail.DataSource = tempDetail
+            cboHealDetail.DisplayMember = "detail_name"
+            cboHealDetail.ValueMember = "heal_detail_no"
+            cboHealDetail.SelectedIndex = 0
+        End If
+    End Sub
+
+    Private Sub cboHealItem_SelectionChangeCommitted(sender As Object, e As EventArgs) Handles cboHealItem.SelectionChangeCommitted
+        Dim heal_item_no As String = cboHealItem.Value
+        If Not String.IsNullOrEmpty(heal_item_no) Then
+            Dim tempPart As New List(Of heal_part)
+            Dim tempDetail As New List(Of heal_detail)
+            tempDetail = DetailList.Where(Function(p) p.heal_item_no = heal_item_no).ToList
+            Dim part_nos = tempDetail.Select(Function(p) p.heal_part_no).ToList()
+            tempPart = PartList.Where(Function(p) part_nos.Contains(p.heal_part_no)).ToList()
+
+            For Each item In tempPart
+                Dim heal_part_no As String = item.heal_part_no
+                Dim dtl_cnt = tempDetail.Where(Function(p) p.heal_part_no = heal_part_no).ToList().Count
+                item.item_name = String.Format("{0}({2})", item.item_name, heal_part_no, dtl_cnt)
+            Next
+            tempPart.Insert(0, New heal_part With {.heal_part_no = "", .item_name = "全部"})
+            cboHealPart.DataSource = tempPart
+            cboHealPart.DisplayMember = "item_name"
+            cboHealPart.ValueMember = "heal_part_no"
+            cboHealPart.SelectedIndex = 0
+
+            tempDetail = New List(Of heal_detail)
+            tempDetail.Insert(0, New heal_detail With {.heal_detail_no = "", .detail_name = "全部"})
+            cboHealDetail.DataSource = tempDetail
+            cboHealDetail.DisplayMember = "detail_name"
+            cboHealDetail.ValueMember = "heal_detail_no"
+            cboHealDetail.SelectedIndex = 0
+        Else
+            Dim tempPart As New List(Of heal_part)
+            tempPart.Insert(0, New heal_part With {.heal_part_no = "", .item_name = "全部"})
+            cboHealPart.DataSource = tempPart
+            cboHealPart.DisplayMember = "item_name"
+            cboHealPart.ValueMember = "heal_part_no"
+            cboHealPart.SelectedIndex = 0
+
+            Dim tempDetail As New List(Of heal_detail)
+            tempDetail.Insert(0, New heal_detail With {.heal_detail_no = "", .detail_name = "全部"})
+            cboHealDetail.DataSource = tempDetail
+            cboHealDetail.DisplayMember = "detail_name"
+            cboHealDetail.ValueMember = "heal_detail_no"
+            cboHealDetail.SelectedIndex = 0
+        End If
+    End Sub
+
+    Private Sub cboHealPart_SelectionChangeCommitted(sender As Object, e As EventArgs) Handles cboHealPart.SelectionChangeCommitted
+        Dim heal_part_no As String = cboHealPart.Value
+        Dim heal_item_no As String = cboHealItem.Value
+        If Not String.IsNullOrEmpty(heal_part_no) Then
+            Dim tempDetail As New List(Of heal_detail)
+            tempDetail = DetailList.Where(Function(p) p.heal_item_no = heal_item_no AndAlso p.heal_part_no = heal_part_no).ToList
+            tempDetail.Insert(0, New heal_detail With {.heal_detail_no = "", .detail_name = "全部"})
+            cboHealDetail.DataSource = tempDetail
+            cboHealDetail.DisplayMember = "detail_name"
+            cboHealDetail.ValueMember = "heal_detail_no"
+            cboHealDetail.SelectedIndex = 0
+        Else
+            Dim tempDetail As New List(Of heal_detail)
+            tempDetail.Insert(0, New heal_detail With {.heal_detail_no = "", .detail_name = "全部"})
+            cboHealDetail.DataSource = tempDetail
+            cboHealDetail.DisplayMember = "detail_name"
+            cboHealDetail.ValueMember = "heal_detail_no"
+            cboHealDetail.SelectedIndex = 0
+        End If
+    End Sub
+
+    Private Sub UltraButton6_Click(sender As Object, e As EventArgs) Handles UltraButton6.Click
+        cboHealMaster.SelectedIndex = 0
+        cboHealMaster_SelectionChangeCommitted(cboHealMaster, Nothing)
     End Sub
 End Class

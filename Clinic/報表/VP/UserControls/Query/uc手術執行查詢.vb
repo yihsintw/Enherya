@@ -657,4 +657,6 @@ Public Class uc手術執行查詢
             cboHealDetail.SelectedIndex = 0
         End If
     End Sub
+
+
 End Class

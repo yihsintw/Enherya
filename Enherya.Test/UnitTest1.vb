@@ -19,8 +19,7 @@ Imports Microsoft.VisualStudio.TestTools.UnitTesting
     ''' <summary>
     ''' 測試肖像權查詢
     ''' </summary>
-    '<TestMethod()>
-    Public Sub Test肖像權查詢()
+    <TestMethod()> Public Sub Test肖像權查詢()
         InitLoad()
 
         Dim frm As New frmPortraitRightBrowser()
@@ -48,12 +47,19 @@ Imports Microsoft.VisualStudio.TestTools.UnitTesting
     ''' <summary>
     ''' 測試手術執行查詢報表
     ''' </summary>
-    <TestMethod()> Public Sub Test手術執行查詢報表()
+    Public Sub Test手術執行查詢報表()
         InitLoad()
 
         Dim uc As New uc手術執行查詢()
         Dim frm As New frmReportList()
         frm.LoadReport("手術執行查詢", uc)
+        frm.ShowDialog()
+    End Sub
+
+    <TestMethod()> Public Sub Test照片系統()
+        InitLoad()
+
+        Dim frm = New PhotoMain
         frm.ShowDialog()
     End Sub
 End Class

@@ -356,12 +356,15 @@ Module mduComm
     End Function
     Public Function LangTo(sender As String) As String
         Dim retVal As String = sender
-        Select Case CI.Name.ToLower
-            Case "zh-tw"
-                retVal = StrConv(sender, VbStrConv.TraditionalChinese, 1028)
-            Case "zh-cn"
-                retVal = StrConv(sender, VbStrConv.SimplifiedChinese, 2052)
-        End Select
+        If CI IsNot Nothing Then
+            Select Case CI.Name.ToLower
+                Case "zh-tw"
+                    retVal = StrConv(sender, VbStrConv.TraditionalChinese, 1028)
+                Case "zh-cn"
+                    retVal = StrConv(sender, VbStrConv.SimplifiedChinese, 2052)
+            End Select
+        End If
+
         Return retVal
     End Function
 

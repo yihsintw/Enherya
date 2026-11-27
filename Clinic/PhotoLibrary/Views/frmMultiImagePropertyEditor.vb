@@ -105,6 +105,7 @@ Public Class frmMultiImagePropertyEditor
                     If Not String.IsNullOrEmpty(txtPR_Num.Text) Then
                         str_val = txtPR_Num.Text
                     End If
+
                     ChangedData.Add(chk.Tag, str_val)
                 Case FilePropertyNames.訂單編號
                     str_val = ""
@@ -249,9 +250,14 @@ Public Class frmMultiImagePropertyEditor
         If hasAgreement AndAlso String.IsNullOrWhiteSpace(toc.order_num) Then
             errorMessages.Add("- [肖像權合約]必須提供[訂單編號]")
         End If
-        If hasAgreement AndAlso String.IsNullOrWhiteSpace(portraitRightNum) Then
-            errorMessages.Add("- [肖像權合約]必須提供[肖像權編碼]")
+
+        If hasAgreement AndAlso Not String.IsNullOrWhiteSpace(toc.order_num) Then
+            toc.portraitright_num = toc.order_num
         End If
+
+        'If hasAgreement AndAlso String.IsNullOrWhiteSpace(portraitRightNum) Then
+        '    errorMessages.Add("- [肖像權合約]必須提供[肖像權編碼]")
+        'End If
 
         If errorMessages.Count > 0 Then
             rs.IsSuccess = False
@@ -360,6 +366,9 @@ Public Class frmMultiImagePropertyEditor
                 Exit For
             End If
         Next
+
+        '肖像權編碼欄位移除
+        Me.Height -= 30
 
         If lvFileList.CheckedItems.Count > 1 Then
             Me.Height -= (350 - 68)

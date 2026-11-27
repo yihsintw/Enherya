@@ -33,54 +33,54 @@ Partial Class frmPortraitRightBrowser
         Dim ButtonTool6 As Infragistics.Win.UltraWinToolbars.ButtonTool = New Infragistics.Win.UltraWinToolbars.ButtonTool("ExportToExcel")
         Dim Appearance158 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim UltraGridBand1 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("PortraitRight", -1)
-        Dim UltraGridColumn22 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("PortraitRightSystemNumber")
+        Dim UltraGridColumn1 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("PortraitRightSystemNumber")
+        Dim Appearance2 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn2 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("CustomerName")
+        Dim Appearance3 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn3 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("PortraitRightType")
+        Dim Appearance4 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn4 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("PortraitRightNumber")
+        Dim Appearance5 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn5 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("CreateUser")
+        Dim Appearance6 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn6 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("CreateDate")
+        Dim Appearance7 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn7 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("UpdateUser")
+        Dim Appearance8 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn8 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("UpdateDate")
+        Dim Appearance9 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn9 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("OrderNumber")
+        Dim Appearance10 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn10 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("OrderDate", -1, Nothing, 0, Infragistics.Win.UltraWinGrid.SortIndicator.Ascending, False)
+        Dim Appearance11 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn11 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("OrderCreateUser")
+        Dim Appearance16 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn12 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("Status")
+        Dim Appearance18 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn13 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ProcedureTypeName")
+        Dim Appearance19 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance41 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn14 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("DoctorNames")
+        Dim Appearance47 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance48 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn15 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("LastProcedureDate")
+        Dim Appearance51 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance52 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn16 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord010_items")
+        Dim UltraGridColumn17 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("btnView", 0)
+        Dim Appearance54 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance55 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance56 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim Appearance57 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn23 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("CustomerName")
-        Dim Appearance58 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn24 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("PortraitRightType")
-        Dim Appearance59 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn25 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("PortraitRightNumber")
-        Dim Appearance60 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn26 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("CreateUser")
-        Dim Appearance61 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn27 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("CreateDate")
-        Dim Appearance62 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn28 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("UpdateUser")
-        Dim Appearance63 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn29 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("UpdateDate")
-        Dim Appearance64 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn30 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("OrderNumber")
-        Dim Appearance65 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn31 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("OrderDate", -1, Nothing, 0, Infragistics.Win.UltraWinGrid.SortIndicator.Ascending, False)
-        Dim Appearance66 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn32 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("OrderCreateUser")
-        Dim Appearance67 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn33 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("Status")
-        Dim Appearance68 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn34 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ProcedureTypeName")
-        Dim Appearance69 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim Appearance70 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn35 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("DoctorNames")
-        Dim Appearance71 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim Appearance72 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn36 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("LastProcedureDate")
-        Dim Appearance73 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim Appearance74 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn37 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("ord010_items")
-        Dim UltraGridColumn38 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("btnView", 0)
-        Dim Appearance75 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim Appearance76 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim Appearance77 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim Appearance78 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim UltraGridBand2 As Infragistics.Win.UltraWinGrid.UltraGridBand = New Infragistics.Win.UltraWinGrid.UltraGridBand("ord010_items", 0)
-        Dim UltraGridColumn39 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("HealDetailNo")
-        Dim Appearance79 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn40 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("FullName")
-        Dim Appearance80 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn41 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("DoctorName")
-        Dim Appearance81 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim UltraGridColumn42 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("LastExecuteDate")
-        Dim Appearance82 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn18 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("HealDetailNo")
+        Dim Appearance58 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn19 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("FullName")
+        Dim Appearance59 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn20 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("DoctorName")
+        Dim Appearance60 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim UltraGridColumn21 As Infragistics.Win.UltraWinGrid.UltraGridColumn = New Infragistics.Win.UltraWinGrid.UltraGridColumn("LastExecuteDate")
+        Dim Appearance61 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim Appearance164 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim Appearance165 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim Appearance166 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
@@ -106,9 +106,14 @@ Partial Class frmPortraitRightBrowser
         Dim UltraDataColumn17 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("ProcedureTypeName")
         Dim UltraDataColumn18 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("DoctorNames")
         Dim UltraDataColumn19 As Infragistics.Win.UltraWinDataSource.UltraDataColumn = New Infragistics.Win.UltraWinDataSource.UltraDataColumn("LastProcedureDate")
+        Dim Appearance17 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmPortraitRightBrowser))
+        Dim Appearance12 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance13 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance14 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
+        Dim Appearance15 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim Appearance1 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim Appearance32 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmPortraitRightBrowser))
         Dim Appearance33 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim Appearance34 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
         Dim Appearance37 As Infragistics.Win.Appearance = New Infragistics.Win.Appearance()
@@ -146,6 +151,17 @@ Partial Class frmPortraitRightBrowser
         Me.frmPortraitRightQuery_Fill_Panel = New Infragistics.Win.Misc.UltraPanel()
         Me.grdProdList = New Infragistics.Win.UltraWinGrid.UltraGrid()
         Me.dsPortraitRight = New Infragistics.Win.UltraWinDataSource.UltraDataSource(Me.components)
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.UltraButton6 = New Infragistics.Win.Misc.UltraButton()
+        Me.cboHealDetail = New Infragistics.Win.UltraWinEditors.UltraComboEditor()
+        Me.UltraLabel7 = New Infragistics.Win.Misc.UltraLabel()
+        Me.cboHealPart = New Infragistics.Win.UltraWinEditors.UltraComboEditor()
+        Me.UltraLabel14 = New Infragistics.Win.Misc.UltraLabel()
+        Me.cboHealItem = New Infragistics.Win.UltraWinEditors.UltraComboEditor()
+        Me.UltraLabel8 = New Infragistics.Win.Misc.UltraLabel()
+        Me.cboHealMaster = New Infragistics.Win.UltraWinEditors.UltraComboEditor()
+        Me.UltraLabel10 = New Infragistics.Win.Misc.UltraLabel()
         Me.pnlHead2 = New Infragistics.Win.Misc.UltraPanel()
         Me.chkDisplayAll = New Infragistics.Win.UltraWinEditors.UltraCheckEditor()
         Me.pnlCust = New Infragistics.Win.Misc.UltraPanel()
@@ -201,6 +217,12 @@ Partial Class frmPortraitRightBrowser
         Me.frmPortraitRightQuery_Fill_Panel.SuspendLayout()
         CType(Me.grdProdList, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.dsPortraitRight, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel1.SuspendLayout()
+        Me.Panel2.SuspendLayout()
+        CType(Me.cboHealDetail, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.cboHealPart, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.cboHealItem, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.cboHealMaster, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlHead2.ClientArea.SuspendLayout()
         Me.pnlHead2.SuspendLayout()
         CType(Me.chkDisplayAll, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -260,7 +282,7 @@ Partial Class frmPortraitRightBrowser
         Me._frmBrowser_Toolbars_Dock_Area_Top.ForeColor = System.Drawing.SystemColors.ControlText
         Me._frmBrowser_Toolbars_Dock_Area_Top.Location = New System.Drawing.Point(0, 0)
         Me._frmBrowser_Toolbars_Dock_Area_Top.Name = "_frmBrowser_Toolbars_Dock_Area_Top"
-        Me._frmBrowser_Toolbars_Dock_Area_Top.Size = New System.Drawing.Size(1283, 30)
+        Me._frmBrowser_Toolbars_Dock_Area_Top.Size = New System.Drawing.Size(1590, 30)
         Me._frmBrowser_Toolbars_Dock_Area_Top.ToolbarsManager = Me.UltraToolbarsManager1
         '
         '_frmBrowser_Toolbars_Dock_Area_Bottom
@@ -271,7 +293,7 @@ Partial Class frmPortraitRightBrowser
         Me._frmBrowser_Toolbars_Dock_Area_Bottom.ForeColor = System.Drawing.SystemColors.ControlText
         Me._frmBrowser_Toolbars_Dock_Area_Bottom.Location = New System.Drawing.Point(0, 450)
         Me._frmBrowser_Toolbars_Dock_Area_Bottom.Name = "_frmBrowser_Toolbars_Dock_Area_Bottom"
-        Me._frmBrowser_Toolbars_Dock_Area_Bottom.Size = New System.Drawing.Size(1283, 0)
+        Me._frmBrowser_Toolbars_Dock_Area_Bottom.Size = New System.Drawing.Size(1590, 0)
         Me._frmBrowser_Toolbars_Dock_Area_Bottom.ToolbarsManager = Me.UltraToolbarsManager1
         '
         '_frmBrowser_Toolbars_Dock_Area_Left
@@ -291,7 +313,7 @@ Partial Class frmPortraitRightBrowser
         Me._frmBrowser_Toolbars_Dock_Area_Right.BackColor = System.Drawing.SystemColors.Control
         Me._frmBrowser_Toolbars_Dock_Area_Right.DockedPosition = Infragistics.Win.UltraWinToolbars.DockedPosition.Right
         Me._frmBrowser_Toolbars_Dock_Area_Right.ForeColor = System.Drawing.SystemColors.ControlText
-        Me._frmBrowser_Toolbars_Dock_Area_Right.Location = New System.Drawing.Point(1283, 30)
+        Me._frmBrowser_Toolbars_Dock_Area_Right.Location = New System.Drawing.Point(1590, 30)
         Me._frmBrowser_Toolbars_Dock_Area_Right.Name = "_frmBrowser_Toolbars_Dock_Area_Right"
         Me._frmBrowser_Toolbars_Dock_Area_Right.Size = New System.Drawing.Size(0, 420)
         Me._frmBrowser_Toolbars_Dock_Area_Right.ToolbarsManager = Me.UltraToolbarsManager1
@@ -302,13 +324,14 @@ Partial Class frmPortraitRightBrowser
         'frmPortraitRightQuery_Fill_Panel.ClientArea
         '
         Me.frmPortraitRightQuery_Fill_Panel.ClientArea.Controls.Add(Me.grdProdList)
+        Me.frmPortraitRightQuery_Fill_Panel.ClientArea.Controls.Add(Me.Panel1)
         Me.frmPortraitRightQuery_Fill_Panel.ClientArea.Controls.Add(Me.pnlHead2)
         Me.frmPortraitRightQuery_Fill_Panel.ClientArea.Controls.Add(Me.pnlHead1)
         Me.frmPortraitRightQuery_Fill_Panel.Cursor = System.Windows.Forms.Cursors.Default
         Me.frmPortraitRightQuery_Fill_Panel.Dock = System.Windows.Forms.DockStyle.Fill
         Me.frmPortraitRightQuery_Fill_Panel.Location = New System.Drawing.Point(0, 30)
         Me.frmPortraitRightQuery_Fill_Panel.Name = "frmPortraitRightQuery_Fill_Panel"
-        Me.frmPortraitRightQuery_Fill_Panel.Size = New System.Drawing.Size(1283, 420)
+        Me.frmPortraitRightQuery_Fill_Panel.Size = New System.Drawing.Size(1590, 420)
         Me.frmPortraitRightQuery_Fill_Panel.TabIndex = 8
         '
         'grdProdList
@@ -318,153 +341,153 @@ Partial Class frmPortraitRightBrowser
         Appearance158.BackColor2 = System.Drawing.SystemColors.ControlDark
         Appearance158.BackGradientStyle = Infragistics.Win.GradientStyle.Vertical
         Me.grdProdList.DisplayLayout.Appearance = Appearance158
-        UltraGridColumn22.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance57.TextHAlignAsString = "Left"
-        UltraGridColumn22.Header.Appearance = Appearance57
-        UltraGridColumn22.Header.Caption = "系統編號"
-        UltraGridColumn22.Header.VisiblePosition = 0
-        UltraGridColumn22.Width = 100
-        UltraGridColumn23.ButtonDisplayStyle = Infragistics.Win.UltraWinGrid.ButtonDisplayStyle.Always
-        UltraGridColumn23.CellActivation = Infragistics.Win.UltraWinGrid.Activation.ActivateOnly
-        Appearance58.TextHAlignAsString = "Left"
-        UltraGridColumn23.Header.Appearance = Appearance58
-        UltraGridColumn23.Header.Caption = "客戶姓名"
-        UltraGridColumn23.Header.VisiblePosition = 3
-        UltraGridColumn23.Style = Infragistics.Win.UltraWinGrid.ColumnStyle.Button
-        UltraGridColumn23.Width = 86
-        UltraGridColumn24.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance59.TextHAlignAsString = "Left"
-        UltraGridColumn24.Header.Appearance = Appearance59
-        UltraGridColumn24.Header.Caption = "肖像權類型"
-        UltraGridColumn24.Header.VisiblePosition = 4
-        UltraGridColumn24.Width = 103
-        UltraGridColumn25.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance60.TextHAlignAsString = "Left"
-        UltraGridColumn25.Header.Appearance = Appearance60
-        UltraGridColumn25.Header.Caption = "肖像權編碼"
-        UltraGridColumn25.Header.VisiblePosition = 5
-        UltraGridColumn25.Hidden = True
-        UltraGridColumn25.Width = 121
-        UltraGridColumn26.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance61.TextHAlignAsString = "Left"
-        UltraGridColumn26.Header.Appearance = Appearance61
-        UltraGridColumn26.Header.Caption = "建立人員"
-        UltraGridColumn26.Header.VisiblePosition = 7
-        UltraGridColumn26.Width = 86
-        UltraGridColumn27.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance62.TextHAlignAsString = "Left"
-        UltraGridColumn27.Header.Appearance = Appearance62
-        UltraGridColumn27.Header.Caption = "建立時間"
-        UltraGridColumn27.Header.VisiblePosition = 8
-        UltraGridColumn27.Width = 140
-        UltraGridColumn28.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance63.TextHAlignAsString = "Left"
-        UltraGridColumn28.Header.Appearance = Appearance63
-        UltraGridColumn28.Header.Caption = "修改人員"
-        UltraGridColumn28.Header.VisiblePosition = 9
-        UltraGridColumn28.Width = 88
-        UltraGridColumn29.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance64.TextHAlignAsString = "Left"
-        UltraGridColumn29.Header.Appearance = Appearance64
-        UltraGridColumn29.Header.Caption = "修改時間"
-        UltraGridColumn29.Header.VisiblePosition = 10
-        UltraGridColumn29.Width = 142
-        UltraGridColumn30.ButtonDisplayStyle = Infragistics.Win.UltraWinGrid.ButtonDisplayStyle.Always
-        UltraGridColumn30.CellActivation = Infragistics.Win.UltraWinGrid.Activation.ActivateOnly
-        Appearance65.TextHAlignAsString = "Left"
-        UltraGridColumn30.Header.Appearance = Appearance65
-        UltraGridColumn30.Header.Caption = "訂單編號"
-        UltraGridColumn30.Header.VisiblePosition = 1
-        UltraGridColumn30.Style = Infragistics.Win.UltraWinGrid.ColumnStyle.Button
-        UltraGridColumn30.Width = 105
-        UltraGridColumn31.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance66.TextHAlignAsString = "Left"
-        UltraGridColumn31.Header.Appearance = Appearance66
-        UltraGridColumn31.Header.Caption = "訂單日期"
-        UltraGridColumn31.Header.VisiblePosition = 2
-        UltraGridColumn31.Width = 140
-        UltraGridColumn32.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance67.TextHAlignAsString = "Left"
-        UltraGridColumn32.Header.Appearance = Appearance67
-        UltraGridColumn32.Header.Caption = "處理人員"
-        UltraGridColumn32.Header.VisiblePosition = 13
-        UltraGridColumn32.Width = 82
-        UltraGridColumn33.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance68.TextHAlignAsString = "Left"
-        UltraGridColumn33.Header.Appearance = Appearance68
-        UltraGridColumn33.Header.Caption = "狀態"
-        UltraGridColumn33.Header.VisiblePosition = 14
-        UltraGridColumn33.Width = 87
-        UltraGridColumn34.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance69.TextHAlignAsString = "Left"
-        UltraGridColumn34.CellAppearance = Appearance69
-        Appearance70.TextHAlignAsString = "Left"
-        UltraGridColumn34.Header.Appearance = Appearance70
-        UltraGridColumn34.Header.Caption = "手術類別"
-        UltraGridColumn34.Header.VisiblePosition = 6
-        UltraGridColumn34.Hidden = True
-        UltraGridColumn34.Width = 172
-        UltraGridColumn35.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance71.TextHAlignAsString = "Left"
-        UltraGridColumn35.CellAppearance = Appearance71
-        Appearance72.TextHAlignAsString = "Left"
-        UltraGridColumn35.Header.Appearance = Appearance72
-        UltraGridColumn35.Header.Caption = "醫師"
-        UltraGridColumn35.Header.VisiblePosition = 11
-        UltraGridColumn35.Width = 179
-        UltraGridColumn36.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance73.TextHAlignAsString = "Left"
-        UltraGridColumn36.CellAppearance = Appearance73
-        Appearance74.TextHAlignAsString = "Left"
-        UltraGridColumn36.Header.Appearance = Appearance74
-        UltraGridColumn36.Header.Caption = "手術日期"
-        UltraGridColumn36.Header.VisiblePosition = 12
-        UltraGridColumn36.Width = 139
-        UltraGridColumn37.Header.VisiblePosition = 16
-        UltraGridColumn38.ButtonDisplayStyle = Infragistics.Win.UltraWinGrid.ButtonDisplayStyle.Always
-        Appearance75.Image = Global.Clinic13.My.Resources.Resources.document48
-        Appearance75.ImageHAlign = Infragistics.Win.HAlign.Left
-        Appearance75.ImageVAlign = Infragistics.Win.VAlign.Middle
-        Appearance75.TextHAlignAsString = "Right"
-        UltraGridColumn38.CellButtonAppearance = Appearance75
-        Appearance76.TextHAlignAsString = "Center"
-        UltraGridColumn38.Header.Appearance = Appearance76
-        UltraGridColumn38.Header.Caption = "合約"
-        UltraGridColumn38.Header.VisiblePosition = 15
-        UltraGridColumn38.Style = Infragistics.Win.UltraWinGrid.ColumnStyle.Button
-        UltraGridColumn38.Width = 53
-        UltraGridBand1.Columns.AddRange(New Object() {UltraGridColumn22, UltraGridColumn23, UltraGridColumn24, UltraGridColumn25, UltraGridColumn26, UltraGridColumn27, UltraGridColumn28, UltraGridColumn29, UltraGridColumn30, UltraGridColumn31, UltraGridColumn32, UltraGridColumn33, UltraGridColumn34, UltraGridColumn35, UltraGridColumn36, UltraGridColumn37, UltraGridColumn38})
-        Appearance77.FontData.SizeInPoints = 12.0!
-        UltraGridBand1.Override.CellAppearance = Appearance77
+        UltraGridColumn1.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance2.TextHAlignAsString = "Left"
+        UltraGridColumn1.Header.Appearance = Appearance2
+        UltraGridColumn1.Header.Caption = "系統編號"
+        UltraGridColumn1.Header.VisiblePosition = 0
+        UltraGridColumn1.Width = 100
+        UltraGridColumn2.ButtonDisplayStyle = Infragistics.Win.UltraWinGrid.ButtonDisplayStyle.Always
+        UltraGridColumn2.CellActivation = Infragistics.Win.UltraWinGrid.Activation.ActivateOnly
+        Appearance3.TextHAlignAsString = "Left"
+        UltraGridColumn2.Header.Appearance = Appearance3
+        UltraGridColumn2.Header.Caption = "客戶姓名"
+        UltraGridColumn2.Header.VisiblePosition = 3
+        UltraGridColumn2.Style = Infragistics.Win.UltraWinGrid.ColumnStyle.Button
+        UltraGridColumn2.Width = 86
+        UltraGridColumn3.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance4.TextHAlignAsString = "Left"
+        UltraGridColumn3.Header.Appearance = Appearance4
+        UltraGridColumn3.Header.Caption = "肖像權類型"
+        UltraGridColumn3.Header.VisiblePosition = 4
+        UltraGridColumn3.Width = 103
+        UltraGridColumn4.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance5.TextHAlignAsString = "Left"
+        UltraGridColumn4.Header.Appearance = Appearance5
+        UltraGridColumn4.Header.Caption = "肖像權編碼"
+        UltraGridColumn4.Header.VisiblePosition = 5
+        UltraGridColumn4.Hidden = True
+        UltraGridColumn4.Width = 121
+        UltraGridColumn5.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance6.TextHAlignAsString = "Left"
+        UltraGridColumn5.Header.Appearance = Appearance6
+        UltraGridColumn5.Header.Caption = "建立人員"
+        UltraGridColumn5.Header.VisiblePosition = 7
+        UltraGridColumn5.Width = 86
+        UltraGridColumn6.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance7.TextHAlignAsString = "Left"
+        UltraGridColumn6.Header.Appearance = Appearance7
+        UltraGridColumn6.Header.Caption = "建立時間"
+        UltraGridColumn6.Header.VisiblePosition = 8
+        UltraGridColumn6.Width = 140
+        UltraGridColumn7.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance8.TextHAlignAsString = "Left"
+        UltraGridColumn7.Header.Appearance = Appearance8
+        UltraGridColumn7.Header.Caption = "修改人員"
+        UltraGridColumn7.Header.VisiblePosition = 9
+        UltraGridColumn7.Width = 88
+        UltraGridColumn8.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance9.TextHAlignAsString = "Left"
+        UltraGridColumn8.Header.Appearance = Appearance9
+        UltraGridColumn8.Header.Caption = "修改時間"
+        UltraGridColumn8.Header.VisiblePosition = 10
+        UltraGridColumn8.Width = 142
+        UltraGridColumn9.ButtonDisplayStyle = Infragistics.Win.UltraWinGrid.ButtonDisplayStyle.Always
+        UltraGridColumn9.CellActivation = Infragistics.Win.UltraWinGrid.Activation.ActivateOnly
+        Appearance10.TextHAlignAsString = "Left"
+        UltraGridColumn9.Header.Appearance = Appearance10
+        UltraGridColumn9.Header.Caption = "訂單編號"
+        UltraGridColumn9.Header.VisiblePosition = 1
+        UltraGridColumn9.Style = Infragistics.Win.UltraWinGrid.ColumnStyle.Button
+        UltraGridColumn9.Width = 105
+        UltraGridColumn10.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance11.TextHAlignAsString = "Left"
+        UltraGridColumn10.Header.Appearance = Appearance11
+        UltraGridColumn10.Header.Caption = "訂單日期"
+        UltraGridColumn10.Header.VisiblePosition = 2
+        UltraGridColumn10.Width = 140
+        UltraGridColumn11.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance16.TextHAlignAsString = "Left"
+        UltraGridColumn11.Header.Appearance = Appearance16
+        UltraGridColumn11.Header.Caption = "處理人員"
+        UltraGridColumn11.Header.VisiblePosition = 13
+        UltraGridColumn11.Width = 82
+        UltraGridColumn12.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance18.TextHAlignAsString = "Left"
+        UltraGridColumn12.Header.Appearance = Appearance18
+        UltraGridColumn12.Header.Caption = "狀態"
+        UltraGridColumn12.Header.VisiblePosition = 14
+        UltraGridColumn12.Width = 87
+        UltraGridColumn13.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance19.TextHAlignAsString = "Left"
+        UltraGridColumn13.CellAppearance = Appearance19
+        Appearance41.TextHAlignAsString = "Left"
+        UltraGridColumn13.Header.Appearance = Appearance41
+        UltraGridColumn13.Header.Caption = "手術類別"
+        UltraGridColumn13.Header.VisiblePosition = 6
+        UltraGridColumn13.Hidden = True
+        UltraGridColumn13.Width = 172
+        UltraGridColumn14.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance47.TextHAlignAsString = "Left"
+        UltraGridColumn14.CellAppearance = Appearance47
+        Appearance48.TextHAlignAsString = "Left"
+        UltraGridColumn14.Header.Appearance = Appearance48
+        UltraGridColumn14.Header.Caption = "醫師"
+        UltraGridColumn14.Header.VisiblePosition = 11
+        UltraGridColumn14.Width = 179
+        UltraGridColumn15.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance51.TextHAlignAsString = "Left"
+        UltraGridColumn15.CellAppearance = Appearance51
+        Appearance52.TextHAlignAsString = "Left"
+        UltraGridColumn15.Header.Appearance = Appearance52
+        UltraGridColumn15.Header.Caption = "手術日期"
+        UltraGridColumn15.Header.VisiblePosition = 12
+        UltraGridColumn15.Width = 139
+        UltraGridColumn16.Header.VisiblePosition = 16
+        UltraGridColumn17.ButtonDisplayStyle = Infragistics.Win.UltraWinGrid.ButtonDisplayStyle.Always
+        Appearance54.Image = Global.Clinic13.My.Resources.Resources.document48
+        Appearance54.ImageHAlign = Infragistics.Win.HAlign.Left
+        Appearance54.ImageVAlign = Infragistics.Win.VAlign.Middle
+        Appearance54.TextHAlignAsString = "Right"
+        UltraGridColumn17.CellButtonAppearance = Appearance54
+        Appearance55.TextHAlignAsString = "Center"
+        UltraGridColumn17.Header.Appearance = Appearance55
+        UltraGridColumn17.Header.Caption = "合約"
+        UltraGridColumn17.Header.VisiblePosition = 15
+        UltraGridColumn17.Style = Infragistics.Win.UltraWinGrid.ColumnStyle.Button
+        UltraGridColumn17.Width = 53
+        UltraGridBand1.Columns.AddRange(New Object() {UltraGridColumn1, UltraGridColumn2, UltraGridColumn3, UltraGridColumn4, UltraGridColumn5, UltraGridColumn6, UltraGridColumn7, UltraGridColumn8, UltraGridColumn9, UltraGridColumn10, UltraGridColumn11, UltraGridColumn12, UltraGridColumn13, UltraGridColumn14, UltraGridColumn15, UltraGridColumn16, UltraGridColumn17})
+        Appearance56.FontData.SizeInPoints = 12.0!
+        UltraGridBand1.Override.CellAppearance = Appearance56
         UltraGridBand1.Override.CellClickAction = Infragistics.Win.UltraWinGrid.CellClickAction.RowSelect
-        Appearance78.FontData.SizeInPoints = 12.0!
-        UltraGridBand1.Override.HeaderAppearance = Appearance78
+        Appearance57.FontData.SizeInPoints = 12.0!
+        UltraGridBand1.Override.HeaderAppearance = Appearance57
         UltraGridBand1.Override.RowSelectors = Infragistics.Win.DefaultableBoolean.[True]
         UltraGridBand1.Override.SelectTypeRow = Infragistics.Win.UltraWinGrid.SelectType.[Single]
-        UltraGridColumn39.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance79.TextHAlignAsString = "Left"
-        UltraGridColumn39.Header.Appearance = Appearance79
-        UltraGridColumn39.Header.Caption = "療程代碼"
-        UltraGridColumn39.Header.VisiblePosition = 0
-        UltraGridColumn40.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance80.TextHAlignAsString = "Left"
-        UltraGridColumn40.Header.Appearance = Appearance80
-        UltraGridColumn40.Header.Caption = "療程項目"
-        UltraGridColumn40.Header.VisiblePosition = 1
-        UltraGridColumn40.Width = 424
-        UltraGridColumn41.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance81.TextHAlignAsString = "Left"
-        UltraGridColumn41.Header.Appearance = Appearance81
-        UltraGridColumn41.Header.Caption = "醫師"
-        UltraGridColumn41.Header.VisiblePosition = 2
-        UltraGridColumn41.Width = 183
-        UltraGridColumn42.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
-        Appearance82.TextHAlignAsString = "Left"
-        UltraGridColumn42.Header.Appearance = Appearance82
-        UltraGridColumn42.Header.Caption = "最近手術日期"
-        UltraGridColumn42.Header.VisiblePosition = 3
-        UltraGridColumn42.Width = 148
-        UltraGridBand2.Columns.AddRange(New Object() {UltraGridColumn39, UltraGridColumn40, UltraGridColumn41, UltraGridColumn42})
+        UltraGridColumn18.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance58.TextHAlignAsString = "Left"
+        UltraGridColumn18.Header.Appearance = Appearance58
+        UltraGridColumn18.Header.Caption = "療程代碼"
+        UltraGridColumn18.Header.VisiblePosition = 0
+        UltraGridColumn19.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance59.TextHAlignAsString = "Left"
+        UltraGridColumn19.Header.Appearance = Appearance59
+        UltraGridColumn19.Header.Caption = "療程項目"
+        UltraGridColumn19.Header.VisiblePosition = 1
+        UltraGridColumn19.Width = 424
+        UltraGridColumn20.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance60.TextHAlignAsString = "Left"
+        UltraGridColumn20.Header.Appearance = Appearance60
+        UltraGridColumn20.Header.Caption = "醫師"
+        UltraGridColumn20.Header.VisiblePosition = 2
+        UltraGridColumn20.Width = 183
+        UltraGridColumn21.CellActivation = Infragistics.Win.UltraWinGrid.Activation.NoEdit
+        Appearance61.TextHAlignAsString = "Left"
+        UltraGridColumn21.Header.Appearance = Appearance61
+        UltraGridColumn21.Header.Caption = "最近手術日期"
+        UltraGridColumn21.Header.VisiblePosition = 3
+        UltraGridColumn21.Width = 148
+        UltraGridBand2.Columns.AddRange(New Object() {UltraGridColumn18, UltraGridColumn19, UltraGridColumn20, UltraGridColumn21})
         UltraGridBand2.Override.AllowColSizing = Infragistics.Win.UltraWinGrid.AllowColSizing.Free
         Me.grdProdList.DisplayLayout.BandsSerializer.Add(UltraGridBand1)
         Me.grdProdList.DisplayLayout.BandsSerializer.Add(UltraGridBand2)
@@ -491,11 +514,10 @@ Partial Class frmPortraitRightBrowser
         Me.grdProdList.DisplayLayout.RowConnectorStyle = Infragistics.Win.UltraWinGrid.RowConnectorStyle.Dashed
         Me.grdProdList.Dock = System.Windows.Forms.DockStyle.Fill
         Me.grdProdList.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!)
-        Me.grdProdList.Location = New System.Drawing.Point(0, 60)
+        Me.grdProdList.Location = New System.Drawing.Point(0, 92)
         Me.grdProdList.Name = "grdProdList"
-        Me.grdProdList.Size = New System.Drawing.Size(1283, 360)
+        Me.grdProdList.Size = New System.Drawing.Size(1590, 328)
         Me.grdProdList.TabIndex = 21
-        Me.grdProdList.Text = "肖像權"
         '
         'dsPortraitRight
         '
@@ -508,6 +530,151 @@ Partial Class frmPortraitRightBrowser
         UltraDataColumn19.DataType = GetType(Date)
         Me.dsPortraitRight.Band.Columns.AddRange(New Object() {UltraDataColumn5, UltraDataColumn6, UltraDataColumn7, UltraDataColumn8, UltraDataColumn9, UltraDataColumn10, UltraDataColumn11, UltraDataColumn12, UltraDataColumn13, UltraDataColumn14, UltraDataColumn15, UltraDataColumn16, UltraDataColumn17, UltraDataColumn18, UltraDataColumn19})
         Me.dsPortraitRight.Band.Key = "PortraitRight"
+        '
+        'Panel1
+        '
+        Me.Panel1.Controls.Add(Me.Panel2)
+        Me.Panel1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel1.Location = New System.Drawing.Point(0, 60)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(1590, 32)
+        Me.Panel1.TabIndex = 23
+        '
+        'Panel2
+        '
+        Me.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.Panel2.Controls.Add(Me.UltraButton6)
+        Me.Panel2.Controls.Add(Me.cboHealDetail)
+        Me.Panel2.Controls.Add(Me.UltraLabel7)
+        Me.Panel2.Controls.Add(Me.cboHealPart)
+        Me.Panel2.Controls.Add(Me.UltraLabel14)
+        Me.Panel2.Controls.Add(Me.cboHealItem)
+        Me.Panel2.Controls.Add(Me.UltraLabel8)
+        Me.Panel2.Controls.Add(Me.cboHealMaster)
+        Me.Panel2.Controls.Add(Me.UltraLabel10)
+        Me.Panel2.Dock = System.Windows.Forms.DockStyle.Left
+        Me.Panel2.Location = New System.Drawing.Point(0, 0)
+        Me.Panel2.Margin = New System.Windows.Forms.Padding(2)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(1142, 32)
+        Me.Panel2.TabIndex = 22
+        '
+        'UltraButton6
+        '
+        Appearance17.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
+        Appearance17.Image = CType(resources.GetObject("Appearance17.Image"), Object)
+        Appearance17.ImageHAlign = Infragistics.Win.HAlign.Center
+        Me.UltraButton6.Appearance = Appearance17
+        Me.UltraButton6.ButtonStyle = Infragistics.Win.UIElementButtonStyle.Button
+        Me.UltraButton6.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraButton6.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!)
+        Me.UltraButton6.ImageSize = New System.Drawing.Size(20, 20)
+        Me.UltraButton6.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.UltraButton6.Location = New System.Drawing.Point(1101, 0)
+        Me.UltraButton6.Name = "UltraButton6"
+        Me.UltraButton6.Size = New System.Drawing.Size(29, 30)
+        Me.UltraButton6.TabIndex = 35
+        Me.UltraButton6.UseOsThemes = Infragistics.Win.DefaultableBoolean.[False]
+        '
+        'cboHealDetail
+        '
+        Me.cboHealDetail.AutoSize = False
+        Me.cboHealDetail.Dock = System.Windows.Forms.DockStyle.Left
+        Me.cboHealDetail.DropDownStyle = Infragistics.Win.DropDownStyle.DropDownList
+        Me.cboHealDetail.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!)
+        Me.cboHealDetail.Location = New System.Drawing.Point(823, 0)
+        Me.cboHealDetail.Name = "cboHealDetail"
+        Me.cboHealDetail.Size = New System.Drawing.Size(278, 30)
+        Me.cboHealDetail.TabIndex = 39
+        '
+        'UltraLabel7
+        '
+        Appearance12.TextHAlignAsString = "Right"
+        Appearance12.TextVAlignAsString = "Middle"
+        Me.UltraLabel7.Appearance = Appearance12
+        Me.UltraLabel7.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel7.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!)
+        Me.UltraLabel7.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.UltraLabel7.Location = New System.Drawing.Point(768, 0)
+        Me.UltraLabel7.Name = "UltraLabel7"
+        Me.UltraLabel7.Size = New System.Drawing.Size(55, 30)
+        Me.UltraLabel7.TabIndex = 38
+        Me.UltraLabel7.Text = "方式:"
+        '
+        'cboHealPart
+        '
+        Me.cboHealPart.AutoSize = False
+        Me.cboHealPart.Dock = System.Windows.Forms.DockStyle.Left
+        Me.cboHealPart.DropDownStyle = Infragistics.Win.DropDownStyle.DropDownList
+        Me.cboHealPart.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!)
+        Me.cboHealPart.Location = New System.Drawing.Point(602, 0)
+        Me.cboHealPart.Name = "cboHealPart"
+        Me.cboHealPart.Size = New System.Drawing.Size(166, 30)
+        Me.cboHealPart.TabIndex = 37
+        '
+        'UltraLabel14
+        '
+        Appearance13.TextHAlignAsString = "Right"
+        Appearance13.TextVAlignAsString = "Middle"
+        Me.UltraLabel14.Appearance = Appearance13
+        Me.UltraLabel14.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel14.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!)
+        Me.UltraLabel14.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.UltraLabel14.Location = New System.Drawing.Point(553, 0)
+        Me.UltraLabel14.Name = "UltraLabel14"
+        Me.UltraLabel14.Size = New System.Drawing.Size(49, 30)
+        Me.UltraLabel14.TabIndex = 36
+        Me.UltraLabel14.Text = "部位:"
+        '
+        'cboHealItem
+        '
+        Me.cboHealItem.AutoSize = False
+        Me.cboHealItem.Dock = System.Windows.Forms.DockStyle.Left
+        Me.cboHealItem.DropDownStyle = Infragistics.Win.DropDownStyle.DropDownList
+        Me.cboHealItem.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!)
+        Me.cboHealItem.Location = New System.Drawing.Point(324, 0)
+        Me.cboHealItem.Name = "cboHealItem"
+        Me.cboHealItem.Size = New System.Drawing.Size(229, 30)
+        Me.cboHealItem.TabIndex = 26
+        '
+        'UltraLabel8
+        '
+        Appearance14.TextHAlignAsString = "Right"
+        Appearance14.TextVAlignAsString = "Middle"
+        Me.UltraLabel8.Appearance = Appearance14
+        Me.UltraLabel8.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel8.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!)
+        Me.UltraLabel8.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.UltraLabel8.Location = New System.Drawing.Point(274, 0)
+        Me.UltraLabel8.Name = "UltraLabel8"
+        Me.UltraLabel8.Size = New System.Drawing.Size(50, 30)
+        Me.UltraLabel8.TabIndex = 25
+        Me.UltraLabel8.Text = "項目:"
+        '
+        'cboHealMaster
+        '
+        Me.cboHealMaster.AutoSize = False
+        Me.cboHealMaster.Dock = System.Windows.Forms.DockStyle.Left
+        Me.cboHealMaster.DropDownStyle = Infragistics.Win.DropDownStyle.DropDownList
+        Me.cboHealMaster.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!)
+        Me.cboHealMaster.Location = New System.Drawing.Point(80, 0)
+        Me.cboHealMaster.Name = "cboHealMaster"
+        Me.cboHealMaster.Size = New System.Drawing.Size(194, 30)
+        Me.cboHealMaster.TabIndex = 27
+        '
+        'UltraLabel10
+        '
+        Appearance15.TextHAlignAsString = "Right"
+        Appearance15.TextVAlignAsString = "Middle"
+        Me.UltraLabel10.Appearance = Appearance15
+        Me.UltraLabel10.Dock = System.Windows.Forms.DockStyle.Left
+        Me.UltraLabel10.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!)
+        Me.UltraLabel10.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.UltraLabel10.Location = New System.Drawing.Point(0, 0)
+        Me.UltraLabel10.Name = "UltraLabel10"
+        Me.UltraLabel10.Size = New System.Drawing.Size(80, 30)
+        Me.UltraLabel10.TabIndex = 28
+        Me.UltraLabel10.Text = "療程類別:"
         '
         'pnlHead2
         '
@@ -522,7 +689,7 @@ Partial Class frmPortraitRightBrowser
         Me.pnlHead2.Dock = System.Windows.Forms.DockStyle.Top
         Me.pnlHead2.Location = New System.Drawing.Point(0, 30)
         Me.pnlHead2.Name = "pnlHead2"
-        Me.pnlHead2.Size = New System.Drawing.Size(1283, 30)
+        Me.pnlHead2.Size = New System.Drawing.Size(1590, 30)
         Me.pnlHead2.TabIndex = 22
         '
         'chkDisplayAll
@@ -738,7 +905,7 @@ Partial Class frmPortraitRightBrowser
         Me.pnlPortraitRightType.Controls.Add(Me.UltraLabel12)
         Me.pnlPortraitRightType.Dock = System.Windows.Forms.DockStyle.Left
         Me.pnlPortraitRightType.Location = New System.Drawing.Point(0, 0)
-        Me.pnlPortraitRightType.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.pnlPortraitRightType.Margin = New System.Windows.Forms.Padding(2)
         Me.pnlPortraitRightType.Name = "pnlPortraitRightType"
         Me.pnlPortraitRightType.Size = New System.Drawing.Size(235, 30)
         Me.pnlPortraitRightType.TabIndex = 18
@@ -805,7 +972,7 @@ Partial Class frmPortraitRightBrowser
         Me.pnlHead1.Dock = System.Windows.Forms.DockStyle.Top
         Me.pnlHead1.Location = New System.Drawing.Point(0, 0)
         Me.pnlHead1.Name = "pnlHead1"
-        Me.pnlHead1.Size = New System.Drawing.Size(1283, 30)
+        Me.pnlHead1.Size = New System.Drawing.Size(1590, 30)
         Me.pnlHead1.TabIndex = 0
         '
         'btnFind
@@ -1082,7 +1249,7 @@ Partial Class frmPortraitRightBrowser
         Me.pnlOrderDate.Controls.Add(Me.UltraLabel11)
         Me.pnlOrderDate.Dock = System.Windows.Forms.DockStyle.Left
         Me.pnlOrderDate.Location = New System.Drawing.Point(0, 0)
-        Me.pnlOrderDate.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.pnlOrderDate.Margin = New System.Windows.Forms.Padding(2)
         Me.pnlOrderDate.Name = "pnlOrderDate"
         Me.pnlOrderDate.Size = New System.Drawing.Size(518, 30)
         Me.pnlOrderDate.TabIndex = 18
@@ -1109,7 +1276,7 @@ Partial Class frmPortraitRightBrowser
         Me.dtpOrderDateEnd.DataValue = Nothing
         Me.dtpOrderDateEnd.Dock = System.Windows.Forms.DockStyle.Left
         Me.dtpOrderDateEnd.Location = New System.Drawing.Point(296, 0)
-        Me.dtpOrderDateEnd.Margin = New System.Windows.Forms.Padding(6, 6, 6, 6)
+        Me.dtpOrderDateEnd.Margin = New System.Windows.Forms.Padding(6)
         Me.dtpOrderDateEnd.Month = Nothing
         Me.dtpOrderDateEnd.Name = "dtpOrderDateEnd"
         Me.dtpOrderDateEnd.Size = New System.Drawing.Size(176, 28)
@@ -1135,7 +1302,7 @@ Partial Class frmPortraitRightBrowser
         Me.dtpOrderDateFrom.DataValue = Nothing
         Me.dtpOrderDateFrom.Dock = System.Windows.Forms.DockStyle.Left
         Me.dtpOrderDateFrom.Location = New System.Drawing.Point(80, 0)
-        Me.dtpOrderDateFrom.Margin = New System.Windows.Forms.Padding(6, 6, 6, 6)
+        Me.dtpOrderDateFrom.Margin = New System.Windows.Forms.Padding(6)
         Me.dtpOrderDateFrom.Month = Nothing
         Me.dtpOrderDateFrom.Name = "dtpOrderDateFrom"
         Me.dtpOrderDateFrom.Size = New System.Drawing.Size(179, 28)
@@ -1155,9 +1322,6 @@ Partial Class frmPortraitRightBrowser
         Me.UltraLabel11.Size = New System.Drawing.Size(80, 28)
         Me.UltraLabel11.TabIndex = 28
         Me.UltraLabel11.Text = "訂單日期:"
-        '
-        'bwLoad
-        '
         '
         'bwInitLoad
         '
@@ -1183,7 +1347,7 @@ Partial Class frmPortraitRightBrowser
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 12.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1283, 450)
+        Me.ClientSize = New System.Drawing.Size(1590, 450)
         Me.Controls.Add(Me.frmPortraitRightQuery_Fill_Panel)
         Me.Controls.Add(Me._frmBrowser_Toolbars_Dock_Area_Left)
         Me.Controls.Add(Me._frmBrowser_Toolbars_Dock_Area_Right)
@@ -1198,6 +1362,12 @@ Partial Class frmPortraitRightBrowser
         Me.frmPortraitRightQuery_Fill_Panel.ResumeLayout(False)
         CType(Me.grdProdList, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.dsPortraitRight, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel1.ResumeLayout(False)
+        Me.Panel2.ResumeLayout(False)
+        CType(Me.cboHealDetail, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.cboHealPart, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.cboHealItem, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.cboHealMaster, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlHead2.ClientArea.ResumeLayout(False)
         Me.pnlHead2.ResumeLayout(False)
         CType(Me.chkDisplayAll, System.ComponentModel.ISupportInitialize).EndInit()
@@ -1288,4 +1458,15 @@ Partial Class frmPortraitRightBrowser
     Friend WithEvents cbxPortraitRightType As Infragistics.Win.UltraWinEditors.UltraComboEditor
     Friend WithEvents bwExportToExcel As System.ComponentModel.BackgroundWorker
     Friend WithEvents chkDisplayAll As Infragistics.Win.UltraWinEditors.UltraCheckEditor
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents Panel2 As Panel
+    Friend WithEvents UltraButton6 As Infragistics.Win.Misc.UltraButton
+    Friend WithEvents cboHealDetail As Infragistics.Win.UltraWinEditors.UltraComboEditor
+    Friend WithEvents UltraLabel7 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents cboHealPart As Infragistics.Win.UltraWinEditors.UltraComboEditor
+    Friend WithEvents UltraLabel14 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents cboHealItem As Infragistics.Win.UltraWinEditors.UltraComboEditor
+    Friend WithEvents UltraLabel8 As Infragistics.Win.Misc.UltraLabel
+    Friend WithEvents cboHealMaster As Infragistics.Win.UltraWinEditors.UltraComboEditor
+    Friend WithEvents UltraLabel10 As Infragistics.Win.Misc.UltraLabel
 End Class

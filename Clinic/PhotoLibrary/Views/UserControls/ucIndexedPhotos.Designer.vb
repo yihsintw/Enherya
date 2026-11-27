@@ -1031,6 +1031,7 @@ Partial Class ucIndexedPhotos
         UltraListViewSubItemColumn12.VisiblePositionInDetailsView = 11
         UltraListViewSubItemColumn13.Key = "portraitright_num"
         resources.ApplyResources(UltraListViewSubItemColumn13, "UltraListViewSubItemColumn13")
+        UltraListViewSubItemColumn13.VisibleInDetailsView = Infragistics.Win.DefaultableBoolean.[False]
         UltraListViewSubItemColumn13.VisiblePositionInDetailsView = 10
         Me.lvFileList.SubItemColumns.AddRange(New Infragistics.Win.UltraWinListView.UltraListViewSubItemColumn() {UltraListViewSubItemColumn1, UltraListViewSubItemColumn2, UltraListViewSubItemColumn3, UltraListViewSubItemColumn4, UltraListViewSubItemColumn5, UltraListViewSubItemColumn6, UltraListViewSubItemColumn7, UltraListViewSubItemColumn8, UltraListViewSubItemColumn9, UltraListViewSubItemColumn10, UltraListViewSubItemColumn11, UltraListViewSubItemColumn12, UltraListViewSubItemColumn13})
         Me.lvFileList.View = Infragistics.Win.UltraWinListView.UltraListViewStyle.Details

@@ -867,6 +867,11 @@ Public Class eDocFactory
                 '取得檔案binary data
                 Dim fileData As Byte() = System.IO.File.ReadAllBytes(fullFilePath)
 
+
+                If prObj.PortraitRight.PortraitRightAttachments.Where(Function(a) a.FileName = fileName).Any Then
+                    Continue For
+                End If
+
                 att.Data = fileData
                 att.FileName = fileName
                 att.FileExtension = fileExtension
@@ -875,7 +880,7 @@ Public Class eDocFactory
 
                 attachmentList.Add(att)
             Next
-            prObj.PortraitRight.PortraitRightAttachments.Clear()
+            'prObj.PortraitRight.PortraitRightAttachments.Clear()
             prObj.PortraitRight.PortraitRightAttachments.AddRange(attachmentList)
             db.SubmitChanges()
             rs.IsSuccess = True
